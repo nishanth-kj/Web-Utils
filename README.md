@@ -8,15 +8,19 @@
 
 800+ free tools for PDFs, images, video, audio, code and data. They run offline in this tab — no uploads, no sign-up, files stay on your device.
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Website](https://img.shields.io/badge/Live_Site-webutils.site-emerald?style=for-the-badge&logo=google-chrome&logoColor=white)](https://webutils.site)
-[![CI](https://img.shields.io/github/actions/workflow/status/nishanth-kj/Web-Utils/ci.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white)](https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/nishanth-kj/Web-Utils?style=for-the-badge&logo=github)](https://github.com/nishanth-kj/Web-Utils/stargazers)
-[![Discussions](https://img.shields.io/github/discussions/nishanth-kj/Web-Utils?style=for-the-badge&logo=github)](https://github.com/nishanth-kj/Web-Utils/discussions)
-[![Open issues](https://img.shields.io/github/issues/nishanth-kj/Web-Utils?style=for-the-badge&logo=github)](https://github.com/nishanth-kj/Web-Utils/issues)
+<p>
+  <a href="https://nextjs.org/"><img src="docs/badges/nextjs.svg" alt="Next.js 16.2" height="32" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="docs/badges/typescript.svg" alt="TypeScript 5.0+" height="32" /></a>
+  <a href="https://tailwindcss.com/"><img src="docs/badges/tailwind.svg" alt="Tailwind CSS 3.4" height="32" /></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License MIT" height="32" /></a>
+  <a href="https://webutils.site"><img src="docs/badges/website.svg" alt="Live site webutils.site" height="32" /></a>
+</p>
+<p>
+  <a href="https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml"><img src="docs/badges/ci.svg" alt="CI passing" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils"><img src="docs/badges/stars.svg" alt="Star Web Utils on GitHub" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils/discussions"><img src="docs/badges/discussions.svg" alt="GitHub Discussions" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils/issues"><img src="docs/badges/issues.svg" alt="GitHub Issues" height="32" /></a>
+</p>
 
 [**Explore Live Demo**](https://webutils.site) • [**Documentation**](docs/README.md) • [**Discussions**](https://github.com/nishanth-kj/Web-Utils/discussions) • [**Report a Bug**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=bug_report.yml) • [**Request a Feature**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=feature_request.yml)
 
