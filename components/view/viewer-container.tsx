@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import { parseMultipleJson } from '@/lib/json-parser';

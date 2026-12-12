@@ -26,7 +26,7 @@ Heavy libraries are not imported from `components/layout` or `app/layout.tsx`. S
 | Tool | Input | Operation | Main thread | Duration (order of magnitude) | Peak memory |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Image editor | 512×512 PNG | Live CSS filters | Window (GPU canvas) | < 16 ms / frame | 1–2 canvas bitmaps |
-| Image editor | ≥ 4 MP raster | Rotate / flip / crop / resize / export | Dedicated Worker (`lib/workers/image.worker.ts`), transferable `ArrayBuffer` | Hundreds of ms, UI stays interactive | One extra RGBA buffer |
+| Image editor | ≥ 4 MP raster | Rotate / flip / crop / resize / export | Dedicated Worker (`lib/image/image.worker.ts`), transferable `ArrayBuffer` | Hundreds of ms, UI stays interactive | One extra RGBA buffer |
 | Image editor | Small raster export | `canvas.toBlob` | Window | < 100 ms | — |
 | Video editor | 10 s clip, 1080p | Trim + WebM | Window, rAF per frame | ~real time of the trimmed range | Encoder + canvas |
 | Password cracker | 10k-word list | Dictionary attack | Dedicated Worker + WASM | Seconds, progress + cancel | Word list string |

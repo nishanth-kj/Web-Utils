@@ -20,7 +20,7 @@ import {
     Trash
 } from "lucide-react";
 import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,

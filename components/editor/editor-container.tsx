@@ -19,7 +19,7 @@ import {
     AlignLeft,
     Download
 } from "lucide-react";
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,

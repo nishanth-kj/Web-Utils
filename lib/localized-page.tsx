@@ -31,7 +31,7 @@ import TermsOfServicePage from "@/app/terms/page";
 import SettingsPage from "@/app/settings/page";
 import DocumentationPage from "@/app/documentation/page";
 import IdePage from "@/app/ide/page";
-import type { Format } from "@/types";
+import type { Format } from "@/lib/formats";
 
 function tool(title: string, slot: React.ReactNode) {
     return (
