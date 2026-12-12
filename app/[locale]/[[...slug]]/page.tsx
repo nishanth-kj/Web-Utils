@@ -23,9 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const { locale, slug } = await params;
     if (!isLocale(locale) || locale === "en") notFound();
     const path = pathFromSlug(slug);
+    const fallbackTitle = path.startsWith("/") ? path.slice(1) : path;
+    const indexed = isIndexablePath(path);
     const noindex = path === "/settings" || path === "/documentation" || path === "/ide";
-    if (!isIndexablePath(path) && !noindex) notFound();
-    const seo = isIndexablePath(path) ? pageSeo(path, locale) : { title: path.slice(1), description: "" };
+    if (!indexed && !noindex) notFound();
+    const seo = indexed ? pageSeo(path, locale) : { title: fallbackTitle, description: "" };
     const canonical = pathForLocale(locale, path);
     return {
         title: seo.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
         robots: noindex ? { index: false, follow: true } : undefined,
         alternates: {
             canonical,
-            languages: isIndexablePath(path) ? languageAlternates(path) : undefined,
+            languages: indexed ? languageAlternates(path) : undefined,
         },
         openGraph: seo.description
             ? {
