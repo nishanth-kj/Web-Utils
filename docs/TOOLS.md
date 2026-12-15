@@ -186,6 +186,7 @@ These tools run in the tab. Files are not uploaded.
 - **PDF Page Counter** (`/pdf-page-counter`): Drop one or more PDFs to see each file's page count and size, with combined totals for several files and a copyable result. Files stay in the tab.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
+- **Join Split Lines** (`/join-split-lines`): Text with several lines is joined into one line using the separator (default `, `), skipping empty lines; a single line is split on the separator into one item per line. Windows and mixed line endings are handled. Text stays in the tab.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
 
