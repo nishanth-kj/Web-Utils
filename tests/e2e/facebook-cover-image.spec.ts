@@ -10,10 +10,10 @@ test.describe("facebook cover image", () => {
         await expect(canvas).toHaveAttribute("width", "851");
         await expect(canvas).toHaveAttribute("height", "315");
 
-        await page.getByLabel("Headline").fill("Web Utils Studio");
-        await page.getByLabel("Subtitle").fill("Local-first browser tools");
+        await page.getByLabel("Headline", { exact: true }).fill("Web Utils Studio");
+        await page.getByLabel("Subtitle", { exact: true }).fill("Local-first browser tools");
 
-        await page.getByLabel("Cover preset").click();
+        await page.getByLabel("Cover preset", { exact: true }).click();
         await page.getByRole("option", { name: /Group Cover/i }).click();
         await expect(canvas).toHaveAttribute("width", "1640");
         await expect(canvas).toHaveAttribute("height", "856");
