@@ -3,6 +3,7 @@ import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { cleanEmailList } from "@/lib/email-list-cleaner";
 
 import { bubbleText } from "@/lib/bubble-text";
+import { cipherFromFields } from "@/lib/classical-ciphers";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
@@ -128,29 +129,6 @@ function stripHtmlTags(text: string): string {
 }
 
 
-function docxToMarkdown(text: string): string {
-    const markdown = text
-        .replace(/<br\s*\/?>/gi, "\n")
-        .replace(/<hr\s*\/?>/gi, "\n---\n")
-        .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, level: string, content: string) => `\n${"#".repeat(Number(level))} ${content.trim()}\n`)
-        .replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_match, inner: string) =>
-            `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `- ${item.trim()}\n`)}`,
-        )
-        .replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_match, inner: string) => {
-            let index = 0;
-            return `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `${(index += 1)}. ${item.trim()}\n`)}`;
-        })
-        .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_match, item: string) => `- ${item.trim()}\n`)
-        .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (_match, content: string) => `\n${content}\n`)
-        .replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_match, content: string) => `\n> ${content.trim()}\n`)
-        .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
-    return htmlToMarkdown(markdown)
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .join("\n");
-}
-
 function epubToText(text: string): string {
     return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -222,13 +200,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "smart-quotes")) return text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
     if (has(slug, "whitespace-visualizer")) return text.replace(/ /g, "·").replace(/\t/g, "→\t").replace(/\n/g, "↵\n");
     if (has(slug, "slug-generator")) return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (has(slug, "rot13") || has(slug, "classical-ciphers")) {
-        const shift = Number(fields.a ?? "13");
-        return text.replace(/[a-z]/gi, (char) => {
-            const base = char <= "Z" ? 65 : 97;
-            return String.fromCharCode(base + ((char.charCodeAt(0) - base + shift) % 26));
-        });
-    }
+    if (has(slug, "rot13") || has(slug, "classical-ciphers")) return cipherFromFields(text, fields);
     if (has(slug, "email-list-cleaner")) {
         return cleanEmailList(text, {
             lowercase: fields.lowercase !== "false",
@@ -259,13 +231,12 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "strip-html")) return stripHtmlTags(text);
     if (has(slug, "html-to-markdown")) return htmlToMarkdown(text);
     if (has(slug, "rich-text")) return stripHtmlTags(text);
-    if (has(slug, "docx-to-markdown")) return docxToMarkdown(text);
     if (has(slug, "epub-to-text")) return epubToText(text);
 
     if (has(slug, "strip-html")) {
         return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     }
-    if (has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
+    if (has(slug, "rich-text") || has(slug, "epub-to-text")) {
         return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     }
     if (has(slug, "markdown-to-html")) {

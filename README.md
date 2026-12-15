@@ -107,7 +107,7 @@
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | Calculate simple interest expenses locally. Value, rate, and years stay on this device. |
+| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | List expenses by date and category to get category totals, the reimbursable amount and what is due after an advance; export CSV or print. Nothing is uploaded. |
 | **Email Signature Generator** | [`/email-signature-generator`](https://webutils.site/email-signature-generator) | Generate an email signature in the browser. Files stay on this device. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
@@ -120,6 +120,7 @@
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 
 | **HTML To Markdown** | [`/html-to-markdown`](https://webutils.site/html-to-markdown) | Transform HTML into Markdown, running entirely in the browser. |
+| **DOCX To Markdown** | [`/docx-to-markdown`](https://webutils.site/docx-to-markdown) | Convert a Word .docx file to Markdown (headings, bold, italic, links, lists and tables), then copy it or download a .md file. Runs in the browser. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
 | **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
 | **HTML to JSX** | [`/html-to-jsx`](https://webutils.site/html-to-jsx) | Convert HTML markup to JSX with className attributes and self-closing void elements. |
@@ -139,7 +140,7 @@
 | **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
 | **TOTP Generator** | [`/totp-generator`](https://webutils.site/totp-generator) | Generate RFC 6238 2FA codes (SHA-1, SHA-256, SHA-512) and scannable `otpauth://` QR codes locally using Web Crypto. |
 | **IP Range To CIDR** | [`/ip-range-to-cidr`](https://webutils.site/ip-range-to-cidr) | Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it, then copy or download the blocks. Runs in the browser. |
-| **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt text with a Caesar shift or ROT13; case, punctuation and digits stay intact. Runs in the browser. |
+| **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt with Caesar (any shift), ROT13, Atbash or Vigenère, with a try-all-shifts view for unknown Caesar text. Runs in the browser. |
 
 | **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
 
@@ -156,6 +157,7 @@
 | **IPV6 Calculator** | [`/ipv6-calculator`](https://webutils.site/ipv6-calculator) | Parse an IPv6 address or subnet and show the network, range, mask and address count. |
 
 | **Stopwatch** | [`/stopwatch`](https://webutils.site/stopwatch) | Start, stop, reset and record lap times with millisecond precision. Runs in the browser. |
+| **Unit Converter** | [`/unit-converter`](https://webutils.site/unit-converter) | Convert length, mass, temperature, volume, area, speed, time and data sizes, with every unit of the category listed at once. Runs in the browser. |
 
 | **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
 
