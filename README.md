@@ -54,7 +54,7 @@
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Image Editor** | [`/image-editor`](https://webutils.site/image-editor) | In-browser image editing with freeform crop, aspect-ratio lock, resize, 90° rotation, flip, color adjustments (brightness, contrast, saturation, blur), and PNG/JPEG export. |
-| **Image Combiner** | [`/image-combiner`](https://webutils.site/image-combiner) | Combine two images side-by-side into one PNG on a canvas in the browser. Nothing is uploaded. |
+| **Image Combiner** | [`/image-combiner`](https://webutils.site/image-combiner) | Join two images side by side, stacked, or as an overlay with adjustable opacity; preview, then download one PNG. Nothing is uploaded. |
 | **Video Editor** | [`/video-editor`](https://webutils.site/video-editor) | Browser-based video trimmer with interactive playhead scrubbing, visual filters, rotations, flips, and client-side WebM export. |
 | **Stereo Mono Converter** | [`/stereo-mono-converter`](https://webutils.site/stereo-mono-converter) | Mix stereo or multi-channel WAV audio down to mono in the browser. Keeps the sample rate and bit depth; the file never leaves your device. |
 | **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |
@@ -117,6 +117,8 @@
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Email List Cleaner** | [`/email-list-cleaner`](https://webutils.site/email-list-cleaner) | Extract and validate email addresses from pasted text, remove duplicates and invalid entries, drop role inboxes, sort and export the cleaned list. |
 | **Join Split Lines** | [`/join-split-lines`](https://webutils.site/join-split-lines) | Join lines into one line with a separator, or split one line on a separator into lines. Runs in the browser. |
+| **Braille Translator** | [`/braille-translator`](https://webutils.site/braille-translator) | Translate text to uncontracted (Grade 1) Unified English Braille or back, with capitals, numbers and punctuation. Runs in the browser. |
+| **Find And Replace** | [`/find-and-replace`](https://webutils.site/find-and-replace) | Find and replace text with match case, whole-word and regular-expression options and a live replacement count. Runs in the browser. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 
@@ -162,7 +164,7 @@
 
 | **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
 
-| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Grow a value by a percentage rate over a number of years. Runs in the browser. |
+| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Add and subtract durations, find the time between two clock times (overnight too), or add/subtract a duration from a time. Runs in the browser. |
 
 | **Bubble Text Generator** | [`/bubble-text-generator`](https://webutils.site/bubble-text-generator) | Turn letters and digits into circled bubble characters with outline, filled and squared styles. Runs in the browser. |
 

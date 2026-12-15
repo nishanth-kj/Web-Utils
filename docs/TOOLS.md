@@ -97,10 +97,11 @@ Generate a sprite sheet from multiple images.
 - **Export**: Download the generated sprite sheet as a PNG file
 
 ### 🧩 Image Combiner (`/image-combiner`)
-Stitch two images into a single side-by-side picture.
+Join two images into one picture for before/after shots and diptychs.
 
-- **Input**: Two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page.
-- **Output**: One PNG as wide as both images together and as tall as the taller one.
+- **Input**: Exactly two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page. Use **Swap order** to change which comes first.
+- **Layouts**: **Side by side** (default), **Stacked** (top to bottom) with an optional gap of 0–1000 px, or **Overlay**, which centres the second image over the first at 0–100% opacity.
+- **Output**: A preview with the final size, then a transparent-background PNG named `<first>-<second>-combined.png`. Unreadable files, a third image, bad settings and canvases too large for the browser get a clear error.
 - **Privacy**: Combined on a canvas in your browser; the files never leave your device.
 
 ### 🎥 Video Editor (`/video-editor`)
@@ -187,6 +188,8 @@ These tools run in the tab. Files are not uploaded.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
 - **Join Split Lines** (`/join-split-lines`): Text with several lines is joined into one line using the separator (default `, `), skipping empty lines; a single line is split on the separator into one item per line. Windows and mixed line endings are handled. Text stays in the tab.
+- **Braille Translator** (`/braille-translator`): Text to uncontracted (Grade 1) Unified English Braille and back. Capitals use ⠠ (⠠⠠ for an all-capitals word), numbers start with ⠼ (with ⠰ before a following letter a–j), decimals and thousands separators stay inside numbers, and common punctuation is translated. Characters without a braille equivalent are listed and kept as is. Grade 2 contractions are not used. Text stays in the tab.
+- **Find And Replace** (`/find-and-replace`): Paste text, enter what to find and the replacement; the result and replacement count update as you type. Options: match case, whole words (Unicode-aware), regular expressions (with `$1`, `$<name>`, `$&` and `$$` in the replacement) and replace all or first only. Plain mode matches and inserts text literally, backslashes included. Invalid regular expressions are reported. Text stays in the tab.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
 
@@ -228,7 +231,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 
-- **Time Calculator** (`/time-calculator`): Grow a value by a percentage rate over a number of years. Inputs stay in the tab.
+- **Time Calculator** (`/time-calculator`): Three modes. **Add up durations**: one per line (`1h 30m`, `90m`, `1.5h`, `1:30:00`; start a line with `-` to subtract) for a total as H:MM:SS, in words, decimal hours and minutes. **Time between**: start and end clock times (24-hour or am/pm); an earlier end time counts as the next day. **Clock ± duration**: move a time forward or back and see whether it lands on another day. Invalid lines and times are reported by line. Inputs stay in the tab.
 
 - **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
 
