@@ -27,7 +27,7 @@ export function TotpGeneratorPage() {
     const [digits, setDigits] = useState(6);
     const [period, setPeriod] = useState(30);
     const [issuer, setIssuer] = useState("Web Utils");
-    const [account, setAccount] = useState("demo@webutils.site");
+    const [account, setAccount] = useState("demo");
 
     const [nowMs, setNowMs] = useState(() => Date.now());
     const [result, setResult] = useState<TotpResult | null>(null);
@@ -100,12 +100,15 @@ export function TotpGeneratorPage() {
         }
     }, [secret, issuer, account, algorithm, digits, period]);
 
-    const qrSvg = useMemo(() => {
+    const qrResult = useMemo(() => {
         if (!otpAuthUri) return null;
         try {
-            return qrMatrixToSvg(generateQrMatrix(otpAuthUri));
-        } catch {
-            return null;
+            return { svg: qrMatrixToSvg(generateQrMatrix(otpAuthUri)), error: null };
+        } catch (err) {
+            return {
+                svg: null,
+                error: err instanceof Error ? err.message : "URI too long for QR preview.",
+            };
         }
     }, [otpAuthUri]);
 
@@ -265,12 +268,16 @@ export function TotpGeneratorPage() {
 
                 {otpAuthUri && (
                     <div className="flex flex-col items-center gap-4 rounded-xl border p-4 sm:flex-row">
-                        {qrSvg ? (
+                        {qrResult?.svg ? (
                             <div
-                                className="shrink-0 overflow-hidden rounded-lg border bg-white p-2"
+                                className="shrink-0 overflow-hidden rounded-lg border bg-white p-2 [&>svg]:h-36 [&>svg]:w-36"
                                 aria-label="TOTP otpauth QR code"
-                                dangerouslySetInnerHTML={{ __html: qrSvg }}
+                                dangerouslySetInnerHTML={{ __html: qrResult.svg }}
                             />
+                        ) : qrResult?.error ? (
+                            <div className="flex size-36 shrink-0 items-center justify-center rounded-lg border border-dashed p-3 text-center text-[11px] text-muted-foreground">
+                                Shorten issuer or account to show QR ({otpAuthUri.length}/106 bytes)
+                            </div>
                         ) : null}
                         <div className="min-w-0 flex-1 space-y-2">
                             <p className="text-xs font-medium text-muted-foreground">Provisioning URI (otpauth://)</p>

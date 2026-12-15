@@ -225,9 +225,9 @@ export function buildOtpAuthUri(params: OtpAuthParams): string {
     const search = new URLSearchParams();
     search.set("secret", cleanSecret);
     if (issuer) search.set("issuer", issuer);
-    search.set("algorithm", algorithm.replace("-", ""));
-    search.set("digits", String(digits));
-    search.set("period", String(period));
+    if (algorithm !== "SHA-1") search.set("algorithm", algorithm.replace("-", ""));
+    if (digits !== 6) search.set("digits", String(digits));
+    if (period !== 30) search.set("period", String(period));
 
     return `otpauth://totp/${label}?${search.toString()}`;
 }
