@@ -10,19 +10,19 @@ test.describe("facebook cover image", () => {
         await expect(canvas).toHaveAttribute("width", "851");
         await expect(canvas).toHaveAttribute("height", "315");
 
-        await page.getByLabel("Headline").fill("Web Utils Studio");
-        await page.getByLabel("Subtitle").fill("Local-first browser tools");
+        await page.getByLabel("Headline", { exact: true }).fill("Web Utils Studio");
+        await page.getByLabel("Subtitle", { exact: true }).fill("Local-first browser tools");
 
-        await page.getByLabel("Cover preset").click();
+        await page.getByLabel("Cover preset", { exact: true }).click();
         await page.getByRole("option", { name: /Group Cover/i }).click();
         await expect(canvas).toHaveAttribute("width", "1640");
         await expect(canvas).toHaveAttribute("height", "856");
 
-        await page.getByRole("button", { name: "Hide safe-zone guides" }).click();
-        await expect(page.getByRole("button", { name: "Show safe-zone guides" })).toBeVisible();
+        await page.getByRole("button", { name: "Hide safe-zone guides", exact: true }).click();
+        await expect(page.getByRole("button", { name: "Show safe-zone guides", exact: true })).toBeVisible();
 
         const downloadPromise = page.waitForEvent("download");
-        await page.getByRole("button", { name: "Download PNG" }).click();
+        await page.getByRole("button", { name: "Download PNG", exact: true }).click();
         const download = await downloadPromise;
         expect(download.suggestedFilename()).toBe("facebook-cover-group-1640x856.png");
     });
