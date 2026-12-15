@@ -187,10 +187,12 @@ These tools run in the tab. Files are not uploaded.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
 - **Braille Translator** (`/braille-translator`): Text to uncontracted (Grade 1) Unified English Braille and back. Capitals use ⠠ (⠠⠠ for an all-capitals word), numbers start with ⠼ (with ⠰ before a following letter a–j), decimals and thousands separators stay inside numbers, and common punctuation is translated. Characters without a braille equivalent are listed and kept as is. Grade 2 contractions are not used. Text stays in the tab.
+- **Find And Replace** (`/find-and-replace`): Paste text, enter what to find and the replacement; the result and replacement count update as you type. Options: match case, whole words (Unicode-aware), regular expressions (with `$1`, `$<name>`, `$&` and `$$` in the replacement) and replace all or first only. Plain mode matches and inserts text literally, backslashes included. Invalid regular expressions are reported. Text stays in the tab.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
 
 - **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
+- **DOCX To Markdown** (`/docx-to-markdown`): Choose a Word `.docx` file to get Markdown with title/heading styles, bold, italic, strikethrough, hyperlinks, bullet and numbered lists (nested), quotes and tables. Copy the result or download a `.md` file. Invalid or empty files get a clear error; older `.doc` files are not supported. The file never leaves the tab.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
@@ -212,7 +214,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
 - **Privacy**: The file is processed locally in the browser and is never uploaded.
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
-- **Classical Ciphers** (`/classical-ciphers`): Encrypt or decrypt text with a Caesar shift (ROT13 by default); case, punctuation and digits stay intact. Text stays in the tab.
+- **Classical Ciphers** (`/classical-ciphers`): Choose Caesar (any whole shift, negative or above 26 wraps), ROT13, Atbash or Vigenère (keyword letters only), then encrypt or decrypt; the result updates as you type and can be copied. Only A–Z letters change; case, digits, spaces and punctuation stay. For Caesar text with an unknown shift, list all 25 decryptions. Invalid shifts and keywords without letters get a clear error. Text stays in the tab.
 
 - **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
 
@@ -223,6 +225,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **IPV6 Calculator** (`/ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
 
 - **Stopwatch** (`/stopwatch`): Start, stop, reset and record lap times with millisecond precision, then copy the lap list. Timing stays in the tab.
+- **Unit Converter** (`/unit-converter`): Pick a category (length, mass, temperature, volume, area, speed, time or data size), a value and two units; the result updates as you type and a table shows the value in every unit of the category. Uses exact international factors (e.g. 1 mi = 1.609344 km, 1 lb = 0.45359237 kg, US gallon = 3.785411784 L); temperatures below absolute zero, negative amounts and non-numbers get a clear error.
 
 - **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 
@@ -286,13 +289,12 @@ Generate mock files for upload limit testing and stress tests.
 
 ### 💼 Expense Report (`/expense-report`)
 
-Calculate simple interest expenses locally. All processing stays on this device — no uploads, no data leaves the browser.
+Build an expense report from line items and get the amount to reimburse.
 
-- **Value**: The expense principal amount
-- **Rate**: Interest rate percentage per year
-- **Years**: Time period in years
-- **Interest**: Calculated as `Value × Rate × Years ÷ 100`
-- **Total**: `Value + Interest`
+- **Items**: Date, description, category (Travel, Lodging, Meals, Transport, Supplies, Software, Phone & internet, Training, Other), amount and a reimbursable checkbox. Add or remove rows; blank rows are ignored.
+- **Totals**: Per-category totals and counts, the date range, total spend, the non-reimbursable part, the reimbursable amount and, after any cash advance, the amount due to the employee (or owed back).
+- **Validation**: Each row needs a real `YYYY-MM-DD` date, a description and an amount above 0 with at most two decimals; errors name the row. Amounts are added in whole cents, so totals have no rounding drift.
+- **Export**: Download a CSV with the items and totals (text that looks like a spreadsheet formula is neutralised), or print the page.
 - **Privacy**: 100% client-side; inputs and results never leave the device
 
 ---
