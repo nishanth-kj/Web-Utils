@@ -25,6 +25,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "excel-to-pdf",
     "time-card-calculator",
     "cursive-text-generator",
+    "facebook-cover-image",
 ]);
 
 const TAKEN_SLUGS = new Set([
