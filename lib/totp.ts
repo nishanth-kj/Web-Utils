@@ -251,13 +251,18 @@ export function parseOtpAuthUri(uri: string): OtpAuthParams {
     const account = colon >= 0 ? rawLabel.slice(colon + 1) : rawLabel;
     const issuer = parsed.searchParams.get("issuer") ?? (labelIssuer || undefined);
 
-    const rawAlgo = (parsed.searchParams.get("algorithm") ?? "SHA1").toUpperCase();
-    const algorithm: TotpAlgorithm =
-        rawAlgo === "SHA256" || rawAlgo === "SHA-256"
-            ? "SHA-256"
-            : rawAlgo === "SHA512" || rawAlgo === "SHA-512"
-              ? "SHA-512"
-              : "SHA-1";
+    const rawAlgoParam = parsed.searchParams.get("algorithm");
+    const rawAlgo = rawAlgoParam ? rawAlgoParam.trim().toUpperCase() : "SHA1";
+    let algorithm: TotpAlgorithm;
+    if (rawAlgo === "SHA1" || rawAlgo === "SHA-1") {
+        algorithm = "SHA-1";
+    } else if (rawAlgo === "SHA256" || rawAlgo === "SHA-256") {
+        algorithm = "SHA-256";
+    } else if (rawAlgo === "SHA512" || rawAlgo === "SHA-512") {
+        algorithm = "SHA-512";
+    } else {
+        throw new Error(`Unsupported algorithm "${rawAlgoParam}". Use SHA-1, SHA-256, or SHA-512.`);
+    }
 
     const digits = parsed.searchParams.has("digits")
         ? validateDigits(Number(parsed.searchParams.get("digits")))

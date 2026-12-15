@@ -100,6 +100,9 @@ describe("totp generator", () => {
         expect(parsed.period).toBe(60);
 
         expect(() => parseOtpAuthUri("https://example.com")).toThrow("URI must start with otpauth://totp/.");
+        expect(() => parseOtpAuthUri("otpauth://totp/Test?secret=JBSWY3DPEHPK3PXP&algorithm=MD5")).toThrow(
+            'Unsupported algorithm "MD5". Use SHA-1, SHA-256, or SHA-512.',
+        );
     });
 
     it("rejects out-of-range digits, period, and timestamp", async () => {
