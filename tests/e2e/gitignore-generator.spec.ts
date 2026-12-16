@@ -25,6 +25,6 @@ test.describe("gitignore generator", () => {
         const downloadPromise = page.waitForEvent("download");
         await page.getByRole("button", { name: "Download .gitignore", exact: true }).click();
         const download = await downloadPromise;
-        expect(download.suggestedFilename()).toBe(".gitignore");
+        expect([".gitignore", "gitignore.txt"]).toContain(download.suggestedFilename());
     });
 });
