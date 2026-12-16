@@ -54,6 +54,11 @@ describe("html entity encoder", () => {
         expect(preserved.text).toBe("&amp; &#38; &#x26; &amp; &lt;");
         expect(preserved.preservedCount).toBe(3);
         expect(preserved.encodedCount).toBe(2);
+
+        const uppercaseHex = encodeHtmlEntities("&#X26;", { preserveExistingEntities: true });
+        expect(uppercaseHex.text).toBe("&#X26;");
+        expect(uppercaseHex.preservedCount).toBe(1);
+        expect(uppercaseHex.encodedCount).toBe(0);
     });
 
     it("validates inputs and options and rejects invalid or empty values", () => {
