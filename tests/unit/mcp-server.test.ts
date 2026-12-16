@@ -133,6 +133,18 @@ describe("tools", () => {
         expect((await tool("clean_email_list", { text: "a@example.com", sort: "yes" })).isError).toBe(true);
     });
 
+    it("generates a .gitignore file from templates and custom patterns", async () => {
+        const out = await tool("generate_gitignore", {
+            templates: ["node", "nextjs"],
+            customPatterns: "*.local",
+        });
+        expect(out.text).toContain("node_modules/");
+        expect(out.text).toContain("/.next/");
+        expect(out.text).toContain("*.local");
+        expect((await tool("generate_gitignore", { templates: ["unknown-lang"] })).isError).toBe(true);
+        expect((await tool("generate_gitignore", { templates: [] })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;
