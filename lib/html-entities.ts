@@ -197,7 +197,7 @@ const NAMED_ENTITIES: Record<number, string> = {
     0x2666: "&diams;",
 };
 
-const EXISTING_ENTITY_RE = /^&(?:[A-Za-z][A-Za-z0-9]{1,31}|#[0-9]{1,7}|#x[0-9A-Fa-f]{1,6});/;
+const EXISTING_ENTITY_RE = /^&(?:[A-Za-z][A-Za-z0-9]{1,31}|#[0-9]{1,7}|#(?:x|X)[0-9A-Fa-f]{1,6});/;
 
 export const HTML_ENTITY_REFERENCE_ROWS: readonly {
     char: string;
