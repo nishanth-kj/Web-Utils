@@ -143,6 +143,8 @@ describe("tools", () => {
         expect(out.text).toContain("*.local");
         expect((await tool("generate_gitignore", { templates: ["unknown-lang"] })).isError).toBe(true);
         expect((await tool("generate_gitignore", { templates: [] })).isError).toBe(true);
+    });
+
     it("encodes HTML entities", async () => {
         expect((await tool("encode_html_entities", { text: "<p>& © 🚀</p>" })).text).toBe(
             "&lt;p&gt;&amp; &copy; &#128640;&lt;/p&gt;",

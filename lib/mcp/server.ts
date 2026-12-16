@@ -376,6 +376,8 @@ export const TOOLS: ToolDef[] = [
                 sortPatterns: bool(a, "sortPatterns", false),
             }).content;
         },
+    },
+    {
         name: "encode_html_entities",
         title: "Encode HTML entities",
         description: "Encode HTML special characters and Unicode symbols as named, decimal, or hex HTML entities.",
