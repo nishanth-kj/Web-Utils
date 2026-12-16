@@ -68,6 +68,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "time-calculator": "tests/unit/time-calculator.test.ts",
     "catalog-pdf-page-counter": "tests/unit/pdf-page-counter.test.ts",
     "catalog-gitignore-generator": "tests/unit/gitignore.test.ts",
+    "catalog-html-entity-encoder": "tests/unit/html-entities.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

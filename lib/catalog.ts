@@ -29,6 +29,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "facebook-cover-image",
     "pdf-page-counter",
     "gitignore-generator",
+    "html-entity-encoder",
 ]);
 
 const TAKEN_SLUGS = new Set([

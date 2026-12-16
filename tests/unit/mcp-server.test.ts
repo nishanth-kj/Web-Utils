@@ -143,6 +143,19 @@ describe("tools", () => {
         expect(out.text).toContain("*.local");
         expect((await tool("generate_gitignore", { templates: ["unknown-lang"] })).isError).toBe(true);
         expect((await tool("generate_gitignore", { templates: [] })).isError).toBe(true);
+    it("encodes HTML entities", async () => {
+        expect((await tool("encode_html_entities", { text: "<p>& © 🚀</p>" })).text).toBe(
+            "&lt;p&gt;&amp; &copy; &#128640;&lt;/p&gt;",
+        );
+        expect(
+            (await tool("encode_html_entities", {
+                text: "&amp; <",
+                format: "hex",
+                preserveExistingEntities: true,
+            })).text,
+        ).toBe("&amp; &#x3C;");
+        expect((await tool("encode_html_entities", { text: "" })).isError).toBe(true);
+        expect((await tool("encode_html_entities", { text: "hi", format: "invalid" })).isError).toBe(true);
     });
 
     it("decodes a JWT without claiming to verify it", async () => {
