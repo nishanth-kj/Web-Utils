@@ -1,17 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("code to image", () => {
-    test("renders live canvas preview, validates options and empty input, and downloads PNG and SVG", async ({
+    test("renders live split workspace preview, validates options and empty input, and downloads PNG and SVG", async ({
         page,
     }) => {
         await page.goto("/code-to-image");
-        await expect(page.getByRole("heading", { name: "Code To Image" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Code To Image" })).toBeAttached();
+        await expect(page.getByText("Source", { exact: true })).toBeVisible();
+        await expect(page.getByText("Preview", { exact: true })).toBeVisible();
 
-        const canvas = page.locator("canvas");
+        const canvas = page.getByLabel("Rendered code image preview");
         await expect(canvas).toBeVisible();
-
-        const codeInput = page.getByLabel("Source code", { exact: true });
-        await codeInput.fill("const answer = 42;\nconsole.log(answer);");
 
         await page.getByLabel("Syntax theme", { exact: true }).click();
         await page.getByRole("option", { name: "Dracula", exact: true }).click();
@@ -40,5 +39,8 @@ test.describe("code to image", () => {
         await page.getByRole("button", { name: "Clear", exact: true }).click();
         await page.getByRole("button", { name: "Download SVG", exact: true }).click();
         await expect(page.locator('p[role="alert"]')).toContainText("Enter or paste some code");
+
+        await page.getByRole("button", { name: "Reset", exact: true }).click();
+        await expect(canvas).toBeVisible();
     });
 });

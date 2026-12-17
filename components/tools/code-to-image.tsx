@@ -1,16 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Code2, Copy, Download, RotateCcw, Trash2, Upload } from "lucide-react";
+import { JetBrains_Mono } from "next/font/google";
+import { useTheme } from "next-themes";
+import { Check, Copy, Download, RotateCcw, Trash2, Upload } from "lucide-react";
 import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import {
     CODE_BACKGROUNDS,
     CODE_EXPORT_FORMATS,
@@ -23,7 +26,6 @@ import {
     DEFAULT_CODE_SAMPLE,
     DEFAULT_CODE_TO_IMAGE_OPTIONS,
     MAX_BORDER_RADIUS,
-    MAX_CODE_LENGTH,
     MAX_FILENAME_LENGTH,
     MAX_FONT_SIZE,
     MAX_PADDING,
@@ -51,7 +53,19 @@ import {
 } from "@/lib/code-to-image";
 import { exportRasterCodeImage, measureCanvasCharWidth, renderCodeToCanvas } from "@/lib/code-to-image-canvas";
 
+const jetbrainsMono = JetBrains_Mono({
+    subsets: ["latin"],
+    display: "swap",
+});
+
 type PrismModule = typeof import("@/lib/code-to-image-prism");
+
+const MONACO_LANGUAGE_MAP: Record<string, string> = {
+    markup: "html",
+    bash: "shell",
+    jsx: "javascript",
+    tsx: "typescript",
+};
 
 const FORMAT_LABELS: Record<CodeExportFormat, string> = {
     png: "PNG (lossless)",
@@ -75,10 +89,55 @@ const WIDTH_MODE_LABELS: Record<CodeWidthMode, string> = {
 
 const MAX_UPLOAD_BYTES = 256 * 1024;
 
+function SettingField({
+    label,
+    htmlFor,
+    children,
+}: {
+    label: string;
+    htmlFor?: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <div className="space-y-1.5">
+            <label
+                htmlFor={htmlFor}
+                className="block text-[10px] font-black uppercase tracking-widest text-muted-foreground"
+            >
+                {label}
+            </label>
+            {children}
+        </div>
+    );
+}
+
+function ToggleRow({
+    label,
+    htmlFor,
+    children,
+}: {
+    label: string;
+    htmlFor: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <div className="flex items-center justify-between gap-3">
+            <label htmlFor={htmlFor} className="cursor-pointer text-[11px] font-semibold text-foreground">
+                {label}
+            </label>
+            {children}
+        </div>
+    );
+}
+
 export function CodeToImagePage() {
+    const { resolvedTheme } = useTheme();
+    const isMobile = useIsMobile();
+
     const [code, setCode] = useState(DEFAULT_CODE_SAMPLE);
     const [options, setOptions] = useState<CodeToImageOptions>(DEFAULT_CODE_TO_IMAGE_OPTIONS);
     const [prismModule, setPrismModule] = useState<PrismModule | null>(null);
+    const [fontLoadedTick, setFontLoadedTick] = useState(0);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [status, setStatus] = useState<string | null>(null);
@@ -99,6 +158,13 @@ export function CodeToImagePage() {
                     setError("Syntax highlighter failed to load cleanly; falling back to monochrome rendering.");
                 }
             });
+
+        if (typeof document !== "undefined" && document.fonts) {
+            void document.fonts.ready.then(() => {
+                if (active) setFontLoadedTick((tick) => tick + 1);
+            });
+        }
+
         return () => {
             active = false;
             if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
@@ -142,6 +208,7 @@ export function CodeToImagePage() {
 
     const previewDimensions = useMemo(() => {
         if (!validationState.ok) return null;
+        void fontLoadedTick;
         const measured = measureCanvasCharWidth(
             getCodeFont(validationState.validOptions.fontFamilyId).family,
             validationState.validOptions.fontSize,
@@ -158,7 +225,7 @@ export function CodeToImagePage() {
             lines: layout.lines.length,
             language: layout.resolvedLanguage,
         };
-    }, [tokenizedLines, validationState]);
+    }, [fontLoadedTick, tokenizedLines, validationState]);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -170,7 +237,7 @@ export function CodeToImagePage() {
             tokenizedLines,
             { pixelScale: 1 },
         );
-    }, [tokenizedLines, validationState]);
+    }, [fontLoadedTick, tokenizedLines, validationState]);
 
     const triggerCopyFeedback = (kind: "image" | "svg") => {
         setCopiedKind(kind);
@@ -193,7 +260,9 @@ export function CodeToImagePage() {
                 const bytes = new TextEncoder().encode(svg);
                 const filename = buildCodeImageFilename(validOptions.fileName, "svg");
                 downloadBytes(bytes, filename, "image/svg+xml;charset=utf-8");
-                setStatus(`Downloaded ${filename} (${width} × ${height} px SVG, ${(bytes.byteLength / 1024).toFixed(1)} KB).`);
+                setStatus(
+                    `Downloaded ${filename} (${width} × ${height} px SVG, ${(bytes.byteLength / 1024).toFixed(1)} KB).`,
+                );
             } else {
                 const exported = await exportRasterCodeImage(
                     normalizedCode,
@@ -276,7 +345,9 @@ export function CodeToImagePage() {
             return;
         }
         if (file.size > MAX_UPLOAD_BYTES) {
-            setError(`"${file.name}" is too large (${Math.round(file.size / 1024)} KB). Choose a source file under 256 KB.`);
+            setError(
+                `"${file.name}" is too large (${Math.round(file.size / 1024)} KB). Choose a source file under 256 KB.`,
+            );
             return;
         }
         try {
@@ -294,7 +365,7 @@ export function CodeToImagePage() {
     const handleClear = () => {
         setCode("");
         setError(null);
-        setStatus("Cleared code editor.");
+        setStatus("Cleared source editor.");
         setCopiedKind(null);
     };
 
@@ -302,12 +373,18 @@ export function CodeToImagePage() {
         setCode(DEFAULT_CODE_SAMPLE);
         setOptions(DEFAULT_CODE_TO_IMAGE_OPTIONS);
         setError(null);
-        setStatus("Reset snippet and styling options.");
+        setStatus("Reset source code and styling settings.");
         setCopiedKind(null);
     };
 
+    const resolvedLang = validationState.ok
+        ? validationState.resolvedLanguage
+        : options.languageId === "auto"
+          ? resolveCodeLanguage("auto", code)
+          : options.languageId;
+    const monacoLanguage = MONACO_LANGUAGE_MAP[resolvedLang] ?? resolvedLang;
+
     const activeBg = getCodeBackground(options.backgroundId);
-    const activeTheme = getCodeTheme(options.themeId);
     const highlightError = (() => {
         try {
             parseHighlightLines(options.highlightLines, 1);
@@ -317,186 +394,23 @@ export function CodeToImagePage() {
         }
     })();
 
-    const displayedError = error ?? (!validationState.ok && code.trim().length > 0 ? validationState.message : highlightError);
+    const displayedError =
+        error ?? (!validationState.ok && code.trim().length > 0 ? validationState.message : highlightError);
     const exportButtonLabel = `Download ${options.format.toUpperCase()}`;
 
-    return (
-        <ToolFrame
-            name="Code To Image"
-            description="Create clean, syntax-highlighted images of your source code in your browser. Files stay on this device."
-        >
-            <div className="space-y-6">
-                {/* Preview surface */}
-                <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-sm font-medium">
-                            <Code2 className="size-4 text-muted-foreground" aria-hidden="true" />
-                            <span>Live preview</span>
-                            {previewDimensions ? (
-                                <span className="text-xs font-normal text-muted-foreground">
-                                    ({previewDimensions.width} × {previewDimensions.height} px · {previewDimensions.language})
-                                </span>
-                            ) : null}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={handleCopyPng}
-                                disabled={busy}
-                            >
-                                {copiedKind === "image" ? <Check className="mr-1.5 size-3.5" /> : <Copy className="mr-1.5 size-3.5" />}
-                                Copy PNG
-                            </Button>
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={handleCopySvg}
-                                disabled={busy}
-                            >
-                                {copiedKind === "svg" ? <Check className="mr-1.5 size-3.5" /> : <Copy className="mr-1.5 size-3.5" />}
-                                Copy SVG
-                            </Button>
-                            <Button type="button" size="sm" onClick={handleDownload} disabled={busy}>
-                                <Download className="mr-1.5 size-3.5" />
-                                {exportButtonLabel}
-                            </Button>
-                        </div>
-                    </div>
+    const settingsPanel = (
+        <div className="h-full overflow-y-auto custom-scrollbar border-r bg-background">
+            <div className="flex h-11 shrink-0 items-center border-b bg-muted/10 px-4">
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                    Style &amp; export settings
+                </span>
+            </div>
 
-                    <div
-                        className="relative flex min-h-48 w-full items-center justify-center overflow-auto rounded-lg border p-3"
-                        style={{
-                            background:
-                                activeBg.id === "transparent"
-                                    ? "repeating-conic-gradient(rgba(148,163,184,0.22) 0% 25%, transparent 0% 50%) 50% / 16px 16px"
-                                    : activeTheme.isDark
-                                      ? "rgba(15, 23, 42, 0.25)"
-                                      : "rgba(148, 163, 184, 0.12)",
-                        }}
-                    >
-                        {validationState.ok ? (
-                            <canvas
-                                ref={canvasRef}
-                                aria-label="Rendered code image preview"
-                                className="max-w-full rounded shadow-sm"
-                                style={{ height: "auto" }}
-                            />
-                        ) : (
-                            <div className="py-10 text-center text-sm text-muted-foreground">
-                                {code.trim().length === 0
-                                    ? "Enter or paste source code below to render a live preview."
-                                    : "Fix the input or options below to update the preview."}
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {displayedError ? (
-                    <p
-                        role="alert"
-                        className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-                    >
-                        {displayedError}
-                    </p>
-                ) : null}
-
-                {status ? (
-                    <p aria-live="polite" className="text-xs text-muted-foreground">
-                        {status}
-                    </p>
-                ) : null}
-
-                {/* Source code input */}
-                <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Label htmlFor="code-to-image-input">Source code</Label>
-                        <div className="flex flex-wrap items-center gap-2">
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept=".js,.jsx,.ts,.tsx,.py,.rs,.go,.java,.c,.cpp,.cs,.rb,.php,.swift,.kt,.sql,.json,.yaml,.yml,.sh,.html,.css,.md,.txt,text/*"
-                                className="hidden"
-                                onChange={handleFileUpload}
-                            />
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => fileInputRef.current?.click()}
-                            >
-                                <Upload className="mr-1.5 size-3.5" />
-                                Load file
-                            </Button>
-                            <Button type="button" variant="outline" size="sm" onClick={handleReset}>
-                                <RotateCcw className="mr-1.5 size-3.5" />
-                                Reset
-                            </Button>
-                            <Button type="button" variant="outline" size="sm" onClick={handleClear}>
-                                <Trash2 className="mr-1.5 size-3.5" />
-                                Clear
-                            </Button>
-                        </div>
-                    </div>
-                    <Textarea
-                        id="code-to-image-input"
-                        value={code}
-                        onChange={(event) => {
-                            setCode(event.target.value);
-                            setError(null);
-                            setStatus(null);
-                            setCopiedKind(null);
-                        }}
-                        rows={8}
-                        maxLength={MAX_CODE_LENGTH}
-                        spellCheck={false}
-                        placeholder="Paste your code here..."
-                        className="font-mono text-sm leading-relaxed"
-                    />
-                </div>
-
-                {/* Background swatches */}
-                <div className="space-y-2">
-                    <Label>Canvas backdrop</Label>
-                    <div className="flex flex-wrap gap-2" role="group" aria-label="Canvas backdrop presets">
-                        {CODE_BACKGROUNDS.map((bg) => {
-                            const selected = options.backgroundId === bg.id;
-                            return (
-                                <button
-                                    key={bg.id}
-                                    type="button"
-                                    aria-label={`Backdrop ${bg.name}`}
-                                    aria-pressed={selected}
-                                    onClick={() => updateOption("backgroundId", bg.id)}
-                                    className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
-                                        selected
-                                            ? "border-primary ring-2 ring-primary/30"
-                                            : "border-border hover:border-foreground/40"
-                                    }`}
-                                >
-                                    <span
-                                        className="size-4 rounded-sm border border-black/15"
-                                        style={{ background: bg.swatch }}
-                                        aria-hidden="true"
-                                    />
-                                    <span>{bg.name}</span>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Controls grid */}
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-language">Language</Label>
-                        <Select
-                            value={options.languageId}
-                            onValueChange={(value) => updateOption("languageId", value)}
-                        >
-                            <SelectTrigger id="code-to-image-language" aria-label="Language" className="w-full">
+            <div className="space-y-4 p-4">
+                <div className="grid grid-cols-2 gap-3">
+                    <SettingField label="Language" htmlFor="code-to-image-language">
+                        <Select value={options.languageId} onValueChange={(value) => updateOption("languageId", value)}>
+                            <SelectTrigger id="code-to-image-language" aria-label="Language" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -507,34 +421,73 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-theme">Syntax theme</Label>
-                        <Select
-                            value={options.themeId}
-                            onValueChange={(value) => updateOption("themeId", value)}
-                        >
-                            <SelectTrigger id="code-to-image-theme" aria-label="Syntax theme" className="w-full">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {CODE_THEMES.map((theme) => (
-                                    <SelectItem key={theme.id} value={theme.id}>
-                                        {theme.name}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
+                    <SettingField label="File name" htmlFor="code-to-image-filename">
+                        <Input
+                            id="code-to-image-filename"
+                            aria-label="Window title"
+                            value={options.fileName}
+                            maxLength={MAX_FILENAME_LENGTH}
+                            placeholder="snippet.ts"
+                            className="h-8 text-xs"
+                            spellCheck={false}
+                            onChange={(event) => updateOption("fileName", event.target.value)}
+                        />
+                    </SettingField>
+                </div>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-window">Window style</Label>
+                <SettingField label="Syntax theme" htmlFor="code-to-image-theme">
+                    <Select value={options.themeId} onValueChange={(value) => updateOption("themeId", value)}>
+                        <SelectTrigger id="code-to-image-theme" aria-label="Syntax theme" size="sm" className="w-full">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {CODE_THEMES.map((theme) => (
+                                <SelectItem key={theme.id} value={theme.id}>
+                                    <span
+                                        className="mr-2 inline-block size-2.5 rounded-full align-middle"
+                                        style={{
+                                            backgroundColor: theme.windowBg,
+                                            border: `1px solid ${theme.borderColor}`,
+                                        }}
+                                    />
+                                    {theme.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </SettingField>
+
+                <SettingField label="Background">
+                    <div className="grid grid-cols-9 gap-2" role="group" aria-label="Canvas backdrop presets">
+                        {CODE_BACKGROUNDS.map((bg) => (
+                            <button
+                                key={bg.id}
+                                type="button"
+                                title={bg.name}
+                                aria-label={`Backdrop ${bg.name}`}
+                                aria-pressed={options.backgroundId === bg.id}
+                                onClick={() => updateOption("backgroundId", bg.id)}
+                                className={cn(
+                                    "aspect-square rounded-md ring-offset-2 ring-offset-background transition-all",
+                                    options.backgroundId === bg.id
+                                        ? "ring-2 ring-primary"
+                                        : "ring-1 ring-border hover:ring-foreground/30",
+                                )}
+                                style={{ background: bg.swatch }}
+                            />
+                        ))}
+                    </div>
+                </SettingField>
+
+                <div className="grid grid-cols-2 gap-3">
+                    <SettingField label="Window style" htmlFor="code-to-image-window">
                         <Select
                             value={options.windowStyle}
                             onValueChange={(value) => updateOption("windowStyle", value as CodeWindowStyle)}
                         >
-                            <SelectTrigger id="code-to-image-window" aria-label="Window style" className="w-full">
+                            <SelectTrigger id="code-to-image-window" aria-label="Window style" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -545,26 +498,11 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-filename">Window title</Label>
-                        <Input
-                            id="code-to-image-filename"
-                            value={options.fileName}
-                            maxLength={MAX_FILENAME_LENGTH}
-                            placeholder="e.g. snippet.ts"
-                            onChange={(event) => updateOption("fileName", event.target.value)}
-                        />
-                    </div>
-
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-font">Font family</Label>
-                        <Select
-                            value={options.fontFamilyId}
-                            onValueChange={(value) => updateOption("fontFamilyId", value)}
-                        >
-                            <SelectTrigger id="code-to-image-font" aria-label="Font family" className="w-full">
+                    <SettingField label="Font family" htmlFor="code-to-image-font">
+                        <Select value={options.fontFamilyId} onValueChange={(value) => updateOption("fontFamilyId", value)}>
+                            <SelectTrigger id="code-to-image-font" aria-label="Font family" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -575,15 +513,16 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
+                </div>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-width">Width mode</Label>
+                <div className="grid grid-cols-2 gap-3">
+                    <SettingField label="Width mode" htmlFor="code-to-image-width">
                         <Select
                             value={options.widthMode}
                             onValueChange={(value) => updateOption("widthMode", value as CodeWidthMode)}
                         >
-                            <SelectTrigger id="code-to-image-width" aria-label="Width mode" className="w-full">
+                            <SelectTrigger id="code-to-image-width" aria-label="Width mode" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -594,123 +533,59 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-highlight-lines">Highlight lines</Label>
+                    <SettingField label="Highlight lines" htmlFor="code-to-image-highlight-lines">
                         <Input
                             id="code-to-image-highlight-lines"
+                            aria-label="Highlight lines"
                             value={options.highlightLines}
                             placeholder="e.g. 2, 5-7"
+                            className="h-8 text-xs"
+                            spellCheck={false}
                             onChange={(event) => updateOption("highlightLines", event.target.value)}
                         />
-                    </div>
+                    </SettingField>
+                </div>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-start-line">Start line</Label>
+                <div className="grid grid-cols-2 gap-3">
+                    <SettingField label="Start line" htmlFor="code-to-image-start-line">
                         <Input
                             id="code-to-image-start-line"
+                            aria-label="Start line"
                             type="number"
                             min={MIN_START_LINE}
                             max={MAX_START_LINE}
                             value={options.startLine}
+                            className="h-8 text-xs"
                             onChange={(event) => {
                                 const parsed = Number(event.target.value);
                                 updateOption("startLine", Number.isFinite(parsed) ? parsed : 1);
                             }}
                         />
-                    </div>
+                    </SettingField>
 
-                    <div className="space-y-2">
-                        <Label htmlFor="code-to-image-watermark">Footer watermark</Label>
+                    <SettingField label="Watermark" htmlFor="code-to-image-watermark">
                         <Input
                             id="code-to-image-watermark"
+                            aria-label="Footer watermark"
                             value={options.watermark}
                             maxLength={MAX_FILENAME_LENGTH}
-                            placeholder="Optional signature"
+                            placeholder="Optional label"
+                            className="h-8 text-xs"
+                            spellCheck={false}
                             onChange={(event) => updateOption("watermark", event.target.value)}
                         />
-                    </div>
+                    </SettingField>
                 </div>
 
-                {/* Sliders */}
-                <div className="grid gap-5 sm:grid-cols-3">
-                    <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs">
-                            <Label htmlFor="code-to-image-font-size">Font size</Label>
-                            <span className="text-muted-foreground">{options.fontSize} px</span>
-                        </div>
-                        <Slider
-                            id="code-to-image-font-size"
-                            aria-label="Font size"
-                            min={MIN_FONT_SIZE}
-                            max={MAX_FONT_SIZE}
-                            step={1}
-                            value={[options.fontSize]}
-                            onValueChange={([value]) => updateOption("fontSize", value)}
-                        />
-                    </div>
-
-                    <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs">
-                            <Label htmlFor="code-to-image-padding">Padding</Label>
-                            <span className="text-muted-foreground">{options.padding} px</span>
-                        </div>
-                        <Slider
-                            id="code-to-image-padding"
-                            aria-label="Padding"
-                            min={MIN_PADDING}
-                            max={MAX_PADDING}
-                            step={4}
-                            value={[options.padding]}
-                            onValueChange={([value]) => updateOption("padding", value)}
-                        />
-                    </div>
-
-                    <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs">
-                            <Label htmlFor="code-to-image-radius">Border radius</Label>
-                            <span className="text-muted-foreground">{options.borderRadius} px</span>
-                        </div>
-                        <Slider
-                            id="code-to-image-radius"
-                            aria-label="Border radius"
-                            min={MIN_BORDER_RADIUS}
-                            max={MAX_BORDER_RADIUS}
-                            step={2}
-                            value={[options.borderRadius]}
-                            onValueChange={([value]) => updateOption("borderRadius", value)}
-                        />
-                    </div>
-                </div>
-
-                {/* Toggles + export format & scale */}
-                <div className="grid gap-4 border-t pt-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <label className="flex cursor-pointer items-center gap-2 text-sm">
-                        <Checkbox
-                            id="code-to-image-line-numbers"
-                            checked={options.showLineNumbers}
-                            onCheckedChange={(checked) => updateOption("showLineNumbers", checked === true)}
-                        />
-                        <span>Show line numbers</span>
-                    </label>
-
-                    <label className="flex cursor-pointer items-center gap-2 text-sm">
-                        <Checkbox
-                            id="code-to-image-shadow"
-                            checked={options.dropShadow}
-                            onCheckedChange={(checked) => updateOption("dropShadow", checked === true)}
-                        />
-                        <span>Drop shadow</span>
-                    </label>
-
-                    <div className="space-y-1.5">
-                        <Label htmlFor="code-to-image-format">Export format</Label>
+                <div className="grid grid-cols-2 gap-3">
+                    <SettingField label="Export format" htmlFor="code-to-image-format">
                         <Select
                             value={options.format}
                             onValueChange={(value) => updateOption("format", value as CodeExportFormat)}
                         >
-                            <SelectTrigger id="code-to-image-format" aria-label="Export format" className="w-full">
+                            <SelectTrigger id="code-to-image-format" aria-label="Export format" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -721,16 +596,15 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
 
-                    <div className="space-y-1.5">
-                        <Label htmlFor="code-to-image-scale">Export scale</Label>
+                    <SettingField label="Export scale" htmlFor="code-to-image-scale">
                         <Select
                             value={String(options.scale)}
                             disabled={options.format === "svg"}
                             onValueChange={(value) => updateOption("scale", Number(value) as CodeExportScale)}
                         >
-                            <SelectTrigger id="code-to-image-scale" aria-label="Export scale" className="w-full">
+                            <SelectTrigger id="code-to-image-scale" aria-label="Export scale" size="sm" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -741,9 +615,287 @@ export function CodeToImagePage() {
                                 ))}
                             </SelectContent>
                         </Select>
-                    </div>
+                    </SettingField>
+                </div>
+
+                <SettingField label={`Font size — ${options.fontSize}px`} htmlFor="code-to-image-font-size">
+                    <Slider
+                        id="code-to-image-font-size"
+                        aria-label="Font size"
+                        min={MIN_FONT_SIZE}
+                        max={MAX_FONT_SIZE}
+                        step={1}
+                        value={[options.fontSize]}
+                        onValueChange={([value]) => updateOption("fontSize", value)}
+                    />
+                </SettingField>
+
+                <SettingField label={`Padding — ${options.padding}px`} htmlFor="code-to-image-padding">
+                    <Slider
+                        id="code-to-image-padding"
+                        aria-label="Padding"
+                        min={MIN_PADDING}
+                        max={MAX_PADDING}
+                        step={4}
+                        value={[options.padding]}
+                        onValueChange={([value]) => updateOption("padding", value)}
+                    />
+                </SettingField>
+
+                <SettingField label={`Border radius — ${options.borderRadius}px`} htmlFor="code-to-image-radius">
+                    <Slider
+                        id="code-to-image-radius"
+                        aria-label="Border radius"
+                        min={MIN_BORDER_RADIUS}
+                        max={MAX_BORDER_RADIUS}
+                        step={2}
+                        value={[options.borderRadius]}
+                        onValueChange={([value]) => updateOption("borderRadius", value)}
+                    />
+                </SettingField>
+
+                <div className="space-y-3 pt-1">
+                    <ToggleRow label="Line numbers" htmlFor="code-to-image-line-numbers">
+                        <Switch
+                            id="code-to-image-line-numbers"
+                            checked={options.showLineNumbers}
+                            onCheckedChange={(checked) => updateOption("showLineNumbers", checked)}
+                        />
+                    </ToggleRow>
+                    <ToggleRow label="Drop shadow" htmlFor="code-to-image-shadow">
+                        <Switch
+                            id="code-to-image-shadow"
+                            checked={options.dropShadow}
+                            onCheckedChange={(checked) => updateOption("dropShadow", checked)}
+                        />
+                    </ToggleRow>
                 </div>
             </div>
-        </ToolFrame>
+        </div>
+    );
+
+    const sourceEditorPanel = (
+        <div className="flex h-full flex-col border-r bg-muted/5">
+            <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b bg-muted/10 px-4">
+                <div className="flex items-center gap-2.5">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        Source
+                    </span>
+                    <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                        {code.length.toLocaleString()} chars
+                    </span>
+                </div>
+                <div className="flex items-center gap-1">
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept=".js,.jsx,.ts,.tsx,.py,.rs,.go,.java,.c,.cpp,.cs,.rb,.php,.swift,.kt,.sql,.json,.yaml,.yml,.sh,.html,.css,.md,.txt,text/*"
+                        className="hidden"
+                        onChange={handleFileUpload}
+                    />
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-[11px]"
+                        onClick={() => fileInputRef.current?.click()}
+                    >
+                        <Upload className="size-3" />
+                        Load
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-[11px]"
+                        onClick={handleReset}
+                    >
+                        <RotateCcw className="size-3" />
+                        Reset
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-[11px]"
+                        onClick={handleClear}
+                    >
+                        <Trash2 className="size-3" />
+                        Clear
+                    </Button>
+                </div>
+            </div>
+
+            <div className="relative min-h-0 flex-1">
+                <Editor
+                    height="100%"
+                    language={monacoLanguage}
+                    value={code}
+                    onChange={(value) => {
+                        setCode(value ?? "");
+                        setError(null);
+                        setStatus(null);
+                        setCopiedKind(null);
+                    }}
+                    theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
+                    options={{
+                        minimap: { enabled: false },
+                        fontSize: 13,
+                        lineHeight: 20,
+                        automaticLayout: true,
+                        padding: { top: 12 },
+                        scrollBeyondLastLine: false,
+                        wordWrap: "on",
+                        lineNumbersMinChars: 3,
+                        renderLineHighlight: "all",
+                        guides: { indentation: true },
+                    }}
+                />
+            </div>
+        </div>
+    );
+
+    const previewPanel = (
+        <div className="flex h-full flex-col bg-background">
+            <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                    Preview
+                </span>
+                <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                    {previewDimensions
+                        ? `${previewDimensions.width}×${previewDimensions.height} · ${previewDimensions.language}`
+                        : "Waiting for source"}
+                </span>
+            </div>
+
+            <div
+                className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6"
+                style={
+                    activeBg.id === "transparent"
+                        ? {
+                              background:
+                                  "repeating-conic-gradient(rgba(148,163,184,0.2) 0% 25%, transparent 0% 50%) 50% / 16px 16px",
+                          }
+                        : undefined
+                }
+            >
+                {validationState.ok ? (
+                    <canvas
+                        ref={canvasRef}
+                        aria-label="Rendered code image preview"
+                        className="max-h-full max-w-full rounded-lg"
+                    />
+                ) : (
+                    <div className="max-w-md text-center text-sm text-muted-foreground">
+                        {code.trim().length === 0
+                            ? "Enter or paste source code in the Source editor on the left to render a live preview."
+                            : "Fix the source code or settings to update the live preview."}
+                    </div>
+                )}
+            </div>
+
+            <div className="shrink-0 space-y-2.5 border-t bg-muted/10 px-4 py-3">
+                {displayedError ? (
+                    <p
+                        role="alert"
+                        className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-1.5 text-xs text-destructive"
+                    >
+                        {displayedError}
+                    </p>
+                ) : null}
+
+                {status ? (
+                    <p aria-live="polite" className="text-[11px] text-muted-foreground">
+                        {status}
+                    </p>
+                ) : null}
+
+                <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                        type="button"
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs font-semibold"
+                        onClick={handleDownload}
+                        disabled={busy}
+                    >
+                        <Download className="size-3.5" />
+                        {exportButtonLabel}
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs font-semibold"
+                        onClick={handleCopyPng}
+                        disabled={busy}
+                    >
+                        {copiedKind === "image" ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                        Copy PNG
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs font-semibold"
+                        onClick={handleCopySvg}
+                        disabled={busy}
+                    >
+                        {copiedKind === "svg" ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                        Copy SVG
+                    </Button>
+                    <span className="text-[10px] text-muted-foreground">
+                        Runs in your browser — files never leave this device.
+                    </span>
+                </div>
+            </div>
+        </div>
+    );
+
+    return (
+        <div className="flex h-full w-full flex-col bg-background font-sans">
+            <span
+                aria-hidden="true"
+                className={cn("pointer-events-none absolute -z-10 opacity-0", jetbrainsMono.className)}
+            >
+                0
+            </span>
+            <div className={cn("min-h-0 min-w-0 flex-1", isMobile && "overflow-y-auto custom-scrollbar")}>
+                {isMobile ? (
+                    <ResizablePanelGroup key="mobile" direction="vertical" className="min-h-[760px] min-w-0">
+                        <ResizablePanel defaultSize={42} minSize={24} className="min-h-0 min-w-0">
+                            {previewPanel}
+                        </ResizablePanel>
+                        <ResizableHandle withHandle />
+                        <ResizablePanel defaultSize={30} minSize={20} className="min-h-0 min-w-0">
+                            {sourceEditorPanel}
+                        </ResizablePanel>
+                        <ResizableHandle withHandle />
+                        <ResizablePanel defaultSize={28} minSize={18} className="min-h-0 min-w-0">
+                            {settingsPanel}
+                        </ResizablePanel>
+                    </ResizablePanelGroup>
+                ) : (
+                    <ResizablePanelGroup key="desktop" direction="horizontal" className="min-h-0 min-w-0">
+                        <ResizablePanel defaultSize={42} minSize={28} className="min-h-0 min-w-0">
+                            <ResizablePanelGroup direction="vertical" className="min-h-0 min-w-0">
+                                <ResizablePanel defaultSize={52} minSize={20} className="min-h-0 min-w-0">
+                                    {sourceEditorPanel}
+                                </ResizablePanel>
+                                <ResizableHandle withHandle />
+                                <ResizablePanel defaultSize={48} minSize={25} className="min-h-0 min-w-0">
+                                    {settingsPanel}
+                                </ResizablePanel>
+                            </ResizablePanelGroup>
+                        </ResizablePanel>
+
+                        <ResizableHandle withHandle />
+
+                        <ResizablePanel defaultSize={58} minSize={30} className="min-h-0 min-w-0">
+                            {previewPanel}
+                        </ResizablePanel>
+                    </ResizablePanelGroup>
+                )}
+            </div>
+        </div>
     );
 }
