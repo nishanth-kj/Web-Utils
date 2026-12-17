@@ -9,7 +9,7 @@ describe("write-redirect-pages", () => {
         const redirects = parseRedirects(readFileSync(join(process.cwd(), "public", "_redirects"), "utf8"));
         expect(redirects).toContainEqual(["/view", "/json-formatter"]);
         expect(redirects).toContainEqual(["/view/android-xml", "/android-xml-viewer"]);
-        expect(redirects.every(([from, to]) => from.startsWith("/") && to.startsWith("/"))).toBe(true);
+        expect(redirects.every(([from, to]: [string, string]) => from.startsWith("/") && to.startsWith("/"))).toBe(true);
     });
 
     it("writes a page for both URL forms that points to the new URL", () => {
