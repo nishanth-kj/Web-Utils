@@ -93,6 +93,11 @@ jobs:
     if: github.event.action == 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Same group as deploy: closing cancels an in-flight build and waits for
+    # it to stop, so a late publish can't bring the folder back after removal.
+    concurrency:
+      group: preview-build-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     steps:
       - name: Check the deploy key is available
         id: gate
