@@ -914,6 +914,14 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "gitignore")) {
         return generateGitignore(parseGitignoreArgs(text, fields)).content;
     }
+    if (has(slug, "code-to-image")) {
+        const [{ parseCodeToImageOptionsFromFields }, { renderSyntaxHighlightedSvg }] = await Promise.all([
+            import("@/lib/code-to-image"),
+            import("@/lib/code-to-image-prism"),
+        ]);
+        const options = parseCodeToImageOptionsFromFields(fields);
+        return renderSyntaxHighlightedSvg(text, options).svg;
+    }
     if (has(slug, "ascii-table")) {
         return runAsciiTableTool(text, fields);
     }

@@ -31,6 +31,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "gitignore-generator",
     "html-entity-encoder",
     "ascii-table",
+    "code-to-image",
 ]);
 
 const TAKEN_SLUGS = new Set([
