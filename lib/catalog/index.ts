@@ -98,6 +98,8 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "password-strength-checker",
     "password-generator",
     "mic-camera-test",
+    "webcam-photo",
+    "voice-recorder",
     "webcam-recorder",
 ]);
 

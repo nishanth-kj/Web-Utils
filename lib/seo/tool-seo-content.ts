@@ -2508,6 +2508,48 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
     },
 
+    "/webcam-photo": {
+        toolName: "Webcam Photo",
+        pagePath: "/webcam-photo",
+        what: "Webcam Photo lets you take pictures using any webcam connected to your device directly in the browser. Choose your camera, target resolution, aspect ratio crop, live filter, mirror toggle, and countdown timer, then copy or download the image as PNG, JPEG, or WebP without uploading anything.",
+        steps: [
+            "Click Start Camera and allow browser camera permission.",
+            "Choose a camera, resolution preset, aspect crop, filter, mirror setting, and optional timer.",
+            "Click Take Photo to capture a frame into your local gallery.",
+            "Download as PNG, JPEG, or WebP, or copy the image to your clipboard.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow camera access in your browser site settings and reload or click Start Camera again." },
+            { title: "Camera is busy", description: "Close other video apps or browser tabs currently holding your webcam." },
+        ],
+        faqs: [
+            { question: "Are photos stored or uploaded to a server?", answer: "No. Frames are rendered onto an in-memory HTML canvas inside your browser tab and stay strictly on your device." },
+            { question: "Can I crop to square or portrait ratios?", answer: "Yes. Pick 1:1 Square, 4:3, 16:9, or 3:4 Portrait under Aspect Crop before capturing." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/image-editor", "/screen-recorder"],
+    },
+
+    "/voice-recorder": {
+        toolName: "Voice Recorder",
+        pagePath: "/voice-recorder",
+        what: "Voice Recorder records audio directly from any microphone connected to your device inside your browser. Watch live input waveforms as you speak, pause and resume at any time, preview the finished waveform, and download as lossless 16-bit WAV or WebM/OGG without uploading anything.",
+        steps: [
+            "Choose your microphone, optional audio processing flags, and export format (WAV or Browser Native).",
+            "Click Start Recording and grant microphone access when prompted.",
+            "Use Pause / Resume as needed, then click Stop & Save.",
+            "Play back your clip and click Download to save it locally.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow microphone access in your browser site permissions and try again." },
+            { title: "Microphone is busy", description: "Close video conferencing apps or other browser tabs using your microphone." },
+        ],
+        faqs: [
+            { question: "Should I export as WAV or Browser Native?", answer: "Choose WAV for universal compatibility in audio editors and phones. Choose Browser Native (WebM/OGG Opus) for much smaller files on long recordings." },
+            { question: "Are voice recordings sent to any server?", answer: "No. Recording, waveform rendering, and WAV encoding run completely offline inside your browser tab." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/stereo-mono-converter", "/video-to-mp3"],
+    },
+
     "/webcam-recorder": {
         toolName: "Webcam Recorder",
         pagePath: "/webcam-recorder",
