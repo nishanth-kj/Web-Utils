@@ -445,7 +445,8 @@ export function VoiceRecorderPage() {
                                 {inventory.microphones.map((mic) => (
                                     <SelectItem
                                         key={mic.deviceId || `mic-${mic.index}`}
-                                        value={mic.deviceId || `mic-${mic.index}`}
+                                        value={mic.deviceId || `__unlabeled-${mic.index}`}
+                                        disabled={!mic.deviceId}
                                     >
                                         {mic.label}
                                     </SelectItem>
