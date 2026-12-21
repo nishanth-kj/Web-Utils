@@ -478,7 +478,8 @@ export function WebcamRecorderPage() {
                                 {inventory.cameras.map((cam) => (
                                     <SelectItem
                                         key={cam.deviceId || `cam-${cam.index}`}
-                                        value={cam.deviceId || `cam-${cam.index}`}
+                                        value={cam.deviceId || `__unlabeled-cam-${cam.index}`}
+                                        disabled={!cam.deviceId}
                                     >
                                         {cam.label}
                                     </SelectItem>
@@ -510,7 +511,8 @@ export function WebcamRecorderPage() {
                                 {inventory.microphones.map((mic) => (
                                     <SelectItem
                                         key={mic.deviceId || `mic-${mic.index}`}
-                                        value={mic.deviceId || `mic-${mic.index}`}
+                                        value={mic.deviceId || `__unlabeled-mic-${mic.index}`}
+                                        disabled={!mic.deviceId}
                                     >
                                         {mic.label}
                                     </SelectItem>
