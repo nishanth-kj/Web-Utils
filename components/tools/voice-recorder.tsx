@@ -92,6 +92,7 @@ export function VoiceRecorderPage() {
     const chunksRef = useRef<Blob[]>([]);
     const clipsRef = useRef<VoiceClip[]>([]);
     const statusRef = useRef<"idle" | "recording" | "paused">("idle");
+    const requestIdRef = useRef(0);
 
     useEffect(() => {
         clipsRef.current = clips;
@@ -112,6 +113,7 @@ export function VoiceRecorderPage() {
     }, []);
 
     const cleanupCapture = useCallback(() => {
+        requestIdRef.current += 1;
         if (timerRef.current !== null) {
             clearInterval(timerRef.current);
             timerRef.current = null;
@@ -213,6 +215,8 @@ export function VoiceRecorderPage() {
             return;
         }
 
+        const requestId = requestIdRef.current + 1;
+        requestIdRef.current = requestId;
         let stream: MediaStream | null = null;
         try {
             stream = await navigator.mediaDevices.getUserMedia({
@@ -224,6 +228,10 @@ export function VoiceRecorderPage() {
                     autoGainControl,
                 }),
             });
+            if (requestIdRef.current !== requestId) {
+                stream.getTracks().forEach((track) => track.stop());
+                return;
+            }
             streamRef.current = stream;
             const track = stream.getAudioTracks()[0];
             if (!track) throw new Error("No audio track was returned by the microphone.");
@@ -286,7 +294,7 @@ export function VoiceRecorderPage() {
                 const buffer = new Float32Array(analyser.fftSize);
 
                 const tick = () => {
-                    if (!streamRef.current) return;
+                    if (!streamRef.current || requestIdRef.current !== requestId) return;
                     analyser.getFloatTimeDomainData(buffer);
                     const stats = analyzeAudioSamples(buffer);
                     setMeter(stats);
@@ -308,9 +316,11 @@ export function VoiceRecorderPage() {
             }, 200);
         } catch (err) {
             stream?.getTracks().forEach((track) => track.stop());
-            cleanupCapture();
-            setStatus("idle");
-            setError(describeMediaError(err, "microphone").description);
+            if (requestIdRef.current === requestId) {
+                cleanupCapture();
+                setStatus("idle");
+                setError(describeMediaError(err, "microphone").description);
+            }
         }
     };
 
