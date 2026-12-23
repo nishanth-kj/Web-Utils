@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { AlertTriangle, ChevronDown, Copy, Download, FileImage, Workflow } from "lucide-react";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
@@ -111,13 +112,15 @@ export function UmlPage() {
         <div className="flex h-full w-full flex-col bg-background">
             <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-3 border-b bg-muted/10 px-4 py-2 sm:py-0">
                 <div className="flex shrink-0 items-center gap-2">
+                    <SiteMenuButton />
                     <div className="rounded-md bg-primary/10 p-1.5">
                         <Workflow className="size-4 text-primary" />
                     </div>
                     <h1 className="text-xs font-black uppercase tracking-widest text-foreground">UML Diagram Editor</h1>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <SiteButtons className="order-1 ml-0 lg:order-last" />
+                <div className="order-2 flex flex-wrap items-center gap-2 lg:ml-auto">
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">

@@ -68,8 +68,8 @@ export function AiImageCheckerPage() {
     const verdict = report && report.format !== "unknown" ? VERDICTS[report.verdict] : null;
 
     return (
-        <div className="flex h-full w-full flex-col overflow-auto bg-background custom-scrollbar">
-            <div className="mx-auto w-full max-w-4xl flex-1 space-y-6 p-4 md:p-6">
+        <div className="flex h-full w-full flex-col overflow-auto custom-scrollbar">
+            <div className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 md:p-6">
                 <header className="space-y-1">
                     <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight md:text-3xl">
                         <FileSearch className="size-7 text-primary" /> AI Image Checker

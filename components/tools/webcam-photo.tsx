@@ -319,7 +319,6 @@ export function WebcamPhotoPage() {
         <ToolFrame
             name="Webcam Photo"
             description="Take photos with your webcam, apply live filters, crop ratios, mirror flip, and countdown timers, and download PNG, JPEG, or WebP images locally in your browser."
-            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
         >
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">

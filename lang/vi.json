@@ -3,6 +3,10 @@
     "nav": {
       "search": "Tìm công cụ...",
       "toggleTheme": "Đổi giao diện",
+
+      "fullScreen": "Toàn màn hình",
+
+      "exitFullScreen": "Thoát toàn màn hình",
       "toggleSidebar": "Hiện hoặc ẩn thanh bên",
       "language": "Ngôn ngữ",
       "home": "Trang chủ",
@@ -94,7 +98,7 @@
       "languageDescription": "Chọn ngôn ngữ cho cả trang: menu, công cụ và các trang."
     },
     "home": {
-      "title": "Công cụ miễn phí trên trình duyệt.",
+      "title": "Công cụ miễn phí trên trình duyệt",
       "subtitle": "PDF, ảnh, mã và dữ liệu. Offline, không tải lên.",
       "all": "Tất cả",
       "ready": "Sẵn sàng",
@@ -113,7 +117,24 @@
       "cookieDecline": "Từ chối",
       "cookieAccept": "Chấp nhận",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Danh mục",
+      "viewCards": "Dạng thẻ",
+      "viewList": "Dạng danh sách",
+      "sponsorTitle": "Giữ Web Utils luôn miễn phí",
+      "sponsorText": "Nhà tài trợ chi trả cho máy chủ và công cụ mới. Ủng hộ một lần hoặc hằng tháng trên GitHub.",
+      "sponsorCta": "Trở thành nhà tài trợ",
+      "localTime": "Giờ địa phương",
+      "timeZone": "Múi giờ",
+      "addClock": "Thêm đồng hồ",
+      "removeClock": "Xóa đồng hồ",
+      "recent": "Dùng gần đây",
+      "recentClear": "Xóa",
+      "requestTool": "Yêu cầu công cụ",
+      "requestHint": "Còn thiếu gì? Hãy cho chúng tôi biết để xem xét.",
+      "requestName": "Bạn cần công cụ nào?",
+      "requestDetails": "Nó cần làm gì? (không bắt buộc)",
+      "requestSend": "Tiếp tục trên GitHub"
     },
     "status": {
       "available": "Sẵn sàng",

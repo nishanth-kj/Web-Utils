@@ -3,6 +3,10 @@
     "nav": {
       "search": "ค้นหาเครื่องมือ...",
       "toggleTheme": "สลับธีม",
+
+      "fullScreen": "เต็มหน้าจอ",
+
+      "exitFullScreen": "ออกจากโหมดเต็มหน้าจอ",
       "toggleSidebar": "แสดงหรือซ่อนแถบด้านข้าง",
       "language": "ภาษา",
       "home": "หน้าแรก",
@@ -113,7 +117,24 @@
       "cookieDecline": "ปฏิเสธ",
       "cookieAccept": "ยอมรับ",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "หมวดหมู่",
+      "viewCards": "มุมมองการ์ด",
+      "viewList": "มุมมองรายการ",
+      "sponsorTitle": "ช่วยให้ Web Utils ใช้ฟรีต่อไป",
+      "sponsorText": "ผู้สนับสนุนช่วยจ่ายค่าโฮสต์และเครื่องมือใหม่ สนับสนุนครั้งเดียวหรือรายเดือนได้บน GitHub",
+      "sponsorCta": "เป็นผู้สนับสนุน",
+      "localTime": "เวลาท้องถิ่น",
+      "timeZone": "เขตเวลา",
+      "addClock": "เพิ่มนาฬิกา",
+      "removeClock": "ลบนาฬิกา",
+      "recent": "ใช้ล่าสุด",
+      "recentClear": "ล้าง",
+      "requestTool": "ขอเครื่องมือใหม่",
+      "requestHint": "หาไม่เจอใช่ไหม บอกเราได้ แล้วเราจะพิจารณาสร้างให้",
+      "requestName": "คุณต้องการเครื่องมืออะไร",
+      "requestDetails": "ควรทำอะไรได้บ้าง (ไม่บังคับ)",
+      "requestSend": "ไปต่อที่ GitHub"
     },
     "status": {
       "available": "พร้อมใช้",

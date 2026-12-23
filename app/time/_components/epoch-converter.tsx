@@ -411,7 +411,7 @@ export function EpochConverter() {
     };
 
     return (
-        <div className="flex flex-col w-full h-full bg-background text-foreground font-sans">
+        <div className="flex flex-col w-full h-full text-foreground font-sans">
             
             {/* Top Navbar */}
             <div className="flex items-center justify-between px-6 py-3 border-b bg-card/50">

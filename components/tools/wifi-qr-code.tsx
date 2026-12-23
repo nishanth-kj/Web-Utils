@@ -246,7 +246,6 @@ export function WifiQrCodePage() {
         <ToolFrame
             name="WIFI QR Code"
             description="Create a scannable Wi-Fi QR code and printable guest sign card in your browser. Network credentials never leave this device."
-            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
         >
             <div className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
@@ -498,7 +497,7 @@ export function WifiQrCodePage() {
                                         {previewResult.moduleCount}×{previewResult.moduleCount} modules
                                     </Badge>
                                     <Badge variant="outline">
-                                        {previewResult.payloadBytes}/106 bytes
+                                        {previewResult.payloadBytes} bytes
                                     </Badge>
                                 </div>
 

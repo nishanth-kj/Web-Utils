@@ -3,6 +3,10 @@
     "nav": {
       "search": "Caută instrumente...",
       "toggleTheme": "Schimbă tema",
+
+      "fullScreen": "Ecran complet",
+
+      "exitFullScreen": "Ieșire din ecran complet",
       "toggleSidebar": "Afișează sau ascunde bara laterală",
       "language": "Limbă",
       "home": "Acasă",
@@ -94,7 +98,7 @@
       "languageDescription": "Alege limba întregului site: meniuri, unelte și pagini."
     },
     "home": {
-      "title": "Instrumente gratuite în browser.",
+      "title": "Instrumente gratuite în browser",
       "subtitle": "PDF, imagini, cod și date. Offline, fără încărcări.",
       "all": "Toate",
       "ready": "Gata",
@@ -113,7 +117,24 @@
       "cookieDecline": "Respinge",
       "cookieAccept": "Acceptă",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Categorii",
+      "viewCards": "Vizualizare carduri",
+      "viewList": "Vizualizare listă",
+      "sponsorTitle": "Ajută Web Utils să rămână gratuit",
+      "sponsorText": "Sponsorii plătesc găzduirea și instrumentele noi. Contribuie o dată sau lunar pe GitHub.",
+      "sponsorCta": "Devino sponsor",
+      "localTime": "Ora locală",
+      "timeZone": "Fus orar",
+      "addClock": "Adaugă un ceas",
+      "removeClock": "Elimină ceasul",
+      "recent": "Folosite recent",
+      "recentClear": "Șterge",
+      "requestTool": "Cere un instrument",
+      "requestHint": "Lipsește ceva? Spune-ne și vom analiza ideea.",
+      "requestName": "De ce instrument ai nevoie?",
+      "requestDetails": "Ce ar trebui să facă? (opțional)",
+      "requestSend": "Continuă pe GitHub"
     },
     "status": {
       "available": "Disponibil",

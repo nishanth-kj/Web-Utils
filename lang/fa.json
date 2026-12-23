@@ -3,6 +3,10 @@
     "nav": {
       "search": "جستجوی ابزارها...",
       "toggleTheme": "تغییر پوسته",
+
+      "fullScreen": "تمام‌صفحه",
+
+      "exitFullScreen": "خروج از تمام‌صفحه",
       "toggleSidebar": "نمایش یا پنهان کردن نوار کناری",
       "language": "زبان",
       "home": "خانه",
@@ -94,7 +98,7 @@
       "languageDescription": "زبان کل سایت را انتخاب کنید: منوها، ابزارها و صفحه‌ها."
     },
     "home": {
-      "title": "بیش از ۸۰۰ ابزار رایگان در مرورگر.",
+      "title": "بیش از ۸۰۰ ابزار رایگان در مرورگر",
       "subtitle": "PDF، تصویر، کد و داده. آفلاین، بدون بارگذاری.",
       "all": "همه",
       "ready": "آماده",
@@ -113,7 +117,24 @@
       "cookieDecline": "رد کردن",
       "cookieAccept": "پذیرفتن",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "دسته‌ها",
+      "viewCards": "نمای کارتی",
+      "viewList": "نمای فهرستی",
+      "sponsorTitle": "Web Utils را رایگان نگه دارید",
+      "sponsorText": "حامیان هزینهٔ میزبانی و ابزارهای جدید را می‌پردازند. یک‌بار یا ماهانه در GitHub حمایت کنید.",
+      "sponsorCta": "حامی شوید",
+      "localTime": "زمان محلی",
+      "timeZone": "منطقهٔ زمانی",
+      "addClock": "افزودن ساعت",
+      "removeClock": "حذف ساعت",
+      "recent": "اخیراً استفاده‌شده",
+      "recentClear": "پاک کردن",
+      "requestTool": "درخواست ابزار",
+      "requestHint": "چیزی کم است؟ بگویید تا ساخت آن را بررسی کنیم.",
+      "requestName": "به چه ابزاری نیاز دارید؟",
+      "requestDetails": "چه کاری باید انجام دهد؟ (اختیاری)",
+      "requestSend": "ادامه در GitHub"
     },
     "status": {
       "available": "موجود",

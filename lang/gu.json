@@ -3,6 +3,10 @@
     "nav": {
       "search": "સાધનો શોધો...",
       "toggleTheme": "થીમ બદલો",
+
+      "fullScreen": "પૂર્ણ સ્ક્રીન",
+
+      "exitFullScreen": "પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો",
       "toggleSidebar": "સાઇડબાર બતાવો કે છુપાવો",
       "language": "ભાષા",
       "home": "હોમ",
@@ -94,7 +98,7 @@
       "languageDescription": "આખી સાઇટની ભાષા પસંદ કરો: મેનૂ, સાધનો અને પૃષ્ઠો."
     },
     "home": {
-      "title": "બ્રાઉઝરમાં મફત સાધનો.",
+      "title": "બ્રાઉઝરમાં મફત સાધનો",
       "subtitle": "PDF, છબીઓ, કોડ અને ડેટા. ઑફલાઇન, અપલોડ વગર.",
       "all": "બધાં",
       "ready": "તૈયાર",
@@ -113,7 +117,24 @@
       "cookieDecline": "નકારો",
       "cookieAccept": "સ્વીકારો",
       "copyEpoch": "Unix epoch કૉપિ કરો",
-      "copiedEpoch": "કૉપિ થયું"
+      "copiedEpoch": "કૉપિ થયું",
+      "categories": "શ્રેણીઓ",
+      "viewCards": "કાર્ડ વ્યૂ",
+      "viewList": "સૂચિ વ્યૂ",
+      "sponsorTitle": "Web Utils મફત રાખો",
+      "sponsorText": "સ્પોન્સર હોસ્ટિંગ અને નવાં ટૂલનો ખર્ચ આપે છે. GitHub પર એક વાર અથવા દર મહિને મદદ કરો.",
+      "sponsorCta": "સ્પોન્સર બનો",
+      "localTime": "સ્થાનિક સમય",
+      "timeZone": "સમય ઝોન",
+      "addClock": "ઘડિયાળ ઉમેરો",
+      "removeClock": "ઘડિયાળ દૂર કરો",
+      "recent": "તાજેતરમાં વપરાયેલ",
+      "recentClear": "સાફ કરો",
+      "requestTool": "ટૂલની વિનંતી કરો",
+      "requestHint": "કંઈ ખૂટે છે? અમને કહો, અમે બનાવવાનું વિચારીશું.",
+      "requestName": "તમને કયું ટૂલ જોઈએ છે?",
+      "requestDetails": "તેણે શું કરવું જોઈએ? (વૈકલ્પિક)",
+      "requestSend": "GitHub પર આગળ વધો"
     },
     "status": {
       "available": "ઉપલબ્ધ",

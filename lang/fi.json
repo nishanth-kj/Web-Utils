@@ -3,6 +3,10 @@
     "nav": {
       "search": "Etsi työkaluja...",
       "toggleTheme": "Vaihda teema",
+
+      "fullScreen": "Koko näyttö",
+
+      "exitFullScreen": "Poistu koko näytöstä",
       "toggleSidebar": "Näytä tai piilota sivupalkki",
       "language": "Kieli",
       "home": "Etusivu",
@@ -94,7 +98,7 @@
       "languageDescription": "Valitse koko sivuston kieli: valikot, työkalut ja sivut."
     },
     "home": {
-      "title": "Ilmaisia selaintyökaluja.",
+      "title": "Ilmaisia selaintyökaluja",
       "subtitle": "PDF, kuvat, koodi ja data. Offline, ei latauksia.",
       "all": "Kaikki",
       "ready": "Valmis",
@@ -113,7 +117,24 @@
       "cookieDecline": "Hylkää",
       "cookieAccept": "Hyväksy",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Luokat",
+      "viewCards": "Korttinäkymä",
+      "viewList": "Luettelonäkymä",
+      "sponsorTitle": "Pidä Web Utils ilmaisena",
+      "sponsorText": "Sponsorit maksavat palvelintilan ja uudet työkalut. Tue kerran tai kuukausittain GitHubissa.",
+      "sponsorCta": "Ryhdy sponsoriksi",
+      "localTime": "Paikallinen aika",
+      "timeZone": "Aikavyöhyke",
+      "addClock": "Lisää kello",
+      "removeClock": "Poista kello",
+      "recent": "Viimeksi käytetyt",
+      "recentClear": "Tyhjennä",
+      "requestTool": "Ehdota työkalua",
+      "requestHint": "Puuttuuko jotain? Kerro meille, niin harkitsemme sitä.",
+      "requestName": "Minkä työkalun tarvitset?",
+      "requestDetails": "Mitä sen pitäisi tehdä? (valinnainen)",
+      "requestSend": "Jatka GitHubissa"
     },
     "status": {
       "available": "Saatavilla",

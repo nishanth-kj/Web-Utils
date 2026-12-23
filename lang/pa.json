@@ -3,6 +3,10 @@
     "nav": {
       "search": "ਟੂਲ ਖੋਜੋ...",
       "toggleTheme": "ਥੀਮ ਬਦਲੋ",
+
+      "fullScreen": "ਪੂਰੀ ਸਕ੍ਰੀਨ",
+
+      "exitFullScreen": "ਪੂਰੀ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾਓ",
       "toggleSidebar": "ਸਾਈਡਬਾਰ ਵਿਖਾਓ ਜਾਂ ਲੁਕਾਓ",
       "language": "ਭਾਸ਼ਾ",
       "home": "ਘਰ",
@@ -94,7 +98,7 @@
       "languageDescription": "ਪੂਰੀ ਸਾਈਟ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ: ਮੀਨੂ, ਟੂਲ ਅਤੇ ਪੰਨੇ."
     },
     "home": {
-      "title": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਮੁਫ਼ਤ ਟੂਲ.",
+      "title": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਮੁਫ਼ਤ ਟੂਲ",
       "subtitle": "PDF, ਚਿੱਤਰ, ਕੋਡ ਅਤੇ ਡਾਟਾ. ਆਫਲਾਈਨ, ਅੱਪਲੋਡ ਨਹੀਂ.",
       "all": "ਸਾਰੇ",
       "ready": "ਤਿਆਰ",
@@ -113,7 +117,24 @@
       "cookieDecline": "ਅਸਵੀਕਾਰ",
       "cookieAccept": "ਸਵੀਕਾਰ",
       "copyEpoch": "Unix epoch ਕਾਪੀ ਕਰੋ",
-      "copiedEpoch": "ਕਾਪੀ ਹੋ ਗਿਆ"
+      "copiedEpoch": "ਕਾਪੀ ਹੋ ਗਿਆ",
+      "categories": "ਸ਼੍ਰੇਣੀਆਂ",
+      "viewCards": "ਕਾਰਡ ਦ੍ਰਿਸ਼",
+      "viewList": "ਸੂਚੀ ਦ੍ਰਿਸ਼",
+      "sponsorTitle": "Web Utils ਨੂੰ ਮੁਫ਼ਤ ਰੱਖੋ",
+      "sponsorText": "ਸਪਾਂਸਰ ਹੋਸਟਿੰਗ ਅਤੇ ਨਵੇਂ ਟੂਲਾਂ ਦਾ ਖਰਚਾ ਦਿੰਦੇ ਹਨ। GitHub 'ਤੇ ਇੱਕ ਵਾਰ ਜਾਂ ਹਰ ਮਹੀਨੇ ਮਦਦ ਕਰੋ।",
+      "sponsorCta": "ਸਪਾਂਸਰ ਬਣੋ",
+      "localTime": "ਸਥਾਨਕ ਸਮਾਂ",
+      "timeZone": "ਸਮਾਂ ਖੇਤਰ",
+      "addClock": "ਘੜੀ ਜੋੜੋ",
+      "removeClock": "ਘੜੀ ਹਟਾਓ",
+      "recent": "ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ",
+      "recentClear": "ਸਾਫ਼ ਕਰੋ",
+      "requestTool": "ਟੂਲ ਦੀ ਬੇਨਤੀ ਕਰੋ",
+      "requestHint": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ? ਸਾਨੂੰ ਦੱਸੋ, ਅਸੀਂ ਬਣਾਉਣ ਬਾਰੇ ਸੋਚਾਂਗੇ।",
+      "requestName": "ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਟੂਲ ਚਾਹੀਦਾ ਹੈ?",
+      "requestDetails": "ਇਹ ਕੀ ਕਰੇ? (ਵਿਕਲਪਿਕ)",
+      "requestSend": "GitHub 'ਤੇ ਜਾਰੀ ਰੱਖੋ"
     },
     "status": {
       "available": "ਉਪਲਬਧ",

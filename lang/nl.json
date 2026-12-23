@@ -3,6 +3,10 @@
     "nav": {
       "search": "Hulpmiddelen zoeken...",
       "toggleTheme": "Thema wisselen",
+
+      "fullScreen": "Volledig scherm",
+
+      "exitFullScreen": "Volledig scherm sluiten",
       "toggleSidebar": "Zijbalk tonen of verbergen",
       "language": "Taal",
       "home": "Home",
@@ -94,7 +98,7 @@
       "languageDescription": "Kies de taal voor de hele site: menu's, hulpmiddelen en pagina's."
     },
     "home": {
-      "title": "Gratis browsertools.",
+      "title": "Gratis browsertools",
       "subtitle": "PDF, afbeeldingen, code en data. Offline, geen uploads.",
       "all": "Alles",
       "ready": "Klaar",
@@ -113,7 +117,24 @@
       "cookieDecline": "Weigeren",
       "cookieAccept": "Accepteren",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Categorieën",
+      "viewCards": "Kaartweergave",
+      "viewList": "Lijstweergave",
+      "sponsorTitle": "Houd Web Utils gratis",
+      "sponsorText": "Sponsors betalen de hosting en nieuwe tools. Steun ons eenmalig of maandelijks via GitHub.",
+      "sponsorCta": "Word sponsor",
+      "localTime": "Lokale tijd",
+      "timeZone": "Tijdzone",
+      "addClock": "Klok toevoegen",
+      "removeClock": "Klok verwijderen",
+      "recent": "Recent gebruikt",
+      "recentClear": "Wissen",
+      "requestTool": "Tool aanvragen",
+      "requestHint": "Mis je iets? Laat het weten, dan kijken we ernaar.",
+      "requestName": "Welke tool heb je nodig?",
+      "requestDetails": "Wat moet hij kunnen? (optioneel)",
+      "requestSend": "Verder op GitHub"
     },
     "status": {
       "available": "Beschikbaar",

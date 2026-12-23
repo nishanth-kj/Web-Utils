@@ -3,6 +3,10 @@
     "nav": {
       "search": "Araç ara...",
       "toggleTheme": "Temayı değiştir",
+
+      "fullScreen": "Tam ekran",
+
+      "exitFullScreen": "Tam ekrandan çık",
       "toggleSidebar": "Kenar çubuğunu aç veya kapat",
       "language": "Dil",
       "home": "Ana sayfa",
@@ -94,7 +98,7 @@
       "languageDescription": "Tüm sitenin dilini seçin: menüler, araçlar ve sayfalar."
     },
     "home": {
-      "title": "Ücretsiz tarayıcı araçları.",
+      "title": "Ücretsiz tarayıcı araçları",
       "subtitle": "PDF, görseller, kod ve veri. Çevrimdışı, yükleme yok.",
       "all": "Tümü",
       "ready": "Hazır",
@@ -113,7 +117,24 @@
       "cookieDecline": "Reddet",
       "cookieAccept": "Kabul et",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategoriler",
+      "viewCards": "Kart görünümü",
+      "viewList": "Liste görünümü",
+      "sponsorTitle": "Web Utils ücretsiz kalsın",
+      "sponsorText": "Barındırma ve yeni araçların masrafını sponsorlar karşılar. GitHub'da bir kez veya her ay destek ol.",
+      "sponsorCta": "Sponsor ol",
+      "localTime": "Yerel saat",
+      "timeZone": "Saat dilimi",
+      "addClock": "Saat ekle",
+      "removeClock": "Saati kaldır",
+      "recent": "Son kullanılanlar",
+      "recentClear": "Temizle",
+      "requestTool": "Araç iste",
+      "requestHint": "Eksik bir şey mi var? Bize yazın, değerlendirelim.",
+      "requestName": "Hangi araca ihtiyacınız var?",
+      "requestDetails": "Ne yapmalı? (isteğe bağlı)",
+      "requestSend": "GitHub'da devam et"
     },
     "status": {
       "available": "Kullanılabilir",

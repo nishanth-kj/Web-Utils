@@ -3,6 +3,10 @@
     "nav": {
       "search": "اوزار تلاش کریں...",
       "toggleTheme": "تھیم تبدیل کریں",
+
+      "fullScreen": "فل اسکرین",
+
+      "exitFullScreen": "فل اسکرین سے باہر نکلیں",
       "toggleSidebar": "سائیڈ بار دکھائیں یا چھپائیں",
       "language": "زبان",
       "home": "ہوم",
@@ -113,7 +117,24 @@
       "cookieDecline": "مسترد کریں",
       "cookieAccept": "قبول کریں",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "زمرے",
+      "viewCards": "کارڈ منظر",
+      "viewList": "فہرست منظر",
+      "sponsorTitle": "Web Utils کو مفت رکھیں",
+      "sponsorText": "اسپانسرز ہوسٹنگ اور نئے ٹولز کا خرچ اٹھاتے ہیں۔ GitHub پر ایک بار یا ہر ماہ مدد کریں۔",
+      "sponsorCta": "اسپانسر بنیں",
+      "localTime": "مقامی وقت",
+      "timeZone": "ٹائم زون",
+      "addClock": "گھڑی شامل کریں",
+      "removeClock": "گھڑی ہٹائیں",
+      "recent": "حال ہی میں استعمال شدہ",
+      "recentClear": "صاف کریں",
+      "requestTool": "ٹول کی درخواست کریں",
+      "requestHint": "کچھ نہیں ملا؟ ہمیں بتائیں، ہم اسے بنانے پر غور کریں گے۔",
+      "requestName": "آپ کو کون سا ٹول چاہیے؟",
+      "requestDetails": "اسے کیا کرنا چاہیے؟ (اختیاری)",
+      "requestSend": "GitHub پر جاری رکھیں"
     },
     "status": {
       "available": "دستیاب",

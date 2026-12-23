@@ -33,6 +33,7 @@ import { TextPanel } from "./text-panel";
 import { ToolBrowser } from "./tool-browser";
 import { ToolForm } from "./tool-form";
 import { toolIcon } from "./tool-icons";
+import { useFullScreen } from "@/hooks/use-full-screen";
 import { usePageLines, type VisibleLine } from "./use-page-lines";
 import { usePdfDocument } from "./use-pdf-document";
 import { hasPending, type EditorSnapshot, type History } from "./workspace-store";
@@ -109,7 +110,7 @@ export function DocumentEditor({
     const [markTool, setMarkTool] = useState<MarkTool>("highlight");
     const [markStyles, setMarkStyles] = useState(MARK_STYLES);
     const [scrolling, setScrolling] = useState(false);
-    const shell = useRef<HTMLDivElement>(null);
+    const fullScreen = useFullScreen();
     const markSet = op && MARK_TOOLS.includes(op.id) ? op.id : null;
     // A deep link opens a set without a click, so fall back to that set's first tool.
     const tool = markSet && markSet !== "markup" && markTool === "highlight" ? firstMarkTool(markSet) : markTool;
@@ -404,7 +405,7 @@ export function DocumentEditor({
         const standalone = op?.standalone ? op : null;
         return (
             <div className="h-full overflow-y-auto custom-scrollbar">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6 lg:py-12">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:py-12">
                 <header className="flex flex-wrap items-end justify-between gap-4">
                     <div className="space-y-2">
                         <h1 className="text-3xl font-semibold tracking-tight">{op ? op.name : "PDF Editor"}</h1>
@@ -492,7 +493,7 @@ export function DocumentEditor({
     const zoomAt = ZOOMS.indexOf(zoom);
 
     return (
-        <div ref={shell} className="flex min-h-full flex-col bg-background lg:h-full">
+        <div className="flex min-h-full flex-col bg-background lg:h-full">
             <h1 className="sr-only">PDF Editor</h1>
             <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b bg-background px-4 py-2.5">
                 <FileText className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
@@ -600,7 +601,7 @@ export function DocumentEditor({
                             <Button type="button" size="icon-sm" variant="ghost" aria-label="Zoom in" disabled={zoomAt === ZOOMS.length - 1} onClick={() => setZoom(ZOOMS[zoomAt + 1])}><ZoomIn className="size-4" /></Button>
                             <span className="mx-2 h-4 w-px bg-border" />
                             <Button type="button" size="icon-sm" variant="ghost" aria-label="Scroll through all pages" title="Scroll through all pages" aria-pressed={scrolling} className={cn(scrolling && "bg-accent text-foreground")} onClick={() => setScrolling(!scrolling)}><ScrollText className="size-4" /></Button>
-                            <Button type="button" size="icon-sm" variant="ghost" aria-label="Full screen" title="Full screen" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : shell.current?.requestFullscreen())}><Maximize className="size-4" /></Button>
+                            <Button type="button" size="icon-sm" variant="ghost" aria-label="Full screen" title="Full screen" onClick={fullScreen.toggle}><Maximize className="size-4" /></Button>
                         </div>
                     ) : null}
                 </section>

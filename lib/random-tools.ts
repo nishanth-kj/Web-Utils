@@ -72,8 +72,13 @@ export function uuidV4(): string {
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
-export function uuidV7(now = Date.now()): string {
+/** `counter` fills the 12 bits after the time, so values made in the same millisecond still sort in order. */
+export function uuidV7(now = Date.now(), counter?: number): string {
     const b = randomBytes(16);
+    if (counter !== undefined) {
+        b[6] = (counter >> 8) & 0x0f;
+        b[7] = counter & 0xff;
+    }
     let ms = now;
     for (let i = 5; i >= 0; i--) {
         b[i] = ms % 256;
@@ -88,7 +93,8 @@ export function uuidV7(now = Date.now()): string {
 export function generateUuids(fields: Fields): string {
     const count = intField(fields, "count", "Count", 1, 1000, 5);
     const version = fields.version || "v4";
-    const ids = Array.from({ length: count }, () => (version === "v7" ? uuidV7() : version === "nil" ? "00000000-0000-0000-0000-000000000000" : uuidV4()));
+    const now = Date.now();
+    const ids = Array.from({ length: count }, (_, i) => (version === "v7" ? uuidV7(now, i) : version === "nil" ? "00000000-0000-0000-0000-000000000000" : uuidV4()));
     return ids
         .map((id) => (fields.hyphens === "no" ? id.replace(/-/g, "") : id))
         .map((id) => (fields.case === "upper" ? id.toUpperCase() : id))

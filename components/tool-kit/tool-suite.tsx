@@ -48,7 +48,7 @@ function SuiteView({ suite, panels, active }: { suite: ToolSuite; panels: SuiteP
     const open = (id: string) => window.history.pushState(null, "", suiteToolHref(suite.slug, id));
 
     return (
-        <CenteredToolColumn gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,72rem)_minmax(0,1fr)]">
+        <CenteredToolColumn>
             <header className="space-y-2">
                 <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{suite.name}</h1>
                 <p className="text-sm text-muted-foreground">{suite.description}</p>

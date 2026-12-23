@@ -28,7 +28,7 @@ export function PasswordPage() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-y-auto bg-background text-foreground custom-scrollbar scroll-smooth">
+    <div className="absolute inset-0 overflow-y-auto text-foreground custom-scrollbar scroll-smooth">
       <div className="flex flex-col w-full min-h-full">
         {/* HEADER SECTION */}
         <div className="px-6 py-4 border-b border-border/50 shrink-0 text-center">
@@ -37,7 +37,7 @@ export function PasswordPage() {
         </div>
 
         <Tabs defaultValue="generator" className="w-full flex flex-col">
-          <div className="px-6 pt-4 pb-2 flex justify-center max-w-4xl mx-auto w-full shrink-0">
+          <div className="px-6 pt-4 pb-2 flex justify-center max-w-6xl mx-auto w-full shrink-0">
             <TabsList className="grid w-[400px] grid-cols-2">
               <TabsTrigger value="generator">Generator & Analysis</TabsTrigger>
               <TabsTrigger value="cracker">Hash Cracker</TabsTrigger>

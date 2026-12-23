@@ -365,7 +365,6 @@ export function VoiceRecorderPage() {
         <ToolFrame
             name="Voice Recorder"
             description="Record voice memos, podcasts, or microphone audio directly in your browser with live waveform visualization, pause/resume, and WAV or WebM/OGG download."
-            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
         >
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">

@@ -226,8 +226,8 @@ export function PassphraseGeneratorPage({ help }: { help?: ReactNode }) {
         : DEFAULT_WORD_COUNT;
 
     return (
-        <div className="h-full w-full overflow-y-auto bg-background custom-scrollbar">
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]">
+        <div className="h-full w-full overflow-y-auto custom-scrollbar">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,72rem)_minmax(0,1fr)]">
                 <div className="col-start-2 row-start-1 flex w-full min-w-0 flex-col gap-6 p-4 sm:p-6 md:p-8">
                     <header className="space-y-2">
                         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">

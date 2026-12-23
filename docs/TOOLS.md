@@ -181,11 +181,13 @@ Preview an image as it may appear with a colour-vision deficiency, without uploa
 
 ### ✏️ Quick Draw (`/draw`)
 
-A lightweight, high-performance canvas sketching tool.
+A whiteboard for flowcharts, diagrams and sketches, drawn by our own canvas engine in `lib/draw/`.
 
-- **Tools**: Freehand drawing brush, eraser, stroke color picker, and brush width slider.
-- **Use Cases**: System architecture sketches, wireframes, flow diagrams, or quick notes.
-- **Export**: Export sketches directly to PNG.
+- **Tools**: Select, lasso, hand, rectangle, diamond, ellipse, arrow, line, pen, text, eraser and pictures. Arrows attach to shapes and follow them.
+- **Editing**: Resize from any corner, rotate, group, lock, align, space out, change layers, snap to a grid, undo and redo. Works with mouse, pen and touch.
+- **Saving**: The drawing is kept in this browser (IndexedDB) and can be saved to and opened from a JSON file.
+- **Export**: PNG with or without a background, SVG, or copied as a picture.
+- **Privacy**: Everything happens in this tab; nothing is uploaded.
 
 ### 🔘 Halftone Effect (`/halftone-effect`)
 
@@ -327,13 +329,12 @@ A complete password security workspace.
 - **Strength Analyzer**: Evaluates password entropy, structural weaknesses, and checks against breached databases using WebAssembly.
 - **Offline cracker**: Dictionary and brute-force attacks run in a Web Worker so the tab stays interactive; cancel aborts the job.
 
-### 🛡️ Crypto & UUID Utilities (`/crypto`)
+### 🛡️ UUID Generator (`/crypto`)
 
-Cryptographic hashing and unique identifier generators.
+Create unique identifiers one at a time or in bulk.
 
-- **UUID Generator**: RFC 4122 compliant UUID v4 batch generator.
-- **Hashing**: Instant calculation of SHA-1, SHA-256, SHA-512, and MD5 checksums.
-- **AES Encryption**: Client-side symmetric encryption and decryption with custom passphrases.
+- **Versions**: v4 (random) and v7 (sorts by creation time), as defined in RFC 9562.
+- **Output**: 1 to 1,000 at once, with or without hyphens, uppercase and braces. Copy one, copy all, or download a text file.
 
 ### ✍️ Digital Signature (`/signature`)
 

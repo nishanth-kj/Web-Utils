@@ -3,6 +3,10 @@
     "nav": {
       "search": "টুল খুঁজুন...",
       "toggleTheme": "থিম বদলান",
+
+      "fullScreen": "পূর্ণ স্ক্রিন",
+
+      "exitFullScreen": "পূর্ণ স্ক্রিন থেকে বেরোন",
       "toggleSidebar": "সাইডবার খুলুন বা বন্ধ করুন",
       "language": "ভাষা",
       "home": "হোম",
@@ -94,7 +98,7 @@
       "languageDescription": "পুরো সাইটের ভাষা বেছে নিন: মেনু, টুল ও পেজ।"
     },
     "home": {
-      "title": "৮০০+ ফ্রি ব্রাউজার টুল।",
+      "title": "৮০০+ ফ্রি ব্রাউজার টুল",
       "subtitle": "PDF, ছবি, কোড ও ডেটা। অফলাইন, আপলোড নেই।",
       "all": "সব",
       "ready": "প্রস্তুত",
@@ -113,7 +117,24 @@
       "cookieDecline": "প্রত্যাখ্যান",
       "cookieAccept": "গ্রহণ",
       "copyEpoch": "Unix epoch কপি করুন",
-      "copiedEpoch": "কপি হয়েছে"
+      "copiedEpoch": "কপি হয়েছে",
+      "categories": "বিভাগ",
+      "viewCards": "কার্ড ভিউ",
+      "viewList": "তালিকা ভিউ",
+      "sponsorTitle": "Web Utils বিনামূল্যে রাখুন",
+      "sponsorText": "স্পনসররা হোস্টিং ও নতুন টুলের খরচ দেন। GitHub-এ একবার বা প্রতি মাসে সহায়তা করুন।",
+      "sponsorCta": "স্পনসর হোন",
+      "localTime": "স্থানীয় সময়",
+      "timeZone": "সময় অঞ্চল",
+      "addClock": "ঘড়ি যোগ করুন",
+      "removeClock": "ঘড়ি সরান",
+      "recent": "সম্প্রতি ব্যবহৃত",
+      "recentClear": "মুছুন",
+      "requestTool": "টুলের অনুরোধ করুন",
+      "requestHint": "কিছু খুঁজে পাচ্ছেন না? জানান, আমরা তৈরি করার কথা ভাবব।",
+      "requestName": "আপনার কোন টুল দরকার?",
+      "requestDetails": "এটি কী করবে? (ঐচ্ছিক)",
+      "requestSend": "GitHub-এ চালিয়ে যান"
     },
     "status": {
       "available": "উপলব্ধ",

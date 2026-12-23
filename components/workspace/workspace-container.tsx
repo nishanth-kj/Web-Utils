@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Button } from "@/components/ui/button";
 import { MonacoEditor as Editor, type OnMount } from '@/components/tool-kit/lazy-monaco';
 import { useTheme } from 'next-themes';
-import { Copy as CopyIcon, Download, FileEdit, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Copy as CopyIcon, Download, FileEdit, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { PreviewPane } from '@/components/preview-pane/preview-pane';
 import { ContainerProps } from '@/lib/constants/formats';
 import {
@@ -56,16 +57,6 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
 
     const [showEditor, setShowEditor] = useState(true);
 
-    // Full screen: the editor covers the whole window; Esc leaves it.
-    const [isFullscreen, setIsFullscreen] = useState(false);
-    React.useEffect(() => {
-        if (!isFullscreen) return;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setIsFullscreen(false);
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [isFullscreen]);
     const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
     const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
 
@@ -114,8 +105,9 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
     };
 
     return (
-        <div className={`flex flex-col w-full bg-background ${isFullscreen ? "fixed inset-0 z-[200] h-dvh" : "h-full"}`}>
+        <div className="flex h-full w-full flex-col bg-background">
             <div className="flex items-center justify-between gap-3 px-3 h-11 border-b">
+                <SiteMenuButton />
                 <label className="flex min-w-0 flex-1 items-center gap-2">
                     <FileEdit className="size-4 shrink-0 text-muted-foreground" />
                     <input
@@ -130,7 +122,7 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
                     {!isSaved && <span className="size-1.5 shrink-0 rounded-full bg-amber-500" title="Unsaved changes" />}
                 </label>
 
-                {/* Minimal bar: Copy, Download, Full screen (and the editor toggle when there is a preview). */}
+                {/* Minimal bar: Copy, Download, the site's buttons (and the editor toggle when there is a preview). */}
                 <div className="flex items-center gap-0.5">
                     {showPreview && (
                         <Button
@@ -150,17 +142,7 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
                     <Button variant="ghost" size="icon" onClick={handleSave} className="size-8 rounded-md text-muted-foreground hover:text-foreground" title="Download" aria-label="Download">
                         <Download className="size-4" />
                     </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => setIsFullscreen(!isFullscreen)}
-                        className="size-8 rounded-md text-muted-foreground hover:text-foreground"
-                        title={isFullscreen ? "Exit full screen (Esc)" : "Full screen"}
-                        aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
-                        aria-pressed={isFullscreen}
-                    >
-                        {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-                    </Button>
+                    <SiteButtons />
                 </div>
             </div>
 

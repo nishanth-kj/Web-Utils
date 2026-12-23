@@ -6,8 +6,8 @@
   "name": "web-utils",
   "main": "lib/mcp/http.ts",
   "compatibility_date": "2026-12-01",
-  // Only /mcp on the main domain reaches this Worker; GitHub Pages serves the
-  // rest. Failover: add a webutils.site/* route (see docs/DEPLOYMENT.md).
+  // The Worker serves both domains in production. GitHub Pages only serves
+  // staging, dev.webutils.site (see docs/DEPLOYMENT.md).
   "routes": [
     { "pattern": "webutils.site", "custom_domain": true },
     { "pattern": "www.webutils.site", "custom_domain": true }

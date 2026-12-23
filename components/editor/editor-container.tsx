@@ -125,7 +125,7 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
     const monacoWordWrap = (prefWordWrap === 'on' || prefWordWrap === 'off') ? prefWordWrap : 'off';
 
     return (
-        <div className={`flex flex-col w-full bg-background transition-all duration-300 ${isFullscreen ? "fixed inset-0 z-[200] h-screen" : "h-full border-t"}`}>
+        <div className={`flex flex-col w-full bg-background transition-all duration-300 ${isFullscreen ? "fixed inset-0 z-[45] h-screen" : "h-full border-t"}`}>
             {/* Header / Standard Toolbar */}
             <div className="flex h-11 items-center justify-between px-3 border-b bg-muted/30">
                 <div className="flex items-center gap-3">
@@ -147,7 +147,7 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon" className="size-8 rounded-md text-muted-foreground" onClick={() => setIsFullscreen(!isFullscreen)}>
+                    <Button variant="ghost" size="icon" className="size-8 rounded-md text-muted-foreground" aria-label={isFullscreen ? "Exit full screen" : "Full screen"} aria-pressed={isFullscreen} onClick={() => setIsFullscreen(!isFullscreen)}>
                         <Maximize2 className="size-4" />
                     </Button>
 

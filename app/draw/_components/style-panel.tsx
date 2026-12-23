@@ -1,295 +1,245 @@
 "use client";
 
-import React, { useRef } from 'react';
+import type { ReactNode } from "react";
 import {
-    Plus, Minus, GripHorizontal, Activity,
-    Copy, Trash2, ChevronUp, ChevronDown,
-    ArrowUpToLine, ArrowDownToLine, Layers, RotateCcw
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { Slider } from '@/components/ui/slider';
-import type { Node } from 'reactflow';
+    AlignCenter, AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalSpaceAround, AlignLeft,
+    AlignRight, AlignStartHorizontal, AlignStartVertical, AlignVerticalSpaceAround, ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpToLine, Copy,
+    Group, Lock, LockOpen, Pipette, Trash2, Ungroup,
+} from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import type { DrawEditor } from "@/lib/draw/editor";
+import { isLinear, isShape, type DrawStyle } from "@/lib/draw/elements";
+import { INK, type Theme } from "@/lib/draw/render";
+import { cn } from "@/lib/utils";
+import { DrawButton, PANEL } from "./draw-button";
+import { useDrawState } from "./use-draw-state";
 
-export interface StylePanelProps {
-    elements: Node[];
-    selectedElementIds: string[];
-    setSelectedElementIds: (ids: string[]) => void;
-    
-    color: string;
-    setColor: (color: string) => void;
-    
-    backgroundColor: string;
-    setBackgroundColor: (color: string) => void;
-    
-    strokeWidth: number;
-    setStrokeWidth: (width: number) => void;
-    
-    strokeStyle: 'solid' | 'dashed' | 'dotted';
-    setStrokeStyle: (style: 'solid' | 'dashed' | 'dotted') => void;
-    
-    roughness: number;
-    setRoughness: (r: number) => void;
-    
-    opacity: number;
-    setOpacity: (o: number) => void;
-    
-    updateElement: (id: string, updates: {
-        color?: string;
-        backgroundColor?: string;
-        strokeWidth?: number;
-        strokeStyle?: 'solid' | 'dashed' | 'dotted';
-        roughness?: number;
-        opacity?: number;
-        zIndex?: number;
-    }) => void;
-    duplicateSelected: () => void;
-    deleteSelected: () => void;
-    bringToFront: () => void;
-    sendToBack: () => void;
-    moveUp: () => void;
-    moveDown: () => void;
-    handleClear: () => void;
+const STROKES = [["ink", "Black or white"], ["#e03131", "Red"], ["#2f9e44", "Green"], ["#1971c2", "Blue"], ["#f08c00", "Orange"], ["#9c36b5", "Purple"]] as const;
+const FILLS = [["none", "No fill"], ["#ffc9c9", "Light red"], ["#b2f2bb", "Light green"], ["#a5d8ff", "Light blue"], ["#ffec99", "Light yellow"], ["#eebefa", "Light purple"]] as const;
+
+function Section({ title, className, first, children }: { title: string; className?: string; first?: boolean; children: ReactNode }) {
+    return (
+        <div role="group" aria-label={title} className={cn("shrink-0 space-y-1.5", first && "order-first")}>
+            <p className="text-xs font-medium text-muted-foreground">{title}</p>
+            <div className={cn("flex flex-wrap items-center gap-1", className)}>{children}</div>
+        </div>
+    );
 }
 
-const STROKE_COLORS = [
-    { name: 'Black', value: '#1e1e1e' },
-    { name: 'Red', value: '#ff4d4d' },
-    { name: 'Green', value: '#4dff4d' },
-    { name: 'Blue', value: '#4d4dff' },
-    { name: 'Yellow', value: '#ffff4d' },
-];
+function Choice({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: ReactNode }) {
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            title={label}
+            aria-pressed={active}
+            onClick={onClick}
+            className={cn(
+                "flex h-8 min-w-8 items-center justify-center rounded-md border px-1.5 text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                active ? "border-primary bg-primary/10 text-foreground" : "bg-background text-muted-foreground hover:bg-muted",
+            )}
+        >
+            {children}
+        </button>
+    );
+}
 
-const BG_COLORS = [
-    { name: 'Transparent', value: 'transparent' },
-    { name: 'Light Red', value: '#ffcccc' },
-    { name: 'Light Green', value: '#ccffcc' },
-    { name: 'Light Blue', value: '#ccccff' },
-    { name: 'Light Yellow', value: '#ffffcc' },
-];
+function Colours({ value, options, custom, theme, onPick }: {
+    value: string;
+    options: readonly (readonly [string, string])[];
+    custom: string;
+    theme: Theme;
+    onPick: (colour: string) => void;
+}) {
+    const known = options.some(([colour]) => colour === value);
+    return (
+        <>
+            {options.map(([colour, name]) => (
+                <button
+                    key={colour}
+                    type="button"
+                    aria-label={name}
+                    title={name}
+                    aria-pressed={value === colour}
+                    onClick={() => onPick(colour)}
+                    className={cn(
+                        "size-6.5 rounded-md border outline-none ring-offset-1 ring-offset-card focus-visible:ring-2 focus-visible:ring-ring",
+                        value === colour && "ring-2 ring-primary",
+                        colour === "none" && "bg-[linear-gradient(135deg,transparent_46%,#e03131_46%,#e03131_54%,transparent_54%)]",
+                    )}
+                    style={colour === "none" ? undefined : { backgroundColor: colour === "ink" ? INK[theme] : colour }}
+                />
+            ))}
+            <label
+                title="Choose any colour"
+                className={cn("relative flex size-6.5 cursor-pointer items-center justify-center rounded-md border focus-within:ring-2 focus-within:ring-ring", !known && "ring-2 ring-primary")}
+                style={known ? undefined : { backgroundColor: value }}
+            >
+                <Pipette className="size-3.5 text-muted-foreground" />
+                <input
+                    type="color"
+                    aria-label="Choose any colour"
+                    value={/^#[0-9a-f]{6}$/i.test(value) ? value : custom}
+                    onChange={(e) => onPick(e.target.value)}
+                    className="absolute inset-0 cursor-pointer opacity-0"
+                />
+            </label>
+        </>
+    );
+}
 
-export function StylePanel({ 
-    elements, selectedElementIds, setSelectedElementIds,
-    color, setColor, 
-    backgroundColor, setBackgroundColor,
-    strokeWidth, setStrokeWidth,
-    strokeStyle, setStrokeStyle,
-    roughness, setRoughness,
-    opacity, setOpacity,
-    updateElement, duplicateSelected, deleteSelected, bringToFront, sendToBack, moveUp, moveDown, handleClear
-}: StylePanelProps) {
-    const strokeInputRef = useRef<HTMLInputElement>(null);
-    const bgInputRef = useRef<HTMLInputElement>(null);
+const Stroke = ({ width = 2, dash }: { width?: number; dash?: string }) => (
+    <svg viewBox="0 0 24 12" className="h-3 w-6" aria-hidden>
+        <path d="M2 6H22" stroke="currentColor" strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />
+    </svg>
+);
+const Path = ({ d, end }: { d: string; end?: ReactNode }) => (
+    <svg viewBox="0 0 24 16" className="h-4 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={d} />
+        {end}
+    </svg>
+);
+const HEADS: Record<DrawStyle["endHead"], [string, ReactNode]> = {
+    none: ["None", <Path key="n" d="M3 8H21" />],
+    arrow: ["Arrow", <Path key="a" d="M3 8H21M15 3L21 8L15 13" />],
+    triangle: ["Filled arrow", <Path key="t" d="M3 8H14" end={<path d="M14 3L21 8L14 13Z" fill="currentColor" />} />],
+    dot: ["Dot", <Path key="d" d="M3 8H15" end={<circle cx="18" cy="8" r="3" fill="currentColor" />} />],
+};
 
-    const sortedElements = [...elements].sort((a, b) => (b.data?.zIndex || 0) - (a.data?.zIndex || 0));
-    const isSelected = (id: string) => selectedElementIds.includes(id);
+/** Whether there is anything to style: something selected, or a drawing tool in hand. */
+export function useHasStyle(editor: DrawEditor) {
+    const { selected, tool } = useDrawState(editor);
+    return selected.length > 0 || !["select", "lasso", "hand", "eraser"].includes(tool);
+}
 
-    const handleDragStart = (e: React.DragEvent, id: string) => {
-        e.dataTransfer.setData('text/plain', id);
-        e.dataTransfer.effectAllowed = 'move';
-    };
-
-    const handleDragOver = (e: React.DragEvent) => {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
-    };
-
-    const handleDrop = (e: React.DragEvent, targetId: string) => {
-        e.preventDefault();
-        const draggedId = e.dataTransfer.getData('text/plain');
-        if (draggedId === targetId) return;
-
-        const draggedIndex = elements.findIndex(el => el.id === draggedId);
-        const targetIndex = elements.findIndex(el => el.id === targetId);
-        
-        if (draggedIndex === -1 || targetIndex === -1) return;
-
-        const newElements = [...elements];
-        const [draggedItem] = newElements.splice(draggedIndex, 1);
-        newElements.splice(targetIndex, 0, draggedItem);
-
-        newElements.forEach((el, idx) => {
-            updateElement(el.id, { zIndex: idx });
-        });
-    };
+export function StylePanel({ editor, theme, className }: { editor: DrawEditor; theme: Theme; className?: string }) {
+    const { tool, selected } = useDrawState(editor);
+    const chosen = editor.selection();
+    const style = editor.activeStyle();
+    const some = (test: (type: string) => boolean) => (chosen.length ? chosen.some((el) => test(el.type)) : test(tool));
+    const shapes = some((type) => ["rectangle", "diamond", "ellipse"].includes(type));
+    const linear = chosen.length ? chosen.some(isLinear) : tool === "arrow" || tool === "line";
+    const inked = shapes || linear || some((type) => type === "pen");
+    const text = chosen.length ? chosen.some((el) => el.type === "text" || (isShape(el) && el.text)) : tool === "text";
+    const set = (patch: Partial<DrawStyle>) => editor.setStyle(patch);
+    const locked = chosen.length > 0 && chosen.every((el) => el.locked);
 
     return (
-        <TooltipProvider delayDuration={200}>
-            <div className="absolute top-20 right-6 z-50 flex flex-col gap-4 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-3xl border border-zinc-200 dark:border-zinc-800 p-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] w-72 animate-in slide-in-from-right-4 max-h-[85vh] overflow-y-auto custom-scrollbar">
-                
-                {/* Properties Sections */}
-                <div className="space-y-4">
-                    {/* Stroke Color */}
-                    <div className="space-y-2">
-                        <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Stroke</label>
-                        <div className="flex flex-wrap gap-2">
-                            {STROKE_COLORS.map(c => (
-                                <button 
-                                    key={c.value}
-                                    className={`size-8 rounded-lg border-2 transition-all hover:scale-110 active:scale-95 ${color === c.value ? 'border-primary shadow-md' : 'border-transparent'}`}
-                                    style={{ backgroundColor: c.value }}
-                                    onClick={() => setColor(c.value)}
-                                />
+        <aside aria-label="Style" className={cn(PANEL, "flex w-60 flex-col gap-3.5 overflow-y-auto p-3 custom-scrollbar", className)}>
+            {inked || text ? (
+                <Section title={text && !inked ? "Text colour" : "Colour"}>
+                    <Colours value={style.stroke} options={STROKES} custom="#1971c2" theme={theme} onPick={(stroke) => set({ stroke })} />
+                </Section>
+            ) : null}
+            {shapes ? (
+                <Section title="Fill">
+                    <Colours value={style.fill} options={FILLS} custom="#a5d8ff" theme={theme} onPick={(fill) => set({ fill })} />
+                    {style.fill !== "none" ? (
+                        <div className="mt-1 flex w-full gap-1">
+                            <Choice label="Solid fill" active={style.fillStyle === "solid"} onClick={() => set({ fillStyle: "solid" })}>Solid</Choice>
+                            <Choice label="Striped fill" active={style.fillStyle === "hachure"} onClick={() => set({ fillStyle: "hachure" })}>Stripes</Choice>
+                        </div>
+                    ) : null}
+                </Section>
+            ) : null}
+            {inked ? (
+                <Section title="Line">
+                    {([[1, "Thin"], [2, "Medium"], [4, "Thick"], [8, "Extra thick"]] as const).map(([width, name]) => (
+                        <Choice key={width} label={name} active={style.strokeWidth === width} onClick={() => set({ strokeWidth: width })}>
+                            <Stroke width={width * 0.9} />
+                        </Choice>
+                    ))}
+                    <span className="basis-full" />
+                    {([["solid", "Solid line"], ["dashed", "Dashed line", "4 4"], ["dotted", "Dotted line", "0.1 4"]] as const).map(([kind, name, dash]) => (
+                        <Choice key={kind} label={name} active={style.strokeStyle === kind} onClick={() => set({ strokeStyle: kind })}>
+                            <Stroke dash={dash} />
+                        </Choice>
+                    ))}
+                </Section>
+            ) : null}
+            {shapes || linear ? (
+                <Section title="Look">
+                    {([[0, "Clean"], [1, "Sketch"], [2.5, "Rough"]] as const).map(([roughness, name]) => (
+                        <Choice key={name} label={name} active={style.roughness === roughness} onClick={() => set({ roughness })}>{name}</Choice>
+                    ))}
+                    {some((type) => type === "rectangle") ? (
+                        <Choice label="Rounded corners" active={style.rounded} onClick={() => set({ rounded: !style.rounded })}>
+                            <Path d="M6 14V8Q6 3 11 3H18" />
+                        </Choice>
+                    ) : null}
+                </Section>
+            ) : null}
+            {linear ? (
+                <>
+                    <Section title="Path">
+                        <Choice label="Straight" active={style.route === "straight"} onClick={() => set({ route: "straight" })}><Path d="M3 14L21 2" /></Choice>
+                        <Choice label="Curved" active={style.route === "curved"} onClick={() => set({ route: "curved" })}><Path d="M3 14C12 14 12 2 21 2" /></Choice>
+                        <Choice label="Right angles" active={style.route === "elbow"} onClick={() => set({ route: "elbow" })}><Path d="M3 14H12V2H21" /></Choice>
+                    </Section>
+                    {(["startHead", "endHead"] as const).map((end) => (
+                        <Section key={end} title={end === "startHead" ? "Start" : "End"}>
+                            {(Object.keys(HEADS) as DrawStyle["endHead"][]).map((head) => (
+                                <Choice key={head} label={HEADS[head][0]} active={style[end] === head} onClick={() => set({ [end]: head })}>
+                                    <span className={end === "startHead" ? "-scale-x-100" : undefined}>{HEADS[head][1]}</span>
+                                </Choice>
                             ))}
-                            <button 
-                                className="size-8 rounded-lg border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
-                                onClick={() => strokeInputRef.current?.click()}
-                            >
-                                <Plus className="size-4 text-zinc-400" />
-                            </button>
-                            <input ref={strokeInputRef} type="color" className="hidden" onChange={(e) => setColor(e.target.value)} />
-                        </div>
-                    </div>
-
-                    {/* Background Color */}
-                    <div className="space-y-2">
-                        <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Background</label>
-                        <div className="flex flex-wrap gap-2">
-                            {BG_COLORS.map(c => (
-                                <button 
-                                    key={c.value}
-                                    className={`size-8 rounded-lg border-2 transition-all hover:scale-110 active:scale-95 ${backgroundColor === c.value ? 'border-primary shadow-md' : 'border-transparent'}`}
-                                    style={{ backgroundColor: c.value === 'transparent' ? 'transparent' : c.value }}
-                                    onClick={() => setBackgroundColor(c.value)}
-                                >
-                                    {c.value === 'transparent' && <div className="size-full bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAAXNSR0IArs4c6QAAACpJREFUGF5jYmBgYGBgYGD4jw8DMCYDIpAcA0SCSIDkGBggEkgKGBgYGBgAmYIEB7z9S7QAAAAASUVORK5CYII=')] opacity-20" />}
-                                </button>
-                            ))}
-                            <button 
-                                className="size-8 rounded-lg border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
-                                onClick={() => bgInputRef.current?.click()}
-                            >
-                                <Plus className="size-4 text-zinc-400" />
-                            </button>
-                            <input ref={bgInputRef} type="color" className="hidden" onChange={(e) => setBackgroundColor(e.target.value)} />
-                        </div>
-                    </div>
-
-                    <Separator className="opacity-50" />
-
-                    {/* Stroke Width & Style */}
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Width</label>
-                            <div className="flex gap-1">
-                                {[1, 2, 4].map(w => (
-                                    <Button key={w} variant={strokeWidth === w ? "default" : "secondary"} size="icon" className="size-8 rounded-lg" onClick={() => setStrokeWidth(w)}>
-                                        <Minus style={{ strokeWidth: w }} className="size-4" />
-                                    </Button>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="space-y-2">
-                            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Style</label>
-                            <div className="flex gap-1">
-                                <Button variant={strokeStyle === 'solid' ? "default" : "secondary"} size="icon" className="size-8 rounded-lg" onClick={() => setStrokeStyle('solid')}><Minus className="size-4" /></Button>
-                                <Button variant={strokeStyle === 'dashed' ? "default" : "secondary"} size="icon" className="size-8 rounded-lg" onClick={() => setStrokeStyle('dashed')}><GripHorizontal className="size-4" /></Button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Sloppiness & Opacity */}
-                    <div className="space-y-4">
-                        <div className="space-y-2">
-                            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Sloppiness</label>
-                            <div className="flex gap-1">
-                                {[0, 1, 2].map(r => (
-                                    <Button key={r} variant={roughness === r ? "default" : "secondary"} size="icon" className="size-8 rounded-lg" onClick={() => setRoughness(r)}>
-                                        <Activity className="size-4" style={{ opacity: r === 0 ? 0.3 : r === 1 ? 0.6 : 1 }} />
-                                    </Button>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="space-y-2">
-                            <div className="flex justify-between items-center">
-                                <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Opacity</label>
-                                <span className="text-[10px] font-mono text-zinc-400">{opacity}%</span>
-                            </div>
-                            <Slider value={[opacity]} max={100} step={1} onValueChange={(v) => setOpacity(v[0])} className="py-2" />
-                        </div>
-                    </div>
-
-                    <Separator className="opacity-50" />
-
-                    {/* Layer Actions */}
-                    <div className="space-y-2">
-                        <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Selection Actions</label>
-                        <div className="flex flex-wrap gap-2">
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl" onClick={sendToBack}><ArrowDownToLine className="size-4" /></Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl" onClick={moveDown}><ChevronDown className="size-4" /></Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl" onClick={moveUp}><ChevronUp className="size-4" /></Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl" onClick={bringToFront}><ArrowUpToLine className="size-4" /></Button>
-                            <div className="w-px h-8 bg-zinc-200 dark:bg-zinc-800 mx-1" />
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl hover:bg-indigo-500/10 hover:text-indigo-500" onClick={duplicateSelected}><Copy className="size-4" /></Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl text-destructive hover:bg-destructive/10" onClick={deleteSelected}><Trash2 className="size-4" /></Button>
-                        </div>
-                    </div>
-                </div>
-
-                <Separator className="opacity-50" />
-
-                {/* Layer List Section */}
-                <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                            <Layers className="size-3.5 text-primary" />
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Layers</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="ghost" size="icon" className="size-6 text-zinc-400 hover:text-destructive" onClick={handleClear}>
-                                <RotateCcw className="size-3" />
-                            </Button>
-                            <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-bold">{elements.length}</span>
-                        </div>
-                    </div>
-
-                    <ScrollArea className="h-[200px] -mx-2 px-2">
-                        <div className="flex flex-col gap-1 pb-2">
-                            {sortedElements.map((el) => (
-                                <div 
-                                    key={el.id}
-                                    draggable
-                                    onDragStart={(e) => handleDragStart(e, el.id)}
-                                    onDragOver={handleDragOver}
-                                    onDrop={(e) => handleDrop(e, el.id)}
-                                    className={`group flex items-center gap-2 p-1.5 rounded-xl border transition-all cursor-grab active:cursor-grabbing ${isSelected(el.id) ? 'bg-primary/5 border-primary/20' : 'border-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800'}`}
-                                    onClick={() => setSelectedElementIds(isSelected(el.id) ? selectedElementIds.filter(id => id !== el.id) : [...selectedElementIds, el.id])}
-                                >
-                                    <div className="size-6 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${el.data?.color}15`, color: el.data?.color }}>
-                                        <div className="size-1.5 rounded-full" style={{ backgroundColor: el.data?.color }} />
-                                    </div>
-
-                                    <div className="flex flex-col flex-1 min-w-0">
-                                        <span className="text-[10px] font-bold capitalize truncate">{el.type}</span>
-                                        <span className="text-[8px] text-muted-foreground">Z-Index: {el.data?.zIndex ?? 0}</span>
-                                    </div>
-
-                                    <div className={`flex items-center gap-1 transition-opacity ${isSelected(el.id) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                                        <Button 
-                                            variant="ghost" 
-                                            size="icon" 
-                                            className="size-6 rounded-lg hover:bg-destructive/10 hover:text-destructive" 
-                                            onClick={(e) => { e.stopPropagation(); setSelectedElementIds([el.id]); setTimeout(deleteSelected, 0); }}
-                                        >
-                                            <Trash2 className="size-3" />
-                                        </Button>
-                                    </div>
-                                </div>
-                            ))}
-                            
-                            {elements.length === 0 && (
-                                <div className="flex flex-col items-center justify-center py-8 text-center opacity-50">
-                                    <Layers className="size-6 text-zinc-300 mb-2" />
-                                    <span className="text-[10px] text-zinc-400 italic">No layers yet</span>
-                                </div>
-                            )}
-                        </div>
-                    </ScrollArea>
-                </div>
-
-            </div>
-        </TooltipProvider>
+                        </Section>
+                    ))}
+                </>
+            ) : null}
+            {text ? (
+                <Section title="Text">
+                    {([[14, "S", "Small"], [20, "M", "Medium"], [28, "L", "Large"], [44, "XL", "Extra large"]] as const).map(([fontSize, short, name]) => (
+                        <Choice key={short} label={`${name} text`} active={Math.round(style.fontSize) === fontSize} onClick={() => set({ fontSize })}>{short}</Choice>
+                    ))}
+                    <span className="basis-full" />
+                    {([["left", "Align left", AlignLeft], ["center", "Align centre", AlignCenter], ["right", "Align right", AlignRight]] as const).map(([align, name, Icon]) => (
+                        <Choice key={align} label={name} active={style.align === align} onClick={() => set({ align })}><Icon className="size-4" /></Choice>
+                    ))}
+                    <span className="basis-full" />
+                    {([["hand", "Handwriting"], ["sans", "Normal"], ["mono", "Code"]] as const).map(([font, name]) => (
+                        <Choice key={font} label={`${name} font`} active={style.font === font} onClick={() => set({ font })}>{name}</Choice>
+                    ))}
+                </Section>
+            ) : null}
+            <Section title={`Opacity ${Math.round(style.opacity)}%`}>
+                <Slider aria-label="Opacity" min={10} max={100} step={5} value={[style.opacity]} onValueChange={([opacity]) => set({ opacity })} className="py-1.5" />
+            </Section>
+            {selected.length ? (
+                <Section title={selected.length > 1 ? `${selected.length} selected` : "Arrange"} className="gap-0.5" first={selected.length > 1}>
+                    {selected.length > 1 ? (
+                        <>
+                            <DrawButton className="size-7" label="Align left edges" onClick={() => editor.align("left")}><AlignStartVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label="Align centres" onClick={() => editor.align("center")}><AlignCenterVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label="Align right edges" onClick={() => editor.align("right")}><AlignEndVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label="Align tops" onClick={() => editor.align("top")}><AlignStartHorizontal className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label="Align middles" onClick={() => editor.align("middle")}><AlignCenterHorizontal className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label="Align bottoms" onClick={() => editor.align("bottom")}><AlignEndHorizontal className="size-4" /></DrawButton>
+                            {selected.length > 2 ? (
+                                <>
+                                    <DrawButton className="size-7" label="Space out across" onClick={() => editor.distribute("x")}><AlignHorizontalSpaceAround className="size-4" /></DrawButton>
+                                    <DrawButton className="size-7" label="Space out down" onClick={() => editor.distribute("y")}><AlignVerticalSpaceAround className="size-4" /></DrawButton>
+                                </>
+                            ) : null}
+                            <DrawButton className="size-7" label="Group" shortcut="Ctrl G" onClick={editor.group}><Group className="size-4" /></DrawButton>
+                        </>
+                    ) : null}
+                    {chosen.some((el) => el.group) ? (
+                        <DrawButton className="size-7" label="Ungroup" shortcut="Ctrl Shift G" onClick={editor.ungroup}><Ungroup className="size-4" /></DrawButton>
+                    ) : null}
+                    <DrawButton className="size-7" label="Send to back" shortcut="Shift [" onClick={() => editor.arrange("back")}><ArrowDownToLine className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label="Send backward" shortcut="[" onClick={() => editor.arrange("backward")}><ArrowDown className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label="Bring forward" shortcut="]" onClick={() => editor.arrange("forward")}><ArrowUp className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label="Bring to front" shortcut="Shift ]" onClick={() => editor.arrange("front")}><ArrowUpToLine className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label={locked ? "Unlock" : "Lock"} active={locked} onClick={editor.toggleLock}>
+                        {locked ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
+                    </DrawButton>
+                    <DrawButton className="size-7" label="Duplicate" shortcut="Ctrl D" onClick={editor.duplicate}><Copy className="size-4" /></DrawButton>
+                    <DrawButton className="size-7 text-destructive hover:text-destructive" label="Delete" shortcut="Delete" disabled={locked} onClick={() => editor.remove()}>
+                        <Trash2 className="size-4" />
+                    </DrawButton>
+                </Section>
+            ) : null}
+        </aside>
     );
 }

@@ -24,7 +24,7 @@ const linkClass = "text-primary underline-offset-4 hover:underline";
 
 export default function PrivacyPolicyPage() {
     return (
-        <main className="h-full overflow-auto bg-background custom-scrollbar flex flex-col">
+        <main className="h-full overflow-auto custom-scrollbar flex flex-col">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -49,17 +49,17 @@ export default function PrivacyPolicyPage() {
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">2. Your tool data</h2>
                         <p>Formatting, converting, previewing, editing and generating all run with JavaScript and WebAssembly on your device. That content is not sent to our servers and we cannot see it.</p>
-                        <p className="mt-2">Some tools download open-source libraries from public CDNs when you use them: the HTML preview (Bootstrap and Tailwind CSS from cdn.jsdelivr.net and cdn.tailwindcss.com), the diagram editor (rough.js from cdn.jsdelivr.net) and the Python code visualizer (Pyodide from cdn.jsdelivr.net) and the React preview (React, plus any npm packages your component imports, from esm.sh, and Tailwind CSS from cdn.tailwindcss.com). Like any web request, these providers receive your IP address and browser details, but not your content. Markup you preview can itself load external resources, which is under your control.</p>
+                        <p className="mt-2">Some tools download open-source libraries from public CDNs when you use them: the HTML preview (Bootstrap and Tailwind CSS from cdn.jsdelivr.net and cdn.tailwindcss.com), the Python code visualizer (Pyodide from cdn.jsdelivr.net) and the React preview (React, plus any npm packages your component imports, from esm.sh, and Tailwind CSS from cdn.tailwindcss.com). Like any web request, these providers receive your IP address and browser details, but not your content. Markup you preview can itself load external resources, which is under your control.</p>
                     </section>
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">3. Data stored in your browser</h2>
-                        <p>We store a few preferences in your browser&apos;s local storage: theme, editor settings, time and clock display preferences, whether you have seen the intro animation, and your cookie choice. The Settings page lets you export or clear them. Viewer drafts are kept in session storage so they survive a page reload and are cleared when you close the tab. The PDF Editor keeps documents you have open, so they survive a reload, and signatures you choose to save. Documents are deleted when you close them in the editor, or the next time you open it once they are a week old; signatures stay until you delete them or reset your data in Settings. None of this is sent to us.</p>
+                        <p>We store a few preferences in your browser&apos;s local storage: theme, editor settings, time and clock display preferences, whether you have seen the intro animation, the last six tools you opened (you can clear this list on the home page), and your cookie choice. The Settings page lets you export or clear them. Viewer drafts are kept in session storage so they survive a page reload and are cleared when you close the tab. The PDF Editor keeps documents you have open, so they survive a reload, and signatures you choose to save. Documents are deleted when you close them in the editor, or the next time you open it once they are a week old; signatures stay until you delete them or reset your data in Settings. Quick Draw keeps your current drawing until you clear the canvas or reset your data in Settings. None of this is sent to us.</p>
                     </section>
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">4. Hosting</h2>
-                        <p>The site is hosted on GitHub Pages, and traffic to it passes through Cloudflare. Like any web host or network provider, GitHub and Cloudflare process request data such as your IP address, browser user agent and the pages requested in order to deliver the site and protect it from abuse.</p>
+                        <p>The site is hosted on Cloudflare. Like any web host, Cloudflare processes request data such as your IP address, browser user agent and the pages requested in order to deliver the site and protect it from abuse.</p>
                     </section>
 
                     <section>

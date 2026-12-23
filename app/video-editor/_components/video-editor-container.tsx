@@ -229,7 +229,7 @@ export function VideoEditorContainer() {
 
     if (!file || !objectUrl) {
         return (
-            <div className="flex h-full w-full items-center justify-center bg-background p-6">
+            <div className="flex h-full w-full items-center justify-center p-6">
                 <FileDropZone
                     accept="video/*"
                     label="Drop a video file here, or click to upload"

@@ -181,6 +181,13 @@
   animation: float-rise 4s ease-in-out infinite;
 }
 
+/* One tile of the doodle pattern: WIDTH and HEIGHT in doodle-background.tsx. */
+@keyframes doodle-drift {
+  to {
+    transform: translate(-452px, -292px);
+  }
+}
+
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
@@ -244,6 +251,12 @@
 
 .circuit-paused .circuit-spin {
   animation-play-state: paused;
+}
+
+/* A tool in full screen: only the tool. */
+[data-full-screen] [data-slot="sidebar"],
+[data-full-screen] [data-tool-slot] ~ * {
+  display: none;
 }
 
 /* Homepage / catalog cards: skip layout and paint for off-screen items. */

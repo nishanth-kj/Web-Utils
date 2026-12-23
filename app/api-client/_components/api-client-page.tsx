@@ -239,7 +239,7 @@ export function ApiClientPage() {
     const bodyAllowed = methodAllowsBody(req.method);
 
     return (
-        <div className="flex h-full w-full flex-col overflow-auto bg-background custom-scrollbar">
+        <div className="flex h-full w-full flex-col overflow-auto custom-scrollbar">
             <div className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 md:p-6">
                 <header className="space-y-1">
                     <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight md:text-3xl">

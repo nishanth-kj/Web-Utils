@@ -272,7 +272,7 @@ export function ImageEditorContainer() {
 
     if (!workingCanvas) {
         return (
-            <div className="flex h-full w-full items-center justify-center bg-background p-6">
+            <div className="flex h-full w-full items-center justify-center p-6">
                 <FileDropZone
                     accept="image/*"
                     label="Drop an image here, or click to upload"

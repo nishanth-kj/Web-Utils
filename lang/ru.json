@@ -3,6 +3,10 @@
     "nav": {
       "search": "Поиск инструментов...",
       "toggleTheme": "Сменить тему",
+
+      "fullScreen": "Полный экран",
+
+      "exitFullScreen": "Выйти из полноэкранного режима",
       "toggleSidebar": "Показать или скрыть меню",
       "language": "Язык",
       "home": "Главная",
@@ -94,7 +98,7 @@
       "languageDescription": "Выберите язык всего сайта: меню, инструменты и страницы."
     },
     "home": {
-      "title": "Бесплатные инструменты в браузере.",
+      "title": "Бесплатные инструменты в браузере",
       "subtitle": "PDF, изображения, код и данные. Офлайн, без загрузок.",
       "all": "Все",
       "ready": "Готовы",
@@ -113,7 +117,24 @@
       "cookieDecline": "Отклонить",
       "cookieAccept": "Принять",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Категории",
+      "viewCards": "Карточки",
+      "viewList": "Список",
+      "sponsorTitle": "Помогите Web Utils остаться бесплатным",
+      "sponsorText": "Спонсоры оплачивают хостинг и новые инструменты. Поддержите разово или ежемесячно на GitHub.",
+      "sponsorCta": "Стать спонсором",
+      "localTime": "Местное время",
+      "timeZone": "Часовой пояс",
+      "addClock": "Добавить часы",
+      "removeClock": "Удалить часы",
+      "recent": "Недавние",
+      "recentClear": "Очистить",
+      "requestTool": "Предложить инструмент",
+      "requestHint": "Чего-то не хватает? Напишите нам, и мы рассмотрим идею.",
+      "requestName": "Какой инструмент вам нужен?",
+      "requestDetails": "Что он должен делать? (необязательно)",
+      "requestSend": "Продолжить на GitHub"
     },
     "status": {
       "available": "Доступно",

@@ -3,6 +3,10 @@
     "nav": {
       "search": "Maghanap ng tool...",
       "toggleTheme": "Palitan ang tema",
+
+      "fullScreen": "Buong screen",
+
+      "exitFullScreen": "Lumabas sa buong screen",
       "toggleSidebar": "Ipakita o itago ang sidebar",
       "language": "Wika",
       "home": "Home",
@@ -94,7 +98,7 @@
       "languageDescription": "Piliin ang wika ng buong site: menu, mga tool, at mga page."
     },
     "home": {
-      "title": "Libreng tool sa browser.",
+      "title": "Libreng tool sa browser",
       "subtitle": "PDF, mga imahe, code at data. Offline, walang upload.",
       "all": "Lahat",
       "ready": "Handa",
@@ -113,7 +117,24 @@
       "cookieDecline": "Tanggihan",
       "cookieAccept": "Tanggapin",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Mga kategorya",
+      "viewCards": "Card view",
+      "viewList": "List view",
+      "sponsorTitle": "Panatilihing libre ang Web Utils",
+      "sponsorText": "Sponsor ang nagbabayad sa hosting at mga bagong tool. Tumulong nang isang beses o buwan-buwan sa GitHub.",
+      "sponsorCta": "Maging sponsor",
+      "localTime": "Lokal na oras",
+      "timeZone": "Time zone",
+      "addClock": "Magdagdag ng orasan",
+      "removeClock": "Alisin ang orasan",
+      "recent": "Kamakailang ginamit",
+      "recentClear": "I-clear",
+      "requestTool": "Humiling ng tool",
+      "requestHint": "May kulang ba? Sabihin sa amin at pag-aaralan namin ito.",
+      "requestName": "Anong tool ang kailangan mo?",
+      "requestDetails": "Ano ang dapat nitong gawin? (opsyonal)",
+      "requestSend": "Magpatuloy sa GitHub"
     },
     "status": {
       "available": "Handa",

@@ -3,6 +3,10 @@
     "nav": {
       "search": "ابحث عن الأدوات...",
       "toggleTheme": "تبديل المظهر",
+
+      "fullScreen": "ملء الشاشة",
+
+      "exitFullScreen": "الخروج من ملء الشاشة",
       "toggleSidebar": "إظهار أو إخفاء الشريط الجانبي",
       "language": "اللغة",
       "home": "الرئيسية",
@@ -94,7 +98,7 @@
       "languageDescription": "اختر لغة الموقع بالكامل: القوائم والأدوات والصفحات."
     },
     "home": {
-      "title": "أدوات مجانية في المتصفح.",
+      "title": "أدوات مجانية في المتصفح",
       "subtitle": "PDF وصور ورمز وبيانات. دون اتصال، دون رفع.",
       "all": "الكل",
       "ready": "جاهز",
@@ -113,7 +117,24 @@
       "cookieDecline": "رفض",
       "cookieAccept": "قبول",
       "copyEpoch": "نسخ Unix epoch",
-      "copiedEpoch": "تم النسخ"
+      "copiedEpoch": "تم النسخ",
+      "categories": "الفئات",
+      "viewCards": "عرض البطاقات",
+      "viewList": "عرض القائمة",
+      "sponsorTitle": "حافظ على Web Utils مجانيًا",
+      "sponsorText": "يموّل الرعاة الاستضافة والأدوات الجديدة. ادعمنا مرة واحدة أو شهريًا عبر GitHub.",
+      "sponsorCta": "كن راعيًا",
+      "localTime": "التوقيت المحلي",
+      "timeZone": "المنطقة الزمنية",
+      "addClock": "إضافة ساعة",
+      "removeClock": "إزالة الساعة",
+      "recent": "المستخدمة مؤخرًا",
+      "recentClear": "مسح",
+      "requestTool": "اطلب أداة",
+      "requestHint": "هل ينقصك شيء؟ أخبرنا وسننظر في بنائه.",
+      "requestName": "ما الأداة التي تحتاجها؟",
+      "requestDetails": "ماذا يجب أن تفعل؟ (اختياري)",
+      "requestSend": "المتابعة على GitHub"
     },
     "status": {
       "available": "متاح",

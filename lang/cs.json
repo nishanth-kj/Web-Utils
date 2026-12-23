@@ -3,6 +3,10 @@
     "nav": {
       "search": "Hledat nástroje...",
       "toggleTheme": "Přepnout motiv",
+
+      "fullScreen": "Celá obrazovka",
+
+      "exitFullScreen": "Ukončit celou obrazovku",
       "toggleSidebar": "Zobrazit nebo skrýt nabídku",
       "language": "Jazyk",
       "home": "Domů",
@@ -94,7 +98,7 @@
       "languageDescription": "Vyberte jazyk celého webu: nabídky, nástroje a stránky."
     },
     "home": {
-      "title": "Bezplatné nástroje v prohlížeči.",
+      "title": "Bezplatné nástroje v prohlížeči",
       "subtitle": "PDF, obrázky, kód a data. Offline, bez nahrávání.",
       "all": "Vše",
       "ready": "Připravené",
@@ -113,7 +117,24 @@
       "cookieDecline": "Odmítnout",
       "cookieAccept": "Přijmout",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategorie",
+      "viewCards": "Karty",
+      "viewList": "Seznam",
+      "sponsorTitle": "Pomozte udržet Web Utils zdarma",
+      "sponsorText": "Sponzoři platí hosting a nové nástroje. Přispějte na GitHubu jednorázově nebo měsíčně.",
+      "sponsorCta": "Stát se sponzorem",
+      "localTime": "Místní čas",
+      "timeZone": "Časové pásmo",
+      "addClock": "Přidat hodiny",
+      "removeClock": "Odebrat hodiny",
+      "recent": "Naposledy použité",
+      "recentClear": "Vymazat",
+      "requestTool": "Navrhnout nástroj",
+      "requestHint": "Něco chybí? Napište nám a zvážíme to.",
+      "requestName": "Jaký nástroj potřebujete?",
+      "requestDetails": "Co má umět? (volitelné)",
+      "requestSend": "Pokračovat na GitHubu"
     },
     "status": {
       "available": "Dostupné",

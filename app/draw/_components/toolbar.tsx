@@ -1,98 +1,51 @@
 "use client";
 
 import {
-    Eraser,
-    Square,
-    Circle,
-    Minus,
-    MousePointer2,
-    PenTool,
-    ArrowRight,
-    Diamond,
-    Hand,
-    Type,
-    Image as ImageIcon,
-    Lock,
-    Unlock,
-    PlusCircle,
-    Link2
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { ElementType } from './types';
-import { cn } from '@/lib/utils';
+    Circle, Diamond, Eraser, Hand, ImagePlus, Lasso, Lock, LockOpen, Minus, MousePointer2, MoveUpRight, Pencil, Square, Type,
+    type LucideIcon,
+} from "lucide-react";
+import type { DrawEditor, Tool } from "@/lib/draw/editor";
+import { cn } from "@/lib/utils";
+import { DrawButton, PANEL } from "./draw-button";
+import { useDrawState } from "./use-draw-state";
 
-interface ToolbarProps {
-    tool: ElementType;
-    setTool: (tool: ElementType) => void;
-    isLocked: boolean;
-    setIsLocked: (locked: boolean) => void;
-}
+export const TOOLS: { tool: Tool; label: string; key: string; digit?: string; icon: LucideIcon; hint: string }[] = [
+    { tool: "select", label: "Select", key: "v", digit: "1", icon: MousePointer2, hint: "Click to select, drag to move. Drag a corner to resize. Double-click a shape to write in it." },
+    { tool: "lasso", label: "Lasso select", key: "s", icon: Lasso, hint: "Draw a loop around the things you want to select." },
+    { tool: "hand", label: "Move around", key: "h", icon: Hand, hint: "Drag to move around. Holding Space does the same with any tool." },
+    { tool: "rectangle", label: "Rectangle", key: "r", digit: "2", icon: Square, hint: "Drag to draw, or click to place one. Hold Shift for a square." },
+    { tool: "diamond", label: "Diamond", key: "d", digit: "3", icon: Diamond, hint: "Drag to draw, or click to place one." },
+    { tool: "ellipse", label: "Ellipse", key: "o", digit: "4", icon: Circle, hint: "Drag to draw, or click to place one. Hold Shift for a circle." },
+    { tool: "arrow", label: "Arrow", key: "a", digit: "5", icon: MoveUpRight, hint: "Drag from one shape to another to connect them. The arrow follows when they move." },
+    { tool: "line", label: "Line", key: "l", digit: "6", icon: Minus, hint: "Drag to draw a line, or click where it starts and where it ends." },
+    { tool: "pen", label: "Pen", key: "p", digit: "7", icon: Pencil, hint: "Drag to draw freehand." },
+    { tool: "text", label: "Text", key: "t", digit: "8", icon: Type, hint: "Click where the text should go, or on a shape to label it." },
+    { tool: "eraser", label: "Eraser", key: "e", digit: "0", icon: Eraser, hint: "Drag over anything to erase it." },
+];
 
-export function Toolbar({ tool, setTool, isLocked, setIsLocked }: ToolbarProps) {
-    const getButtonClass = (value: ElementType) => {
-        const isActive = tool === value;
-        return cn(
-            "size-10 rounded-xl relative transition-all duration-200 flex items-center justify-center border-none",
-            isActive
-                ? "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 shadow-sm scale-110 z-10"
-                : "text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100"
-        );
-    };
-
+export function Toolbar({ editor, onPicture }: { editor: DrawEditor; onPicture: () => void }) {
+    const { tool, keepTool } = useDrawState(editor);
     return (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 flex items-center bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/50 p-1.5 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-top-4 duration-500">
-            <div className="flex items-center px-1">
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className={cn("size-10 rounded-xl transition-all", isLocked ? "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400" : "text-zinc-500")}
-                    onClick={() => setIsLocked(!isLocked)}
-                >
-                    {isLocked ? <Lock className="size-5" /> : <Unlock className="size-5" />}
-                </Button>
-            </div>
-
-            <Separator orientation="vertical" className="h-6 mx-1 opacity-50" />
-
-            <div className="flex items-center gap-1">
-                {[
-                    { value: 'hand', icon: Hand, label: 'Hand (H)' },
-                    { value: 'selection', icon: MousePointer2, label: 'Selection (V)', shortcut: '1' },
-                    { value: 'rectangle', icon: Square, label: 'Rectangle (R)', shortcut: '2' },
-                    { value: 'diamond', icon: Diamond, label: 'Diamond (D)', shortcut: '3' },
-                    { value: 'circle', icon: Circle, label: 'Circle (O)', shortcut: '4' },
-                    { value: 'arrow', icon: ArrowRight, label: 'Arrow (A)', shortcut: '5' },
-                    { value: 'line', icon: Minus, label: 'Line (L)', shortcut: '6' },
-                    { value: 'connection', icon: Link2, label: 'Connect (C)', shortcut: 'C' },
-                    { value: 'freehand', icon: PenTool, label: 'Draw (P)', shortcut: '7' },
-                    { value: 'text', icon: Type, label: 'Text (T)', shortcut: '8' },
-                    { value: 'image', icon: ImageIcon, label: 'Image', shortcut: '9' },
-                    { value: 'eraser', icon: Eraser, label: 'Eraser (E)', shortcut: '0' },
-                ].map((item) => (
-                    <Tooltip key={item.value}>
-                        <TooltipTrigger asChild>
-                            <button
-                                className={getButtonClass(item.value as ElementType)}
-                                onClick={() => setTool(item.value as ElementType)}
-                            >
-                                <item.icon className="size-5" />
-                                {item.shortcut && <span className="absolute bottom-0.5 right-0.5 text-[7px] opacity-50">{item.shortcut}</span>}
-                            </button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" className="text-[11px] font-bold">{item.label}</TooltipContent>
-                    </Tooltip>
-                ))}
-            </div>
-
-            <Separator orientation="vertical" className="h-6 mx-1 opacity-50" />
-
-            <div className="flex items-center px-1">
-                <Button variant="ghost" size="icon" className="size-10 rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
-                    <PlusCircle className="size-5" />
-                </Button>
-            </div>
+        <div role="toolbar" aria-label="Drawing tools" className={cn(PANEL, "flex flex-wrap items-center gap-0.5 p-1 lg:flex-nowrap")}>
+            {TOOLS.map((item) => (
+                <span key={item.tool} className="contents">
+                    <DrawButton
+                        label={item.label}
+                        shortcut={item.key.toUpperCase() + (item.digit ? ` or ${item.digit}` : "")}
+                        active={tool === item.tool}
+                        onClick={() => editor.setTool(item.tool)}
+                    >
+                        <item.icon className="size-4.5" />
+                    </DrawButton>
+                    {item.tool === "hand" || item.tool === "text" ? <span className="mx-1 hidden h-6 w-px shrink-0 bg-border lg:block" /> : null}
+                </span>
+            ))}
+            <DrawButton label="Add a picture" shortcut="9" onClick={onPicture}>
+                <ImagePlus className="size-4.5" />
+            </DrawButton>
+            <DrawButton label={keepTool ? "Keep using the same tool: on" : "Keep using the same tool: off"} active={keepTool} onClick={editor.toggleKeepTool}>
+                {keepTool ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
+            </DrawButton>
         </div>
     );
 }

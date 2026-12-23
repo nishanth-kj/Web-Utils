@@ -37,6 +37,7 @@ import {
     Music,
     Code2,
     ScanBarcode,
+    Wrench,
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/constants/formats';
 import { seoForFormat } from '@/lib/format-labels';
@@ -184,6 +185,16 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
     business: Briefcase,
     social: Share2,
     files: Archive,
+};
+
+export const CATEGORY_ICONS: Record<string, LucideIcon> = {
+    ...CATALOG_ICONS,
+    core: Workflow,
+    formats: Braces,
+    time: Clock,
+    crypto: Key,
+    media: Clapperboard,
+    utilities: Wrench,
 };
 
 /** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
@@ -430,3 +441,6 @@ export const LISTED_TOOLS: Tool[] = TOOLS.filter((tool) => tool.status === "Avai
 export function sortToolsByAccess(tools: Tool[]): Tool[] {
     return [...tools].sort((a, b) => Number(b.status === "Available") - Number(a.status === "Available"));
 }
+
+/** Shown to first-time visitors, and preferred by the search when several tools fit equally well. */
+export const POPULAR_TOOL_PATHS: readonly string[] = ["/pdf-editor", "/image-editor", "/json-formatter", "/draw", "/qr", "/editor", "/password"];

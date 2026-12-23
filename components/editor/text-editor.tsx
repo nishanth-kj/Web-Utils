@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { Copy, Download, Maximize2, Minimize2, Plus, X } from "lucide-react";
+import { Copy, Download, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { MonacoEditor as Editor, type OnMount } from "@/components/tool-kit/lazy-monaco";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Button } from "@/components/ui/button";
 import {
     activeTab,
@@ -56,7 +57,6 @@ export function TextEditor() {
         setLoaded((s) => update(s) ?? s);
     const [renamingId, setRenamingId] = useState<string | null>(null);
     const [cursor, setCursor] = useState({ line: 1, col: 1 });
-    const [fullscreen, setFullscreen] = useState(false);
     const stripRef = useRef<HTMLDivElement>(null);
 
     // The handoff has been turned into a tab (see loadTabs); forget it so a reload doesn't add it again.
@@ -70,14 +70,6 @@ export function TextEditor() {
         const timer = window.setTimeout(() => window.localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)), 300);
         return () => window.clearTimeout(timer);
     }, [hydrated, loaded]);
-
-    // Esc leaves full screen.
-    useEffect(() => {
-        if (!fullscreen) return;
-        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFullscreen(false);
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [fullscreen]);
 
     // Keep the active tab in view when tabs overflow.
     useEffect(() => {
@@ -111,9 +103,10 @@ export function TextEditor() {
     const iconButton = "size-8 rounded-md text-muted-foreground hover:text-foreground";
 
     return (
-        <div className={cn("flex w-full flex-col bg-background", fullscreen ? "fixed inset-0 z-[200] h-dvh" : "h-full border-t")}>
+        <div className="flex h-full w-full flex-col bg-background">
             {/* Tab strip + actions */}
             <div className="flex h-10 items-stretch border-b bg-muted/30">
+                <div className="flex shrink-0 items-center border-r px-1.5"><SiteMenuButton /></div>
                 <div ref={stripRef} role="tablist" aria-label="Open files" className="flex min-w-0 flex-1 items-stretch overflow-x-auto">
                     {state?.tabs.map((t) => {
                         const isActive = t.id === state.activeId;
@@ -190,17 +183,7 @@ export function TextEditor() {
                     <Button variant="ghost" size="icon" onClick={download} className={iconButton} title="Download" aria-label="Download">
                         <Download className="size-4" />
                     </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => setFullscreen((f) => !f)}
-                        className={iconButton}
-                        title={fullscreen ? "Exit full screen (Esc)" : "Full screen"}
-                        aria-label={fullscreen ? "Exit full screen" : "Full screen"}
-                        aria-pressed={fullscreen}
-                    >
-                        {fullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-                    </Button>
+                    <SiteButtons />
                 </div>
             </div>
 

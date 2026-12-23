@@ -3,6 +3,10 @@
     "nav": {
       "search": "Szukaj narzędzi...",
       "toggleTheme": "Przełącz motyw",
+
+      "fullScreen": "Pełny ekran",
+
+      "exitFullScreen": "Zamknij pełny ekran",
       "toggleSidebar": "Pokaż lub ukryj menu",
       "language": "Język",
       "home": "Strona główna",
@@ -94,7 +98,7 @@
       "languageDescription": "Wybierz język całej witryny: menu, narzędzia i strony."
     },
     "home": {
-      "title": "Darmowe narzędzia w przeglądarce.",
+      "title": "Darmowe narzędzia w przeglądarce",
       "subtitle": "PDF, obrazy, kod i dane. Offline, bez wysyłania.",
       "all": "Wszystkie",
       "ready": "Gotowe",
@@ -113,7 +117,24 @@
       "cookieDecline": "Odrzuć",
       "cookieAccept": "Akceptuj",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategorie",
+      "viewCards": "Widok kart",
+      "viewList": "Widok listy",
+      "sponsorTitle": "Pomóż utrzymać Web Utils za darmo",
+      "sponsorText": "Sponsorzy opłacają hosting i nowe narzędzia. Wesprzyj nas raz lub co miesiąc na GitHubie.",
+      "sponsorCta": "Zostań sponsorem",
+      "localTime": "Czas lokalny",
+      "timeZone": "Strefa czasowa",
+      "addClock": "Dodaj zegar",
+      "removeClock": "Usuń zegar",
+      "recent": "Ostatnio używane",
+      "recentClear": "Wyczyść",
+      "requestTool": "Zaproponuj narzędzie",
+      "requestHint": "Czegoś brakuje? Napisz, a rozważymy to.",
+      "requestName": "Jakiego narzędzia potrzebujesz?",
+      "requestDetails": "Co ma robić? (opcjonalnie)",
+      "requestSend": "Przejdź do GitHuba"
     },
     "status": {
       "available": "Dostępne",

@@ -20,10 +20,10 @@ export function CenteredToolColumn({
     gridClassName?: string;
 }) {
     return (
-        <div data-tool-frame="" className="flex-1 bg-background">
+        <div data-tool-frame="" className="flex-1">
             <div
                 className={cn(
-                    "grid min-h-full grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]",
+                    "grid min-h-full grid-cols-[minmax(0,1fr)_minmax(0,72rem)_minmax(0,1fr)]",
                     gridClassName,
                 )}
             >

@@ -15,6 +15,7 @@ import {
     Terminal,
     Wand2,
 } from "lucide-react";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -269,7 +270,8 @@ export function CodeVisualizerContainer() {
 
     return (
         <div className="flex h-full w-full flex-col bg-background">
-            <div className="flex h-11 shrink-0 items-center gap-2 border-b bg-muted/10 px-3">
+            <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b bg-muted/10 px-3 py-1">
+                <SiteMenuButton />
                 <Select value={language} onValueChange={(v) => handleLanguageChange(v as VisualizerLanguage)}>
                     <SelectTrigger size="sm" className="h-7 w-[130px] text-xs">
                         <SelectValue />
@@ -298,6 +300,7 @@ export function CodeVisualizerContainer() {
                         </span>
                     )}
                 </div>
+                <SiteButtons className="ml-0" />
             </div>
 
             <div className="min-h-0 min-w-0 flex-1">

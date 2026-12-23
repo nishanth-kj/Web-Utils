@@ -449,7 +449,6 @@ export function MicCameraTestPage() {
         <ToolFrame
             name="Mic Camera Test"
             description="Test every camera and microphone connected to your device, inspect real resolution, FPS, sample rate, and live audio levels, and verify mic playback locally in your browser."
-            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
         >
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">

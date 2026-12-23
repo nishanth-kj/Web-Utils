@@ -73,7 +73,7 @@ const DOCS_SECTIONS = [
 
 export function DocsPage() {
     return (
-        <div className="h-full overflow-y-auto bg-background custom-scrollbar px-4 py-16 md:py-20">
+        <div className="h-full overflow-y-auto custom-scrollbar px-4 py-16 md:py-20">
             <div className="max-w-4xl mx-auto">
                 <header className="mb-16 text-center">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6">
