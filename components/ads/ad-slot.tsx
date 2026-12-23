@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AdBanner } from "@/components/ads/ad-banner";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
-import { ConsentGate } from "@/components/consent/consent-gate";
+import { ConsentGate, GoogleAdsGate } from "@/components/consent/consent-gate";
 import { cn } from "@/lib/utils";
 
 // The site's AdSense in-feed unit. To use a dedicated unit for a placement
@@ -28,8 +28,8 @@ interface AdSlotProps {
     adsterraFallback?: boolean;
 }
 
-// Ads only render after the visitor accepts cookies (the AdSense script
-// itself is consent-gated), are always labelled, and are meant for content
+// Ads only render once consent allows them (AdSense: GoogleAdsGate; Adsterra:
+// always after "Accept"), are always labelled, and are meant for content
 // areas below the tool, never next to its controls.
 export function AdSlot({
     slot = IN_FEED_AD.slot,
@@ -47,8 +47,9 @@ export function AdSlot({
     // appeared on the page), drop the slot rather than show two.
     const source = chosen === "adsterra" && !adsterraFallback ? "none" : chosen;
     if (source === "none") return null;
+    const Gate = source === "adsense" ? GoogleAdsGate : ConsentGate;
     return (
-        <ConsentGate>
+        <Gate>
             <aside aria-label="Advertisement" className={cn("w-full", className)}>
                 <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                     Advertisement
@@ -66,6 +67,6 @@ export function AdSlot({
                     )}
                 </div>
             </aside>
-        </ConsentGate>
+        </Gate>
     );
 }

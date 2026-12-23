@@ -3,30 +3,16 @@
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Info } from "lucide-react";
-import { CONSENT_CHANGE_EVENT, getStoredConsent, setStoredConsent } from "@/lib/ads/consent";
+import { consentBanner, setStoredConsent, subscribeConsent } from "@/lib/ads/consent";
 import { useI18n } from "@/components/layout/locale-provider";
 
-function subscribe(callback: () => void) {
-  window.addEventListener(CONSENT_CHANGE_EVENT, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(CONSENT_CHANGE_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
-}
-
-// No decision can be read during SSR/hydration, so assume one has already
-// been made (banner hidden) until the client snapshot says otherwise — this
-// avoids flashing the banner on every load for returning visitors.
-function getSnapshot() {
-  return getStoredConsent() === null;
-}
-function getServerSnapshot() {
-  return false;
-}
+// No decision can be read during SSR/hydration, so the banner stays hidden until
+// the client snapshot says otherwise — this avoids flashing it on every load for
+// returning visitors.
+const onServer = () => null;
 
 export function CookieConsent() {
-  const isVisible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const banner = useSyncExternalStore(subscribeConsent, consentBanner, onServer);
   const { t, hrefFor } = useI18n();
 
   const handleChoice = (accepted: boolean) => {
@@ -35,12 +21,13 @@ export function CookieConsent() {
     // which loads only after Accept, can't be unloaded, so start fresh.
     // (window.adsbygoogle and window.dataLayer exist on every page now, for the
     // paused ad queue and the Consent Mode defaults, so they can't be the test.)
-    if (!accepted && "google_tag_manager" in window) {
+    // Neither can ads that AdSense placed on the page by itself.
+    if (!accepted && ("google_tag_manager" in window || document.querySelector(".google-auto-placed, ins.adsbygoogle-noablate"))) {
       window.location.reload();
     }
   };
 
-  if (!isVisible) return null;
+  if (!banner) return null;
 
   return (
     // Kept deliberately compact — on short mobile viewports this sits over
@@ -51,7 +38,7 @@ export function CookieConsent() {
         <p className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
           <Info className="size-4 shrink-0 mt-0.5 text-primary" />
           <span>
-            {t("home.cookieBanner")}{" "}
+            {t(banner === "ads-on" ? "home.cookieBannerAdsOn" : "home.cookieBanner")}{" "}
             <Link href={hrefFor("/privacy")} className="text-primary hover:underline font-medium">
               {t("home.cookiePrivacy")}
             </Link>.

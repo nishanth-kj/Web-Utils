@@ -108,6 +108,7 @@
       "adsDescription": "Ingen konto. Web Utils behandler dataene dine lokalt i stedet for å sende dem til en server.",
       "adsCta": "Les tilnærmingen vår",
       "cookieBanner": "Verktøyene kjører i denne nettleseren. Vi bruker informasjonskapsler til analyse og annonser.",
+      "cookieBannerAdsOn": "Google-annonser på dette nettstedet bruker informasjonskapsler og er allerede på. «Avvis» slår dem av. «Godta» tillater også analyse og andre annonser.",
       "cookiePrivacy": "Personvernerklæring",
       "cookieDecline": "Avvis",
       "cookieAccept": "Godta",

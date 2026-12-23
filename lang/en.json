@@ -108,6 +108,7 @@
       "adsDescription": "No signup required. Web Utils processes your data locally instead of sending it to a server.",
       "adsCta": "Read our approach",
       "cookieBanner": "Tools run in this browser. We use cookies for analytics and ads.",
+      "cookieBannerAdsOn": "Google ads on this site use cookies and are already on. “Decline” turns them off. “Accept” also allows analytics and other ads.",
       "cookiePrivacy": "Privacy Policy",
       "cookieDecline": "Decline",
       "cookieAccept": "Accept",

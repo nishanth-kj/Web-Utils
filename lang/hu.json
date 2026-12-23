@@ -108,6 +108,7 @@
       "adsDescription": "Nincs fiók. A Web Utils helyben dolgozza fel az adatokat, nem küldi szerverre.",
       "adsCta": "Olvassa el a megközelítésünket",
       "cookieBanner": "Az eszközök ebben a böngészőben futnak. Sütiket használunk elemzéshez és hirdetésekhez.",
+      "cookieBannerAdsOn": "A webhelyen a Google-hirdetések sütiket használnak, és már be vannak kapcsolva. A(z) „Elutasítás” gomb kikapcsolja őket. A(z) „Elfogadás” gomb az elemzést és más hirdetéseket is engedélyezi.",
       "cookiePrivacy": "Adatvédelmi irányelvek",
       "cookieDecline": "Elutasítás",
       "cookieAccept": "Elfogadás",

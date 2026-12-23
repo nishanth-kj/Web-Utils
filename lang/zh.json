@@ -108,6 +108,7 @@
       "adsDescription": "无需注册。Web Utils 在本地处理数据，而不是发到服务器。",
       "adsCta": "了解我们的做法",
       "cookieBanner": "工具在此浏览器中运行。我们使用 Cookie 进行分析和广告。",
+      "cookieBannerAdsOn": "本网站的 Google 广告使用 Cookie，目前已开启。“拒绝”会将其关闭。“接受”还会允许分析和其他广告。",
       "cookiePrivacy": "隐私政策",
       "cookieDecline": "拒绝",
       "cookieAccept": "接受",
