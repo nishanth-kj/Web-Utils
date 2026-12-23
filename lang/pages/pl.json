@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Web Utils | Podgląd kodu i narzędzia dla programistów",
+    "description": "Formatuj, konwertuj, podglądaj i generuj w przeglądarce. Za darmo, bez konta, nic nie jest wysyłane."
+  },
+  "/editor": {
+    "title": "Edytor i formatter kodu",
+    "description": "Edytor w przeglądarce z podświetlaniem składni dla JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown i innych."
+  },
+  "/json-formatter": {
+    "title": "Formatter i walidator JSON",
+    "description": "Formatuj, sprawdzaj i naprawiaj JSON, potem przeglądaj jako drzewo lub tabelę. JSON nie opuszcza przeglądarki."
+  },
+  "/html-preview": {
+    "title": "Podgląd HTML na żywo",
+    "description": "Podglądaj HTML podczas pisania, z Bootstrap 5 i Tailwind CSS, otwórz na pełnej stronie. Za darmo w przeglądarce."
+  },
+  "/yaml-formatter": {
+    "title": "Formatter i walidator YAML",
+    "description": "Sprawdzaj i wcinaj YAML z podświetlaniem składni. Za darmo w przeglądarce."
+  },
+  "/react-preview": {
+    "title": "Podgląd i formatter React JSX",
+    "description": "Przeglądaj i formatuj komponenty React JSX/TSX. Za darmo w przeglądarce."
+  },
+  "/markdown-preview": {
+    "title": "Podgląd Markdown",
+    "description": "Pisz Markdown i oglądaj podgląd w stylu GitHub: tabele, zadania, bloki kodu. Za darmo w przeglądarce."
+  },
+  "/xml-formatter": {
+    "title": "Formatter i podgląd XML",
+    "description": "Upiększaj XML i oglądaj z podświetlaniem składni. Za darmo w przeglądarce."
+  },
+  "/svg-viewer": {
+    "title": "Podgląd i edytor SVG",
+    "description": "Wklej kod SVG, zobacz grafikę i pobierz. Za darmo w przeglądarce."
+  },
+  "/csv-viewer": {
+    "title": "Podgląd i edytor CSV",
+    "description": "Otwórz CSV jako sortowalną, edytowalną tabelę, skopiuj lub pobierz. Za darmo w przeglądarce."
+  },
+  "/android-xml-viewer": {
+    "title": "Podgląd layoutów XML Androida",
+    "description": "Podglądaj layouty XML Androida z podświetlaniem atrybutów. Za darmo w przeglądarce."
+  },
+  "/draw": {
+    "title": "Narzędzie do diagramów i rysunku",
+    "description": "Szkicuj diagramy, makiety i pomysły odręcznie. W przeglądarce."
+  },
+  "/time": {
+    "title": "Konwerter epoch",
+    "description": "Konwertuj znaczniki Unix i czytelne daty w przeglądarce."
+  },
+  "/crypto": {
+    "title": "Generator UUID",
+    "description": "Generuj UUID v4 dla aplikacji i testów. Tylko po stronie klienta."
+  },
+  "/password": {
+    "title": "Generator i sprawdzanie haseł",
+    "description": "Twórz silne hasła i sprawdzaj je przez WebAssembly. Nic nie jest wysyłane."
+  },
+  "/dummy": {
+    "title": "Generator plików dummy",
+    "description": "Twórz pliki testowe dowolnego rozmiaru i typu. W przeglądarce."
+  },
+  "/sql-visualization": {
+    "title": "Wizualizator SQL",
+    "description": "Zamieniaj CREATE TABLE na diagramy ER, a SELECT na czytelne potoki wykonania."
+  },
+  "/uml": {
+    "title": "Edytor diagramów UML",
+    "description": "Pisz diagramy klas, sekwencji, aktywności, stanów i przypadków użycia, podglądaj, eksportuj SVG lub PNG."
+  },
+  "/circuit": {
+    "title": "Symulator obwodów",
+    "description": "Łącz baterie, rezystory, żarówki, LED, przełączniki i kondensatory i oglądaj napięcia oraz prądy na żywo."
+  },
+  "/code-video": {
+    "title": "Generator wideo z wpisywanym kodem",
+    "description": "Zamień fragment kodu na film z pisaniem i eksportuj MP4 lub PNG. W przeglądarce."
+  },
+  "/code-visualizer": {
+    "title": "Wizualizator kodu — debugger krok po kroku",
+    "description": "Wykonuj JavaScript lub Python linia po linii i oglądaj zmienne, stos i stertę na żywo."
+  },
+  "/video-editor": {
+    "title": "Edytor wideo",
+    "description": "Przytnij wideo, ustaw jasność, kontrast, nasycenie, obrót i odbicie, eksportuj WebM. W przeglądarce."
+  },
+  "/image-editor": {
+    "title": "Edytor obrazów",
+    "description": "Przytnij, przeskaluj, obróć i skoryguj kolory, eksportuj PNG lub JPEG. W przeglądarce."
+  },
+  "/qr": {
+    "title": "Generator kodów QR",
+    "description": "Twórz kody QR dla URL, tekstu, e-maila, telefonu i Wi-Fi. Za darmo w przeglądarce."
+  },
+  "/api-client": {
+    "title": "Klient API – tester żądań HTTP",
+    "description": "Wysyłaj GET, POST, PUT, PATCH i DELETE, edytuj params, nagłówki i ciało, oglądaj odpowiedź, kopiuj jako cURL."
+  },
+  "/signature": {
+    "title": "Podpis cyfrowy – podpisz i weryfikuj pliki",
+    "description": "Wygeneruj parę kluczy, podpisz tekst lub pliki i sprawdź ECDSA, Ed25519 lub RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "Sprawdzanie obrazów AI – poświadczenia i metadane",
+    "description": "Sprawdź, czy obraz ma metadane AI: C2PA, IPTC i parametry generatora."
+  },
+  "/system-design": {
+    "title": "Projektowanie systemów – diagramy architektury",
+    "description": "Przeciągnij load balancery, usługi, bazy, cache i kolejki, połącz i eksportuj SVG."
+  },
+  "/docs": {
+    "title": "Dokumentacja API i systemu",
+    "description": "Techniczna dokumentacja API i odniesienia architektury Web Utils."
+  },
+  "/about": {
+    "title": "O nas",
+    "description": "Poznaj misję, funkcje i architekturę stawiającą na prywatność Web Utils."
+  },
+  "/faq": {
+    "title": "Najczęstsze pytania",
+    "description": "Odpowiedzi o działaniu Web Utils, prywatności i narzędziach w przeglądarce."
+  },
+  "/contact": {
+    "title": "Kontakt",
+    "description": "Skontaktuj się z zespołem Web Utils w sprawie wsparcia, opinii lub współpracy."
+  },
+  "/privacy": {
+    "title": "Polityka prywatności",
+    "description": "Jak Web Utils traktuje dane: narzędzia w przeglądarce; analityka i reklamy dopiero po cookies."
+  },
+  "/terms": {
+    "title": "Regulamin",
+    "description": "Przeczytaj warunki korzystania z zestawu narzędzi dla programistów Web Utils."
+  }
+}

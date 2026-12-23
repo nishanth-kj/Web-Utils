@@ -3,9 +3,7 @@
     "nav": {
       "search": "Αναζήτηση εργαλείων...",
       "toggleTheme": "Εναλλαγή θέματος",
-
       "fullScreen": "Πλήρης οθόνη",
-
       "exitFullScreen": "Έξοδος από πλήρη οθόνη",
       "toggleSidebar": "Εμφάνιση ή απόκρυψη πλευρικής μπάρας",
       "language": "Γλώσσα",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

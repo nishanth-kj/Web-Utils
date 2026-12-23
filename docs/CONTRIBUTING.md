@@ -181,14 +181,15 @@ If the tool is useful to AI agents and is pure text-in, text-out, also add it to
 
 ## 🌍 Translations
 
-Every language has its own file in `lang/`: `lang/en.json`, `lang/fr.json`, `lang/hi.json` and so on (42 files). Each file has four parts:
+Every language has its own file in `lang/`: `lang/en.json`, `lang/fr.json`, `lang/hi.json` and so on (42 files). Each file has three parts:
 
 | Part | What it holds |
 | :--- | :--- |
 | `messages` | UI text, grouped by area (`nav`, `home`, `catalog`, …). Placeholders like `{count}` must stay as they are. |
 | `toolNames` | Full tool names, e.g. `"Quick Draw": "Dibujo rápido"` |
 | `toolWords` | Single words used to translate the remaining tool names word by word |
-| `pages` | Title and description for each indexed page path. A page with no entry uses English. |
+
+The title and description of each indexed page are in `lang/pages/<locale>.json`. A page with no entry uses English. They are separate because only the build needs them: never import them from a client component, or every visitor downloads them in all languages.
 
 - To fix or improve a translation, edit only that language's file.
 - Every file must have exactly the same `messages` keys as `en.json`; `tests/unit/lang-files.test.ts` checks this.

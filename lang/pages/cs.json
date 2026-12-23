@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Web Utils | Náhled kódu a nástroje pro vývojáře",
+    "description": "Formátujte, převádějte, prohlížejte a generujte v prohlížeči. Zdarma, bez účtu, nic se neodesílá."
+  },
+  "/editor": {
+    "title": "Editor a formátovač kódu",
+    "description": "Editor v prohlížeči se zvýrazněním syntaxe pro JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown a další."
+  },
+  "/json-formatter": {
+    "title": "Formátovač a validátor JSON",
+    "description": "Formátujte, ověřujte a opravujte JSON, prohlížejte strom nebo tabulku. JSON neopouští prohlížeč."
+  },
+  "/html-preview": {
+    "title": "Prohlížeč a živý náhled HTML",
+    "description": "Náhled HTML při psaní, s Bootstrap 5 a Tailwind CSS, pak otevřít na celou stránku. Zdarma v prohlížeči."
+  },
+  "/yaml-formatter": {
+    "title": "Formátovač a validátor YAML",
+    "description": "Ověřte a znovu odsazujte YAML se zvýrazněním syntaxe. Zdarma v prohlížeči."
+  },
+  "/react-preview": {
+    "title": "Prohlížeč a formátovač React JSX",
+    "description": "Prohlížejte a formátujte komponenty React JSX/TSX. Zdarma v prohlížeči."
+  },
+  "/markdown-preview": {
+    "title": "Náhled Markdown",
+    "description": "Pište Markdown a sledujte živý náhled ve stylu GitHub. Zdarma v prohlížeči."
+  },
+  "/xml-formatter": {
+    "title": "Formátovač a prohlížeč XML",
+    "description": "Formátujte XML a prohlížejte se zvýrazněním syntaxe. Zdarma v prohlížeči."
+  },
+  "/svg-viewer": {
+    "title": "Prohlížeč a editor SVG",
+    "description": "Vložte kód SVG, zobrazte grafiku a stáhněte. Zdarma v prohlížeči."
+  },
+  "/csv-viewer": {
+    "title": "Prohlížeč a editor CSV",
+    "description": "Otevřete CSV jako řazitelnou, upravitelnou tabulku, zkopírujte nebo stáhněte. Zdarma v prohlížeči."
+  },
+  "/android-xml-viewer": {
+    "title": "Prohlížeč Android XML layoutů",
+    "description": "Náhled Android XML layoutů se zvýrazněním atributů. Zdarma v prohlížeči."
+  },
+  "/draw": {
+    "title": "Nástroj na diagramy a kreslení",
+    "description": "Načrtněte diagramy, wireframy a nápady od ruky. V prohlížeči."
+  },
+  "/time": {
+    "title": "Převodník epoch",
+    "description": "Převádějte Unix časová razítka a čitelná data v prohlížeči."
+  },
+  "/crypto": {
+    "title": "Generátor UUID",
+    "description": "Generujte UUID v4 pro aplikace a testy. Pouze na klientovi."
+  },
+  "/password": {
+    "title": "Generátor a kontrola hesel",
+    "description": "Generujte silná hesla a kontrolujte je přes WebAssembly. Nic se neodesílá."
+  },
+  "/dummy": {
+    "title": "Generátor fiktivních souborů",
+    "description": "Vytvořte testovací soubory libovolné velikosti a typu. V prohlížeči."
+  },
+  "/sql-visualization": {
+    "title": "Vizualizér SQL",
+    "description": "Převádějte CREATE TABLE na ER diagramy a SELECT na čitelné pipeline."
+  },
+  "/uml": {
+    "title": "Editor UML diagramů",
+    "description": "Pište diagramy tříd, sekvencí, aktivit, stavů a případů užití, živý náhled, export SVG nebo PNG."
+  },
+  "/circuit": {
+    "title": "Simulátor obvodů",
+    "description": "Zapojte baterie, odpory, žárovky, LED, spínače a kondenzátory a sledujte napětí a proudy živě."
+  },
+  "/code-video": {
+    "title": "Generátor videa psaní kódu",
+    "description": "Proměňte úryvek kódu na video psaní a exportujte MP4 nebo PNG. V prohlížeči."
+  },
+  "/code-visualizer": {
+    "title": "Vizualizér kódu — krokový debugger",
+    "description": "Provádějte JavaScript nebo Python řádek po řádku a sledujte proměnné, zásobník a hromadu živě."
+  },
+  "/video-editor": {
+    "title": "Editor videa",
+    "description": "Ořízněte video, upravte jas, kontrast, sytost, otočení a převrácení, exportujte WebM. V prohlížeči."
+  },
+  "/image-editor": {
+    "title": "Editor obrázků",
+    "description": "Ořízněte, změňte velikost, otočte a upravte barvy, exportujte PNG nebo JPEG. V prohlížeči."
+  },
+  "/qr": {
+    "title": "Generátor QR kódů",
+    "description": "Generujte QR pro URL, text, e-mail, telefon a Wi-Fi. Zdarma v prohlížeči."
+  },
+  "/api-client": {
+    "title": "API klient – tester HTTP požadavků",
+    "description": "Odesílejte GET, POST, PUT, PATCH a DELETE, upravujte params, hlavičky a tělo, prohlížejte odpověď, kopírujte jako cURL."
+  },
+  "/signature": {
+    "title": "Digitální podpis – podepište a ověřte soubory",
+    "description": "Vygenerujte pár klíčů, podepište text nebo soubory a ověřte ECDSA, Ed25519 nebo RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "Kontrola AI obrázků – pověření a metadata",
+    "description": "Zjistěte, zda obrázek nese AI metadata: C2PA, IPTC a parametry generátoru."
+  },
+  "/system-design": {
+    "title": "Návrh systémů – diagramy architektury",
+    "description": "Přetáhněte load balancery, služby, databáze, cache a fronty, propojte a exportujte SVG."
+  },
+  "/docs": {
+    "title": "Dokumentace API a systému",
+    "description": "Technická dokumentace API a odkazy na architekturu Web Utils."
+  },
+  "/about": {
+    "title": "O nás",
+    "description": "Poznejte poslání, funkce a architekturu Web Utils zaměřenou na soukromí."
+  },
+  "/faq": {
+    "title": "Časté otázky",
+    "description": "Odpovědi na to, jak Web Utils funguje, na soukromí a nástroje v prohlížeči."
+  },
+  "/contact": {
+    "title": "Kontakt",
+    "description": "Obraťte se na tým Web Utils kvůli podpoře, zpětné vazbě nebo spolupráci."
+  },
+  "/privacy": {
+    "title": "Zásady ochrany soukromí",
+    "description": "Jak Web Utils nakládá s daty: nástroje v prohlížeči; analytika a reklamy až po cookies."
+  },
+  "/terms": {
+    "title": "Podmínky služby",
+    "description": "Přečtěte si podmínky používání sady vývojářských nástrojů Web Utils."
+  }
+}

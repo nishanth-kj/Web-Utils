@@ -3,9 +3,7 @@
     "nav": {
       "search": "Eszközök keresése...",
       "toggleTheme": "Téma váltása",
-
       "fullScreen": "Teljes képernyő",
-
       "exitFullScreen": "Kilépés a teljes képernyőből",
       "toggleSidebar": "Oldalsáv megjelenítése vagy elrejtése",
       "language": "Nyelv",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

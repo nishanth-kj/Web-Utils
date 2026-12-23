@@ -3,9 +3,7 @@
     "nav": {
       "search": "Søg værktøjer...",
       "toggleTheme": "Skift tema",
-
       "fullScreen": "Fuld skærm",
-
       "exitFullScreen": "Afslut fuld skærm",
       "toggleSidebar": "Vis eller skjul sidepanel",
       "language": "Sprog",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

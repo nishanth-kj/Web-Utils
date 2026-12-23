@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Web Utils | Kodförhandsvisning och utvecklarverktyg",
+    "description": "Formatera, konvertera, förhandsgranska och generera i webbläsaren. Gratis, inget konto, inget laddas upp."
+  },
+  "/editor": {
+    "title": "Kodredigerare och formatterare",
+    "description": "Redigerare i webbläsaren med syntaxfärgning för JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown med mera."
+  },
+  "/json-formatter": {
+    "title": "JSON-formatterare och validerare",
+    "description": "Formatera, validera och laga JSON, sedan utforska som träd eller tabell. JSON lämnar inte webbläsaren."
+  },
+  "/html-preview": {
+    "title": "HTML-visare och liveförhandsvisning",
+    "description": "Förhandsgranska HTML medan du skriver, med Bootstrap 5 och Tailwind CSS, öppna helsida. Gratis i webbläsaren."
+  },
+  "/yaml-formatter": {
+    "title": "YAML-formatterare och validerare",
+    "description": "Validera och indentera YAML med syntaxfärgning. Gratis i webbläsaren."
+  },
+  "/react-preview": {
+    "title": "React JSX-visare och formatterare",
+    "description": "Visa och formatera React JSX/TSX-komponenter. Gratis i webbläsaren."
+  },
+  "/markdown-preview": {
+    "title": "Markdown-förhandsvisning",
+    "description": "Skriv Markdown och se en liveförhandsvisning i GitHub-stil. Gratis i webbläsaren."
+  },
+  "/xml-formatter": {
+    "title": "XML-formatterare och visare",
+    "description": "Snygga till XML och granska med syntaxfärgning. Gratis i webbläsaren."
+  },
+  "/svg-viewer": {
+    "title": "SVG-visare och redigerare",
+    "description": "Klistra in SVG-kod, förhandsgranska grafiken och ladda ner. Gratis i webbläsaren."
+  },
+  "/csv-viewer": {
+    "title": "CSV-visare och redigerare",
+    "description": "Öppna CSV som en sorterbar, redigerbar tabell, kopiera eller ladda ner. Gratis i webbläsaren."
+  },
+  "/android-xml-viewer": {
+    "title": "Android XML-layoutvisare",
+    "description": "Förhandsgranska Android XML-layouter med attributfärgning. Gratis i webbläsaren."
+  },
+  "/draw": {
+    "title": "Diagram- och ritverktyg",
+    "description": "Skissa diagram, wireframes och idéer för hand. I webbläsaren."
+  },
+  "/time": {
+    "title": "Epoch-omvandlare",
+    "description": "Omvandla Unix-tidsstämplar och läsbara datum i webbläsaren."
+  },
+  "/crypto": {
+    "title": "UUID-generator",
+    "description": "Skapa UUID v4 för appar och tester. Endast på klientsidan."
+  },
+  "/password": {
+    "title": "Lösenordsgenerator och kontroll",
+    "description": "Skapa starka lösenord och kontrollera dem med WebAssembly. Ingenting laddas upp."
+  },
+  "/dummy": {
+    "title": "Generator för dummyfiler",
+    "description": "Skapa testfiler av valfri storlek eller typ. I webbläsaren."
+  },
+  "/sql-visualization": {
+    "title": "SQL-visualisering",
+    "description": "Gör CREATE TABLE till ER-diagram och SELECT till läsbara körningspipelines."
+  },
+  "/uml": {
+    "title": "UML-diagramredigerare",
+    "description": "Skriv klass-, sekvens-, aktivitets-, tillstånds- och användningsfallsdiagram som text, förhandsgranska, exportera SVG eller PNG."
+  },
+  "/circuit": {
+    "title": "Krets-simulator",
+    "description": "Koppla batterier, motstånd, lampor, lysdioder, strömbrytare och kondensatorer och se spänning och ström live."
+  },
+  "/code-video": {
+    "title": "Generator för kodskrivningsvideo",
+    "description": "Gör ett kodutdrag till en skrivvideo och exportera MP4 eller PNG. I webbläsaren."
+  },
+  "/code-visualizer": {
+    "title": "Kodvisualisering — stegfelsökare",
+    "description": "Kör JavaScript eller Python rad för rad och se variabler, stack och heap live."
+  },
+  "/video-editor": {
+    "title": "Videoredigerare",
+    "description": "Beskär en video, justera ljusstyrka, kontrast, mättnad, rotation och vändning, exportera WebM. I webbläsaren."
+  },
+  "/image-editor": {
+    "title": "Bildredigerare",
+    "description": "Beskär, ändra storlek, rotera och justera färg, exportera PNG eller JPEG. I webbläsaren."
+  },
+  "/qr": {
+    "title": "QR-kodgenerator",
+    "description": "Skapa QR-koder för URL, text, e-post, telefon och Wi-Fi. Gratis i webbläsaren."
+  },
+  "/api-client": {
+    "title": "API-klient – HTTP-förfrågningstest",
+    "description": "Skicka GET, POST, PUT, PATCH och DELETE, redigera params, headers och body, granska svaret, kopiera som cURL."
+  },
+  "/signature": {
+    "title": "Digital signatur – signera och verifiera filer",
+    "description": "Skapa ett nyckelpar, signera text eller filer och verifiera med ECDSA, Ed25519 eller RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "AI-bildkontroll – referenser och metadata",
+    "description": "Se om en bild bär AI-metadata: C2PA, IPTC och generatorparametrar."
+  },
+  "/system-design": {
+    "title": "Systemdesign – arkitekturdiagram",
+    "description": "Dra lastbalanserare, tjänster, databaser, cache och köer, koppla dem och exportera SVG."
+  },
+  "/docs": {
+    "title": "API- och systemdokumentation",
+    "description": "Teknisk API-dokumentation och arkitekturreferenser för Web Utils."
+  },
+  "/about": {
+    "title": "Om",
+    "description": "Lär känna uppdraget, funktionerna och den integritetsförst-arkitektur som Web Utils bygger på."
+  },
+  "/faq": {
+    "title": "Vanliga frågor",
+    "description": "Svar om hur Web Utils fungerar, integritet och verktygen i webbläsaren."
+  },
+  "/contact": {
+    "title": "Kontakt",
+    "description": "Kontakta Web Utils-teamet om support, feedback eller samarbete."
+  },
+  "/privacy": {
+    "title": "Integritetspolicy",
+    "description": "Hur Web Utils hanterar data: verktygen körs i webbläsaren; analys och annonser först efter cookies."
+  },
+  "/terms": {
+    "title": "Användarvillkor",
+    "description": "Läs villkoren för att använda Web Utils utvecklarverktyg."
+  }
+}

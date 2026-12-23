@@ -3,9 +3,7 @@
     "nav": {
       "search": "Maghanap ng tool...",
       "toggleTheme": "Palitan ang tema",
-
       "fullScreen": "Buong screen",
-
       "exitFullScreen": "Lumabas sa buong screen",
       "toggleSidebar": "Ipakita o itago ang sidebar",
       "language": "Wika",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Web Utils | תצוגת קוד וכלי פיתוח",
+    "description": "עיצוב, המרה, תצוגה מקדימה ויצירה בדפדפן. בחינם, בלי חשבון, בלי העלאות."
+  },
+  "/editor": {
+    "title": "עורך ומעצב קוד",
+    "description": "עורך בדפדפן עם הדגשת תחביר ל-JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown ועוד."
+  },
+  "/json-formatter": {
+    "title": "מעצב ובודק JSON",
+    "description": "עיצוב, אימות ותיקון JSON, ואז עיון כעץ או טבלה. JSON לא עוזב את הדפדפן."
+  },
+  "/html-preview": {
+    "title": "מציג ותצוגה חיה של HTML",
+    "description": "תצוגת HTML בזמן כתיבה, עם Bootstrap 5 ו-Tailwind CSS, ופתיחה במסך מלא. בחינם בדפדפן."
+  },
+  "/yaml-formatter": {
+    "title": "מעצב ובודק YAML",
+    "description": "אימות והזחה של YAML עם הדגשת תחביר. בחינם בדפדפן."
+  },
+  "/react-preview": {
+    "title": "מציג ומעצב React JSX",
+    "description": "הצגה ועיצוב של רכיבי React JSX/TSX. בחינם בדפדפן."
+  },
+  "/markdown-preview": {
+    "title": "תצוגת Markdown",
+    "description": "כתבו Markdown וראו תצוגה חיה בסגנון GitHub. בחינם בדפדפן."
+  },
+  "/xml-formatter": {
+    "title": "מעצב ומציג XML",
+    "description": "עיצוב XML ובדיקה עם הדגשת תחביר. בחינם בדפדפן."
+  },
+  "/svg-viewer": {
+    "title": "מציג ועורך SVG",
+    "description": "הדביקו קוד SVG, צפו בגרפיקה והורידו. בחינם בדפדפן."
+  },
+  "/csv-viewer": {
+    "title": "מציג ועורך CSV",
+    "description": "פתחו CSV כטבלה למיון ועריכה, העתיקו או הורידו. בחינם בדפדפן."
+  },
+  "/android-xml-viewer": {
+    "title": "מציג פריסות Android XML",
+    "description": "תצוגת פריסות Android XML עם הדגשת מאפיינים. בחינם בדפדפן."
+  },
+  "/draw": {
+    "title": "כלי תרשימים וציור",
+    "description": "שרטטו תרשימים, וויירפריימים ורעיונות ביד חופשית. בדפדפן."
+  },
+  "/time": {
+    "title": "ממיר epoch",
+    "description": "המירו חותמות Unix ותאריכים קריאים בדפדפן."
+  },
+  "/crypto": {
+    "title": "מחולל UUID",
+    "description": "צרו UUID v4 ליישומים ולבדיקות. בצד הלקוח בלבד."
+  },
+  "/password": {
+    "title": "מחולל ובודק סיסמאות",
+    "description": "צרו סיסמאות חזקות ובדקו אותן ב-WebAssembly. דבר לא מועלה."
+  },
+  "/dummy": {
+    "title": "מחולל קבצי דמה",
+    "description": "צרו קבצי בדיקה בכל גודל או סוג. בדפדפן."
+  },
+  "/sql-visualization": {
+    "title": "מציג SQL",
+    "description": "הפכו CREATE TABLE לתרשימי ER ו-SELECT לצינורות ביצוע קריאים."
+  },
+  "/uml": {
+    "title": "עורך תרשימי UML",
+    "description": "כתבו תרשימי מחלקה, רצף, פעילות, מצב ותרחיש כטקסט, צפו וייצאו SVG או PNG."
+  },
+  "/circuit": {
+    "title": "סימולטור מעגלים",
+    "description": "חברו סוללות, נגדים, נורות, LED, מתגים וקבלים וראו מתחים וזרמים בשידור חי."
+  },
+  "/code-video": {
+    "title": "מחולל וידאו הקלדת קוד",
+    "description": "הפכו קטע קוד לווידאו הקלדה וייצאו MP4 או PNG. בדפדפן."
+  },
+  "/code-visualizer": {
+    "title": "מציג קוד — מנפה שגיאות צעד-אחר-צעד",
+    "description": "הריצו JavaScript או Python שורה-שורה וראו משתנים, מחסנית וערימה בשידור חי."
+  },
+  "/video-editor": {
+    "title": "עורך וידאו",
+    "description": "חיתוך וידאו, בהירות, ניגודיות, רוויה, סיבוב והיפוך, ייצוא WebM. בדפדפן."
+  },
+  "/image-editor": {
+    "title": "עורך תמונות",
+    "description": "חיתוך, שינוי גודל, סיבוב וכוונון צבע, ייצוא PNG או JPEG. בדפדפן."
+  },
+  "/qr": {
+    "title": "מחולל קוד QR",
+    "description": "צרו QR לכתובת, טקסט, דוא״ל, טלפון ו-Wi-Fi. בחינם בדפדפן."
+  },
+  "/api-client": {
+    "title": "לקוח API – בודק בקשות HTTP",
+    "description": "שלחו GET, POST, PUT, PATCH ו-DELETE, ערכו params, כותרות וגוף, בדקו את התשובה והעתיקו כ-cURL."
+  },
+  "/signature": {
+    "title": "חתימה דיגיטלית – חתימה ואימות קבצים",
+    "description": "צרו זוג מפתחות, חתמו על טקסט או קבצים ואמתו ב-ECDSA, Ed25519 או RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "בודק תמונות AI – אישורים ומטא-נתונים",
+    "description": "בדקו אם לתמונה יש מטא-נתוני AI: C2PA, IPTC ופרמטרי מחולל."
+  },
+  "/system-design": {
+    "title": "עיצוב מערכות – כלי תרשימי ארכיטקטורה",
+    "description": "גררו מאזני עומס, שירותים, מסדי נתונים, מטמונים ותורים, חברו וייצאו SVG."
+  },
+  "/docs": {
+    "title": "מסמכי API ומערכת",
+    "description": "תיעוד API טכני והפניות ארכיטקטורה של Web Utils."
+  },
+  "/about": {
+    "title": "אודות",
+    "description": "הכירו את הייעוד, התכונות והארכיטקטורה שמעמידה פרטיות ראשונה של Web Utils."
+  },
+  "/faq": {
+    "title": "שאלות נפוצות",
+    "description": "תשובות על איך Web Utils עובד, פרטיות והכלים בדפדפן."
+  },
+  "/contact": {
+    "title": "יצירת קשר",
+    "description": "פנו לצוות Web Utils בנושא תמיכה, משוב או שיתוף פעולה."
+  },
+  "/privacy": {
+    "title": "מדיניות פרטיות",
+    "description": "איך Web Utils מטפל בנתונים: הכלים רצים בדפדפן; ניתוח ומודעות רק אחרי עוגיות."
+  },
+  "/terms": {
+    "title": "תנאי שימוש",
+    "description": "קראו את תנאי השימוש בערכת כלי הפיתוח של Web Utils."
+  }
+}

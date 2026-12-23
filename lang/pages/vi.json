@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Web Utils | Xem trước mã và công cụ cho lập trình viên",
+    "description": "Định dạng, chuyển đổi, xem trước và tạo trong trình duyệt. Miễn phí, không tài khoản, không tải gì lên."
+  },
+  "/editor": {
+    "title": "Trình soạn và định dạng mã",
+    "description": "Soạn thảo trong trình duyệt với tô sáng cú pháp cho JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown và hơn thế."
+  },
+  "/json-formatter": {
+    "title": "Trình định dạng và kiểm tra JSON",
+    "description": "Định dạng, kiểm tra và sửa JSON, rồi xem dạng cây hoặc bảng. JSON không rời trình duyệt."
+  },
+  "/html-preview": {
+    "title": "Trình xem và xem trước HTML",
+    "description": "Xem HTML khi gõ, với Bootstrap 5 và Tailwind CSS, rồi mở toàn trang. Miễn phí trong trình duyệt."
+  },
+  "/yaml-formatter": {
+    "title": "Trình định dạng và kiểm tra YAML",
+    "description": "Kiểm tra và căn lề YAML với tô sáng cú pháp. Miễn phí trong trình duyệt."
+  },
+  "/react-preview": {
+    "title": "Trình xem và định dạng React JSX",
+    "description": "Xem và định dạng thành phần React JSX/TSX. Miễn phí trong trình duyệt."
+  },
+  "/markdown-preview": {
+    "title": "Xem trước Markdown",
+    "description": "Viết Markdown và xem trước kiểu GitHub. Miễn phí trong trình duyệt."
+  },
+  "/xml-formatter": {
+    "title": "Trình định dạng và xem XML",
+    "description": "Làm đẹp XML và kiểm tra với tô sáng cú pháp. Miễn phí trong trình duyệt."
+  },
+  "/svg-viewer": {
+    "title": "Trình xem và sửa SVG",
+    "description": "Dán mã SVG, xem đồ họa và tải xuống. Miễn phí trong trình duyệt."
+  },
+  "/csv-viewer": {
+    "title": "Trình xem và sửa CSV",
+    "description": "Mở CSV thành bảng sắp xếp, chỉnh sửa, rồi sao chép hoặc tải. Miễn phí trong trình duyệt."
+  },
+  "/android-xml-viewer": {
+    "title": "Trình xem layout XML Android",
+    "description": "Xem trước layout XML Android với tô sáng thuộc tính. Miễn phí trong trình duyệt."
+  },
+  "/draw": {
+    "title": "Công cụ sơ đồ và vẽ",
+    "description": "Phác sơ đồ, wireframe và ý tưởng bằng tay. Trong trình duyệt."
+  },
+  "/time": {
+    "title": "Bộ chuyển epoch",
+    "description": "Chuyển tem thời gian Unix và ngày đọc được trong trình duyệt."
+  },
+  "/crypto": {
+    "title": "Trình tạo UUID",
+    "description": "Tạo UUID v4 cho ứng dụng và kiểm thử. Chỉ trên máy khách."
+  },
+  "/password": {
+    "title": "Tạo và kiểm tra mật khẩu",
+    "description": "Tạo mật khẩu mạnh và kiểm tra bằng WebAssembly. Không tải gì lên."
+  },
+  "/dummy": {
+    "title": "Tạo tệp giả",
+    "description": "Tạo tệp thử mọi kích thước hoặc kiểu. Trong trình duyệt."
+  },
+  "/sql-visualization": {
+    "title": "Trực quan SQL",
+    "description": "Đổi CREATE TABLE thành sơ đồ ER và SELECT thành pipeline dễ đọc."
+  },
+  "/uml": {
+    "title": "Trình sửa sơ đồ UML",
+    "description": "Viết sơ đồ lớp, tuần tự, hoạt động, trạng thái và use case bằng chữ, xem trước, xuất SVG hoặc PNG."
+  },
+  "/circuit": {
+    "title": "Mô phỏng mạch",
+    "description": "Nối pin, điện trở, bóng, LED, công tắc, tụ và xem điện áp, dòng điện trực tiếp."
+  },
+  "/code-video": {
+    "title": "Tạo video gõ mã",
+    "description": "Đổi đoạn mã thành video gõ, xuất MP4 hoặc PNG. Trong trình duyệt."
+  },
+  "/code-visualizer": {
+    "title": "Trực quan mã — gỡ lỗi từng bước",
+    "description": "Chạy JavaScript hoặc Python từng dòng và xem biến, ngăn xếp, heap trực tiếp."
+  },
+  "/video-editor": {
+    "title": "Trình sửa video",
+    "description": "Cắt video, chỉnh sáng, tương phản, bão hòa, xoay, lật, xuất WebM. Trong trình duyệt."
+  },
+  "/image-editor": {
+    "title": "Trình sửa ảnh",
+    "description": "Cắt, đổi cỡ, xoay, chỉnh màu, xuất PNG hoặc JPEG. Trong trình duyệt."
+  },
+  "/qr": {
+    "title": "Tạo mã QR",
+    "description": "Tạo QR cho URL, chữ, email, điện thoại và Wi-Fi. Miễn phí trong trình duyệt."
+  },
+  "/api-client": {
+    "title": "Máy khách API – thử yêu cầu HTTP",
+    "description": "Gửi GET, POST, PUT, PATCH, DELETE, sửa params, header, thân, xem phản hồi, sao chép cURL."
+  },
+  "/signature": {
+    "title": "Chữ ký số – ký và xác minh tệp",
+    "description": "Tạo cặp khóa, ký chữ hoặc tệp, xác minh bằng ECDSA, Ed25519 hoặc RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "Kiểm tra ảnh AI – chứng chỉ và siêu dữ liệu",
+    "description": "Xem ảnh có siêu dữ liệu AI không: C2PA, IPTC và tham số trình tạo."
+  },
+  "/system-design": {
+    "title": "Thiết kế hệ thống – sơ đồ kiến trúc",
+    "description": "Kéo bộ cân tải, dịch vụ, CSDL, cache và hàng đợi, nối rồi xuất SVG."
+  },
+  "/docs": {
+    "title": "Tài liệu API và hệ thống",
+    "description": "Tài liệu API kỹ thuật và tham chiếu kiến trúc của Web Utils."
+  },
+  "/about": {
+    "title": "Giới thiệu",
+    "description": "Tìm hiểu sứ mệnh, tính năng và kiến trúc ưu tiên quyền riêng tư của Web Utils."
+  },
+  "/faq": {
+    "title": "Câu hỏi thường gặp",
+    "description": "Trả lời về cách Web Utils hoạt động, quyền riêng tư và công cụ trong trình duyệt."
+  },
+  "/contact": {
+    "title": "Liên hệ",
+    "description": "Liên hệ nhóm Web Utils về hỗ trợ, góp ý hoặc hợp tác."
+  },
+  "/privacy": {
+    "title": "Chính sách quyền riêng tư",
+    "description": "Web Utils xử lý dữ liệu thế nào: công cụ chạy trong trình duyệt; phân tích và quảng cáo chỉ sau cookie."
+  },
+  "/terms": {
+    "title": "Điều khoản dịch vụ",
+    "description": "Đọc điều khoản khi dùng bộ công cụ lập trình Web Utils."
+  }
+}

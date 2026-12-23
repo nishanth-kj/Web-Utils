@@ -3,9 +3,7 @@
     "nav": {
       "search": "Etsi työkaluja...",
       "toggleTheme": "Vaihda teema",
-
       "fullScreen": "Koko näyttö",
-
       "exitFullScreen": "Poistu koko näytöstä",
       "toggleSidebar": "Näytä tai piilota sivupalkki",
       "language": "Kieli",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

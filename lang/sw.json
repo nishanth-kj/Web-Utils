@@ -3,9 +3,7 @@
     "nav": {
       "search": "Tafuta zana...",
       "toggleTheme": "Badili mandhari",
-
       "fullScreen": "Skrini nzima",
-
       "exitFullScreen": "Ondoka kwenye skrini nzima",
       "toggleSidebar": "Onyesha au ficha upau wa pembeni",
       "language": "Lugha",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

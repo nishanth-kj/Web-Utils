@@ -1,0 +1,142 @@
+{
+  "/": {
+    "title": "Web Utils | Vista previa de código y herramientas para desarrolladores",
+    "description": "Formatea, convierte, previsualiza y genera en el navegador. Herramientas gratis, sin registro y sin subir nada."
+  },
+  "/editor": {
+    "title": "Editor de texto en línea con pestañas",
+    "description": "Editor de texto en el navegador al estilo Notepad++: pestañas, resaltado de sintaxis para Markdown, JSON, HTML, JavaScript, SQL, Python y más, y guardado automático."
+  },
+  "/json-formatter": {
+    "title": "Formateador y validador JSON",
+    "description": "Formatea, valida y repara JSON en línea y explóralo como árbol o tabla. Gratis y privado: tu JSON no sale del navegador."
+  },
+  "/html-preview": {
+    "title": "Visor y vista previa HTML",
+    "description": "Previsualiza HTML al escribir, con Bootstrap 5 y Tailwind CSS, y ábrelo a página completa. Visor HTML gratis en el navegador."
+  },
+  "/yaml-formatter": {
+    "title": "Formateador y validador YAML",
+    "description": "Valida y reindenta YAML en línea con resaltado de sintaxis. Formateador YAML gratis que corre en el navegador."
+  },
+  "/react-preview": {
+    "title": "Visor y formateador de React JSX",
+    "description": "Visualiza y formatea componentes React JSX/TSX con resaltado. Formateador gratis que corre en el navegador."
+  },
+  "/markdown-preview": {
+    "title": "Vista previa de Markdown",
+    "description": "Escribe Markdown y ve una vista al estilo GitHub con tablas, tareas y bloques de código. Gratis en el navegador."
+  },
+  "/xml-formatter": {
+    "title": "Formateador y visor XML",
+    "description": "Embellece XML e inspéctalo con resaltado de sintaxis. Formateador XML gratis en el navegador."
+  },
+  "/svg-viewer": {
+    "title": "Visor y editor SVG",
+    "description": "Pega código SVG y previsualiza el gráfico junto al marcado, luego descárgalo. Visor SVG gratis en el navegador."
+  },
+  "/csv-viewer": {
+    "title": "Visor y editor CSV",
+    "description": "Abre CSV como tabla ordenable y editable, luego copia o descarga. Visor CSV gratis en el navegador."
+  },
+  "/android-xml-viewer": {
+    "title": "Visor de layouts XML de Android",
+    "description": "Previsualiza layouts XML de Android con resaltado de atributos. Visor gratis en el navegador."
+  },
+  "/draw": {
+    "title": "Herramienta de diagramas y dibujo",
+    "description": "Boceta diagramas, wireframes e ideas a mano alzada. Todo en el navegador."
+  },
+  "/time": {
+    "title": "Convertidor de epoch",
+    "description": "Convierte marcas de tiempo Unix y fechas legibles en el navegador."
+  },
+  "/crypto": {
+    "title": "Generador de UUID",
+    "description": "Genera UUID v4 para tus aplicaciones y pruebas. Solo en el cliente."
+  },
+  "/password": {
+    "title": "Generador y comprobador de contraseñas",
+    "description": "Genera contraseñas fuertes y comprueba su fuerza con WebAssembly. No se sube nada."
+  },
+  "/dummy": {
+    "title": "Generador de archivos dummy",
+    "description": "Crea archivos de prueba de cualquier tamaño o tipo. Se generan en el navegador."
+  },
+  "/sql-visualization": {
+    "title": "Visualizador SQL",
+    "description": "Convierte CREATE TABLE en diagramas ER y SELECT en pipelines de ejecución legibles."
+  },
+  "/uml": {
+    "title": "Editor de diagramas UML",
+    "description": "Escribe diagramas de clase, secuencia, actividad, estado y casos de uso como texto, previsualiza y exporta SVG o PNG."
+  },
+  "/circuit": {
+    "title": "Simulador de circuitos",
+    "description": "Conecta baterías, resistencias, bombillas, LED, interruptores y condensadores y ve tensiones y corrientes en vivo."
+  },
+  "/code-video": {
+    "title": "Generador de vídeo de código tecleado",
+    "description": "Convierte un fragmento de código en un vídeo de escritura y expórtalo como MP4 o PNG. En el navegador."
+  },
+  "/code-visualizer": {
+    "title": "Visualizador de código — depurador paso a paso",
+    "description": "Avanza JavaScript o Python línea a línea y observa variables, pila y montón en vivo."
+  },
+  "/video-editor": {
+    "title": "Editor de vídeo",
+    "description": "Recorta un vídeo, ajusta brillo, contraste, saturación, rotación y volteo, y exporta WebM. Todo en el navegador."
+  },
+  "/image-editor": {
+    "title": "Editor de imágenes",
+    "description": "Recorta, redimensiona, rota y ajusta el color, luego exporta PNG o JPEG. En el navegador."
+  },
+  "/qr": {
+    "title": "Generador de códigos QR",
+    "description": "Genera códigos QR para URL, texto, correo, teléfono y Wi-Fi. Gratis en el navegador."
+  },
+  "/api-client": {
+    "title": "Cliente API – probador de peticiones HTTP",
+    "description": "Envía GET, POST, PUT, PATCH y DELETE, edita params, cabeceras y cuerpo, inspecciona la respuesta y cópiala como cURL."
+  },
+  "/signature": {
+    "title": "Firma digital – firma y verifica archivos",
+    "description": "Genera un par de claves, firma texto o archivos y verifica con ECDSA, Ed25519 o RSA-PSS (Web Crypto)."
+  },
+  "/ai-image-checker": {
+    "title": "Comprobador de imágenes IA – credenciales y metadatos",
+    "description": "Comprueba si una imagen tiene metadatos de IA: C2PA, IPTC y parámetros del generador."
+  },
+  "/system-design": {
+    "title": "Diseño de sistemas – creador de diagramas de arquitectura",
+    "description": "Arrastra balanceadores, servicios, bases de datos, cachés y colas, conéctalos y exporta SVG."
+  },
+  "/docs": {
+    "title": "Documentación de API y sistema",
+    "description": "Documentación técnica de la API y referencias de arquitectura de Web Utils."
+  },
+  "/about": {
+    "title": "Acerca de",
+    "description": "La misión, las funciones y la arquitectura centrada en la privacidad de Web Utils."
+  },
+  "/contributors": {
+    "title": "Colaboradores",
+    "description": "Las personas que crean Web Utils: commits, pull requests fusionados, estadísticas del repositorio y actividad semanal en GitHub."
+  },
+  "/faq": {
+    "title": "Preguntas frecuentes",
+    "description": "Respuestas sobre el uso de las herramientas, la privacidad y el almacenamiento de datos."
+  },
+  "/contact": {
+    "title": "Contacto",
+    "description": "Contacta al equipo de Web Utils para soporte, comentarios o consultas comerciales."
+  },
+  "/privacy": {
+    "title": "Política de privacidad",
+    "description": "Cómo trata Web Utils tus datos: las herramientas procesan en el navegador; analítica y anuncios solo tras aceptar cookies."
+  },
+  "/terms": {
+    "title": "Términos del servicio",
+    "description": "Lee los términos para usar el conjunto de utilidades para desarrolladores de Web Utils."
+  }
+}

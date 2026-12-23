@@ -3,9 +3,7 @@
     "nav": {
       "search": "Cari alat...",
       "toggleTheme": "Tukar tema",
-
       "fullScreen": "Skrin penuh",
-
       "exitFullScreen": "Keluar dari skrin penuh",
       "toggleSidebar": "Tunjuk atau sembunyikan bar sisi",
       "language": "Bahasa",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

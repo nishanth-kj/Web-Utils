@@ -3,9 +3,7 @@
     "nav": {
       "search": "Caută instrumente...",
       "toggleTheme": "Schimbă tema",
-
       "fullScreen": "Ecran complet",
-
       "exitFullScreen": "Ieșire din ecran complet",
       "toggleSidebar": "Afișează sau ascunde bara laterală",
       "language": "Limbă",
@@ -177,6 +175,5 @@
     }
   },
   "toolNames": {},
-  "toolWords": {},
-  "pages": {}
+  "toolWords": {}
 }

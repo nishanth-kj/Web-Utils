@@ -50,13 +50,12 @@ export type Messages = typeof en.messages;
  * - messages: UI text, looked up with translate("group.key").
  * - toolNames: whole tool names ("Quick Draw" → "Dibujo rápido").
  * - toolWords: single words used to translate the other tool names word by word.
- * - pages: title and description per indexed page path; missing pages fall back to English.
+ * Page titles and descriptions are in lang/pages/ (lib/i18n/lang-pages.ts), so browsers never load them.
  */
 export type LangFile = {
     messages: Messages;
     toolNames: Record<string, string>;
     toolWords: Record<string, string>;
-    pages: Record<string, { title: string; description: string }>;
 };
 
 export const LANG = {
