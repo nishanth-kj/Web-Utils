@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function ContactPage() {
     return (
-        <main className="h-full overflow-auto bg-background custom-scrollbar flex flex-col">
+        <main className="h-full overflow-auto custom-scrollbar flex flex-col">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

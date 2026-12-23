@@ -3,6 +3,10 @@
     "nav": {
       "search": "ツールを検索...",
       "toggleTheme": "テーマを切り替え",
+
+      "fullScreen": "全画面表示",
+
+      "exitFullScreen": "全画面表示を終了",
       "toggleSidebar": "サイドバーを開閉",
       "language": "言語",
       "home": "ホーム",
@@ -94,7 +98,7 @@
       "languageDescription": "サイト全体の言語：メニュー、ツール、ページ。"
     },
     "home": {
-      "title": "無料のブラウザツール。",
+      "title": "無料のブラウザツール",
       "subtitle": "PDF、画像、コード、データ。オフライン、アップロードなし。",
       "all": "すべて",
       "ready": "利用可",
@@ -113,7 +117,24 @@
       "cookieDecline": "拒否",
       "cookieAccept": "同意する",
       "copyEpoch": "Unix epoch をコピー",
-      "copiedEpoch": "コピーしました"
+      "copiedEpoch": "コピーしました",
+      "categories": "カテゴリ",
+      "viewCards": "カード表示",
+      "viewList": "リスト表示",
+      "sponsorTitle": "Web Utils を無料で続けるために",
+      "sponsorText": "スポンサーの支援がホスティングと新しいツールの費用になります。GitHub で一度だけ、または毎月支援できます。",
+      "sponsorCta": "スポンサーになる",
+      "localTime": "現地時間",
+      "timeZone": "タイムゾーン",
+      "addClock": "時計を追加",
+      "removeClock": "時計を削除",
+      "recent": "最近使ったツール",
+      "recentClear": "クリア",
+      "requestTool": "ツールをリクエスト",
+      "requestHint": "足りないものはありますか?教えていただければ作成を検討します。",
+      "requestName": "どんなツールが必要ですか?",
+      "requestDetails": "何ができるとよいですか?(任意)",
+      "requestSend": "GitHub で続ける"
     },
     "status": {
       "available": "利用可",

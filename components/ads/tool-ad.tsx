@@ -5,7 +5,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { ToolSideAd } from "@/components/ads/tool-side-ad";
 import { isRailShowing, subscribeRail } from "@/lib/ads/rail-state";
 
-/** Wide enough for the ~760px horizontal banner at the right without crowding the tool. */
+/** Wide enough for the ~760px horizontal banner at the bottom without crowding the tool. */
 const SIDE_AD_QUERY = "(min-width: 1024px)";
 
 function subscribe(onChange: () => void) {
@@ -15,18 +15,15 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * Ads on a tool page.
- * - Narrow screens: one in-page slot below the tool and its instructions
- *   (AdSense, falling back to Adsterra).
- * - Wide screens: the Adsterra slide-in card at the right, plus an AdSense-only
- *   in-page slot. AdSense never goes in the floating card; while AdSense has
- *   nothing to show (e.g. during site review) that slot collapses to nothing.
- *   While the right-hand rail beside a centered tool shows an ad, the
- *   slide-in card is left out.
+ * Ads in the help below a tool. Each is AdSense, or an Adsterra banner in the widest
+ * size that fits while AdSense has nothing to show.
+ * - `place="steps"`: after the instructions. Wide screens also get the slide-in banner at
+ *   the bottom right, unless the rail beside a centered tool already shows an ad.
+ * - `place="end"`: after the questions, for help long enough to keep the two well apart.
  * - `adsenseOnly`: no Adsterra at all. Its frame shares the page's origin, so keep it off
  *   pages that hold private documents.
  */
-export function ToolAd({ adsenseOnly = false }: { adsenseOnly?: boolean }) {
+export function ToolAd({ place = "steps", adsenseOnly = false }: { place?: "steps" | "end"; adsenseOnly?: boolean }) {
     const wide = useSyncExternalStore(
         subscribe,
         () => window.matchMedia(SIDE_AD_QUERY).matches,
@@ -34,13 +31,10 @@ export function ToolAd({ adsenseOnly = false }: { adsenseOnly?: boolean }) {
     );
     const railShowing = useSyncExternalStore(subscribeRail, isRailShowing, () => false);
     if (wide === null) return null;
-    if (adsenseOnly) return <AdSlot adsterraFallback={false} />;
-    // Narrow: when the ad under the tool is showing, this slot stays AdSense-only.
-    if (!wide) return <AdSlot adsterraFallback={!railShowing} minHeight={250} />;
     return (
         <>
-            <AdSlot adsterraFallback={false} />
-            {railShowing ? null : <ToolSideAd />}
+            <AdSlot adsterraFallback={!adsenseOnly} minHeight={wide ? 90 : 250} />
+            {place === "steps" && wide && !adsenseOnly && !railShowing ? <ToolSideAd /> : null}
         </>
     );
 }

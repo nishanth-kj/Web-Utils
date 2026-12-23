@@ -16,7 +16,7 @@ Welcome to the **Web Utils** documentation. This directory provides comprehensiv
 | **[Tools Guide](./TOOLS.md)** | In-depth feature breakdown for all developer utilities, visualizers, editors, and formatters. |
 | **[PDF Editor](./PDF-EDITOR.md)** | How the PDF Editor is built, its limits, and what is not built yet. |
 | **[Contributing](./CONTRIBUTING.md)** | How to set up local development, follow commit conventions, and open pull requests. |
-| **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, GitHub Pages deploys behind Cloudflare, IndexNow, and SEO. |
+| **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, Cloudflare production, GitHub Pages staging, IndexNow, and SEO. |
 | **[Design System](./DESIGN.md)** | Visual language, colours, typography, layout and component rules for every page. |
 | **[MCP Server](../README.md#-mcp-server-for-ai-agents)** | The `/mcp` endpoint that exposes the tools to AI agents, and how to connect a client. |
 | **[Extensions](../extension/README.md)** | Claude Desktop, Chrome and VS Code extensions: building, installing and packaging. |

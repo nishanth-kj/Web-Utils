@@ -377,7 +377,6 @@ export function WebcamRecorderPage() {
         <ToolFrame
             name="Webcam Recorder"
             description="Record video and microphone audio from your webcam directly in your browser with camera/mic selection, resolution and bitrate presets, pause/resume, and local download."
-            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
         >
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">

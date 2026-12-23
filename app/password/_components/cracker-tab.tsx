@@ -151,7 +151,7 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
 
   return (
     <TabsContent value="cracker" className="m-0 p-6">
-      <div className="max-w-3xl mx-auto w-full mt-4 space-y-6">
+      <div className="max-w-6xl mx-auto w-full mt-4 space-y-6">
         <div className="text-center space-y-2 mb-8">
           <div className="mx-auto size-12 bg-destructive/10 text-destructive rounded-full flex items-center justify-center mb-4">
             <Unlock className="size-6" />

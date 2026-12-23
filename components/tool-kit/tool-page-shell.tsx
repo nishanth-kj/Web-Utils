@@ -17,7 +17,7 @@ export function ToolPageShell({
 }) {
     return (
         <div className={cn("flex h-full w-full flex-col overflow-y-auto custom-scrollbar", className)}>
-            <div className="relative h-full min-h-[560px] w-full shrink-0 has-[[data-tool-frame]]:flex has-[[data-tool-frame]]:h-auto has-[[data-tool-frame]]:min-h-0 has-[[data-tool-frame]]:flex-col">
+            <div data-tool-slot="" className="relative h-full min-h-[560px] w-full shrink-0 border-b has-[[data-tool-frame]]:border-b-0 has-[[data-tool-frame]]:flex has-[[data-tool-frame]]:h-auto has-[[data-tool-frame]]:min-h-0 has-[[data-tool-frame]]:flex-col">
                 {toolSlot}
             </div>
             {children}

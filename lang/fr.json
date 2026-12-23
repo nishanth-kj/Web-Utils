@@ -3,6 +3,10 @@
     "nav": {
       "search": "Rechercher des outils...",
       "toggleTheme": "Changer de thème",
+
+      "fullScreen": "Plein écran",
+
+      "exitFullScreen": "Quitter le plein écran",
       "toggleSidebar": "Afficher ou masquer le menu",
       "language": "Langue",
       "home": "Accueil",
@@ -94,7 +98,7 @@
       "languageDescription": "Choisissez la langue de tout le site : menus, outils et pages."
     },
     "home": {
-      "title": "Outils gratuits dans le navigateur.",
+      "title": "Outils gratuits dans le navigateur",
       "subtitle": "PDF, images, code et données. Hors ligne, sans envoi.",
       "all": "Tous",
       "ready": "Prêts",
@@ -113,7 +117,24 @@
       "cookieDecline": "Refuser",
       "cookieAccept": "Accepter",
       "copyEpoch": "Copier l’epoch Unix",
-      "copiedEpoch": "Epoch copié"
+      "copiedEpoch": "Epoch copié",
+      "categories": "Catégories",
+      "viewCards": "Vue en cartes",
+      "viewList": "Vue en liste",
+      "sponsorTitle": "Gardons Web Utils gratuit",
+      "sponsorText": "Les sponsors financent l'hébergement et les nouveaux outils. Donnez une fois ou chaque mois sur GitHub.",
+      "sponsorCta": "Devenir sponsor",
+      "localTime": "Heure locale",
+      "timeZone": "Fuseau horaire",
+      "addClock": "Ajouter une horloge",
+      "removeClock": "Retirer l’horloge",
+      "recent": "Utilisés récemment",
+      "recentClear": "Effacer",
+      "requestTool": "Proposer un outil",
+      "requestHint": "Il manque quelque chose ? Dites-le-nous et nous étudierons l'idée.",
+      "requestName": "De quel outil avez-vous besoin ?",
+      "requestDetails": "Que doit-il faire ? (facultatif)",
+      "requestSend": "Continuer sur GitHub"
     },
     "status": {
       "available": "Disponible",

@@ -3,6 +3,10 @@
     "nav": {
       "search": "搜索工具...",
       "toggleTheme": "切换主题",
+
+      "fullScreen": "全屏",
+
+      "exitFullScreen": "退出全屏",
       "toggleSidebar": "打开或关闭侧边栏",
       "language": "语言",
       "home": "首页",
@@ -94,7 +98,7 @@
       "languageDescription": "选择整个网站的语言：菜单、工具和页面。"
     },
     "home": {
-      "title": "免费浏览器工具。",
+      "title": "免费浏览器工具",
       "subtitle": "PDF、图片、代码和数据。离线运行，无需上传。",
       "all": "全部",
       "ready": "可用",
@@ -113,7 +117,24 @@
       "cookieDecline": "拒绝",
       "cookieAccept": "接受",
       "copyEpoch": "复制 Unix epoch",
-      "copiedEpoch": "已复制"
+      "copiedEpoch": "已复制",
+      "categories": "分类",
+      "viewCards": "卡片视图",
+      "viewList": "列表视图",
+      "sponsorTitle": "让 Web Utils 保持免费",
+      "sponsorText": "赞助款用于支付托管和新工具的费用。可在 GitHub 上单次或每月赞助。",
+      "sponsorCta": "成为赞助者",
+      "localTime": "本地时间",
+      "timeZone": "时区",
+      "addClock": "添加时钟",
+      "removeClock": "移除时钟",
+      "recent": "最近使用",
+      "recentClear": "清除",
+      "requestTool": "请求新工具",
+      "requestHint": "没找到想要的?告诉我们,我们会考虑制作。",
+      "requestName": "您需要什么工具?",
+      "requestDetails": "它应该做什么?(可选)",
+      "requestSend": "前往 GitHub 继续"
     },
     "status": {
       "available": "可用",

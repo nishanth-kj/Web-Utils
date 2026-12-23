@@ -47,36 +47,19 @@ Every pull request targets `development` (the default branch). Only `development
 ### One-time GitHub setup
 
 1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
-2. **Settings → Pages → Custom domain:** `webutils.site`. With an Actions deploy a `CNAME` file is not needed; the setting is what counts.
+2. **Settings → Pages → Custom domain:** `dev.webutils.site` (staging only; production is on Cloudflare). With an Actions deploy a `CNAME` file is not needed; the setting is what counts.
 3. **Verify the domain** for your account (profile **Settings → Pages → Add a domain**) and add the TXT record it gives you in Cloudflare. This stops anyone else's Pages site from claiming `webutils.site`.
 4. After the certificate is issued, tick **Enforce HTTPS**.
 
-### One-time Cloudflare setup (traffic only)
+### One-time Cloudflare setup
 
 **DNS** for `webutils.site`:
 
-| Type | Name | Content |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
-| CNAME | `www` | `nishanth-kj.github.io` |
+- `webutils.site` and `www`: Cloudflare creates these records when the Worker is deployed with the custom domains in `wrangler.jsonc`. Don't point them at GitHub Pages or Vercel.
+- `dev`: a CNAME to `nishanth-kj.github.io`, **DNS only** (grey cloud), for staging.
 
-Remove the old records that point at Vercel. Leave the records **DNS only** (grey cloud) until GitHub shows the certificate as issued, then switch them to **Proxied** (orange cloud).
-
-- **SSL/TLS → Overview:** Full (strict). Flexible causes a redirect loop with Enforce HTTPS.
-- **Rules → Transform Rules → Modify response header** (all incoming requests), set:
-  - `X-Content-Type-Options: nosniff`
-  - `X-Frame-Options: SAMEORIGIN`
-  - `Content-Security-Policy: frame-ancestors 'self'`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
-
-  GitHub Pages can't set these headers itself. HTML and SVG previews are isolated in the browser (opaque-origin sandboxed iframes and `<img>` rendering), so they don't depend on them.
+- **SSL/TLS → Overview:** Full (strict). Flexible causes a redirect loop.
+- Redirects come from `public/_redirects`, which the Worker applies. Security headers are not set: add a `public/_headers` file to send them.
 - **Rules → Redirect Rules** (optional): `www.webutils.site/*` → `https://webutils.site/${1}` (301), and the old `/view/<format>` URLs listed in `public/_redirects` as 301s. Without these rules, the static redirect pages still send visitors and crawlers to the new URL.
 
 ### Cloudflare Workers (production and /mcp)
@@ -84,7 +67,7 @@ Remove the old records that point at Vercel. Leave the records **DNS only** (gre
 Optional: with the repository secrets `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** and **DNS → Edit** for webutils.site) and `CLOUDFLARE_ACCOUNT_ID`, `deploy.yml` also deploys from GitHub Actions. Without them it only checks the build.
 
 - `wrangler.jsonc` uploads `out/` as static assets for `webutils.site` and `www` (Workers custom domains) and runs `lib/mcp/http.ts` only for `/mcp`.
-- `public/_headers` and `public/_redirects` apply in production (the Worker). GitHub Pages (staging) ignores them.
+- `public/_redirects` applies in production (the Worker). GitHub Pages (staging) ignores it.
 - Cloudflare Workers **Free** allows 20,000 static files per version. The export is under that today; if a deploy fails on the file cap, reduce the exported files before raising the plan.
 
 **Rolling back production:** Cloudflare dashboard → Workers & Pages → `web-utils` → Deployments → pick the previous version → Rollback (or `npx wrangler rollback`). The site switches back within seconds.
@@ -116,7 +99,7 @@ Because previews share the `dev.webutils.site` origin with staging, a preview's 
 - **Google ads by country** (`lib/ads/ad-region.ts`): in `OPT_OUT_AD_COUNTRIES` (US, NZ) they show before a choice and **Decline** turns them off. Every other or unknown country waits for **Accept**, as do browsers sending Global Privacy Control and the health tools in `HEALTH_TOOL_PATHS`. The country comes from Cloudflare's `/cdn-cgi/trace`; where that is missing (local builds), visitors are asked first. To test locally, run `sessionStorage.setItem("visitor-country", "US")` and reload. Adding a country is a legal decision, needs a matching change in `app/privacy/page.tsx`, and is never allowed for the EEA, UK or Switzerland.
 - Google Tag Manager and Adsterra load only after a visitor accepts the cookie banner, in every country (`ConsentGate` in `components/consent/consent-gate.tsx`; Google ads use `GoogleAdsGate`). Visitors can change their choice from **Cookie settings** in the footer.
 - Coming Soon catalog routes are `noindex` and never unpause ad requests. They are **not** blocked in `robots.txt`: Google has to crawl a page to see its `noindex`.
-- Explicit ad placements use `components/ads/ad-slot.tsx` (labelled, reserved height). It is placed after the first tool group on the homepage and in the help section of tool pages, never next to tool controls. The PDF Editor uses AdSense only (`<ToolHelp adsenseOnly />`): Adsterra's frame shares the page's origin, so it stays off pages that hold private documents. Pass a different `slot` to use a dedicated AdSense unit for a placement.
+- Explicit ad placements use `components/ads/ad-slot.tsx` (labelled, reserved height). On the homepage one follows the first tool group and then every third. On tool pages one follows the instructions and, where the help is long enough, another follows the questions; never next to tool controls. Each starts loading shortly before it scrolls into view, shows AdSense, and falls back to the widest Adsterra banner that fits. Tool pages also show one Adsterra ad beside the tool (rail or slide-in, wide screens) or directly under it (phones); the slide-in moves away while an in-page ad is on screen. The PDF Editor uses AdSense only (`<ToolHelp adsenseOnly />`): Adsterra's frame shares the page's origin, so it stays off pages that hold private documents. Pass a different `slot` to use a dedicated AdSense unit for a placement.
 - For visitors in the EEA, UK and Switzerland, Google requires a Google-certified consent management platform (CMP) for personalized ads. The simplest option is AdSense's own **Privacy & messaging → European regulations** message; if you enable it, review whether the custom banner should still show in those regions.
 
 ---

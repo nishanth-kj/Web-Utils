@@ -3,6 +3,10 @@
     "nav": {
       "search": "חיפוש כלים...",
       "toggleTheme": "החלפת ערכת נושא",
+
+      "fullScreen": "מסך מלא",
+
+      "exitFullScreen": "יציאה ממסך מלא",
       "toggleSidebar": "הצגה או הסתרה של התפריט",
       "language": "שפה",
       "home": "דף הבית",
@@ -94,7 +98,7 @@
       "languageDescription": "בחרו את שפת כל האתר: תפריטים, כלים ודפים."
     },
     "home": {
-      "title": "כלים חינמיים בדפדפן.",
+      "title": "כלים חינמיים בדפדפן",
       "subtitle": "PDF, תמונות, קוד ונתונים. אופליין, בלי העלאות.",
       "all": "הכול",
       "ready": "מוכן",
@@ -113,7 +117,24 @@
       "cookieDecline": "דחייה",
       "cookieAccept": "אישור",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "קטגוריות",
+      "viewCards": "תצוגת כרטיסים",
+      "viewList": "תצוגת רשימה",
+      "sponsorTitle": "עזרו לשמור על Web Utils חינמי",
+      "sponsorText": "נותני החסות מממנים את האחסון ואת הכלים החדשים. תרמו פעם אחת או מדי חודש ב-GitHub.",
+      "sponsorCta": "להיות נותן חסות",
+      "localTime": "זמן מקומי",
+      "timeZone": "אזור זמן",
+      "addClock": "הוספת שעון",
+      "removeClock": "הסרת שעון",
+      "recent": "בשימוש לאחרונה",
+      "recentClear": "ניקוי",
+      "requestTool": "בקשת כלי",
+      "requestHint": "חסר משהו? ספרו לנו ונבדוק אם אפשר לבנות אותו.",
+      "requestName": "איזה כלי דרוש לכם?",
+      "requestDetails": "מה הוא צריך לעשות? (לא חובה)",
+      "requestSend": "המשך ב-GitHub"
     },
     "status": {
       "available": "זמין",

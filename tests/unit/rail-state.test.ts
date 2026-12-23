@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isRailShowing, setRailShowing, subscribeRail } from "@/lib/ads/rail-state";
+import { isInPageAdVisible, isRailShowing, setInPageAdVisible, setRailShowing, subscribeRail } from "@/lib/ads/rail-state";
 
 describe("rail-state", () => {
     it("reports a rail as showing until every rail that turned on turns off", () => {
@@ -17,5 +17,15 @@ describe("rail-state", () => {
         setRailShowing(false);
         expect(isRailShowing()).toBe(false);
         expect(listener).toHaveBeenCalledTimes(4);
+    });
+});
+
+describe("in-page ads", () => {
+    it("are counted apart from the rail", () => {
+        setInPageAdVisible(true);
+        expect(isInPageAdVisible()).toBe(true);
+        expect(isRailShowing()).toBe(false);
+        setInPageAdVisible(false);
+        expect(isInPageAdVisible()).toBe(false);
     });
 });

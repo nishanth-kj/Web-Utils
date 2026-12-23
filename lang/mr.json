@@ -3,6 +3,10 @@
     "nav": {
       "search": "साधने शोधा...",
       "toggleTheme": "थीम बदला",
+
+      "fullScreen": "पूर्ण स्क्रीन",
+
+      "exitFullScreen": "पूर्ण स्क्रीनमधून बाहेर पडा",
       "toggleSidebar": "साइडबार दाखवा किंवा लपवा",
       "language": "भाषा",
       "home": "मुख्यपृष्ठ",
@@ -94,7 +98,7 @@
       "languageDescription": "संपूर्ण साइटची भाषा निवडा: मेनू, साधने आणि पृष्ठे."
     },
     "home": {
-      "title": "ब्राउझरमधील मोफत साधने.",
+      "title": "ब्राउझरमधील मोफत साधने",
       "subtitle": "PDF, प्रतिमा, कोड आणि डेटा. ऑफलाइन, अपलोड नाही.",
       "all": "सर्व",
       "ready": "तयार",
@@ -113,7 +117,24 @@
       "cookieDecline": "नकार द्या",
       "cookieAccept": "स्वीकारा",
       "copyEpoch": "Unix epoch कॉपी करा",
-      "copiedEpoch": "कॉपी झाले"
+      "copiedEpoch": "कॉपी झाले",
+      "categories": "श्रेणी",
+      "viewCards": "कार्ड दृश्य",
+      "viewList": "सूची दृश्य",
+      "sponsorTitle": "Web Utils मोफत ठेवा",
+      "sponsorText": "प्रायोजक होस्टिंग आणि नवीन साधनांचा खर्च उचलतात. GitHub वर एकदा किंवा दरमहा मदत करा.",
+      "sponsorCta": "प्रायोजक व्हा",
+      "localTime": "स्थानिक वेळ",
+      "timeZone": "वेळ क्षेत्र",
+      "addClock": "घड्याळ जोडा",
+      "removeClock": "घड्याळ काढा",
+      "recent": "अलीकडे वापरलेली",
+      "recentClear": "साफ करा",
+      "requestTool": "साधनाची विनंती करा",
+      "requestHint": "काही सापडत नाही? आम्हाला सांगा, आम्ही ते बनवण्याचा विचार करू.",
+      "requestName": "तुम्हाला कोणते साधन हवे आहे?",
+      "requestDetails": "त्याने काय करावे? (पर्यायी)",
+      "requestSend": "GitHub वर पुढे जा"
     },
     "status": {
       "available": "उपलब्ध",

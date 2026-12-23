@@ -3,6 +3,10 @@
     "nav": {
       "search": "टूल्स खोजें...",
       "toggleTheme": "थीम बदलें",
+
+      "fullScreen": "फ़ुल स्क्रीन",
+
+      "exitFullScreen": "फ़ुल स्क्रीन से बाहर निकलें",
       "toggleSidebar": "साइडबार खोलें या बंद करें",
       "language": "भाषा",
       "home": "होम",
@@ -94,7 +98,7 @@
       "languageDescription": "पूरी साइट की भाषा चुनें: मेनू, टूल और पेज।"
     },
     "home": {
-      "title": "मुफ्त ब्राउज़र टूल।",
+      "title": "मुफ्त ब्राउज़र टूल",
       "subtitle": "PDF, इमेज, कोड और डेटा। ऑफ़लाइन, बिना अपलोड।",
       "all": "सभी",
       "ready": "तैयार",
@@ -113,7 +117,24 @@
       "cookieDecline": "अस्वीकार",
       "cookieAccept": "स्वीकार",
       "copyEpoch": "Unix epoch कॉपी करें",
-      "copiedEpoch": "कॉपी हो गया"
+      "copiedEpoch": "कॉपी हो गया",
+      "categories": "श्रेणियाँ",
+      "viewCards": "कार्ड व्यू",
+      "viewList": "सूची व्यू",
+      "sponsorTitle": "Web Utils को मुफ़्त रखें",
+      "sponsorText": "स्पॉन्सर होस्टिंग और नए टूल का खर्च उठाते हैं। GitHub पर एक बार या हर महीने मदद करें।",
+      "sponsorCta": "स्पॉन्सर बनें",
+      "localTime": "स्थानीय समय",
+      "timeZone": "समय क्षेत्र",
+      "addClock": "घड़ी जोड़ें",
+      "removeClock": "घड़ी हटाएँ",
+      "recent": "हाल ही में इस्तेमाल किए गए",
+      "recentClear": "साफ़ करें",
+      "requestTool": "टूल का अनुरोध करें",
+      "requestHint": "कुछ नहीं मिला? हमें बताएँ, हम उसे बनाने पर विचार करेंगे।",
+      "requestName": "आपको कौन सा टूल चाहिए?",
+      "requestDetails": "इसे क्या करना चाहिए? (वैकल्पिक)",
+      "requestSend": "GitHub पर जारी रखें"
     },
     "status": {
       "available": "उपलब्ध",

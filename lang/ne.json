@@ -3,6 +3,10 @@
     "nav": {
       "search": "उपकरण खोज्नुहोस्...",
       "toggleTheme": "थिम बदल्नुहोस्",
+
+      "fullScreen": "पूर्ण स्क्रिन",
+
+      "exitFullScreen": "पूर्ण स्क्रिनबाट बाहिर निस्कनुहोस्",
       "toggleSidebar": "साइडबार देखाउनुहोस् वा लुकाउनुहोस्",
       "language": "भाषा",
       "home": "गृहपृष्ठ",
@@ -94,7 +98,7 @@
       "languageDescription": "पूरै साइटको भाषा छान्नुहोस्: मेनु, उपकरण र पृष्ठहरू।"
     },
     "home": {
-      "title": "ब्राउजरमा ८००+ निःशुल्क उपकरणहरू।",
+      "title": "ब्राउजरमा ८००+ निःशुल्क उपकरणहरू",
       "subtitle": "PDF, तस्बिर, कोड र डेटा। अफलाइन, अपलोड बिना।",
       "all": "सबै",
       "ready": "तयार",
@@ -113,7 +117,24 @@
       "cookieDecline": "अस्वीकार",
       "cookieAccept": "स्वीकार",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "श्रेणीहरू",
+      "viewCards": "कार्ड दृश्य",
+      "viewList": "सूची दृश्य",
+      "sponsorTitle": "Web Utils लाई निःशुल्क राखौँ",
+      "sponsorText": "प्रायोजकहरूले होस्टिङ र नयाँ उपकरणको खर्च बेहोर्छन्। GitHub मा एक पटक वा हरेक महिना सहयोग गर्नुहोस्।",
+      "sponsorCta": "प्रायोजक बन्नुहोस्",
+      "localTime": "स्थानीय समय",
+      "timeZone": "समय क्षेत्र",
+      "addClock": "घडी थप्नुहोस्",
+      "removeClock": "घडी हटाउनुहोस्",
+      "recent": "हालै प्रयोग गरिएका",
+      "recentClear": "खाली गर्नुहोस्",
+      "requestTool": "उपकरण अनुरोध गर्नुहोस्",
+      "requestHint": "केही छुट्यो? हामीलाई भन्नुहोस्, हामी बनाउने विचार गर्नेछौँ।",
+      "requestName": "तपाईंलाई कुन उपकरण चाहिन्छ?",
+      "requestDetails": "यसले के गर्नुपर्छ? (ऐच्छिक)",
+      "requestSend": "GitHub मा जारी राख्नुहोस्"
     },
     "status": {
       "available": "उपलब्ध",

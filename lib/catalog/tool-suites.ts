@@ -43,12 +43,6 @@ export function suiteToolHref(slug: string, id: string): string {
     return `/${slug}?tool=${id}`;
 }
 
-/** Whether a page is a suite holding a tool that matches the search text (already lower-cased). */
-export function suiteMatches(href: string, query: string): boolean {
-    const suite = TOOL_SUITES.find((entry) => `/${entry.slug}` === href);
-    return Boolean(suite && searchSuiteTools(suite, query).length);
-}
-
 /** Tools whose name, description or id contains every word of the query. */
 export function searchSuiteTools(suite: ToolSuite, query: string): SuiteTool[] {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);

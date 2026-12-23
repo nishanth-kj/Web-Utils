@@ -19,7 +19,7 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
         .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
     return (
-        <section className="mx-auto w-full max-w-4xl space-y-12 px-4 py-12 sm:px-6">
+        <section className="mx-auto w-full max-w-6xl space-y-12 px-4 py-12 sm:px-6">
             {faqs.length > 0 && (
                 <JsonLdSchema
                     type="FAQPage"
@@ -100,6 +100,9 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
                     </Accordion>
                 </div>
             )}
+
+            {/* Only where there is enough to read between the two in-page ads. */}
+            {errors.length + faqs.length >= 3 ? <ToolAd place="end" adsenseOnly={adsenseOnly} /> : null}
 
             {relatedTools.length > 0 && (
                 <div className="space-y-3">

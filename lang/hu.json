@@ -3,6 +3,10 @@
     "nav": {
       "search": "Eszközök keresése...",
       "toggleTheme": "Téma váltása",
+
+      "fullScreen": "Teljes képernyő",
+
+      "exitFullScreen": "Kilépés a teljes képernyőből",
       "toggleSidebar": "Oldalsáv megjelenítése vagy elrejtése",
       "language": "Nyelv",
       "home": "Kezdőlap",
@@ -94,7 +98,7 @@
       "languageDescription": "Válassza ki a teljes webhely nyelvét: menük, eszközök és oldalak."
     },
     "home": {
-      "title": "Ingyenes böngészős eszközök.",
+      "title": "Ingyenes böngészős eszközök",
       "subtitle": "PDF, képek, kód és adatok. Offline, feltöltés nélkül.",
       "all": "Összes",
       "ready": "Kész",
@@ -113,7 +117,24 @@
       "cookieDecline": "Elutasítás",
       "cookieAccept": "Elfogadás",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategóriák",
+      "viewCards": "Kártyanézet",
+      "viewList": "Listanézet",
+      "sponsorTitle": "Maradjon ingyenes a Web Utils",
+      "sponsorText": "A támogatók fizetik a tárhelyet és az új eszközöket. Támogass egyszer vagy havonta a GitHubon.",
+      "sponsorCta": "Legyél támogató",
+      "localTime": "Helyi idő",
+      "timeZone": "Időzóna",
+      "addClock": "Óra hozzáadása",
+      "removeClock": "Óra eltávolítása",
+      "recent": "Legutóbb használt",
+      "recentClear": "Törlés",
+      "requestTool": "Eszköz kérése",
+      "requestHint": "Hiányzik valami? Írd meg, és megnézzük, elkészíthetjük-e.",
+      "requestName": "Milyen eszközre van szükséged?",
+      "requestDetails": "Mit tudjon? (nem kötelező)",
+      "requestSend": "Folytatás a GitHubon"
     },
     "status": {
       "available": "Elérhető",

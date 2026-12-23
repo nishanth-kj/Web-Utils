@@ -3,6 +3,10 @@
     "nav": {
       "search": "Tafuta zana...",
       "toggleTheme": "Badili mandhari",
+
+      "fullScreen": "Skrini nzima",
+
+      "exitFullScreen": "Ondoka kwenye skrini nzima",
       "toggleSidebar": "Onyesha au ficha upau wa pembeni",
       "language": "Lugha",
       "home": "Mwanzo",
@@ -94,7 +98,7 @@
       "languageDescription": "Chagua lugha ya tovuti nzima: menyu, zana na kurasa."
     },
     "home": {
-      "title": "Zana za bure kwenye kivinjari.",
+      "title": "Zana za bure kwenye kivinjari",
       "subtitle": "PDF, picha, msimbo na data. Nje ya mtandao, bila kupakia.",
       "all": "Zote",
       "ready": "Tayari",
@@ -113,7 +117,24 @@
       "cookieDecline": "Kataa",
       "cookieAccept": "Kubali",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategoria",
+      "viewCards": "Mwonekano wa kadi",
+      "viewList": "Mwonekano wa orodha",
+      "sponsorTitle": "Saidia Web Utils ibaki bure",
+      "sponsorText": "Wafadhili hulipia upangishaji na zana mpya. Changia mara moja au kila mwezi kwenye GitHub.",
+      "sponsorCta": "Kuwa mfadhili",
+      "localTime": "Saa za hapa",
+      "timeZone": "Saa za eneo",
+      "addClock": "Ongeza saa",
+      "removeClock": "Ondoa saa",
+      "recent": "Zilizotumika karibuni",
+      "recentClear": "Futa",
+      "requestTool": "Omba zana",
+      "requestHint": "Kuna kinachokosekana? Tuambie, tutafikiria kukitengeneza.",
+      "requestName": "Unahitaji zana gani?",
+      "requestDetails": "Inapaswa kufanya nini? (si lazima)",
+      "requestSend": "Endelea kwenye GitHub"
     },
     "status": {
       "available": "Inapatikana",

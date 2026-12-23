@@ -3,24 +3,21 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Moon, Sun } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
-import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { CommandMenu } from "@/components/layout/command-menu";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
-import { JsonLdSchema } from "@/components/seo/schema";
 import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import { useI18n } from "@/components/layout/locale-provider";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
     const pathname = usePathname();
-    const { resolvedTheme, setTheme } = useTheme();
     const { t, hrefFor, locale } = useI18n();
     const breadcrumbs = getBreadcrumbs(pathname, locale);
     const { open, openMobile, isMobile } = useSidebar();
@@ -52,22 +49,6 @@ export function Navbar() {
                             Web Utils
                         </span>
                     </Link>
-
-                    {breadcrumbs.length > 0 && (
-                        <JsonLdSchema
-                            type="BreadcrumbList"
-                            data={{
-                                itemListElement: [{ label: t("nav.home"), href: hrefFor("/") }, ...breadcrumbs].map(
-                                    (crumb, index) => ({
-                                        "@type": "ListItem",
-                                        position: index + 1,
-                                        name: crumb.label,
-                                        item: `https://webutils.site${crumb.href}`,
-                                    })
-                                ),
-                            }}
-                        />
-                    )}
 
                     {breadcrumbs.length > 0 && (
                         <nav
@@ -111,17 +92,7 @@ export function Navbar() {
                         <LanguageSwitcher />
                     </div>
                     <CommandMenu />
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="relative size-8"
-                        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                    >
-                        <Sun className="size-[18px] rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-                        <Moon className="absolute size-[18px] rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-                        <span className="sr-only">{t("nav.toggleTheme")}</span>
-                    </Button>
+                    <ThemeToggle />
                 </div>
             </div>
         </header>

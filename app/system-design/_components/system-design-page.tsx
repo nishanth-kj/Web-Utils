@@ -13,6 +13,7 @@ import ReactFlow, {
     addEdge,
     useEdgesState,
     useNodesState,
+    useNodesInitialized,
     useReactFlow,
     type Connection,
     type Edge,
@@ -53,6 +54,7 @@ import {
     Zap,
     type LucideIcon,
 } from "lucide-react";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -197,6 +199,8 @@ function SystemDesignInner() {
     const [edges, setEdges, onEdgesChange] = useEdgesState([]);
     const [loaded, setLoaded] = useState(false);
     const { screenToFlowPosition, fitView } = useReactFlow();
+    const measured = useNodesInitialized();
+    const needsFit = useRef(false);
     const { resolvedTheme } = useTheme();
     const fileRef = useRef<HTMLInputElement>(null);
     const counter = useRef(0);
@@ -206,10 +210,17 @@ function SystemDesignInner() {
             const flow = toFlow(d);
             setNodes(flow.nodes);
             setEdges(flow.edges);
-            requestAnimationFrame(() => fitView({ padding: 0.15, duration: 300 }));
+            needsFit.current = true;
         },
-        [setNodes, setEdges, fitView],
+        [setNodes, setEdges],
     );
+
+    // Fit once the new components have been measured; before that their sizes are unknown.
+    useEffect(() => {
+        if (!needsFit.current || !measured) return;
+        needsFit.current = false;
+        void fitView({ padding: 0.15, duration: 300 });
+    }, [measured, nodes, fitView]);
 
     // localStorage is only readable after mount.
     useEffect(() => {
@@ -285,6 +296,7 @@ function SystemDesignInner() {
     return (
         <div className="flex h-full w-full flex-col bg-background">
             <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
+                <SiteMenuButton />
                 <h1 className="mr-2 flex items-center gap-2 text-base font-bold">
                     <Workflow className="size-5" /> System Design
                 </h1>
@@ -322,9 +334,10 @@ function SystemDesignInner() {
                 <Button size="sm" className="gap-1" onClick={exportSvg} disabled={nodes.length === 0}>
                     <Download className="size-4" /> Export SVG
                 </Button>
-                <span className="ml-auto hidden text-xs text-muted-foreground md:inline">
+                <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground 2xl:inline" title="Drag components onto the canvas, drag between the edges of two boxes to connect them, Delete removes the selection">
                     Drag components onto the canvas · drag between edges of two boxes to connect · Delete removes the selection
                 </span>
+                <SiteButtons />
             </div>
 
             <div className="flex min-h-0 flex-1">

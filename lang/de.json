@@ -3,6 +3,10 @@
     "nav": {
       "search": "Tools suchen...",
       "toggleTheme": "Design umschalten",
+
+      "fullScreen": "Vollbild",
+
+      "exitFullScreen": "Vollbild beenden",
       "toggleSidebar": "Seitenleiste ein- oder ausblenden",
       "language": "Sprache",
       "home": "Startseite",
@@ -94,7 +98,7 @@
       "languageDescription": "Sprache für die ganze Website: Menüs, Tools und Seiten."
     },
     "home": {
-      "title": "Kostenlose Browser-Tools.",
+      "title": "Kostenlose Browser-Tools",
       "subtitle": "PDF, Bilder, Code und Daten. Offline, keine Uploads.",
       "all": "Alle",
       "ready": "Bereit",
@@ -113,7 +117,24 @@
       "cookieDecline": "Ablehnen",
       "cookieAccept": "Akzeptieren",
       "copyEpoch": "Unix-Epoch kopieren",
-      "copiedEpoch": "Epoch kopiert"
+      "copiedEpoch": "Epoch kopiert",
+      "categories": "Kategorien",
+      "viewCards": "Kartenansicht",
+      "viewList": "Listenansicht",
+      "sponsorTitle": "Web Utils kostenlos halten",
+      "sponsorText": "Sponsoren bezahlen Hosting und neue Tools. Unterstütze uns einmalig oder monatlich über GitHub.",
+      "sponsorCta": "Sponsor werden",
+      "localTime": "Ortszeit",
+      "timeZone": "Zeitzone",
+      "addClock": "Uhr hinzufügen",
+      "removeClock": "Uhr entfernen",
+      "recent": "Zuletzt verwendet",
+      "recentClear": "Leeren",
+      "requestTool": "Tool vorschlagen",
+      "requestHint": "Fehlt etwas? Sag es uns, wir schauen es uns an.",
+      "requestName": "Welches Tool brauchst du?",
+      "requestDetails": "Was soll es können? (optional)",
+      "requestSend": "Weiter auf GitHub"
     },
     "status": {
       "available": "Verfügbar",

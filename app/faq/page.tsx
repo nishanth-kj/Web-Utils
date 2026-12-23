@@ -47,7 +47,7 @@ const FAQS = [
 
 export default function FAQPage() {
     return (
-        <main className="h-full overflow-auto bg-background custom-scrollbar flex flex-col">
+        <main className="h-full overflow-auto custom-scrollbar flex flex-col">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

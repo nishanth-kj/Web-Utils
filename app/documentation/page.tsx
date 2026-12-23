@@ -7,7 +7,7 @@ import Footer from "@/components/layout/footer";
 
 export default function DocumentationPage() {
     return (
-        <div className="h-full overflow-auto bg-background custom-scrollbar w-full flex flex-col">
+        <div className="h-full overflow-auto custom-scrollbar w-full flex flex-col">
             <div className="max-w-4xl mx-auto space-y-8 flex-1 w-full p-6">
                 {/* Header */}
                 <div className="space-y-2">

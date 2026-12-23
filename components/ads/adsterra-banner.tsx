@@ -40,12 +40,18 @@ export function AdsterraBanner({ unit: fixedUnit, onFilled, onEmpty }: AdsterraB
         if (fixedUnit) return;
         const box = boxRef.current;
         if (!box) return;
-        const picked = pickAdsterraUnit(box.clientWidth);
-        if (!picked) {
-            callbacks.current.onEmpty?.();
-            return;
-        }
-        setPickedUnit(picked);
+        const pick = () => {
+            // Hidden for now, e.g. behind a full-screen tool: decide once it is back.
+            if (!box.clientWidth) return;
+            const picked = pickAdsterraUnit(box.clientWidth);
+            if (!picked) callbacks.current.onEmpty?.();
+            // A new size only when the old one no longer suits, e.g. after turning a tablet.
+            else setPickedUnit(picked);
+        };
+        pick();
+        const observer = new ResizeObserver(pick);
+        observer.observe(box);
+        return () => observer.disconnect();
     }, [fixedUnit]);
 
     useEffect(() => {
@@ -65,6 +71,7 @@ export function AdsterraBanner({ unit: fixedUnit, onFilled, onEmpty }: AdsterraB
         <div ref={boxRef} className="flex w-full justify-center overflow-hidden">
             {unit ? (
                 <iframe
+                    key={unit.key}
                     ref={frameRef}
                     title="Advertisement"
                     srcDoc={buildAdsterraDocument(unit)}

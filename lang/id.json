@@ -3,6 +3,10 @@
     "nav": {
       "search": "Cari alat...",
       "toggleTheme": "Ganti tema",
+
+      "fullScreen": "Layar penuh",
+
+      "exitFullScreen": "Keluar dari layar penuh",
       "toggleSidebar": "Tampilkan atau sembunyikan bilah sisi",
       "language": "Bahasa",
       "home": "Beranda",
@@ -94,7 +98,7 @@
       "languageDescription": "Pilih bahasa untuk seluruh situs: menu, alat, dan halaman."
     },
     "home": {
-      "title": "Alat gratis di browser.",
+      "title": "Alat gratis di browser",
       "subtitle": "PDF, gambar, kode, dan data. Offline, tanpa unggah.",
       "all": "Semua",
       "ready": "Siap",
@@ -113,7 +117,24 @@
       "cookieDecline": "Tolak",
       "cookieAccept": "Terima",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategori",
+      "viewCards": "Tampilan kartu",
+      "viewList": "Tampilan daftar",
+      "sponsorTitle": "Jaga Web Utils tetap gratis",
+      "sponsorText": "Sponsor membiayai hosting dan alat baru. Dukung sekali atau setiap bulan di GitHub.",
+      "sponsorCta": "Jadi sponsor",
+      "localTime": "Waktu setempat",
+      "timeZone": "Zona waktu",
+      "addClock": "Tambah jam",
+      "removeClock": "Hapus jam",
+      "recent": "Terakhir digunakan",
+      "recentClear": "Hapus",
+      "requestTool": "Minta alat",
+      "requestHint": "Ada yang kurang? Beri tahu kami dan kami akan mempertimbangkannya.",
+      "requestName": "Alat apa yang Anda butuhkan?",
+      "requestDetails": "Apa fungsinya? (opsional)",
+      "requestSend": "Lanjutkan di GitHub"
     },
     "status": {
       "available": "Tersedia",

@@ -3,6 +3,10 @@
     "nav": {
       "search": "Pesquisar ferramentas...",
       "toggleTheme": "Alternar tema",
+
+      "fullScreen": "Tela cheia",
+
+      "exitFullScreen": "Sair da tela cheia",
       "toggleSidebar": "Mostrar ou ocultar o menu",
       "language": "Idioma",
       "home": "Início",
@@ -94,7 +98,7 @@
       "languageDescription": "Escolha o idioma de todo o site: menus, ferramentas e páginas."
     },
     "home": {
-      "title": "Ferramentas grátis no navegador.",
+      "title": "Ferramentas grátis no navegador",
       "subtitle": "PDF, imagens, código e dados. Offline, sem envios.",
       "all": "Todas",
       "ready": "Prontas",
@@ -113,7 +117,24 @@
       "cookieDecline": "Recusar",
       "cookieAccept": "Aceitar",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Categorias",
+      "viewCards": "Vista em cartões",
+      "viewList": "Vista em lista",
+      "sponsorTitle": "Mantenha o Web Utils gratuito",
+      "sponsorText": "Os patrocinadores pagam a hospedagem e novas ferramentas. Contribua uma vez ou todo mês no GitHub.",
+      "sponsorCta": "Seja um patrocinador",
+      "localTime": "Hora local",
+      "timeZone": "Fuso horário",
+      "addClock": "Adicionar relógio",
+      "removeClock": "Remover relógio",
+      "recent": "Usadas recentemente",
+      "recentClear": "Limpar",
+      "requestTool": "Pedir uma ferramenta",
+      "requestHint": "Falta algo? Conte para nós e vamos avaliar.",
+      "requestName": "De qual ferramenta você precisa?",
+      "requestDetails": "O que ela deve fazer? (opcional)",
+      "requestSend": "Continuar no GitHub"
     },
     "status": {
       "available": "Disponível",

@@ -40,7 +40,7 @@ import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToo
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/i18n/locale-url";
 import { localeDir } from "@/lib/i18n";
-import { suiteMatches } from "@/lib/catalog/tool-suites";
+import { useToolSearch } from "@/hooks/use-tool-search";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,
@@ -51,7 +51,7 @@ import {
 export function AppSidebar() {
     const pathname = usePathname();
     const { setOpen, setOpenMobile } = useSidebar();
-    const { locale, t, hrefFor, toolDescription, toolName } = useI18n();
+    const { locale, t, hrefFor, toolName } = useI18n();
     const side = localeDir(locale) === "rtl" ? "right" : "left";
     const currentPath = stripLocalePrefix(pathname);
     const [searchQuery, setSearchQuery] = React.useState("");
@@ -88,21 +88,15 @@ export function AppSidebar() {
     }, [pathname]);
 
     const query = searchQuery.trim().toLowerCase();
+    const searchTools = useToolSearch();
+    const found = React.useMemo(() => (query ? new Set(searchTools(query).map((hit) => hit.pageId)) : null), [query, searchTools]);
     const activeToolCategory = TOOLS.find((tool) => tool.href === currentPath)?.category;
     const visibleCategories = TOOL_CATEGORIES.map((cat: Category) => ({
         ...cat,
         label: t(`category.${cat.id}`),
         tools: LISTED_TOOLS.filter((tool: Tool) => {
             if (tool.category !== cat.id) return false;
-            const matchesSearch =
-                !query ||
-                suiteMatches(tool.href, query) ||
-                toolName(tool).toLowerCase().includes(query) ||
-                tool.name.toLowerCase().includes(query) ||
-                tool.description.toLowerCase().includes(query) ||
-                toolDescription(tool).toLowerCase().includes(query);
-            if (!matchesSearch) return false;
-            return true;
+            return !found || found.has(tool.id);
         }),
     })).map((cat) => ({
         ...cat,

@@ -9,7 +9,9 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "UtilitiesApplication",
     featureList: [
         "QR codes for URLs, text, email, phone and Wi-Fi",
-        "Download PNG or SVG",
+        "Up to 2,953 characters in one code",
+        "Up to 200 codes at once from a list",
+        "Download PNG, SVG or ZIP",
         "Runs entirely in your browser",
         "Nothing is uploaded",
         "Free, no signup",

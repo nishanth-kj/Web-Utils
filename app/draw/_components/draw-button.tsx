@@ -1,0 +1,40 @@
+import type { ComponentProps, ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+
+interface DrawButtonProps extends ComponentProps<typeof Button> {
+    label: string;
+    shortcut?: string;
+    active?: boolean;
+    side?: "top" | "bottom" | "right" | "left";
+    children: ReactNode;
+}
+
+/** An icon button with a name for screen readers and a tooltip showing its shortcut. */
+export function DrawButton({ label, shortcut, active, side = "bottom", className, children, ...props }: DrawButtonProps) {
+    return (
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={label}
+                    aria-pressed={active}
+                    className={cn("size-9 shrink-0 rounded-lg", active && "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:hover:bg-primary/90", className)}
+                    {...props}
+                >
+                    {children}
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent side={side} sideOffset={6}>
+                {label}
+                {shortcut ? <kbd className="ml-2 font-mono opacity-70">{shortcut}</kbd> : null}
+            </TooltipContent>
+        </Tooltip>
+    );
+}
+
+/** The floating surface behind the toolbar and panels. */
+export const PANEL = "rounded-xl border bg-card/95 shadow-md backdrop-blur";

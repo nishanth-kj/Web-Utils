@@ -3,6 +3,10 @@
     "nav": {
       "search": "Cari alat...",
       "toggleTheme": "Tukar tema",
+
+      "fullScreen": "Skrin penuh",
+
+      "exitFullScreen": "Keluar dari skrin penuh",
       "toggleSidebar": "Tunjuk atau sembunyikan bar sisi",
       "language": "Bahasa",
       "home": "Utama",
@@ -94,7 +98,7 @@
       "languageDescription": "Pilih bahasa seluruh tapak: menu, alat dan halaman."
     },
     "home": {
-      "title": "Alat percuma dalam pelayar.",
+      "title": "Alat percuma dalam pelayar",
       "subtitle": "PDF, imej, kod dan data. Luar talian, tiada muat naik.",
       "all": "Semua",
       "ready": "Sedia",
@@ -113,7 +117,24 @@
       "cookieDecline": "Tolak",
       "cookieAccept": "Terima",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategori",
+      "viewCards": "Paparan kad",
+      "viewList": "Paparan senarai",
+      "sponsorTitle": "Kekalkan Web Utils percuma",
+      "sponsorText": "Penaja membiayai pengehosan dan alat baharu. Sokong sekali atau setiap bulan di GitHub.",
+      "sponsorCta": "Jadi penaja",
+      "localTime": "Waktu tempatan",
+      "timeZone": "Zon waktu",
+      "addClock": "Tambah jam",
+      "removeClock": "Buang jam",
+      "recent": "Digunakan baru-baru ini",
+      "recentClear": "Kosongkan",
+      "requestTool": "Minta alat",
+      "requestHint": "Ada yang tiada? Beritahu kami dan kami akan pertimbangkan.",
+      "requestName": "Alat apa yang anda perlukan?",
+      "requestDetails": "Apa yang perlu dilakukannya? (pilihan)",
+      "requestSend": "Teruskan di GitHub"
     },
     "status": {
       "available": "Tersedia",

@@ -16,6 +16,7 @@ import { useHasMounted } from '@/hooks/use-has-mounted';
 import { useI18n } from '@/components/layout/locale-provider';
 import { filterLocales } from '@/lib/i18n';
 import { clearSavedWork } from "@/lib/pdf/saved-work";
+import { clearSavedDrawing } from "@/lib/draw/saved-drawing";
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -30,7 +31,7 @@ export default function SettingsPage() {
     const languageOptions = React.useMemo(() => filterLocales(languageQuery), [languageQuery]);
 
     return (
-        <div className="h-full overflow-auto bg-background custom-scrollbar w-full flex flex-col">
+        <div className="h-full overflow-auto custom-scrollbar w-full flex flex-col">
             <div className="max-w-4xl mx-auto space-y-8 flex-1 w-full p-6">
                 {/* Header */}
                 <div className="space-y-2">
@@ -302,7 +303,7 @@ export default function SettingsPage() {
                                 onClick={() => {
                                     if (confirm(t("settings.resetConfirm"))) {
                                         localStorage.clear();
-                                        void clearSavedWork().catch(() => undefined).finally(() => window.location.reload());
+                                        void Promise.allSettled([clearSavedWork(), clearSavedDrawing()]).finally(() => window.location.reload());
                                     }
                                 }}
                             >

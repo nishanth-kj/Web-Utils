@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Database } from "lucide-react";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DIALECTS, type SqlDialect } from "@/lib/sql-visu/types";
@@ -22,6 +23,7 @@ export function SqlVisuPage() {
         <div className="flex flex-col h-full w-full bg-background overflow-y-auto md:overflow-hidden">
             <div className="flex items-center justify-between gap-3 px-4 min-h-14 shrink-0 border-b bg-muted/10 flex-wrap py-2 sm:py-0">
                 <div className="flex items-center gap-2 shrink-0">
+                    <SiteMenuButton />
                     <div className="p-1.5 bg-primary/10 rounded-md">
                         <Database className="size-4 text-primary" />
                     </div>
@@ -30,7 +32,8 @@ export function SqlVisuPage() {
                     </h1>
                 </div>
 
-                <div className="flex items-center gap-3 flex-wrap">
+                <SiteButtons className="order-1 ml-0 xl:order-last" />
+                <div className="order-2 flex items-center gap-3 flex-wrap xl:ml-auto">
                     {mode !== "format" && (
                         <Select value={dialect} onValueChange={(v) => setDialect(v as SqlDialect)}>
                             <SelectTrigger className="h-8 w-[140px] text-[11px] font-bold">

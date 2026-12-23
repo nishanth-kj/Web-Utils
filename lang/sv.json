@@ -3,6 +3,10 @@
     "nav": {
       "search": "Sök verktyg...",
       "toggleTheme": "Växla tema",
+
+      "fullScreen": "Helskärm",
+
+      "exitFullScreen": "Avsluta helskärm",
       "toggleSidebar": "Visa eller dölj menyn",
       "language": "Språk",
       "home": "Hem",
@@ -94,7 +98,7 @@
       "languageDescription": "Välj språk för hela sajten: menyer, verktyg och sidor."
     },
     "home": {
-      "title": "Gratis webbläsarverktyg.",
+      "title": "Gratis webbläsarverktyg",
       "subtitle": "PDF, bilder, kod och data. Offline, inga uppladdningar.",
       "all": "Alla",
       "ready": "Klara",
@@ -113,7 +117,24 @@
       "cookieDecline": "Avvisa",
       "cookieAccept": "Acceptera",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Kategorier",
+      "viewCards": "Kortvy",
+      "viewList": "Listvy",
+      "sponsorTitle": "Håll Web Utils gratis",
+      "sponsorText": "Sponsorer betalar för webbhotell och nya verktyg. Stöd en gång eller varje månad på GitHub.",
+      "sponsorCta": "Bli sponsor",
+      "localTime": "Lokal tid",
+      "timeZone": "Tidszon",
+      "addClock": "Lägg till en klocka",
+      "removeClock": "Ta bort klocka",
+      "recent": "Senast använda",
+      "recentClear": "Rensa",
+      "requestTool": "Föreslå ett verktyg",
+      "requestHint": "Saknas något? Berätta för oss så tittar vi på det.",
+      "requestName": "Vilket verktyg behöver du?",
+      "requestDetails": "Vad ska det göra? (valfritt)",
+      "requestSend": "Fortsätt på GitHub"
     },
     "status": {
       "available": "Tillgänglig",

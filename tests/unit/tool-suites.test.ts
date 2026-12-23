@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalogEntry } from "@/lib/catalog";
-import { TOOL_SUITES, searchSuiteTools, suiteForTool, suiteMatches, suiteToolHref, toolSuite } from "@/lib/catalog/tool-suites";
+import { TOOL_SUITES, searchSuiteTools, suiteForTool, suiteToolHref, toolSuite } from "@/lib/catalog/tool-suites";
 import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
 import { parseFavorites } from "@/lib/favorites";
 
@@ -52,9 +52,6 @@ describe("tool suites", () => {
         expect(searchSuiteTools(suite, "zzzz")).toEqual([]);
         expect(suiteForTool("regex-tester")?.slug).toBe("regex-tools");
         expect(() => toolSuite("missing")).toThrow();
-        expect(suiteMatches("/code-formatter", "jsx")).toBe(true);
-        expect(suiteMatches("/regex-tools", "jsx")).toBe(false);
-        expect(suiteMatches("/draw", "jsx")).toBe(false);
     });
 
     it("keeps favorites saved before a tool moved", () => {

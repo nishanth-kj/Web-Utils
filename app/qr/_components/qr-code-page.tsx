@@ -1,217 +1,264 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Download, Copy, Check, QrCode, AlertCircle, ShieldCheck } from "lucide-react";
+import { useDeferredValue, useMemo, useState } from "react";
+import { AlertCircle, Check, Copy, Download, FileArchive } from "lucide-react";
+import { toast } from "sonner";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { generateQrMatrix, qrMatrixToSvg } from "@/lib/qr-code";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { downloadBytes } from "@/lib/download";
+import { createQrCode, QR_QUIET_ZONE, qrByteCapacity, qrMatrixToPath, qrMatrixToSvg, splitForQr, MAX_QR_VERSION, type QrCode, type QrLevel } from "@/lib/qr-code";
+import { cn } from "@/lib/utils";
 
 type ContentType = "text" | "email" | "phone" | "wifi";
+type Amount = "one" | "lines" | "split";
 
-function escapeWifi(value: string): string {
-    return value.replace(/([\\;,:"])/g, "\\$1");
+const TYPES: [ContentType, string][] = [["text", "Text / URL"], ["email", "Email"], ["phone", "Phone"], ["wifi", "Wi-Fi"]];
+const AMOUNTS: [Amount, string, string][] = [
+    ["one", "One code", "Everything goes in a single code."],
+    ["lines", "One per line", "Each line becomes its own code, for lists of links, names or serial numbers."],
+    ["split", "Split long text", "Cuts the text across several codes. Scan them in order and join the text."],
+];
+const LEVELS: [QrLevel, string][] = [["L", "Low (7%), holds the most"], ["M", "Medium (15%)"], ["Q", "High (25%)"], ["H", "Highest (30%), holds the least"]];
+const SIZES = [256, 512, 1024, 2048, 4096];
+const MAX_CODES = 200;
+/** About version 20: past this, phones need a big, sharp code to read it. */
+const DENSE_VERSION = 20;
+/** Small enough for any phone to read from a screen. */
+const SPLIT_BYTES = 600;
+
+const select = "h-10 w-full rounded-md border border-input bg-background px-3 text-sm";
+const escapeWifi = (value: string) => value.replace(/([\\;,:"])/g, "\\$1");
+
+interface MadeCode extends QrCode {
+    value: string;
+}
+
+function QrPreview({ code, foreground, background, className }: { code: QrCode; foreground: string; background: string; className?: string }) {
+    const size = code.matrix.length + QR_QUIET_ZONE * 2;
+    const path = useMemo(() => qrMatrixToPath(code.matrix), [code.matrix]);
+    return (
+        <svg viewBox={`0 0 ${size} ${size}`} className={cn("block h-auto w-full rounded", className)} role="img" aria-label="QR code" shapeRendering="crispEdges">
+            <rect width="100%" height="100%" fill={background} />
+            <path d={path} fill={foreground} />
+        </svg>
+    );
+}
+
+/** Whole pixels per module, so edges stay sharp. A dense code can come out larger than asked. */
+async function toPng(code: QrCode, size: number, foreground: string, background: string): Promise<Uint8Array> {
+    const modules = code.matrix.length + QR_QUIET_ZONE * 2;
+    const scale = Math.max(1, Math.floor(size / modules));
+    const side = Math.max(size, modules * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = side;
+    canvas.height = side;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Your browser could not create the picture.");
+    context.fillStyle = background;
+    context.fillRect(0, 0, side, side);
+    context.fillStyle = foreground;
+    const offset = Math.floor((side - modules * scale) / 2) + QR_QUIET_ZONE * scale;
+    code.matrix.forEach((row, y) => row.forEach((dark, x) => dark && context.fillRect(offset + x * scale, offset + y * scale, scale, scale)));
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Your browser could not create a picture this large. Choose a smaller size.");
+    return new Uint8Array(await blob.arrayBuffer());
 }
 
 export function QrCodePage() {
     const [contentType, setContentType] = useState<ContentType>("text");
-    const [value, setValue] = useState("https://webutils.site");
-    const [emailSubject, setEmailSubject] = useState("");
+    const [text, setText] = useState("https://webutils.site");
+    const [amount, setAmount] = useState<Amount>("one");
+    const [email, setEmail] = useState({ address: "", subject: "" });
     const [phone, setPhone] = useState("");
-    const [wifiName, setWifiName] = useState("");
-    const [wifiPassword, setWifiPassword] = useState("");
-    const [wifiSecurity, setWifiSecurity] = useState("WPA");
-    const [hiddenNetwork, setHiddenNetwork] = useState(false);
+    const [wifi, setWifi] = useState({ name: "", password: "", security: "WPA", hidden: false });
+    const [level, setLevel] = useState<QrLevel>("M");
     const [foreground, setForeground] = useState("#000000");
     const [background, setBackground] = useState("#ffffff");
-    const [size, setSize] = useState(512);
+    const [size, setSize] = useState(1024);
     const [copied, setCopied] = useState(false);
+    const [busy, setBusy] = useState(false);
 
+    const several = contentType === "text" && amount !== "one";
     const payload = useMemo(() => {
-        if (contentType === "email") return `mailto:${value.trim()}?subject=${encodeURIComponent(emailSubject)}`;
-        if (contentType === "phone") return `tel:${phone.trim()}`;
+        if (contentType === "email") return email.address.trim() && `mailto:${email.address.trim()}${email.subject ? `?subject=${encodeURIComponent(email.subject)}` : ""}`;
+        if (contentType === "phone") return phone.trim() && `tel:${phone.trim()}`;
         if (contentType === "wifi") {
-            return `WIFI:T:${wifiSecurity};S:${escapeWifi(wifiName)};P:${escapeWifi(wifiPassword)};H:${hiddenNetwork ? "true" : "false"};;`;
+            return wifi.name && `WIFI:T:${wifi.security};S:${escapeWifi(wifi.name)};P:${wifi.security === "nopass" ? "" : escapeWifi(wifi.password)};H:${wifi.hidden};;`;
         }
-        return value.trim();
-    }, [contentType, value, emailSubject, phone, wifiName, wifiPassword, wifiSecurity, hiddenNetwork]);
+        return text.trim();
+    }, [contentType, email, phone, wifi, text]);
 
-    const result = useMemo(() => {
+    // A full-size code takes a moment to work out, so typing goes first.
+    const input = useDeferredValue(useMemo(() => ({ payload, level, amount: several ? amount : "one" }), [payload, level, several, amount]));
+    const { codes, error, total } = useMemo((): { codes: MadeCode[]; error: string | null; total: number } => {
+        if (!input.payload) return { codes: [], error: null, total: 0 };
+        const values =
+            input.amount === "lines" ? input.payload.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+            : input.amount === "split" ? splitForQr(input.payload, SPLIT_BYTES)
+            : [input.payload];
         try {
-            if ((contentType === "text" || contentType === "email") && !value.trim()) return { matrix: null, error: "Enter a value to generate a QR code." };
-            if (contentType === "phone" && !phone.trim()) return { matrix: null, error: "Enter a phone number." };
-            if (contentType === "wifi" && !wifiName.trim()) return { matrix: null, error: "Enter your Wi-Fi network name." };
-            return { matrix: generateQrMatrix(payload), error: null };
-        } catch (error) {
-            return { matrix: null, error: error instanceof Error ? error.message : "Unable to generate this QR code." };
+            return { codes: values.slice(0, MAX_CODES).map((value) => ({ value, ...createQrCode(value, { level: input.level }) })), error: null, total: values.length };
+        } catch (e) {
+            return { codes: [], error: e instanceof Error ? e.message : "This QR code could not be made.", total: values.length };
         }
-    }, [contentType, value, phone, wifiName, payload]);
+    }, [input]);
 
-    const svg = useMemo(() => result.matrix ? qrMatrixToSvg(result.matrix, foreground, background) : "", [result.matrix, foreground, background]);
+    const bytes = useMemo(() => new TextEncoder().encode(payload).length, [payload]);
+    const limit = qrByteCapacity(MAX_QR_VERSION, level);
+    const single = !several ? codes[0] : undefined;
 
-    const download = async (format: "svg" | "png") => {
-        if (!svg) return;
-        let blob: Blob;
-        if (format === "svg") {
-            blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-        } else {
-            const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-            try {
-                const image = new Image();
-                image.src = url;
-                await new Promise<void>((resolve, reject) => {
-                    image.onload = () => resolve();
-                    image.onerror = () => reject(new Error("Could not render the QR code."));
-                });
-                const canvas = document.createElement("canvas");
-                canvas.width = size;
-                canvas.height = size;
-                const context = canvas.getContext("2d");
-                if (!context) throw new Error("Canvas is not available in this browser.");
-                context.imageSmoothingEnabled = false;
-                context.fillStyle = background;
-                context.fillRect(0, 0, size, size);
-                context.drawImage(image, 0, 0, size, size);
-                blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((file) => file ? resolve(file) : reject(new Error("PNG export failed.")), "image/png"));
-            } finally {
-                URL.revokeObjectURL(url);
+    const save = async (format: "png" | "svg") => {
+        setBusy(true);
+        try {
+            const file = async (code: QrCode) =>
+                format === "png" ? toPng(code, size, foreground, background) : new TextEncoder().encode(qrMatrixToSvg(code.matrix, foreground, background));
+            if (codes.length === 1) {
+                downloadBytes(await file(codes[0]), `qr-code.${format}`, format === "png" ? "image/png" : "image/svg+xml");
+                return;
             }
+            const { zipSync } = await import("fflate");
+            const digits = String(codes.length).length;
+            const files: Record<string, Uint8Array> = {};
+            for (const [i, code] of codes.entries()) files[`qr-${String(i + 1).padStart(digits, "0")}.${format}`] = await file(code);
+            downloadBytes(zipSync(files, { level: format === "png" ? 0 : 6 }), `qr-codes-${format}.zip`, "application/zip");
+        } catch (e) {
+            toast.error(e instanceof Error ? e.message : "The download failed.");
+        } finally {
+            setBusy(false);
         }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `web-utils-qr.${format}`;
-        link.click();
-        URL.revokeObjectURL(url);
     };
 
-    const copyPayload = async () => {
-        await navigator.clipboard.writeText(payload);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
+    const copyContent = async () => {
+        try {
+            await navigator.clipboard.writeText(payload);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1500);
+        } catch {
+            toast.error("Your browser blocked copying.");
+        }
     };
 
     return (
-        <div className="h-full overflow-auto bg-background custom-scrollbar w-full">
-            <div className="mx-auto w-full max-w-5xl space-y-7 p-5 sm:p-8">
-                <header className="flex flex-col gap-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-2">
-                        <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight text-foreground">
-                            <QrCode className="size-8 text-primary" /> QR Code Generator
-                        </h1>
-                        <p className="text-sm text-muted-foreground">Create customizable QR codes for links, text, contact details and Wi-Fi access.</p>
+        <ToolFrame name="QR Code Generator" description="Links, long text, Wi-Fi and whole lists. Up to 2,953 characters in one code, or 200 codes at once.">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <div className="space-y-5">
+                    <div role="group" aria-label="What the code holds" className="flex flex-wrap gap-2">
+                        {TYPES.map(([id, label]) => (
+                            <Button key={id} type="button" size="sm" variant={contentType === id ? "default" : "outline"} aria-pressed={contentType === id} onClick={() => setContentType(id)}>{label}</Button>
+                        ))}
                     </div>
-                    <div className="flex items-center gap-2 rounded-full border px-3 py-2 text-xs text-muted-foreground">
-                        <ShieldCheck className="size-4 text-emerald-500" /> Generated locally in your browser
-                    </div>
-                </header>
 
-                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <Card>
-                        <CardHeader><CardTitle className="text-sm">QR content</CardTitle></CardHeader>
-                        <CardContent className="space-y-5">
-                            <div className="flex flex-wrap gap-2">
-                                {(["text", "email", "phone", "wifi"] as ContentType[]).map((type) => (
-                                    <Button key={type} type="button" size="sm" variant={contentType === type ? "default" : "outline"} onClick={() => setContentType(type)}>
-                                        {type === "text" ? "Text / URL" : type === "wifi" ? "Wi-Fi" : type[0].toUpperCase() + type.slice(1)}
-                                    </Button>
-                                ))}
-                            </div>
-
-                            {(contentType === "text" || contentType === "email") && (
-                                <div className="space-y-2">
-                                    <label htmlFor="qr-value" className="text-sm font-medium">{contentType === "email" ? "Email address" : "Text or URL"}</label>
-                                    <Input id="qr-value" value={value} onChange={(event) => setValue(event.target.value)} placeholder={contentType === "email" ? "name@example.com" : "https://example.com"} />
-                                </div>
-                            )}
-                            {contentType === "email" && (
-                                <div className="space-y-2">
-                                    <label htmlFor="qr-subject" className="text-sm font-medium">Email subject (optional)</label>
-                                    <Input id="qr-subject" value={emailSubject} onChange={(event) => setEmailSubject(event.target.value)} placeholder="Hello" />
-                                </div>
-                            )}
-                            {contentType === "phone" && (
-                                <div className="space-y-2">
-                                    <label htmlFor="qr-phone" className="text-sm font-medium">Phone number</label>
-                                    <Input id="qr-phone" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+91 98765 43210" />
-                                </div>
-                            )}
-                            {contentType === "wifi" && (
-                                <div className="grid gap-4 sm:grid-cols-2">
-                                    <div className="space-y-2 sm:col-span-2">
-                                        <label htmlFor="qr-wifi-name" className="text-sm font-medium">Network name (SSID)</label>
-                                        <Input id="qr-wifi-name" value={wifiName} onChange={(event) => setWifiName(event.target.value)} placeholder="My Wi-Fi" />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <label htmlFor="qr-wifi-password" className="text-sm font-medium">Password</label>
-                                        <Input id="qr-wifi-password" type="password" value={wifiPassword} onChange={(event) => setWifiPassword(event.target.value)} placeholder="Wi-Fi password" />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <label htmlFor="qr-wifi-security" className="text-sm font-medium">Security</label>
-                                        <select id="qr-wifi-security" value={wifiSecurity} onChange={(event) => setWifiSecurity(event.target.value)} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
-                                            <option value="WPA">WPA / WPA2 / WPA3</option>
-                                            <option value="WEP">WEP</option>
-                                            <option value="nopass">No password</option>
-                                        </select>
-                                    </div>
-                                    <label className="flex items-center gap-2 text-sm text-muted-foreground sm:col-span-2">
-                                        <input type="checkbox" checked={hiddenNetwork} onChange={(event) => setHiddenNetwork(event.target.checked)} /> Hidden network
-                                    </label>
-                                </div>
-                            )}
-
-                            <div className="grid gap-4 sm:grid-cols-2">
-                                <div className="space-y-2">
-                                    <label htmlFor="qr-foreground" className="text-sm font-medium">QR color</label>
-                                    <div className="flex h-10 items-center gap-3 rounded-md border px-3">
-                                        <input id="qr-foreground" type="color" value={foreground} onChange={(event) => setForeground(event.target.value)} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
-                                        <span className="font-mono text-xs text-muted-foreground">{foreground}</span>
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label htmlFor="qr-background" className="text-sm font-medium">Background color</label>
-                                    <div className="flex h-10 items-center gap-3 rounded-md border px-3">
-                                        <input id="qr-background" type="color" value={background} onChange={(event) => setBackground(event.target.value)} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
-                                        <span className="font-mono text-xs text-muted-foreground">{background}</span>
-                                    </div>
-                                </div>
+                    {contentType === "text" ? (
+                        <>
+                            <div className="space-y-2">
+                                <Label htmlFor="qr-value">Text or URL</Label>
+                                <Textarea id="qr-value" value={text} onChange={(e) => setText(e.target.value)} placeholder={amount === "lines" ? "https://example.com/1\nhttps://example.com/2" : "https://example.com"} className="max-h-96 min-h-36 font-mono text-sm" spellCheck={false} />
+                                <p className={cn("text-xs tabular-nums text-muted-foreground", amount === "one" && error && "text-destructive")}>
+                                    {amount === "one"
+                                        ? `${bytes.toLocaleString("en")} of ${limit.toLocaleString("en")} bytes`
+                                        : `${total.toLocaleString("en")} ${total === 1 ? "code" : "codes"}${total > MAX_CODES ? `, the first ${MAX_CODES} are made` : ""}`}
+                                </p>
                             </div>
                             <div className="space-y-2">
-                                <label htmlFor="qr-size" className="text-sm font-medium">PNG output size</label>
-                                <select id="qr-size" value={size} onChange={(event) => setSize(Number(event.target.value))} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
-                                    {[256, 384, 512, 768, 1024].map((option) => <option key={option} value={option}>{option} × {option}px</option>)}
+                                <Label id="qr-amount">How many codes</Label>
+                                <div role="group" aria-labelledby="qr-amount" className="grid grid-cols-3 gap-2">
+                                    {AMOUNTS.map(([id, label]) => (
+                                        <Button key={id} type="button" variant="outline" aria-pressed={amount === id} className={cn("h-auto min-h-10 whitespace-normal px-2 py-2", amount === id && "border-primary bg-primary/10")} onClick={() => setAmount(id)}>{label}</Button>
+                                    ))}
+                                </div>
+                                <p className="text-xs text-muted-foreground">{AMOUNTS.find(([id]) => id === amount)?.[2]}</p>
+                            </div>
+                        </>
+                    ) : null}
+                    {contentType === "email" ? (
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="space-y-2"><Label htmlFor="qr-email">Email address</Label><Input id="qr-email" type="email" value={email.address} onChange={(e) => setEmail({ ...email, address: e.target.value })} placeholder="name@example.com" /></div>
+                            <div className="space-y-2"><Label htmlFor="qr-subject">Subject (optional)</Label><Input id="qr-subject" value={email.subject} onChange={(e) => setEmail({ ...email, subject: e.target.value })} placeholder="Hello" /></div>
+                        </div>
+                    ) : null}
+                    {contentType === "phone" ? (
+                        <div className="space-y-2"><Label htmlFor="qr-phone">Phone number</Label><Input id="qr-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" /></div>
+                    ) : null}
+                    {contentType === "wifi" ? (
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="space-y-2 sm:col-span-2"><Label htmlFor="qr-wifi-name">Network name (SSID)</Label><Input id="qr-wifi-name" value={wifi.name} onChange={(e) => setWifi({ ...wifi, name: e.target.value })} placeholder="My Wi-Fi" /></div>
+                            <div className="space-y-2"><Label htmlFor="qr-wifi-password">Password</Label><Input id="qr-wifi-password" type="password" autoComplete="off" disabled={wifi.security === "nopass"} value={wifi.password} onChange={(e) => setWifi({ ...wifi, password: e.target.value })} /></div>
+                            <div className="space-y-2">
+                                <Label htmlFor="qr-wifi-security">Security</Label>
+                                <select id="qr-wifi-security" value={wifi.security} onChange={(e) => setWifi({ ...wifi, security: e.target.value })} className={select}>
+                                    <option value="WPA">WPA / WPA2 / WPA3</option>
+                                    <option value="WEP">WEP</option>
+                                    <option value="nopass">No password</option>
                                 </select>
                             </div>
-                            {result.error && <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"><AlertCircle className="mt-0.5 size-4 shrink-0" />{result.error}</div>}
-                        </CardContent>
-                    </Card>
+                            <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={wifi.hidden} onChange={(e) => setWifi({ ...wifi, hidden: e.target.checked })} /> Hidden network</label>
+                        </div>
+                    ) : null}
 
-                    <Card className="h-fit">
-                        <CardHeader><CardTitle className="text-sm">Live preview</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="flex aspect-square items-center justify-center rounded-xl border bg-muted/20 p-5">
-                                {result.matrix ? (
-                                    <div className="w-full max-w-[260px] rounded bg-white p-2">
-                                        <svg viewBox={`0 0 ${result.matrix.length + 8} ${result.matrix.length + 8}`} className="block h-auto w-full" role="img" aria-label="Generated QR code" shapeRendering="crispEdges">
-                                            <rect width="100%" height="100%" fill={background} />
-                                            {result.matrix.map((row, y) => row.map((dark, x) => dark ? <rect key={`${x}-${y}`} x={x + 4} y={y + 4} width="1" height="1" fill={foreground} /> : null))}
-                                        </svg>
-                                    </div>
-                                ) : <p className="px-4 text-center text-sm text-muted-foreground">Enter content to preview your QR code.</p>}
+                    <div className="grid gap-4 border-t pt-5 sm:grid-cols-2">
+                        <div className="space-y-2">
+                            <Label htmlFor="qr-level">Damage it can survive</Label>
+                            <select id="qr-level" value={level} onChange={(e) => setLevel(e.target.value as QrLevel)} className={select}>
+                                {LEVELS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                            </select>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="qr-size">PNG size</Label>
+                            <select id="qr-size" value={size} onChange={(e) => setSize(Number(e.target.value))} className={select}>
+                                {SIZES.map((option) => <option key={option} value={option}>{option} × {option} px</option>)}
+                            </select>
+                        </div>
+                        {([["qr-foreground", "Code color", foreground, setForeground], ["qr-background", "Background color", background, setBackground]] as const).map(([id, label, color, setColor]) => (
+                            <div key={id} className="space-y-2">
+                                <Label htmlFor={id}>{label}</Label>
+                                <div className="flex h-10 items-center gap-3 rounded-md border px-3">
+                                    <input id={id} type="color" value={color} onChange={(e) => setColor(e.target.value)} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
+                                    <span className="font-mono text-xs text-muted-foreground">{color}</span>
+                                </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-2">
-                                <Button type="button" onClick={() => download("png")} disabled={!result.matrix}><Download className="mr-2 size-4" /> PNG</Button>
-                                <Button type="button" variant="outline" onClick={() => download("svg")} disabled={!result.matrix}><Download className="mr-2 size-4" /> SVG</Button>
-                            </div>
-                            <Button type="button" variant="ghost" className="w-full" onClick={copyPayload} disabled={!result.matrix}>
-                                {copied ? <Check className="mr-2 size-4 text-emerald-500" /> : <Copy className="mr-2 size-4" />}
-                                {copied ? "Content copied" : "Copy QR content"}
-                            </Button>
-                            <p className="text-center text-xs text-muted-foreground">Error correction: Low (7%). Keep strong contrast for reliable scanning.</p>
-                        </CardContent>
-                    </Card>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+                    {error ? (
+                        <div role="alert" className="space-y-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+                            <p className="flex items-start gap-2 text-destructive"><AlertCircle className="mt-0.5 size-4 shrink-0" />{error}</p>
+                            {contentType === "text" && amount === "one" ? <Button type="button" size="sm" variant="outline" onClick={() => setAmount("split")}>Split into several codes</Button> : null}
+                        </div>
+                    ) : single ? (
+                        <div className="rounded-xl border bg-muted/20 p-3"><QrPreview code={single} foreground={foreground} background={background} /></div>
+                    ) : codes.length ? (
+                        <ol aria-label="QR codes" className="grid max-h-[32rem] grid-cols-2 gap-3 overflow-y-auto rounded-xl border bg-muted/20 p-3 custom-scrollbar">
+                            {codes.map((code, i) => (
+                                <li key={i} className="min-w-0 space-y-1">
+                                    <QrPreview code={code} foreground={foreground} background={background} />
+                                    <p className="truncate text-xs text-muted-foreground" title={code.value.slice(0, 200)}>{i + 1}. {code.value.slice(0, 60)}</p>
+                                </li>
+                            ))}
+                        </ol>
+                    ) : (
+                        <div className="grid aspect-square place-items-center rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Fill in the details to see your QR code.</div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2">
+                        <Button type="button" onClick={() => void save("png")} disabled={!codes.length || busy}>{codes.length > 1 ? <FileArchive className="size-4" /> : <Download className="size-4" />} PNG{codes.length > 1 ? " (ZIP)" : ""}</Button>
+                        <Button type="button" variant="outline" onClick={() => void save("svg")} disabled={!codes.length || busy}>{codes.length > 1 ? <FileArchive className="size-4" /> : <Download className="size-4" />} SVG{codes.length > 1 ? " (ZIP)" : ""}</Button>
+                    </div>
+                    <Button type="button" variant="ghost" className="w-full" onClick={() => void copyContent()} disabled={!codes.length}>
+                        {copied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />} {copied ? "Copied" : "Copy content"}
+                    </Button>
+                    {single ? (
+                        <p className="text-center text-xs text-muted-foreground">
+                            {single.matrix.length} × {single.matrix.length} squares.
+                            {single.version > DENSE_VERSION ? " This much data makes a dense code: print it large, or split it into several codes for easy scanning." : ""}
+                        </p>
+                    ) : null}
                 </div>
             </div>
-        </div>
+        </ToolFrame>
     );
 }

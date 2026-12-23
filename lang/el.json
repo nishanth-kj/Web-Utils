@@ -3,6 +3,10 @@
     "nav": {
       "search": "Αναζήτηση εργαλείων...",
       "toggleTheme": "Εναλλαγή θέματος",
+
+      "fullScreen": "Πλήρης οθόνη",
+
+      "exitFullScreen": "Έξοδος από πλήρη οθόνη",
       "toggleSidebar": "Εμφάνιση ή απόκρυψη πλευρικής μπάρας",
       "language": "Γλώσσα",
       "home": "Αρχική",
@@ -94,7 +98,7 @@
       "languageDescription": "Επιλέξτε τη γλώσσα ολόκληρου του ιστότοπου: μενού, εργαλεία και σελίδες."
     },
     "home": {
-      "title": "Δωρεάν εργαλεία στον περιηγητή.",
+      "title": "Δωρεάν εργαλεία στον περιηγητή",
       "subtitle": "PDF, εικόνες, κώδικας και δεδομένα. Εκτός σύνδεσης, χωρίς μεταφορτώσεις.",
       "all": "Όλα",
       "ready": "Έτοιμα",
@@ -113,7 +117,24 @@
       "cookieDecline": "Απόρριψη",
       "cookieAccept": "Αποδοχή",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Κατηγορίες",
+      "viewCards": "Προβολή καρτών",
+      "viewList": "Προβολή λίστας",
+      "sponsorTitle": "Κρατήστε το Web Utils δωρεάν",
+      "sponsorText": "Οι χορηγοί πληρώνουν τη φιλοξενία και τα νέα εργαλεία. Στηρίξτε μας μία φορά ή κάθε μήνα στο GitHub.",
+      "sponsorCta": "Γίνετε χορηγός",
+      "localTime": "Τοπική ώρα",
+      "timeZone": "Ζώνη ώρας",
+      "addClock": "Προσθήκη ρολογιού",
+      "removeClock": "Αφαίρεση ρολογιού",
+      "recent": "Πρόσφατα",
+      "recentClear": "Εκκαθάριση",
+      "requestTool": "Ζητήστε εργαλείο",
+      "requestHint": "Λείπει κάτι; Πείτε μας και θα το εξετάσουμε.",
+      "requestName": "Ποιο εργαλείο χρειάζεστε;",
+      "requestDetails": "Τι πρέπει να κάνει; (προαιρετικό)",
+      "requestSend": "Συνέχεια στο GitHub"
     },
     "status": {
       "available": "Διαθέσιμο",

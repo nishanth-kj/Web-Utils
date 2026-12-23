@@ -3,6 +3,10 @@
     "nav": {
       "search": "Search tools...",
       "toggleTheme": "Toggle theme",
+
+      "fullScreen": "Full screen",
+
+      "exitFullScreen": "Exit full screen",
       "toggleSidebar": "Toggle sidebar",
       "language": "Language",
       "home": "Home",
@@ -94,7 +98,7 @@
       "languageDescription": "Choose the language for the whole site: menus, tools, and pages."
     },
     "home": {
-      "title": "Free browser tools.",
+      "title": "Free browser tools",
       "subtitle": "PDF, images, code and data. Offline, no uploads.",
       "all": "All",
       "ready": "Ready",
@@ -113,7 +117,24 @@
       "cookieDecline": "Decline",
       "cookieAccept": "Accept",
       "copyEpoch": "Copy Unix epoch",
-      "copiedEpoch": "Copied epoch"
+      "copiedEpoch": "Copied epoch",
+      "categories": "Categories",
+      "viewCards": "Card view",
+      "viewList": "List view",
+      "sponsorTitle": "Keep Web Utils free",
+      "sponsorText": "Sponsors pay for hosting and new tools. Give once or monthly on GitHub.",
+      "sponsorCta": "Become a sponsor",
+      "localTime": "Local time",
+      "timeZone": "Time zone",
+      "addClock": "Add a clock",
+      "removeClock": "Remove clock",
+      "recent": "Recently used",
+      "recentClear": "Clear",
+      "requestTool": "Request a tool",
+      "requestHint": "Missing something? Tell us and we'll look at building it.",
+      "requestName": "Which tool do you need?",
+      "requestDetails": "What should it do? (optional)",
+      "requestSend": "Continue on GitHub"
     },
     "status": {
       "available": "Available",

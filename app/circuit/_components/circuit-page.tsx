@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { CircuitBoard } from "lucide-react";
+import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnalogSimulator } from "./analog/analog-simulator";
 import { LogicSimulator } from "./logic/logic-simulator";
@@ -30,12 +31,14 @@ export function CircuitPage() {
         <div className="flex h-full w-full flex-col bg-background">
             <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-3 border-b bg-muted/10 px-4 py-2 sm:py-0">
                 <div className="flex items-center gap-2">
+                    <SiteMenuButton />
                     <div className="rounded-md bg-primary/10 p-1.5">
                         <CircuitBoard className="size-4 text-primary" />
                     </div>
                     <h1 className="text-xs font-black uppercase tracking-widest text-foreground">Circuit Simulator</h1>
                 </div>
-                <Tabs value={mode} onValueChange={changeMode}>
+                <SiteButtons className="order-1 ml-0 sm:order-last" />
+                <Tabs value={mode} onValueChange={changeMode} className="order-2 sm:ml-auto">
                     <TabsList className="h-9 bg-muted/50">
                         <TabsTrigger value="analog" className="px-3 text-[11px] font-bold uppercase tracking-wide">
                             Analog

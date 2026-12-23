@@ -84,7 +84,7 @@ export function BatchScreen({ tool }: { tool: string | null }) {
 
     return (
         <div className="h-full overflow-y-auto custom-scrollbar">
-            <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
                 <section className="space-y-4" aria-label="Files">
                     <div>
                         <h1 className="text-2xl font-semibold tracking-tight">Many files at once</h1>

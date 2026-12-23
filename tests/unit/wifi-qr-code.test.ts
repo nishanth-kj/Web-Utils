@@ -96,13 +96,13 @@ describe("wifi qr code generator", () => {
             }),
         ).toThrow(/8–63 characters/);
 
-        // Valid 32-byte SSID + 63-char escaped password exceeds 106-byte QR limit cleanly.
-        expect(() =>
+        // The longest valid network name and password still fit.
+        expect(
             generateWifiQrCode({
                 ssid: "S".repeat(32),
                 password: "P;".repeat(31) + "X", // 63 chars -> 94 bytes after escaping
-            }),
-        ).toThrow(/106 UTF-8 bytes/);
+            }).payloadBytes,
+        ).toBeGreaterThan(106);
     });
 
     it("rejects empty SSID, invalid WPA/WEP credentials, control chars, and unreadable colors", () => {

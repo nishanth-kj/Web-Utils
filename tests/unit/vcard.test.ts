@@ -46,14 +46,14 @@ describe("buildVcardQr", () => {
 });
 
 describe("larger QR versions", () => {
-    it("keeps the default cap and grows when allowed", () => {
-        expect(() => generateQrMatrix("A".repeat(110))).toThrow(/106 UTF-8 bytes/);
-        expect(generateQrMatrix("A".repeat(110), { maxVersion: 10 }).length).toBe(41);
-        expect(generateQrMatrix("A".repeat(qrByteCapacity(10)), { maxVersion: 10 }).length).toBe(57);
-        expect(() => generateQrMatrix("A".repeat(qrByteCapacity(10) + 1), { maxVersion: 10 })).toThrow(/271 UTF-8 bytes/);
+    it("grows with the content up to the given cap", () => {
+        expect(() => generateQrMatrix("a".repeat(110), { maxVersion: 5 })).toThrow(/106 UTF-8 bytes/);
+        expect(generateQrMatrix("a".repeat(110), { maxVersion: 10 }).length).toBe(41);
+        expect(generateQrMatrix("a".repeat(qrByteCapacity(10)), { maxVersion: 10 }).length).toBe(57);
+        expect(() => generateQrMatrix("a".repeat(qrByteCapacity(10) + 1), { maxVersion: 10 })).toThrow(/271 UTF-8 bytes/);
     });
     it("writes version information for version 7 and above", () => {
-        const m = generateQrMatrix("A".repeat(150), { maxVersion: 10 });
+        const m = generateQrMatrix("a".repeat(150), { maxVersion: 10 });
         expect(m.length).toBe(45);
         // Version 7 info 0x07C94: bit 2 lies at x = size-11+2, y = 0.
         const bits = [0, 1, 2].map((i) => (m[0][m.length - 11 + i] ? 1 : 0));
