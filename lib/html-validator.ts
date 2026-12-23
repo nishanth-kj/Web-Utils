@@ -1,18 +1,4 @@
-function getLineAndCol(text: string, charIndex: number): { line: number; col: number } {
-    let line = 1;
-    let col = 1;
-    for (let i = 0; i < charIndex && i < text.length; i++) {
-        if (text[i] === "\n") {
-            line++;
-            col = 1;
-        } else {
-            col++;
-        }
-    }
-    return { line, col };
-}
-
-const SELF_CLOSING: Set<string> = new Set([
+const VOID_TAGS: Set<string> = new Set([
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
     "meta", "param", "source", "track", "wbr",
 ]);
@@ -23,11 +9,19 @@ export interface HtmlValidationIssue {
     message: string;
 }
 
-const OPENING_TAG = /^<([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?>/;
-const CLOSING_TAG = /^<\/([a-zA-Z][a-zA-Z0-9-]*)\s*>/;
-const COMMENT = /^<!--[\s\S]*?(?:-->|$)/;
-const DECLARATION = /^<![^>]*>/;
-const PROCESSING_INSTRUCTION = /^<\?[\s\S]*?(?:\?>|$)/;
+/** Everything that starts with "<". Script, style, textarea and title content is text, so tags inside it do not count. */
+const MARKUP = new RegExp(
+    [
+        String.raw`<!--[\s\S]*?(?:-->|$)`,
+        String.raw`<\?[\s\S]*?(?:\?>|$)`,
+        String.raw`<![^>]*>`,
+        String.raw`</(?<close>[a-zA-Z][a-zA-Z0-9:-]*)\s*>`,
+        String.raw`<(?<raw>script|style|textarea|title)(?![\w:-])(?:"[^"]*"|'[^']*'|[^'">])*>[\s\S]*?(?:</\k<raw>\s*>|(?<rawOpen>$))`,
+        String.raw`<(?<open>[a-zA-Z][a-zA-Z0-9:-]*)(?:"[^"]*"|'[^']*'|[^'">])*>`,
+        String.raw`</?(?<cut>[a-zA-Z][a-zA-Z0-9:-]*)`,
+    ].join("|"),
+    "gi",
+);
 
 export function validateHtmlIssues(text: string): HtmlValidationIssue[] {
     const issues: HtmlValidationIssue[] = [];
@@ -36,97 +30,63 @@ export function validateHtmlIssues(text: string): HtmlValidationIssue[] {
         return [{ line: 1, col: 1, message: "No HTML input provided." }];
     }
 
-    const hasDoctype = /^\s*<!DOCTYPE\s+html\s*>/i.test(text);
-    const hasHtmlTag = /<html\b/i.test(text);
-    const hasHeadTag = /<head\b/i.test(text);
-    const hasBodyTag = /<body\b/i.test(text);
-
-    if (!hasDoctype) {
+    const markup = text.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+    if (!/^\s*<!DOCTYPE\s+html\b/i.test(markup)) {
         issues.push({ line: 1, col: 1, message: "Consider adding a DOCTYPE declaration." });
     }
-    if (!hasHtmlTag) {
-        issues.push({ line: 1, col: 1, message: "Missing <html> tag." });
-    }
-    if (!hasHeadTag) {
-        issues.push({ line: 1, col: 1, message: "Missing <head> tag." });
-    }
-    if (!hasBodyTag) {
-        issues.push({ line: 1, col: 1, message: "Missing <body> tag." });
+    for (const tag of ["html", "head", "body"]) {
+        if (!new RegExp(`<${tag}(?![\\w-])`, "i").test(markup)) {
+            issues.push({ line: 1, col: 1, message: `Missing <${tag}> tag.` });
+        }
     }
 
-    const tagStack: { name: string; line: number }[] = [];
-
-    let searchPos = 0;
-    while (searchPos < text.length) {
-        const tagStart = text.indexOf("<", searchPos);
-        if (tagStart === -1) break;
-
-        const rest = text.slice(tagStart);
-
-        const comment = rest.match(COMMENT);
-        if (comment) {
-            searchPos = tagStart + comment[0].length;
-            continue;
+    // Matches come in order, so the position is counted on from the last one.
+    let line = 1;
+    let lineStart = 0;
+    let counted = 0;
+    const position = (index: number) => {
+        for (; counted < index; counted++) {
+            if (text[counted] === "\n") {
+                line++;
+                lineStart = counted + 1;
+            }
         }
+        return { line, col: index - lineStart + 1 };
+    };
 
-        const declaration = rest.match(DECLARATION);
-        if (declaration) {
-            searchPos = tagStart + declaration[0].length;
-            continue;
-        }
-
-        const instruction = rest.match(PROCESSING_INSTRUCTION);
-        if (instruction) {
-            searchPos = tagStart + instruction[0].length;
-            continue;
-        }
-
-        const { line, col } = getLineAndCol(text, tagStart);
-
-        const closeMatch = rest.match(CLOSING_TAG);
-        if (closeMatch) {
-            const name = closeMatch[1].toLowerCase();
-            if (tagStack.length === 0) {
-                issues.push({
-                    line,
-                    col,
-                    message: `Unexpected closing tag </${name}>`,
-                });
-            } else if (tagStack[tagStack.length - 1].name !== name) {
-                issues.push({
-                    line,
-                    col,
-                    message: `Closing tag </${name}> does not match <${tagStack[tagStack.length - 1].name}>`,
-                });
-            } else {
+    const tagStack: { name: string; line: number; col: number }[] = [];
+    for (const match of text.matchAll(MARKUP)) {
+        const { close, raw, rawOpen, open, cut } = match.groups ?? {};
+        const at = position(match.index);
+        if (close) {
+            const name = close.toLowerCase();
+            const top = tagStack[tagStack.length - 1];
+            if (!top) {
+                issues.push({ ...at, message: `Unexpected closing tag </${name}>` });
+            } else if (top.name === name) {
                 tagStack.pop();
+            } else {
+                issues.push({ ...at, message: `Closing tag </${name}> does not match <${top.name}>` });
+                // When an outer tag is closed, everything left open inside it is unclosed; carry on after it.
+                const opener = tagStack.findLastIndex((tag) => tag.name === name);
+                if (opener >= 0) {
+                    for (const tag of tagStack.splice(opener).slice(1).reverse()) {
+                        issues.push({ line: tag.line, col: tag.col, message: `Unclosed tag <${tag.name}>` });
+                    }
+                }
             }
-            searchPos = tagStart + closeMatch[0].length;
-            continue;
+        } else if (raw) {
+            if (rawOpen !== undefined) issues.push({ ...at, message: `Unclosed tag <${raw.toLowerCase()}>` });
+        } else if (open) {
+            const name = open.toLowerCase();
+            if (!VOID_TAGS.has(name) && !/\/\s*>$/.test(match[0])) tagStack.push({ name, ...at });
+        } else if (cut) {
+            issues.push({ ...at, message: `Tag <${cut.toLowerCase()}> has no closing ">", or a quote inside it is not closed.` });
         }
-
-        const openMatch = rest.match(OPENING_TAG);
-        if (openMatch) {
-            const name = openMatch[1].toLowerCase();
-            const isSelfClosing = /\/\s*>$/.test(openMatch[0]);
-            if (!SELF_CLOSING.has(name) && !isSelfClosing) {
-                tagStack.push({ name, line });
-            }
-            searchPos = tagStart + openMatch[0].length;
-            continue;
-        }
-
-        // A "<" that does not start a tag (e.g. text content); keep scanning.
-        searchPos = tagStart + 1;
     }
 
-    while (tagStack.length > 0) {
-        const item = tagStack.pop()!;
-        issues.push({
-            line: item.line,
-            col: 1,
-            message: `Unclosed tag <${item.name}>`,
-        });
+    for (const tag of tagStack.reverse()) {
+        issues.push({ line: tag.line, col: tag.col, message: `Unclosed tag <${tag.name}>` });
     }
 
     return issues;

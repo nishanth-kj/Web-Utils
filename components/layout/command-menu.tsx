@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
+import { TOOL_SUITES, suiteToolHref } from "@/lib/catalog/tool-suites";
 import { LISTED_TOOLS, TOOL_CATEGORIES, type Tool, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { useFavorites } from "@/hooks/use-favorites";
@@ -122,6 +123,21 @@ export function CommandMenu() {
                             </CommandGroup>
                         );
                     })
+                        : null}
+                    {open
+                        ? TOOL_SUITES.map((suite) => (
+                              <CommandGroup key={suite.slug} heading={suite.name}>
+                                  {suite.tools.map((tool) => (
+                                      <CommandItem
+                                          key={tool.id}
+                                          value={`${tool.name} ${tool.id} ${suite.name}`}
+                                          onSelect={() => runCommand(() => router.push(suiteToolHref(suite.slug, tool.id)))}
+                                      >
+                                          <span>{tool.name}</span>
+                                      </CommandItem>
+                                  ))}
+                              </CommandGroup>
+                          ))
                         : null}
                     <CommandSeparator />
                     <CommandGroup heading={t("command.pages")}>

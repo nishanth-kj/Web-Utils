@@ -1194,45 +1194,9 @@
     "category": "audio"
   },
   {
-    "slug": "gitignore-generator",
-    "name": "Gitignore Generator",
-    "description": "Generate .gitignore files from language, framework, editor and OS templates plus custom rules in your browser — inputs stay on this device.",
-    "category": "developer"
-  },
-  {
     "slug": "ascii-table",
     "name": "ASCII Table",
     "description": "Browse and search all 128 ASCII characters (0–127) with decimal, hex, octal, binary, escapes and HTML entities in your browser — stays on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "base32-codec",
-    "name": "Base32 Codec",
-    "description": "Base32 Codec runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "base58-base85-codec",
-    "name": "Base58 Base85 Codec",
-    "description": "Base58 Base85 Codec runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "base64",
-    "name": "BASE64",
-    "description": "BASE64 runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "browser-info",
-    "name": "Browser Info",
-    "description": "Browser Info runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "chmod-calculator",
-    "name": "Chmod Calculator",
-    "description": "Chmod Calculator runs in your browser. Files stay on this device.",
     "category": "developer"
   },
   {
@@ -1242,177 +1206,15 @@
     "category": "developer"
   },
   {
-    "slug": "common-ports-reference",
-    "name": "Common Ports Reference",
-    "description": "Common Ports Reference runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "conventional-commit-builder",
-    "name": "Conventional Commit Builder",
-    "description": "Conventional Commit Builder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "cron-expression-helper",
-    "name": "CRON Expression Helper",
-    "description": "CRON Expression Helper runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "css-formatter",
-    "name": "CSS Formatter",
-    "description": "CSS Formatter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "css-playground",
-    "name": "CSS Playground",
-    "description": "CSS Playground runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "css-specificity-calculator",
-    "name": "CSS Specificity Calculator",
-    "description": "CSS Specificity Calculator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "curl-generator",
-    "name": "Curl Generator",
-    "description": "Curl Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "curl-converter",
-    "name": "Curl Converter",
-    "description": "Curl Converter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
     "slug": "diff-checker",
     "name": "Diff Checker",
     "description": "Diff Checker runs in your browser. Files stay on this device.",
     "category": "developer"
   },
   {
-    "slug": "docker-run-to-compose",
-    "name": "Docker Run To Compose",
-    "description": "Docker Run To Compose runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "fetch-code-generator",
-    "name": "Fetch Code Generator",
-    "description": "Generate fetch() code for a URL, method, headers and body. Runs in your browser.",
-    "category": "developer"
-  },
-  {
-    "slug": "git-branch-name-generator",
-    "name": "GIT Branch Name Generator",
-    "description": "GIT Branch Name Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "git-command-reference",
-    "name": "GIT Command Reference",
-    "description": "Paste a Git command to explain it, search or browse by category, and copy syntax and examples. Runs in your browser.",
-    "category": "developer"
-  },
-  {
-    "slug": "github-url-parser",
-    "name": "Github URL Parser",
-    "description": "Github URL Parser runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "graphql-formatter",
-    "name": "Graphql Formatter",
-    "description": "Format, validate, or minify GraphQL queries, mutations, fragments, and schemas in your browser — stays on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-entity-encoder",
-    "name": "HTML Entity Encoder",
-    "description": "Encode HTML special characters, quotes, and Unicode symbols to named, decimal, or hex entities in your browser — text stays on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-formatter",
-    "name": "HTML Formatter",
-    "description": "HTML Formatter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-validator",
-    "name": "HTML Validator",
-    "description": "Check HTML for a missing DOCTYPE, missing html, head or body tags, mismatched and unclosed tags. Runs in your browser — nothing is uploaded.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-table-generator",
-    "name": "HTML Table Generator",
-    "description": "HTML Table Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-to-jsx",
-    "name": "HTML To Jsx",
-    "description": "HTML To Jsx runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "http-headers-reference",
-    "name": "HTTP Headers Reference",
-    "description": "Browse HTTP headers and validate a pasted header block in your browser. Nothing is uploaded.",
-    "category": "developer"
-  },
-  {
-    "slug": "http-status-codes",
-    "name": "HTTP Status Codes",
-    "description": "HTTP Status Codes runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "ip-address-converter",
-    "name": "IP Address Converter",
-    "description": "IP Address Converter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "ip-range-to-cidr",
-    "name": "IP Range To CIDR",
-    "description": "Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it. Runs in your browser — nothing is uploaded.",
-    "category": "developer"
-  },
-  {
-    "slug": "ipv6-calculator",
-    "name": "IPV6 Calculator",
-    "description": "IPV6 Calculator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "javascript-formatter",
-    "name": "Javascript Formatter",
-    "description": "Javascript Formatter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "javascript-minifier",
-    "name": "Javascript Minifier",
-    "description": "Javascript Minifier runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
     "slug": "json-formatter",
     "name": "JSON Formatter",
     "description": "JSON Formatter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "json-to-typescript",
-    "name": "JSON To Typescript",
-    "description": "JSON To Typescript runs in your browser. Files stay on this device.",
     "category": "developer"
   },
   {
@@ -1440,255 +1242,9 @@
     "category": "developer"
   },
   {
-    "slug": "punycode-converter",
-    "name": "PUNYCODE Converter",
-    "description": "PUNYCODE Converter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "query-string-builder",
-    "name": "Query String Builder",
-    "description": "Query String Builder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "query-string-parser",
-    "name": "Query String Parser",
-    "description": "Query String Parser runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "random-ip-mac-generator",
-    "name": "Random IP MAC Generator",
-    "description": "Random IP MAC Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "readme-generator",
-    "name": "Readme Generator",
-    "description": "Readme Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "redirect-rule-generator",
-    "name": "Redirect Rule Generator",
-    "description": "Redirect Rule Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-escape",
-    "name": "REGEX Escape",
-    "description": "REGEX Escape runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-explainer",
-    "name": "REGEX Explainer",
-    "description": "REGEX Explainer runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-match-extractor",
-    "name": "REGEX Match Extractor",
-    "description": "REGEX Match Extractor runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-pattern-library",
-    "name": "REGEX Pattern Library",
-    "description": "REGEX Pattern Library runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-splitter",
-    "name": "REGEX Splitter",
-    "description": "REGEX Splitter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "regex-tester",
-    "name": "REGEX Tester",
-    "description": "REGEX Tester runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "semver-calculator",
-    "name": "Semver Calculator",
-    "description": "Semver Calculator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "sql-formatter",
-    "name": "SQL Formatter",
-    "description": "SQL Formatter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "string-escaper",
-    "name": "String Escaper",
-    "description": "String Escaper runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "subnet-calculator",
-    "name": "Subnet Calculator",
-    "description": "Subnet Calculator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "subnet-splitter",
-    "name": "Subnet Splitter",
-    "description": "Subnet Splitter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "text-to-hex",
-    "name": "Text To HEX",
-    "description": "Text To HEX runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "tracking-link-cleaner",
-    "name": "Tracking Link Cleaner",
-    "description": "Tracking Link Cleaner runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "typescript-to-javascript",
-    "name": "Typescript To Javascript",
-    "description": "Typescript To Javascript runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "unicode-character-inspector",
-    "name": "Unicode Character Inspector",
-    "description": "Unicode Character Inspector runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "unicode-code-points",
-    "name": "Unicode Code Points",
-    "description": "Unicode Code Points runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "unicode-escape-converter",
-    "name": "Unicode Escape Converter",
-    "description": "Unicode Escape Converter runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "url-encoder",
-    "name": "URL Encoder",
-    "description": "URL Encoder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "url-parser",
-    "name": "URL Parser",
-    "description": "Break any URL into protocol, host, port, path segments, decoded query parameters, and fragment locally in your browser — stays on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "user-agent-parser",
-    "name": "User Agent Parser",
-    "description": "User Agent Parser runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "utm-link-builder",
-    "name": "UTM Link Builder",
-    "description": "UTM Link Builder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
     "slug": "uuid-generator",
     "name": "UUID Generator",
     "description": "UUID Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "axios-code-generator",
-    "name": "Axios Code Generator",
-    "description": "Axios Code Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "base64-decoder",
-    "name": "BASE64 Decoder",
-    "description": "BASE64 Decoder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "css-minifier",
-    "name": "CSS Minifier",
-    "description": "CSS Minifier runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "hex-to-text",
-    "name": "HEX To Text",
-    "description": "HEX To Text runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-entity-decoder",
-    "name": "HTML Entity Decoder",
-    "description": "HTML Entity Decoder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "html-minifier",
-    "name": "HTML Minifier",
-    "description": "HTML Minifier runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "httpie-command-generator",
-    "name": "Httpie Command Generator",
-    "description": "Httpie Command Generator runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "semver-parser",
-    "name": "Semver Parser",
-    "description": "Semver Parser runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "sql-minifier",
-    "name": "SQL Minifier",
-    "description": "SQL Minifier runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "text-to-ascii-codes",
-    "name": "Text To ASCII Codes",
-    "description": "Text To ASCII Codes runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "text-to-binary",
-    "name": "Text To Binary",
-    "description": "Text To Binary runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "text-to-octal",
-    "name": "Text To Octal",
-    "description": "Text To Octal runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "url-decoder",
-    "name": "URL Decoder",
-    "description": "URL Decoder runs in your browser. Files stay on this device.",
-    "category": "developer"
-  },
-  {
-    "slug": "utm-remover",
-    "name": "UTM Remover",
-    "description": "UTM Remover runs in your browser. Files stay on this device.",
     "category": "developer"
   },
   {
@@ -4528,5 +4084,47 @@
     "name": "Outlook Msg Viewer",
     "description": "Outlook Msg Viewer runs in your browser. Files stay on this device.",
     "category": "files"
+  },
+  {
+    "slug": "encoder-decoder",
+    "name": "Encoder & Decoder",
+    "description": "Encode and decode Base64, Base32, Base58, URLs, HTML entities and Punycode, or view text as Unicode, hex, binary or octal. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "code-formatter",
+    "name": "Code Formatter & Converter",
+    "description": "Format, minify, check and convert HTML, CSS, JavaScript, TypeScript, SQL and GraphQL on one page. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "regex-tools",
+    "name": "Regex Tools",
+    "description": "Test, explain, extract and split text with JavaScript regular expressions, or start from a ready-made pattern. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "network-tools",
+    "name": "Network & HTTP Tools",
+    "description": "Calculate IPv4 and IPv6 subnets, turn IP ranges into CIDR blocks, convert addresses, and look up ports, HTTP headers and status codes. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "url-tools",
+    "name": "URL Tools",
+    "description": "Take links apart, build query strings and UTM campaign URLs, remove tracking parameters, and write redirect rules for six platforms. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "request-builder",
+    "name": "HTTP Request Code Generator",
+    "description": "Write cURL, fetch, Axios or HTTPie code for an HTTP request, or convert a cURL command to another language. Runs in your browser.",
+    "category": "developer"
+  },
+  {
+    "slug": "git-devops-tools",
+    "name": "Git & DevOps Tools",
+    "description": "Generate .gitignore files, commit messages, branch names and READMEs, and work with cron, chmod, SemVer and Docker Compose. Runs in your browser.",
+    "category": "developer"
   }
 ]

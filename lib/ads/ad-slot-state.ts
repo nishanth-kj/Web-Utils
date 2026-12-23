@@ -14,3 +14,14 @@
 export function isEmptyAdSlot(adStatus: string | null, ownDisplay: string): boolean {
     return adStatus === "unfilled" || ownDisplay === "none";
 }
+
+/** How long a requested slot may wait for AdSense before it counts as empty. */
+export const AD_RESPONSE_TIMEOUT_MS = 10_000;
+
+/**
+ * Whether a requested slot was never picked up: the AdSense script failed to load, so it set
+ * neither `data-adsbygoogle-status` nor `data-ad-status`.
+ */
+export function isUnansweredAdSlot(requested: boolean, scriptStatus: string | null, adStatus: string | null): boolean {
+    return requested && !scriptStatus && !adStatus;
+}

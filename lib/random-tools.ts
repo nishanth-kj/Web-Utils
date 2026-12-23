@@ -262,6 +262,7 @@ export function generateRandomAddresses(fields: Fields): string {
     const make = () => {
         if (type === "ipv6") {
             const b = randomBytes(16);
+            b[0] = 0x20 | (b[0] & 0x1f); // global unicast, 2000::/3
             return Array.from({ length: 8 }, (_, i) => ((b[i * 2] << 8) | b[i * 2 + 1]).toString(16)).join(":");
         }
         if (type === "mac") {
@@ -277,7 +278,7 @@ export function generateRandomAddresses(fields: Fields): string {
         }
         for (;;) {
             const o = [1 + randomBelow(223), randomBelow(256), randomBelow(256), 1 + randomBelow(254)];
-            const reserved = o[0] === 10 || o[0] === 127 || o[0] === 0 || (o[0] === 172 && o[1] >= 16 && o[1] < 32) || (o[0] === 192 && o[1] === 168) || (o[0] === 169 && o[1] === 254) || (o[0] === 100 && o[1] >= 64 && o[1] < 128);
+            const reserved = o[0] === 10 || o[0] === 127 || o[0] === 0 || (o[0] === 172 && o[1] >= 16 && o[1] < 32) || (o[0] === 192 && o[1] === 168) || (o[0] === 169 && o[1] === 254) || (o[0] === 100 && o[1] >= 64 && o[1] < 128) || (o[0] === 192 && o[1] === 0 && (o[2] === 0 || o[2] === 2)) || (o[0] === 198 && (o[1] === 18 || o[1] === 19 || (o[1] === 51 && o[2] === 100))) || (o[0] === 203 && o[1] === 0 && o[2] === 113);
             if (!reserved) return o.join(".");
         }
     };

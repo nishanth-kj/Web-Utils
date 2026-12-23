@@ -137,7 +137,7 @@ describe("parseUrl extraction & edge cases", () => {
     });
 
     it("registers url-parser as an implemented non-thin catalog route", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("url-parser")).toBe(true);
-        expect(isThinCatalogPath("/url-parser")).toBe(false);
+        expect(IMPLEMENTED_CATALOG_SLUGS.has("url-tools")).toBe(true);
+        expect(isThinCatalogPath("/url-tools")).toBe(false);
     });
 });

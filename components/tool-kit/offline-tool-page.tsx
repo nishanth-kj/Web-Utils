@@ -21,7 +21,7 @@ import { downloadBytes } from "@/lib/download";
 import { extractZip, makeZip } from "@/lib/zip-ops";
 import { CASE_OPTIONS, changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { classicalCiphers } from "@/lib/tools/text";
-import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { hashText } from "@/lib/encoding-ops";
 import { csvToXlsx, sheetToCsv, xlsxToSheets, type WorkbookSheet } from "@/lib/xlsx-ops";
 import { localizedToolName } from "@/lib/i18n";
 import type { FileDropZoneProps } from "@/components/tool-kit/file-drop-zone";
@@ -29,9 +29,7 @@ import type { FileDropZoneProps } from "@/components/tool-kit/file-drop-zone";
 const META: Record<string, { title: string; description: string }> = {
     "word-counter": { title: "Word Counter", description: "Count words, characters, lines and reading time in this tab." },
     "case-converter": { title: "Case Converter", description: "Switch text between upper, lower, title, camel, snake and kebab case." },
-    base64: { title: "Base64", description: "Encode or decode UTF-8 text as base64 locally." },
     "hash-generator": { title: "Hash Generator", description: "Hash text with SHA-1, SHA-256, SHA-384 or SHA-512 in this browser." },
-    "url-encoder": { title: "URL Encoder", description: "Encode or decode URL components without sending them anywhere." },
     "zip-maker": { title: "Zip Maker", description: "Pack files into a zip archive on this device." },
     "zip-extractor": { title: "Zip Extractor", description: "Unpack a zip archive and download each file locally." },
     "csv-to-xlsx": { title: "CSV to Excel", description: "Turn a CSV file into an .xlsx workbook in this tab." },
@@ -69,9 +67,7 @@ function ToolBody({ slug }: { slug: string }) {
     if (slug === "classical-ciphers") return <ClassicalCiphersTool />;
     if (slug === "word-counter") return <WordCounterTool />;
     if (slug === "case-converter") return <CaseConverterTool />;
-    if (slug === "base64") return <Base64Tool />;
     if (slug === "hash-generator") return <HashTool />;
-    if (slug === "url-encoder") return <UrlTool />;
     if (slug === "zip-maker") return <ZipMakerTool />;
     if (slug === "zip-extractor") return <ZipExtractorTool />;
     if (slug === "csv-to-xlsx") return <CsvToXlsxTool />;
@@ -155,50 +151,6 @@ function CaseConverterTool() {
     );
 }
 
-function Base64Tool() {
-    const { locale, t } = useI18n();
-    const [text, setText] = useState("");
-    const [mode, setMode] = useState<"encode" | "decode">("encode");
-    const [result, setResult] = useState("");
-    const [error, setError] = useState<string | null>(null);
-    return (
-        <div className="space-y-4">
-            <Textarea value={text} onChange={(event) => setText(event.target.value)} rows={8} aria-label={t("catalog.input")} />
-            <div className="flex gap-2">
-                <Button
-                    type="button"
-                    variant={mode === "encode" ? "default" : "outline"}
-                    onClick={() => setMode("encode")}
-                >
-                    {localizedToolName(locale, "Encode")}
-                </Button>
-                <Button
-                    type="button"
-                    variant={mode === "decode" ? "default" : "outline"}
-                    onClick={() => setMode("decode")}
-                >
-                    {localizedToolName(locale, "Decode")}
-                </Button>
-                <Button
-                    type="button"
-                    onClick={() => {
-                        try {
-                            setError(null);
-                            setResult(mode === "encode" ? utf8ToBase64(text) : base64ToUtf8(text));
-                        } catch (caught) {
-                            setError(caught instanceof Error ? caught.message : t("catalog.error"));
-                        }
-                    }}
-                >
-                    {localizedToolName(locale, "Convert")}
-                </Button>
-            </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Textarea readOnly value={result} rows={8} aria-label={t("catalog.result")} />
-        </div>
-    );
-}
-
 function HashTool() {
     const { locale, t } = useI18n();
     const [text, setText] = useState("");
@@ -225,45 +177,6 @@ function HashTool() {
                 {localizedToolName(locale, "Hash")}
             </Button>
             <Textarea readOnly value={result} rows={4} aria-label={t("catalog.result")} />
-        </div>
-    );
-}
-
-function UrlTool() {
-    const { locale, t } = useI18n();
-    const [text, setText] = useState("");
-    const [result, setResult] = useState("");
-    const [error, setError] = useState<string | null>(null);
-    return (
-        <div className="space-y-4">
-            <Textarea value={text} onChange={(event) => setText(event.target.value)} rows={8} aria-label={t("catalog.input")} />
-            <div className="flex flex-wrap gap-2">
-                <Button
-                    type="button"
-                    onClick={() => {
-                        setError(null);
-                        setResult(encodeUrl(text, true));
-                    }}
-                >
-                    {localizedToolName(locale, "Encode")}
-                </Button>
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                        try {
-                            setError(null);
-                            setResult(decodeUrl(text));
-                        } catch (caught) {
-                            setError(caught instanceof Error ? caught.message : t("catalog.error"));
-                        }
-                    }}
-                >
-                    {localizedToolName(locale, "Decode")}
-                </Button>
-            </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Textarea readOnly value={result} rows={8} aria-label={t("catalog.result")} />
         </div>
     );
 }

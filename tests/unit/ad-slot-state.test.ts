@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEmptyAdSlot } from "@/lib/ads/ad-slot-state";
+import { isEmptyAdSlot, isUnansweredAdSlot } from "@/lib/ads/ad-slot-state";
 
 describe("isEmptyAdSlot", () => {
     it("treats an unfilled AdSense response as empty", () => {
@@ -13,5 +13,17 @@ describe("isEmptyAdSlot", () => {
     it("keeps a filled slot and one still waiting for its ad", () => {
         expect(isEmptyAdSlot("filled", "block")).toBe(false);
         expect(isEmptyAdSlot(null, "block")).toBe(false);
+    });
+});
+
+describe("isUnansweredAdSlot", () => {
+    it("gives up on a requested slot the AdSense script never touched", () => {
+        expect(isUnansweredAdSlot(true, null, null)).toBe(true);
+    });
+
+    it("keeps slots that were not requested, are being filled or have an answer", () => {
+        expect(isUnansweredAdSlot(false, null, null)).toBe(false);
+        expect(isUnansweredAdSlot(true, "done", null)).toBe(false);
+        expect(isUnansweredAdSlot(true, "done", "filled")).toBe(false);
     });
 });

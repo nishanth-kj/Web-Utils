@@ -48,6 +48,7 @@ app/<slug>/
 - `page.tsx` and `layout.tsx` stay thin: import, render, export metadata.
 - A single-file tool's UI is `components/tools/<slug>.tsx`, named exactly like its route.
 - A multi-file tool keeps its UI in `app/<slug>/_components/` (the underscore keeps it out of routing).
+- A suite (several related tools on one page, such as `/encoder-decoder`) keeps one panel per tool in `_components/` and lists them in `_components/panels.tsx`. Names and descriptions live in `lib/constants/tool-suites.json`, the layout is `components/tool-kit/tool-suite.tsx`, and `?tool=<id>` opens a tool. When a page becomes a suite tool, redirect its old address in `public/_redirects`.
 - When a second route needs something from `_components/`, move it to `components/` (UI) or `lib/` (logic) in the same change.
 - Route groups `(group)` are not used: `app/[locale]/[[...slug]]/localized-page.tsx` imports `@/app/<slug>/page` by URL path.
 

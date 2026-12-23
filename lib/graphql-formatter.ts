@@ -116,7 +116,9 @@ export function minifyGraphql(source: string): string {
         if (lastSigChar === undefined) return;
         if (
             (isWordChar(lastSigChar) && isWordChar(nextChar)) ||
-            (trailingDots >= 3 && isWordChar(nextChar))
+            (trailingDots >= 3 && isWordChar(nextChar)) ||
+            // ["", "b"] must not become ["""b"], which opens a block string.
+            (lastSigChar === '"' && nextChar === '"')
         ) {
             out.push(" ");
         }
@@ -205,6 +207,7 @@ export function summarizeGraphql(source: string): { operations: number; definiti
     let definitions = 0;
     let i = 0;
     let depth = 0;
+    let parens = 0;
 
     const OPERATION_KEYWORDS = new Set(["query", "mutation", "subscription"]);
     const DEFINITION_KEYWORDS = new Set([
@@ -275,7 +278,14 @@ export function summarizeGraphql(source: string): { operations: number; definiti
             continue;
         }
 
-        if (depth === 0 && /[A-Za-z_]/.test(ch)) {
+        // Arguments and variables ($input: X) are not definitions.
+        if (ch === "(" || ch === ")") {
+            parens = Math.max(0, parens + (ch === "(" ? 1 : -1));
+            i += 1;
+            continue;
+        }
+
+        if (depth === 0 && parens === 0 && /[A-Za-z_]/.test(ch)) {
             const start = i;
             while (i < source.length && /[A-Za-z0-9_]/.test(source[i])) i += 1;
             const word = source.slice(start, i);

@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
+import { useSuite } from "@/components/tool-kit/suite-context";
 import { Label } from "@/components/ui/label";
 import { downloadBytes } from "@/lib/download";
 import { statsToText, type StatRow } from "@/lib/text-stats";
@@ -49,7 +50,12 @@ export function LiveTextTool({
     extraActions?: (refresh: () => void) => React.ReactNode;
 }) {
     const baseId = useId();
-    const [text, setText] = useState("");
+    const suite = useSuite();
+    const [text, setTextState] = useState(() => suite?.readText() ?? "");
+    const setText = (next: string) => {
+        suite?.writeText(next);
+        setTextState(next);
+    };
     const [values, setValues] = useState<Record<string, string>>(() =>
         Object.fromEntries(options.map((option) => [option.id, option.defaultValue])),
     );

@@ -13,7 +13,7 @@ import { TOOL_SEO_CONTENT, type ToolSeoContent } from "@/lib/seo/tool-seo-conten
 
 export type { ToolFaqEntry, ToolErrorEntry, ToolSeoContent } from "@/lib/seo/tool-seo-content";
 
-export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, relatedHrefs, privacy }: ToolSeoContent) {
+export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, relatedHrefs, privacy, adsenseOnly }: ToolSeoContent & { adsenseOnly?: boolean }) {
     const relatedTools = relatedHrefs
         .map((href) => TOOLS.find((t) => t.href === href))
         .filter((t): t is NonNullable<typeof t> => Boolean(t));
@@ -64,7 +64,7 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
             </div>
 
             {/* Wide screens: slide-in card at the right. Narrow: here, below the tool and its instructions. */}
-            <ToolAd />
+            <ToolAd adsenseOnly={adsenseOnly} />
 
             {errors.length > 0 && (
                 <div className="space-y-3">
@@ -129,7 +129,7 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
 }
 
 /** Renders the help section for a page path, or nothing if it has no content yet. */
-export function ToolHelp({ path }: { path: string }) {
+export function ToolHelp({ path, adsenseOnly }: { path: string; adsenseOnly?: boolean }) {
     const content = TOOL_SEO_CONTENT[path];
-    return content ? <ToolSeoSection {...content} /> : null;
+    return content ? <ToolSeoSection {...content} adsenseOnly={adsenseOnly} /> : null;
 }

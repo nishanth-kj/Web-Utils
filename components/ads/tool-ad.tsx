@@ -23,8 +23,10 @@ function subscribe(onChange: () => void) {
  *   nothing to show (e.g. during site review) that slot collapses to nothing.
  *   While the right-hand rail beside a centered tool shows an ad, the
  *   slide-in card is left out.
+ * - `adsenseOnly`: no Adsterra at all. Its frame shares the page's origin, so keep it off
+ *   pages that hold private documents.
  */
-export function ToolAd() {
+export function ToolAd({ adsenseOnly = false }: { adsenseOnly?: boolean }) {
     const wide = useSyncExternalStore(
         subscribe,
         () => window.matchMedia(SIDE_AD_QUERY).matches,
@@ -32,8 +34,9 @@ export function ToolAd() {
     );
     const railShowing = useSyncExternalStore(subscribeRail, isRailShowing, () => false);
     if (wide === null) return null;
+    if (adsenseOnly) return <AdSlot adsterraFallback={false} />;
     // Narrow: when the ad under the tool is showing, this slot stays AdSense-only.
-    if (!wide) return <AdSlot adsterraFallback={!railShowing} />;
+    if (!wide) return <AdSlot adsterraFallback={!railShowing} minHeight={250} />;
     return (
         <>
             <AdSlot adsterraFallback={false} />

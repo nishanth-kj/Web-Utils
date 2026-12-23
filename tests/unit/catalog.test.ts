@@ -29,7 +29,7 @@ describe("catalog tools", () => {
 
     it("keeps dedicated catalog tools available and the rest coming soon", () => {
         const catalogTools = TOOLS.filter((tool) => tool.id.startsWith("catalog-"));
-        expect(catalogTools.length).toBeGreaterThan(700);
+        expect(catalogTools.length).toBeGreaterThan(650);
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);
@@ -59,7 +59,7 @@ describe("catalog tools", () => {
         expect(sample).toContain("ToolSeoLayout");
         expect(sample).toContain("featureList");
         expect(sample).toContain('path: "/bmi-calculator"');
-        expect(readdirSync(app).length).toBeGreaterThan(750);
+        expect(readdirSync(app).length).toBeGreaterThan(650);
         for (const slug of ["ai-image-checker", "api-client", "pdf-editor", "json-formatter", "typing-speed-test", "uml"]) {
             const source = readFileSync(join(app, slug, "layout.tsx"), "utf8");
             expect(source, slug).toContain("ToolSeoLayout");

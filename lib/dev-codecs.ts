@@ -3,7 +3,11 @@
  * Every function takes the input text plus option values and returns text;
  * invalid input throws an Error that says what to fix.
  */
+import { encodeUrl, utf8ToBase64 } from "@/lib/encoding-ops";
+import { CSS_LITERALS, mapOutsideBrackets, maskLiterals, maskSql } from "@/lib/source-literals";
 import type { StatRow } from "@/lib/text-stats";
+
+import { decodeHtmlEntities } from "@/lib/text-tools";
 
 type Opts = Record<string, string>;
 
@@ -30,31 +34,53 @@ export function urlDecode(text: string, opts: Opts): string {
     }
 }
 
+/** Percent-encodes one value (every reserved character) or a whole URL (keeps : / ? & = #), or decodes. */
+export function urlCodec(text: string, opts: Opts): string {
+    if (opts.mode === "decode") return urlDecode(text, {});
+    try {
+        return encodeUrl(text, opts.scope !== "url");
+    } catch {
+        throw new Error("The text contains half of a surrogate pair (a broken emoji), which cannot be encoded.");
+    }
+}
+
 const TRACKING = [
     /^utm_/i, /^fbclid$/i, /^gclid$/i, /^gclsrc$/i, /^dclid$/i, /^gbraid$/i, /^wbraid$/i, /^msclkid$/i, /^mc_(cid|eid)$/i,
     /^igshid$/i, /^yclid$/i, /^twclid$/i, /^ttclid$/i, /^li_fat_id$/i, /^_hs(enc|mi)$/i, /^mkt_tok$/i, /^vero_(id|conv)$/i,
-    /^oly_(anon|enc)_id$/i, /^rb_clickid$/i, /^s_cid$/i, /^ref_?src$/i, /^_ga$/i, /^_gl$/i, /^spm$/i,
+    /^oly_(anon|enc)_id$/i, /^rb_clickid$/i, /^s_cid$/i, /^ref_?src$/i, /^_ga$/i, /^_gl$/i, /^spm$/i, /^xtor$/i,
 ];
 
+/** Drops matching key=value pairs from a query and leaves the others exactly as written. */
+function filterQuery(query: string, test: (key: string) => boolean): string {
+    const kept = query.split("&").filter((pair) => {
+        // Links copied out of HTML separate pairs with &amp;.
+        const key = pair.replace(/^amp;/, "").split("=")[0];
+        try {
+            return !test(decodeURIComponent(key));
+        } catch {
+            return !test(key);
+        }
+    });
+    return kept.join("&").replace(/^amp;/, "");
+}
+
 function cleanUrls(text: string, test: (key: string) => boolean): string {
-    return lines(text)
-        .map((line) =>
-            line.replace(/https?:\/\/[^\s<>"']+/gi, (raw) => {
-                let url: URL;
-                try {
-                    url = new URL(raw);
-                } catch {
-                    return raw;
-                }
-                for (const key of [...url.searchParams.keys()]) if (test(key)) url.searchParams.delete(key);
-                url.hash = url.hash.replace(/[#&]?(utm_[^&]*|xtor=[^&]*)/gi, "");
-                let out = url.toString();
-                if (!url.search) out = out.replace("?", "");
-                if (url.hash === "#") out = out.replace(/#$/, "");
-                return out;
-            }),
-        )
-        .join("\n");
+    return text.replace(/https?:\/\/[^\s<>"']+/gi, (raw) => {
+        // Closing punctuation belongs to the sentence around the link, not to the last value.
+        const tail = /[.,;:!?)\]}]*$/.exec(raw)![0];
+        const link = raw.slice(0, raw.length - tail.length);
+        const hashAt = link.indexOf("#");
+        const clean = (part: string) => {
+            const at = part.indexOf("?");
+            if (at < 0) return part;
+            const query = filterQuery(part.slice(at + 1), test);
+            return part.slice(0, at) + (query || !part.slice(at + 1) ? `?${query}` : "");
+        };
+        if (hashAt < 0) return clean(link) + tail;
+        const fragment = link.slice(hashAt + 1);
+        const cleaned = fragment.includes("?") ? clean(fragment) : filterQuery(fragment, test);
+        return clean(link.slice(0, hashAt)) + (cleaned || !fragment ? `#${cleaned}` : "") + tail;
+    });
 }
 
 export function removeUtm(text: string): string {
@@ -68,13 +94,16 @@ export function cleanTrackingLinks(text: string): string {
 export function parseQueryString(text: string): string {
     let query = text.trim();
     if (!query) return "";
-    try {
-        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(query)) query = new URL(query).search;
-    } catch {
-        throw new Error("That URL could not be parsed.");
-    }
-    query = query.replace(/^[?#]/, "");
-    const result: Record<string, string | string[]> = {};
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(query)) {
+        try {
+            query = new URL(query).search;
+        } catch {
+            throw new Error("That URL could not be parsed.");
+        }
+    } else if (/^[^?=&#]+\?/.test(query)) query = query.slice(query.indexOf("?"));
+    query = query.replace(/^[?#]/, "").replace(/#[\s\S]*$/, "");
+    // No prototype, so keys such as "constructor" are plain data.
+    const result: Record<string, string | string[]> = Object.create(null);
     for (const [key, value] of new URLSearchParams(query)) {
         const prev = result[key];
         result[key] = prev === undefined ? value : Array.isArray(prev) ? [...prev, value] : [prev, value];
@@ -86,6 +115,7 @@ export function buildQueryString(text: string, opts: Opts): string {
     const params = new URLSearchParams();
     const trimmed = text.trim();
     if (!trimmed) return "";
+    if (/^\[[\s\S]*\]$/.test(trimmed) && !trimmed.includes("=")) throw new Error("Enter a JSON object of keys and values, not a list.");
     if (trimmed.startsWith("{")) {
         let data: unknown;
         try {
@@ -95,7 +125,7 @@ export function buildQueryString(text: string, opts: Opts): string {
         }
         if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Enter a JSON object of keys and values.");
         for (const [key, value] of Object.entries(data)) {
-            for (const v of Array.isArray(value) ? value : [value]) params.append(key, v === null ? "" : String(v));
+            for (const v of Array.isArray(value) ? value : [value]) params.append(key, v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v));
         }
     } else {
         for (const line of lines(trimmed)) {
@@ -108,7 +138,11 @@ export function buildQueryString(text: string, opts: Opts): string {
     let qs = params.toString();
     if (opts.spaces === "percent") qs = qs.replace(/\+/g, "%20");
     const base = (opts.base ?? "").trim();
-    return base ? `${base}${base.includes("?") ? "&" : "?"}${qs}` : qs;
+    if (!base) return qs;
+    const hashAt = base.indexOf("#");
+    const page = hashAt < 0 ? base : base.slice(0, hashAt);
+    const join = !page.includes("?") ? "?" : /[?&]$/.test(page) ? "" : "&";
+    return page + join + qs + (hashAt < 0 ? "" : base.slice(hashAt));
 }
 
 // ---------------------------------------------------------------- Byte encodings
@@ -129,9 +163,11 @@ export function textToOctal(text: string, opts: Opts): string {
 }
 
 export function textToHex(text: string, opts: Opts): string {
-    const hex = encodeBytes(text, 16, 2, separator(opts));
-    const prefixed = opts.prefix === "0x" ? hex.replace(/\b([0-9a-f]{2})\b/g, "0x$1") : opts.prefix === "\\x" ? hex.replace(/([0-9a-f]{2})/g, "\\x$1") : hex;
-    return opts.case === "upper" ? prefixed.replace(/[a-f]/g, (c) => c.toUpperCase()).replace(/0X/g, "0x").replace(/\\X/g, "\\x") : prefixed;
+    const prefix = opts.prefix === "0x" || opts.prefix === "\\x" ? opts.prefix : "";
+    return Array.from(utf8.encode(text), (b) => {
+        const hex = b.toString(16).padStart(2, "0");
+        return prefix + (opts.case === "upper" ? hex.toUpperCase() : hex);
+    }).join(separator(opts));
 }
 
 export function textToAsciiCodes(text: string, opts: Opts): string {
@@ -154,10 +190,17 @@ export function base64Decode(text: string): string {
     let clean = text.replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/");
     if (!clean) return "";
     if (/^data:[^,]*;base64,/i.test(clean)) clean = clean.slice(clean.indexOf(",") + 1);
-    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean) || clean.length % 4 === 1) throw new Error("That is not valid Base64.");
-    clean = clean.padEnd(Math.ceil(clean.length / 4) * 4, "=");
-    const binary = atob(clean);
+    const body = clean.replace(/={1,2}$/, "");
+    if (!/^[A-Za-z0-9+/]+$/.test(body)) throw new Error("That is not valid Base64. It can only contain A-Z, a-z, 0-9, + and / (or - and _), with = at the end.");
+    if (body.length % 4 === 1) throw new Error("That Base64 is incomplete. One or more characters are missing.");
+    const binary = atob(body.padEnd(Math.ceil(body.length / 4) * 4, "="));
     return decodeUtf8(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
+}
+
+export function base64Codec(text: string, opts: Opts): string {
+    if (opts.mode === "decode") return base64Decode(text);
+    const encoded = utf8ToBase64(text);
+    return opts.alphabet === "url" ? encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : encoded;
 }
 
 // ---------------------------------------------------------------- Base32 / Base58 / Ascii85
@@ -181,7 +224,7 @@ export function base32Encode(bytes: Uint8Array): string {
 }
 
 export function base32Decode(text: string): Uint8Array {
-    const clean = text.replace(/[\s=]/g, "").toUpperCase();
+    const clean = text.replace(/\s/g, "").replace(/=+$/, "").toUpperCase();
     const out: number[] = [];
     let bits = 0;
     let value = 0;
@@ -195,6 +238,7 @@ export function base32Decode(text: string): Uint8Array {
             bits -= 8;
         }
     }
+    if ([1, 3, 6].includes(clean.length % 8)) throw new Error("That Base32 is incomplete. One or more characters are missing.");
     return Uint8Array.from(out);
 }
 
@@ -204,32 +248,40 @@ export function base32Codec(text: string, opts: Opts): string {
 
 const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
+// Working in blocks of digits keeps long inputs fast: one big division per block, not per digit.
+const B58_BLOCK = 64;
+const B58_BLOCK_VALUE = BigInt(58) ** BigInt(B58_BLOCK);
+
 export function base58Encode(bytes: Uint8Array): string {
     let zeros = 0;
     while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
-    let n = BigInt(0);
-    for (const b of bytes) n = n * BigInt(256) + BigInt(b);
-    let out = "";
+    let n = BigInt(`0x0${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`);
+    const digits: string[] = [];
     while (n > BigInt(0)) {
-        out = B58[Number(n % BigInt(58))] + out;
-        n /= BigInt(58);
+        let block = n % B58_BLOCK_VALUE;
+        n /= B58_BLOCK_VALUE;
+        for (let k = 0; k < B58_BLOCK && (n > BigInt(0) || block > BigInt(0)); k++) {
+            digits.push(B58[Number(block % BigInt(58))]);
+            block /= BigInt(58);
+        }
     }
-    return "1".repeat(zeros) + out;
+    return "1".repeat(zeros) + digits.reverse().join("");
 }
 
 export function base58Decode(text: string): Uint8Array {
     const clean = text.trim();
-    let n = BigInt(0);
-    for (const ch of clean) {
+    const digits = Array.from(clean, (ch) => {
         const idx = B58.indexOf(ch);
         if (idx < 0) throw new Error(`"${ch}" is not a Base58 character.`);
-        n = n * BigInt(58) + BigInt(idx);
+        return BigInt(idx);
+    });
+    let n = BigInt(0);
+    for (let i = 0; i < digits.length; i += B58_BLOCK) {
+        const block = digits.slice(i, i + B58_BLOCK);
+        n = n * BigInt(58) ** BigInt(block.length) + block.reduce((sum, d) => sum * BigInt(58) + d, BigInt(0));
     }
-    const bytes: number[] = [];
-    while (n > BigInt(0)) {
-        bytes.unshift(Number(n % BigInt(256)));
-        n /= BigInt(256);
-    }
+    const hex = n > BigInt(0) ? n.toString(16) : "";
+    const bytes = (hex.padStart(hex.length + (hex.length % 2), "0").match(/../g) ?? []).map((pair) => parseInt(pair, 16));
     let zeros = 0;
     while (clean[zeros] === "1") zeros++;
     return Uint8Array.from([...Array(zeros).fill(0), ...bytes]);
@@ -299,12 +351,19 @@ export function base58Base85Codec(text: string, opts: Opts): string {
 
 export function unicodeEscape(text: string, opts: Opts): string {
     if (opts.mode === "unescape") {
-        return text
-            .replace(/\\u\{([0-9a-f]{1,6})\}/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
-            .replace(/\\u([0-9a-f]{4})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
-            .replace(/\\x([0-9a-f]{2})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
-            .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
-            .replace(/U\+([0-9a-f]{4,6})/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)));
+        const fromHex = (hex: string, raw: string) => {
+            const cp = parseInt(hex, 16);
+            if (cp > 0x10ffff) throw new Error(`${raw} is above U+10FFFF, the last Unicode code point.`);
+            return String.fromCodePoint(cp);
+        };
+        // CSS escapes are bare hex, so \b or \f in other styles would be misread: only decode them when asked.
+        if (opts.style === "css") return text.replace(/\\([0-9a-f]{1,6})(?:\r\n|\s)?/gi, (raw, h: string) => fromHex(h, raw.trim()));
+        // One pass, so text produced by one escape is never decoded again.
+        return text.replace(
+            /\\U([0-9a-fA-F]{8})|\\[uU]\{([0-9a-fA-F]{1,6})\}|\\[uU]([0-9a-fA-F]{4})|\\[xX]([0-9a-fA-F]{2})|&#[xX]([0-9a-fA-F]+);|&#(\d+);|[uU]\+([0-9a-fA-F]{4,6})/g,
+            (raw, u8?: string, brace?: string, u4?: string, x2?: string, htmlHex?: string, htmlDec?: string, plus?: string) =>
+                fromHex(u8 ?? brace ?? u4 ?? x2 ?? htmlHex ?? plus ?? Number(htmlDec).toString(16), raw),
+        );
     }
     const style = opts.style || "js";
     const all = on(opts, "all");
@@ -342,8 +401,9 @@ function category(ch: string): string {
 }
 
 export function inspectCharacters(text: string): string {
-    const chars = Array.from(text).slice(0, 500);
-    return chars
+    const all = Array.from(text);
+    const chars = all.slice(0, 500);
+    const rows = chars
         .map((ch) => {
             const cp = ch.codePointAt(0)!;
             const shown = /[\p{Cc}\p{Cf}\p{Zs}]/u.test(ch) ? "␣" : ch;
@@ -352,6 +412,7 @@ export function inspectCharacters(text: string): string {
             return `${shown}\tU+${cp.toString(16).toUpperCase().padStart(4, "0")}\tdec ${cp}\tUTF-8 ${bytes}\tUTF-16 ${units}\t&#${cp};\t${category(ch)}`;
         })
         .join("\n");
+    return all.length > 500 ? `${rows}\n…and ${all.length - 500} more characters. Only the first 500 are listed.` : rows;
 }
 
 // ---------------------------------------------------------------- String escaping
@@ -362,21 +423,24 @@ export function escapeString(text: string, opts: Opts): string {
     if (format === "json") {
         if (!unescape) return JSON.stringify(text).slice(1, -1);
         try {
-            return JSON.parse(`"${text.replace(/^"|"$/g, "").replace(/\n/g, "\\n")}"`) as string;
+            // Only strip quotes that wrap the whole value: in say \"hi\" the last quote is part of the text.
+            const body = /^"(?:[^"\\]|\\[\s\S])*"$/.exec(text.trim()) ? text.trim().slice(1, -1) : text;
+            return JSON.parse(`"${body.replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\t/g, "\\t")}"`) as string;
         } catch {
             throw new Error("That is not a valid JSON string body. Check backslashes and quotes.");
         }
     }
     if (format === "javascript") {
         if (!unescape) return JSON.stringify(text).slice(1, -1).replace(/'/g, "\\'").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
-        return text.replace(/\\(u\{[0-9a-f]+\}|u[0-9a-f]{4}|x[0-9a-f]{2}|[\s\S])/gi, (_, e: string) => {
+        return text.replace(/\\(u\{[0-9a-f]+\}|u[0-9a-f]{4}|x[0-9a-f]{2}|\r\n|[\s\S])/gi, (_, e: string) => {
+            if (/^[\r\n]/.test(e)) return ""; // a backslash at the end of a line continues the string
             if (e[0] === "u" && e[1] === "{") return String.fromCodePoint(parseInt(e.slice(2, -1), 16));
             if ((e[0] === "u" || e[0] === "x") && e.length > 1) return String.fromCharCode(parseInt(e.slice(1), 16));
             return ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", v: "\v", "0": "\0" } as Record<string, string>)[e] ?? e;
         });
     }
     if (format === "html") {
-        if (unescape) return text.replace(/&(amp|lt|gt|quot|#39|apos);/g, (m) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'" })[m]!);
+        if (unescape) return decodeHtmlEntities(text);
         return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     if (format === "sql") return unescape ? text.replace(/''/g, "'") : text.replace(/'/g, "''");
@@ -384,7 +448,7 @@ export function escapeString(text: string, opts: Opts): string {
         if (unescape) return text.replace(/^"([\s\S]*)"$/, "$1").replace(/""/g, '"');
         return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
     }
-    if (format === "url") return unescape ? urlDecode(text, {}) : encodeURIComponent(text);
+    if (format === "url") return urlCodec(text, { mode: unescape ? "decode" : "encode" });
     throw new Error("Choose a format.");
 }
 
@@ -393,151 +457,166 @@ export function escapeRegex(text: string, opts: Opts): string {
     return on(opts, "perLine") ? lines(text).map(escape).join("\n") : escape(text);
 }
 
-// ---------------------------------------------------------------- Minifiers
-
-/** Splits source into string literals (kept as-is) and code chunks. */
-function mapOutsideStrings(src: string, quotes: string, fn: (code: string) => string): string {
-    let out = "";
-    let code = "";
-    for (let i = 0; i < src.length; i++) {
-        const ch = src[i];
-        if (quotes.includes(ch)) {
-            out += fn(code);
-            code = "";
-            let j = i + 1;
-            while (j < src.length && src[j] !== ch) {
-                if (src[j] === "\\" && ch !== "'") j++;
-                else if (ch === "'" && src[j] === "'" && src[j + 1] === "'") j++;
-                j++;
-            }
-            out += src.slice(i, j + 1);
-            i = j;
-        } else code += ch;
-    }
-    return out + fn(code);
-}
+/// ---------------------------------------------------------------- Minifiers
 
 export function minifyCss(text: string): string {
-    const noComments = mapOutsideStrings(text, `"'`, (code) => code.replace(/\/\*[\s\S]*?\*\//g, ""));
-    const minified = mapOutsideStrings(noComments, `"'`, (code) =>
-        code
-            .replace(/\s+/g, " ")
-            .replace(/\s*([{};,>~])\s*/g, "$1")
-            .replace(/:\s+/g, ":")
-            .replace(/;}/g, "}")
-            .replace(/(^|[^.\d\w])0(\.\d)/g, "$1$2")
-            .replace(/([\s:,(])(-?)0(px|em|rem|pt|vh|vw)\b/g, "$1$20"),
+    const { code, restore } = maskLiterals(text, CSS_LITERALS, (literal, before, after) => {
+        if (!literal.startsWith("/*")) return { keep: literal };
+        // A comment can be all that separates two values, as in 1px/**/2px.
+        return /[\w%-]/.test(before) && /[\w-]/.test(after) ? " " : "";
+    });
+    const compact = code
+        .replace(/\s+/g, " ")
+        .replace(/\s*([{};,>~])\s*/g, "$1")
+        .replace(/:\s+/g, ":")
+        .replace(/;+}/g, "}")
+        .replace(/(^|[^.\d\w])0(\.\d)/g, "$1$2");
+    // Inside calc() and custom properties 0 and 0px are not interchangeable.
+    const unitless = mapOutsideBrackets(compact, (part) =>
+        part.replace(/(--[\w-]+\s?:[^;}]*)|([\s:,])(-?)0(?:px|em|rem|pt|vh|vw)\b/g, (match, custom?: string, lead?: string, sign?: string) =>
+            custom ? match : `${lead}${sign}0`,
+        ),
     );
-    return collapseDeclarationColons(minified).trim();
+    return restore(collapseDeclarationColons(unitless).trim());
 }
 
-/** Drops the space in "color :red" but keeps "a :hover" (a selector), skipping string literals. */
+/** Drops the space in "color :red" but keeps "a :hover", where a "{" follows before any ";" or "}". */
 function collapseDeclarationColons(css: string): string {
-    let out = "";
-    let quote = "";
-    for (let i = 0; i < css.length; i++) {
-        const ch = css[i];
-        if (quote) {
-            if (ch === "\\") {
-                out += ch + (css[i + 1] ?? "");
-                i++;
-            }
-            else {
-                if (ch === quote) quote = "";
-                out += ch;
-            }
-            continue;
-        }
-        if (ch === '"' || ch === "'") quote = ch;
-        if (ch === " " && css[i + 1] === ":" && isDeclarationColon(css, i + 1)) continue;
-        out += ch;
-    }
-    return out;
-}
-
-/** A colon starts a declaration value when ';' or '}' comes before the next '{' (strings skipped). */
-function isDeclarationColon(css: string, index: number): boolean {
-    for (let i = index + 1; i < css.length; i++) {
-        const ch = css[i];
-        if (ch === '"' || ch === "'") {
-            const end = css.indexOf(ch, i + 1);
-            if (end < 0) return true;
-            i = end;
-        } else if (ch === ";" || ch === "}") return true;
-        else if (ch === "{") return false;
-    }
-    return true;
+    return css.replace(/ :(?=[^;{}]*(?:[;}]|$))/g, ":");
 }
 
 export function minifySql(text: string): string {
-    const noComments = mapOutsideStrings(text, `'"\``, (code) => code.replace(/--[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, ""));
-    return mapOutsideStrings(noComments, `'"\``, (code) => code.replace(/\s+/g, " ").replace(/\s*([(),;=])\s*/g, "$1")).trim();
+    const { code, restore } = maskSql(text, (literal, before) => {
+        // Optimizer hints (/*+ */) and MySQL conditional code (/*! */) are not plain comments.
+        if (/^\/\*[+!]/.test(literal)) return { keep: literal };
+        if (literal.startsWith("--") || literal.startsWith("/*")) return " ";
+        // "# ..." is a MySQL comment on its own line; later in a line it may be an operator, so it stays with its line break.
+        if (literal.startsWith("#")) return before === "" || before === "\n" ? " " : { keep: `${literal.trimEnd()}\n` };
+        return { keep: literal };
+    });
+    return restore(code.replace(/\s+/g, " ").replace(/\s*([(),;=])\s*/g, "$1").trim()).trim();
+}
+
+/** Tags where white space next to them is never shown, so it can go. */
+const HTML_BLOCK_TAGS = new Set(
+    "html head body title meta link base address article aside blockquote br caption col colgroup dd details dialog div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr legend li main menu nav ol optgroup option p pre section summary table tbody td tfoot th thead tr ul".split(" "),
+);
+
+const HTML_TOKENS =
+    /<!--[\s\S]*?(?:-->|$)|<(pre|textarea|script|style)\b(?:"[^"]*"|'[^']*'|[^'">])*>[\s\S]*?(?:<\/\1\s*>|$)|<[/!?]?[a-zA-Z](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+
+function minifyHtmlTag(tag: string): string {
+    const compact = tag.replace(/"[^"]*"|'[^']*'|\s+/g, (part) => (/^["']/.test(part) ? part : " "));
+    // <a href=x /> needs its space, or the slash joins the unquoted value.
+    return / \/>$/.test(compact) && /=[^\s"']+ \/>$/.test(compact) ? compact : compact.replace(/ (\/?>)$/, "$1");
 }
 
 export function minifyHtml(text: string, opts: Opts): string {
-    const keep: string[] = [];
-    let out = text.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1\s*>/gi, (m) => {
-        keep.push(m);
-        return `<wu-keep-${keep.length - 1}/>`;
-    });
-    if (opts.comments !== "false") out = out.replace(/<!--(?!\[if)[\s\S]*?-->/g, "");
-    out = out.replace(/\s+/g, " ").replace(/>\s+</g, "><").replace(/\s+\/>/g, "/>").trim();
-    return out.replace(/<wu-keep-(\d+)\/>/g, (_, i: string) => keep[Number(i)]);
+    let out = "";
+    let last = 0;
+    let trimNext = true;
+    let inHead = false;
+    const addText = (raw: string, trimEnd: boolean) => {
+        let part = raw.replace(/[ \t\r\n\f]+/g, " ");
+        if (trimNext || out.endsWith(" ")) part = part.replace(/^ /, "");
+        if (trimEnd) {
+            part = part.replace(/ $/, "");
+            if (!part) out = out.replace(/ $/, "");
+        }
+        out += part;
+        if (part) trimNext = false;
+    };
+    for (const match of text.matchAll(HTML_TOKENS)) {
+        const token = match[0];
+        const before = text.slice(last, match.index);
+        last = match.index + token.length;
+        if (token.startsWith("<!--")) {
+            const keep = opts.comments === "false" || /^<!--\[if|\[endif\]-->$/i.test(token);
+            addText(before, false);
+            if (keep) out += token;
+            continue;
+        }
+        const name = /^<[/!?]?([a-zA-Z][\w-]*)/.exec(token)?.[1].toLowerCase() ?? "";
+        if (name === "head") inHead = !token.startsWith("</");
+        else if (name === "body") inHead = false;
+        const block = inHead || token.startsWith("<!") || HTML_BLOCK_TAGS.has(name);
+        addText(before, block);
+        const open = /^(?:"[^"]*"|'[^']*'|[^'">])*>/.exec(token)?.[0] ?? token;
+        out += match[1] ? minifyHtmlTag(open) + token.slice(open.length) : minifyHtmlTag(token);
+        trimNext = block;
+    }
+    addText(text.slice(last), true);
+    return out.trim();
 }
 
 // ---------------------------------------------------------------- JSON to TypeScript
 
+const TS_IDENTIFIER = /^[\p{L}_$][\p{L}\p{N}_$]*$/u;
+
+/** "categories" → "category", "users" → "user"; "status" and "address" stay. */
+function singular(word: string): string {
+    if (/[^aeiou]ies$/i.test(word)) return word.replace(/ies$/i, "y");
+    return /(?:ss|us|is)$/i.test(word) ? word : word.replace(/s$/i, "");
+}
+
 export function jsonToTypescript(text: string, opts: Opts): string {
+    if (!text.trim()) return "";
     let data: unknown;
     try {
         data = JSON.parse(text);
     } catch (error) {
         throw new Error(`Invalid JSON: ${(error as Error).message}`);
     }
-    const rootName = (opts.name || "Root").replace(/[^A-Za-z0-9_$]/g, "") || "Root";
+    const rootName = (opts.name || "Root").replace(/[^\p{L}\p{N}_$]/gu, "").replace(/^\p{N}/u, "_$&") || "Root";
     const useType = opts.style === "type";
     const decls: string[] = [];
-    const names = new Set<string>();
-    const pascal = (key: string) => key.replace(/(^|[^A-Za-z0-9]+)([A-Za-z0-9])/g, (_, __, c: string) => c.toUpperCase()).replace(/^\d/, "_$&") || "Item";
+    const names = new Set<string>([rootName]);
+    const pascal = (key: string) =>
+        key
+            .replace(/(^|[^\p{L}\p{N}]+)([\p{L}\p{N}])/gu, (_, __, c: string) => c.toUpperCase())
+            .replace(/[^\p{L}\p{N}]/gu, "")
+            .replace(/^\p{N}/u, "_$&") || "Item";
     const unique = (base: string) => {
         let name = base;
         for (let i = 2; names.has(name); i++) name = `${base}${i}`;
         names.add(name);
         return name;
     };
-    const typeOf = (value: unknown, hint: string): string => {
-        if (value === null) return "null";
-        if (Array.isArray(value)) {
-            if (!value.length) return "unknown[]";
-            const objects = value.filter((v) => v && typeof v === "object" && !Array.isArray(v)) as Record<string, unknown>[];
-            const types = new Set<string>();
-            if (objects.length) {
-                const merged: Record<string, unknown> = {};
-                const counts: Record<string, number> = {};
-                for (const o of objects) for (const [k, v] of Object.entries(o)) {
-                        merged[k] ??= v;
-                        counts[k] = (counts[k] ?? 0) + 1;
-                    }
-                types.add(declare(merged, hint.replace(/s$/, ""), (k) => counts[k] < objects.length));
-            }
-            for (const v of value) if (!(v && typeof v === "object" && !Array.isArray(v))) types.add(typeOf(v, hint));
-            const inner = [...types].join(" | ");
-            return types.size > 1 ? `(${inner})[]` : `${inner}[]`;
+    const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+
+    /** The type that fits every sample value seen in one place. */
+    const typeOf = (values: unknown[], hint: string): string => {
+        const types = new Set<string>();
+        const objects = values.filter(isObject);
+        const arrays = values.filter((value) => Array.isArray(value)) as unknown[][];
+        if (objects.length) types.add(declare(objects, unique(pascal(hint))));
+        if (arrays.length) {
+            const items = arrays.flat();
+            const inner = items.length ? typeOf(items, singular(hint)) : "unknown";
+            // Only a union at the outer level needs brackets.
+            types.add(/ \| (?![^(]*\))/.test(inner) ? `(${inner})[]` : `${inner}[]`);
         }
-        if (typeof value === "object") return declare(value as Record<string, unknown>, hint, () => false);
-        return typeof value;
+        for (const value of values) if (value !== null && typeof value !== "object") types.add(typeof value);
+        if (values.includes(null)) types.add("null");
+        return [...types].join(" | ");
     };
-    const declare = (obj: Record<string, unknown>, hint: string, optional: (key: string) => boolean): string => {
-        const name = unique(pascal(hint));
-        const body = Object.entries(obj).map(([k, v]) => {
-            const key = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k);
-            return `    ${key}${optional(k) ? "?" : ""}: ${typeOf(v, k)};`;
+    const declare = (objects: Record<string, unknown>[], name: string): string => {
+        const fields = new Map<string, unknown[]>();
+        for (const object of objects) for (const [key, value] of Object.entries(object)) {
+            const seen = fields.get(key);
+            if (seen) seen.push(value);
+            else fields.set(key, [value]);
+        }
+        const body = [...fields].map(([key, values]) => {
+            const label = TS_IDENTIFIER.test(key) ? key : JSON.stringify(key);
+            return `    ${label}${values.length < objects.length ? "?" : ""}: ${typeOf(values, key)};`;
         });
-        decls.push(useType ? `export type ${name} = {\n${body.join("\n")}\n};` : `export interface ${name} {\n${body.join("\n")}\n}`);
+        const block = body.length ? `{\n${body.join("\n")}\n}` : "{}";
+        decls.push(useType ? `export type ${name} = ${block};` : `export interface ${name} ${block}`);
         return name;
     };
-    const root = typeOf(data, rootName);
-    if (!decls.length || root !== rootName) decls.push(`export type ${rootName === root ? `${rootName}Value` : rootName} = ${root};`);
+    if (isObject(data)) declare([data], rootName);
+    else decls.push(`export type ${rootName} = ${typeOf([data], `${rootName}Item`)};`);
     return decls.join("\n\n");
 }
 
@@ -547,6 +626,7 @@ export function gitBranchName(text: string, opts: Opts): string {
     const type = (opts.type ?? "feature").trim();
     const ticket = (opts.ticket ?? "").trim().replace(/[^A-Za-z0-9-]/g, "");
     const max = Number(opts.max || 60);
+    if (!Number.isInteger(max) || max < 1) throw new Error("Maximum length must be a whole number such as 60.");
     return lines(text)
         .filter((l) => l.trim())
         .map((title) => {
@@ -584,8 +664,8 @@ export function parseSemver(text: string): StatRow[] {
         { label: "Build metadata", value: m[5] ?? "none" },
         { label: "Stable release", value: major > 0 && !m[4] ? "yes" : "no" },
         { label: "Next patch", value: m[4] ? `${major}.${minor}.${patch}` : `${major}.${minor}.${patch + 1}` },
-        { label: "Next minor", value: `${major}.${minor + 1}.0` },
-        { label: "Next major", value: `${major + 1}.0.0` },
+        { label: "Next minor", value: `${major}.${m[4] && patch === 0 ? minor : minor + 1}.0` },
+        { label: "Next major", value: `${m[4] && minor === 0 && patch === 0 ? major : major + 1}.0.0` },
     ];
 }
 
@@ -603,6 +683,7 @@ export function chmod(text: string): StatRow[] {
         for (let i = 0; i < 9; i++) {
             const ch = s[i];
             const exec = i % 3 === 2;
+            if (exec && (i === 8 ? /s/i : /t/i).test(ch)) throw new Error(`"${ch}" is not valid at position ${i + 1}. Use s for owner or group and t for others.`);
             if (ch === "-" || (exec && (ch === "S" || ch === "T"))) {
                 if (ch === "S") bits |= i === 2 ? 0o4000 : 0o2000;
                 if (ch === "T") bits |= 0o1000;
@@ -698,7 +779,7 @@ export function punycodeDecode(input: string): string {
         for (let w = 1, k = BASE; ; k += BASE) {
             if (pos >= input.length) throw new Error("Punycode input ended too early.");
             const c = input.charCodeAt(pos++);
-            const d = c - 48 < 10 ? c - 22 : c - 65 < 26 ? c - 65 : c - 97 < 26 ? c - 97 : BASE;
+            const d = c >= 48 && c <= 57 ? c - 22 : c >= 65 && c <= 90 ? c - 65 : c >= 97 && c <= 122 ? c - 97 : BASE;
             if (d >= BASE) throw new Error(`"${input[pos - 1]}" is not a Punycode digit.`);
             i += d * w;
             const t = k <= bias ? TMIN : k >= bias + TMAX ? TMAX : k - bias;
@@ -715,18 +796,20 @@ export function punycodeDecode(input: string): string {
 }
 
 export function punycodeConvert(text: string, opts: Opts): string {
-    const toAscii = opts.mode !== "decode" && !(opts.mode === "auto" && /xn--/i.test(text));
     return lines(text)
         .map((line) => {
             const value = line.trim();
             if (!value) return "";
-            const labels = value.split(".");
-            return labels
-                .map((label) => {
-                    if (toAscii) return /[^\x00-\x7f]/.test(label) ? `xn--${punycodeEncode(label.toLowerCase())}` : label;
-                    return /^xn--/i.test(label) ? punycodeDecode(label.slice(4).toLowerCase()) : label;
-                })
-                .join(".");
+            const toAscii = opts.mode !== "decode" && !(opts.mode === "auto" && /xn--/i.test(value));
+            // Only the host name is converted: a scheme, user name, port or path around it stays as typed.
+            const [, before, host, after] = /^((?:[a-z][a-z0-9+.-]*:\/\/)?(?:[^/?#@]*@)?)([^/?#:]*)([\s\S]*)$/i.exec(value)!;
+            if (/\s/.test(host)) throw new Error("A domain name cannot contain spaces. Enter one domain, URL or email address per line.");
+            const labels = host.split(/[.\u3002\uff0e\uff61]/).map((label) => {
+                if (label.length > 1000) throw new Error("That line is too long to be a domain name.");
+                if (toAscii) return /[^\x00-\x7f]/.test(label) ? `xn--${punycodeEncode(label.normalize("NFKC").toLowerCase())}` : label;
+                return /^xn--/i.test(label) ? punycodeDecode(label.slice(4).toLowerCase()) : label;
+            });
+            return before + labels.join(".") + after;
         })
         .join("\n");
 }
