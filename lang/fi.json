@@ -108,6 +108,7 @@
       "adsDescription": "Ei tiliä. Web Utils käsittelee tietosi paikallisesti eikä lähetä niitä palvelimelle.",
       "adsCta": "Lue tapamme",
       "cookieBanner": "Työkalut toimivat tässä selaimessa. Käytämme evästeitä analytiikkaan ja mainoksiin.",
+      "cookieBannerAdsOn": "Tämän sivuston Google-mainokset käyttävät evästeitä ja ovat jo päällä. ”Hylkää” poistaa ne käytöstä. ”Hyväksy” sallii myös analytiikan ja muut mainokset.",
       "cookiePrivacy": "Tietosuojakäytäntö",
       "cookieDecline": "Hylkää",
       "cookieAccept": "Hyväksy",

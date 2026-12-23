@@ -108,6 +108,7 @@
       "adsDescription": "登録不要。Web Utils はサーバーへ送らず、端末上で処理します。",
       "adsCta": "考え方を読む",
       "cookieBanner": "ツールはこのブラウザで動作します。分析と広告にCookieを使います。",
+      "cookieBannerAdsOn": "このサイトのGoogle広告はCookieを使用し、すでに有効です。「拒否」で無効になります。「同意する」で分析とその他の広告も許可されます。",
       "cookiePrivacy": "プライバシーポリシー",
       "cookieDecline": "拒否",
       "cookieAccept": "同意する",

@@ -108,6 +108,7 @@
       "adsDescription": "Sans inscription. Web Utils traite vos données en local au lieu de les envoyer à un serveur.",
       "adsCta": "Notre approche",
       "cookieBanner": "Les outils s’exécutent dans ce navigateur. Nous utilisons des cookies pour l’analyse et la publicité.",
+      "cookieBannerAdsOn": "Les annonces Google de ce site utilisent des cookies et sont déjà activées. « Refuser » les désactive. « Accepter » autorise aussi l’analyse et d’autres publicités.",
       "cookiePrivacy": "Politique de confidentialité",
       "cookieDecline": "Refuser",
       "cookieAccept": "Accepter",

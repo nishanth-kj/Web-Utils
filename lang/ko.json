@@ -108,6 +108,7 @@
       "adsDescription": "계정이 필요 없습니다. Web Utils는 서버로 보내지 않고 데이터를 기기에 처리합니다.",
       "adsCta": "접근 방식 읽기",
       "cookieBanner": "도구는 이 브라우저에서 실행됩니다. 분석과 광고를 위해 쿠키를 사용합니다.",
+      "cookieBannerAdsOn": "이 사이트의 Google 광고는 쿠키를 사용하며 이미 켜져 있습니다. ‘거부’ 버튼을 누르면 꺼집니다. ‘수락’ 버튼을 누르면 분석과 다른 광고도 허용됩니다.",
       "cookiePrivacy": "개인정보 처리방침",
       "cookieDecline": "거부",
       "cookieAccept": "수락",

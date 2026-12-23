@@ -7,7 +7,7 @@ import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Web Utils handles your data: tools process your input in the browser, and analytics and ads load only after you accept cookies.",
+  description: "How Web Utils handles your data: tools process your input in the browser, and analytics load only after you accept cookies, and you can turn ads off at any time.",
   keywords: ["privacy policy", "data protection", "GDPR", "cookie policy", "user privacy", "secure tools", "client side processing"],
   openGraph: {
     title: "Privacy Policy | Web Utils",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 // Update this date whenever the policy text changes.
-const EFFECTIVE_DATE = "October 14, 2026";
+const EFFECTIVE_DATE = "December 23, 2026";
 
 const linkClass = "text-primary underline-offset-4 hover:underline";
 
@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
                 <div className="space-y-6 text-foreground/80 leading-relaxed">
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">1. Summary</h2>
-                        <p>Web Utils (webutils.site) is a set of free developer tools. The text, code, images and videos you put into the tools are processed in your browser and are not uploaded to us. We have no user accounts. If you accept cookies, we use Google services for analytics and advertising, described below.</p>
+                        <p>Web Utils (webutils.site) is a set of free developer tools. The text, code, images and videos you put into the tools are processed in your browser and are not uploaded to us. We have no user accounts. We use Google services for analytics (only if you accept cookies) and advertising, described below.</p>
                     </section>
 
                     <section>
@@ -64,8 +64,14 @@ export default function PrivacyPolicyPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">5. Cookies, analytics and advertising</h2>
-                        <p>On your first visit we ask whether you accept cookies. Google Tag Manager (which loads our analytics) and Adsterra (an advertising network that fills ad spaces AdSense leaves empty) load only after you click &quot;Accept&quot;. The Google AdSense script file loads on every visit, but it is told not to request any ads until you accept. If you decline, no ads are requested and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
-                        <p className="mt-2">When you accept:</p>
+                        <p>On your first visit we show a cookie notice. Google Tag Manager (which loads our analytics) and Adsterra (an advertising network that fills ad spaces AdSense leaves empty) load only after you click &quot;Accept&quot;, wherever you are. If you decline, no ads are requested and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
+                        <p className="mt-2">The Google AdSense script file loads on every visit. When it may request ads depends on your country:</p>
+                        <ul className="list-disc pl-6 mt-2 space-y-1">
+                            <li><strong>United States and New Zealand:</strong> Google ads, including personalized ads, are on from your first visit. To opt out, including out of the sale or sharing of your personal information for targeted advertising, click &quot;Decline&quot; in the notice or in &quot;Cookie settings&quot;. If your browser sends the Global Privacy Control signal, we treat it as an opt-out and show no ads unless you click &quot;Accept&quot;. On our health-related tools, such as the BMI calculator, ads always wait for &quot;Accept&quot;.</li>
+                            <li><strong>Everywhere else</strong>, or if we can&apos;t tell your country: no ads are requested until you click &quot;Accept&quot;.</li>
+                        </ul>
+                        <p className="mt-2">Until you make a choice, your browser asks Cloudflare, which already delivers this site, which country your connection comes from. Only the two-letter country code is kept, in session storage, until you close the tab. It is not sent to us.</p>
+                        <p className="mt-2">When these services are on:</p>
                         <ul className="list-disc pl-6 mt-2 space-y-1">
                             <li>Analytics records which pages are visited, approximate location derived from IP address, device and browser type, and how the site is used, so we can see which tools are useful and fix problems.</li>
                             <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
