@@ -8,7 +8,7 @@ import {
     insideMarquee, resizeElement, rotate, rotateElements, scaleElements, segmentDistance, simplify, snapBox, updateConnectors, withPoints,
     worldPoints, type Guide, type Handle,
 } from "@/lib/draw/geometry";
-import { alignElements, copyElements, distributeElements, pick, reorder, withGroups, type Alignment, type LayerMove } from "@/lib/draw/scene";
+import { alignElements, copyElements, distributeElements, pick, moveToLayer, reorder, withGroups, type Alignment, type LayerMove } from "@/lib/draw/scene";
 import { fitText, LINE_HEIGHT, type Measure } from "@/lib/draw/text";
 
 export type Tool = "select" | "lasso" | "hand" | "rectangle" | "diamond" | "ellipse" | "arrow" | "line" | "pen" | "text" | "eraser";
@@ -309,6 +309,9 @@ export class DrawEditor {
     middleOfView = () => this.toWorld({ x: this.size.w / 2, y: this.size.h / 2 });
 
     arrange = (move: LayerMove) => this.change(reorder(this.state.elements, this.state.selected, move));
+    moveLayer = (id: string, targetId: string) => {
+        if (id !== targetId) this.change(moveToLayer(this.state.elements, id, targetId));
+    };
     align = (to: Alignment) => this.change(alignElements(this.state.elements, this.state.selected, to));
     distribute = (axis: "x" | "y") => this.change(distributeElements(this.state.elements, this.state.selected, axis));
 

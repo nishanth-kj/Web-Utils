@@ -369,6 +369,17 @@ describe("erasing, layers and history", () => {
         expect(order()).toBe("abc");
     });
 
+    it("moves a layer to another one's place, as dragging in the layers list does", () => {
+        const order = () => els().map((e) => e.id).join("");
+        editor.moveLayer("a", "c");
+        expect(order()).toBe("bca");
+        editor.moveLayer("a", "b");
+        expect(order()).toBe("abc");
+        editor.moveLayer("b", "b");
+        editor.moveLayer("b", "missing");
+        expect(order()).toBe("abc");
+    });
+
     it("undoes and redoes one gesture at a time", () => {
         drag(editor.toScreen(p(50, 30)), editor.toScreen(p(50, 330)));
         editor.select(["a"]);

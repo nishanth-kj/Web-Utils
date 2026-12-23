@@ -11493,6 +11493,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             "Double-click a shape to write in it. Drag a corner to resize it, or the round handle above it to rotate it.",
             "Choose the arrow and drag from one shape to another to connect them.",
             "Select one thing, or draw around several with the lasso, then change colours, lines, text and layers in the style panel.",
+            "Press Layers at the bottom to see everything in the drawing, and drag a row to change what is in front.",
             "Open the menu to download a PNG or SVG, copy the drawing as a picture, or save it as a file you can open again later.",
         ],
         errors: [

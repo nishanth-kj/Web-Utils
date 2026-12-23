@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { Patrick_Hand } from "next/font/google";
-import { Minus, Palette, Plus, Redo2, Undo2 } from "lucide-react";
+import { Layers, Minus, Palette, Plus, Redo2, Undo2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { DrawButton, PANEL } from "./draw-button";
 import { DrawCanvas } from "./draw-canvas";
 import { DrawMenu } from "./draw-menu";
+import { LayersPanel } from "./layers-panel";
 import { ShortcutsDialog } from "./shortcuts-dialog";
 import { StylePanel, useHasStyle } from "./style-panel";
 import { Toolbar, TOOLS } from "./toolbar";
@@ -86,6 +87,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
     const state = useDrawState(editor);
     const hasStyle = useHasStyle(editor);
     const [styleOpen, setStyleOpen] = useState(false);
+    const [layersOpen, setLayersOpen] = useState(false);
     const [help, setHelp] = useState(false);
     const pointer = useRef<Point | null>(null);
     const spaceHeld = useRef(false);
@@ -415,6 +417,16 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                 />
             ) : null}
 
+            {layersOpen ? (
+                <LayersPanel
+                    editor={editor}
+                    theme={theme}
+                    // At the top: the floating ad uses the bottom right corner.
+                    className="absolute right-3 top-18 z-10 max-h-[min(24rem,50%)] md:max-xl:top-34 max-md:bottom-16 max-md:right-2 max-md:top-auto max-md:max-h-[45%]"
+                    onClose={() => setLayersOpen(false)}
+                />
+            ) : null}
+
             <div className="absolute bottom-3 left-2 z-20 flex items-center gap-2 md:left-3">
                 <div className={cn(PANEL, "flex items-center p-1")}>
                     <DrawButton side="top" label="Undo" shortcut="Ctrl Z" disabled={!state.canUndo} onClick={editor.undo}><Undo2 className="size-4" /></DrawButton>
@@ -427,9 +439,31 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                     </Button>
                     <DrawButton side="top" label="Zoom in" shortcut="Ctrl +" onClick={() => editor.zoomBy(1.25)}><Plus className="size-4" /></DrawButton>
                 </div>
+                <div className={cn(PANEL, "p-1")}>
+                    <DrawButton
+                        side="top"
+                        label="Layers"
+                        active={layersOpen}
+                        onClick={() => {
+                            setLayersOpen(!layersOpen);
+                            // On a phone the two panels share one spot.
+                            setStyleOpen(false);
+                        }}
+                    >
+                        <Layers className="size-4" />
+                    </DrawButton>
+                </div>
                 {hasStyle ? (
                     <div className={cn(PANEL, "p-1 md:hidden")}>
-                        <DrawButton side="top" label="Style" active={styleOpen} onClick={() => setStyleOpen(!styleOpen)}><Palette className="size-4" /></DrawButton>
+                        <DrawButton
+                            side="top"
+                            label="Style"
+                            active={styleOpen}
+                            onClick={() => {
+                                setStyleOpen(!styleOpen);
+                                setLayersOpen(false);
+                            }}
+                        ><Palette className="size-4" /></DrawButton>
                     </div>
                 ) : null}
             </div>

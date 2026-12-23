@@ -27,6 +27,16 @@ export function reorder(elements: readonly DrawElement[], ids: readonly string[]
     return next;
 }
 
+/** Puts one element in another's place in the stack; the ones between shift by one. */
+export function moveToLayer(elements: readonly DrawElement[], id: string, targetId: string): DrawElement[] {
+    const from = elements.findIndex((el) => el.id === id);
+    const to = elements.findIndex((el) => el.id === targetId);
+    const next = [...elements];
+    if (from < 0 || to < 0 || from === to) return next;
+    next.splice(to, 0, ...next.splice(from, 1));
+    return next;
+}
+
 /** Copies with new ids. Arrows between copied shapes connect the copies; other ends come loose. */
 export function copyElements(elements: readonly DrawElement[], dx: number, dy: number): DrawElement[] {
     const ids = new Map(elements.map((el) => [el.id, newId()]));
