@@ -16,7 +16,7 @@ import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 describe("catalog tools", () => {
     it("keeps locale ids and dedicated pages out of generated slugs", () => {
         const slugs = catalogStaticSlugs();
-        expect(slugs).not.toContain("merge-pdf");
+        expect(slugs).not.toContain("pdf-editor");
         expect(slugs).not.toContain("svg-to-react-component");
         expect(slugs.filter((slug) => IMPLEMENTED_CATALOG_SLUGS.has(slug))).toEqual([]);
         for (const locale of LOCALES) {
@@ -59,8 +59,8 @@ describe("catalog tools", () => {
         expect(sample).toContain("ToolSeoLayout");
         expect(sample).toContain("featureList");
         expect(sample).toContain('path: "/bmi-calculator"');
-        expect(readdirSync(app).length).toBeGreaterThan(800);
-        for (const slug of ["ai-image-checker", "api-client", "merge-pdf", "json-formatter", "typing-speed-test", "uml"]) {
+        expect(readdirSync(app).length).toBeGreaterThan(750);
+        for (const slug of ["ai-image-checker", "api-client", "pdf-editor", "json-formatter", "typing-speed-test", "uml"]) {
             const source = readFileSync(join(app, slug, "layout.tsx"), "utf8");
             expect(source, slug).toContain("ToolSeoLayout");
             expect(source, slug).toContain("featureList");

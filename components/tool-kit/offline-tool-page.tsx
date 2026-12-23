@@ -8,7 +8,6 @@ import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { CenteredToolColumn } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useI18n } from "@/components/layout/locale-provider";
 import {
@@ -19,21 +18,15 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { downloadBytes } from "@/lib/download";
-import { imagesToPdf, mergePdfs, rotatePdf, splitPdf, tableToPdf } from "@/lib/pdf-ops";
 import { extractZip, makeZip } from "@/lib/zip-ops";
 import { CASE_OPTIONS, changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { classicalCiphers } from "@/lib/tools/text";
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
 import { csvToXlsx, sheetToCsv, xlsxToSheets, type WorkbookSheet } from "@/lib/xlsx-ops";
-import { parseCsv } from "@/lib/csv";
 import { localizedToolName } from "@/lib/i18n";
 import type { FileDropZoneProps } from "@/components/tool-kit/file-drop-zone";
 
 const META: Record<string, { title: string; description: string }> = {
-    "merge-pdf": { title: "Merge PDF", description: "Combine PDF files in the order you pick. Nothing is uploaded." },
-    "split-pdf": { title: "Split PDF", description: "Save every page of a PDF as its own file, packed in a zip." },
-    "rotate-pdf": { title: "Rotate PDF", description: "Turn every page 90, 180 or 270 degrees and download a new PDF." },
-    "images-to-pdf": { title: "Images to PDF", description: "Put JPG or PNG images on their own pages in one PDF." },
     "word-counter": { title: "Word Counter", description: "Count words, characters, lines and reading time in this tab." },
     "case-converter": { title: "Case Converter", description: "Switch text between upper, lower, title, camel, snake and kebab case." },
     base64: { title: "Base64", description: "Encode or decode UTF-8 text as base64 locally." },
@@ -44,7 +37,6 @@ const META: Record<string, { title: string; description: string }> = {
     "csv-to-xlsx": { title: "CSV to Excel", description: "Turn a CSV file into an .xlsx workbook in this tab." },
     "xlsx-to-csv": { title: "Excel to CSV", description: "Export every sheet of a workbook as CSV, locally." },
     "excel-viewer": { title: "Excel Viewer", description: "Open an .xlsx workbook and browse each sheet as a table." },
-    "excel-to-pdf": { title: "Excel to PDF", description: "Print a CSV or Excel sheet as a PDF table. Nothing is uploaded." },
 };
 
 /** `children` renders below the tool; pages pass server-rendered help content. */
@@ -75,10 +67,6 @@ export function OfflineToolPage({ slug, children }: { slug: string; children?: R
 function ToolBody({ slug }: { slug: string }) {
     const { t } = useI18n();
     if (slug === "classical-ciphers") return <ClassicalCiphersTool />;
-    if (slug === "merge-pdf") return <MergePdfTool />;
-    if (slug === "split-pdf") return <SplitPdfTool />;
-    if (slug === "rotate-pdf") return <RotatePdfTool />;
-    if (slug === "images-to-pdf") return <ImagesToPdfTool />;
     if (slug === "word-counter") return <WordCounterTool />;
     if (slug === "case-converter") return <CaseConverterTool />;
     if (slug === "base64") return <Base64Tool />;
@@ -89,7 +77,6 @@ function ToolBody({ slug }: { slug: string }) {
     if (slug === "csv-to-xlsx") return <CsvToXlsxTool />;
     if (slug === "xlsx-to-csv") return <XlsxToCsvTool />;
     if (slug === "excel-viewer") return <ExcelViewerTool />;
-    if (slug === "excel-to-pdf") return <ExcelToPdfTool />;
     return <p className="text-sm text-muted-foreground">{t("status.comingSoon")}</p>;
 }
 
@@ -122,138 +109,6 @@ function useBusy() {
         }
     };
     return { error, busy, run };
-}
-
-function MergePdfTool() {
-    const { locale, t } = useI18n();
-    const [files, setFiles] = useState<File[]>([]);
-    const { error, busy, run } = useBusy();
-    return (
-        <div className="space-y-4">
-            <LocalizedDrop
-                accept="application/pdf"
-                multiple
-                onFile={() => undefined}
-                onFiles={setFiles}
-            />
-            {files.length > 0 ? (
-                <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
-                    {files.map((file) => (
-                        <li key={`${file.name}-${file.size}`}>{file.name}</li>
-                    ))}
-                </ol>
-            ) : null}
-            <Button
-                disabled={busy || files.length < 1}
-                onClick={() =>
-                    run(async () => {
-                        const buffers = await Promise.all(files.map((file) => file.arrayBuffer()));
-                        const bytes = await mergePdfs(buffers);
-                        downloadBytes(bytes, "merged.pdf", "application/pdf");
-                    })
-                }
-            >
-                <Download className="size-4" /> {busy ? t("catalog.working") : localizedToolName(locale, "Merge")}
-            </Button>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-        </div>
-    );
-}
-
-function SplitPdfTool() {
-    const { locale, t } = useI18n();
-    const [file, setFile] = useState<File | null>(null);
-    const { error, busy, run } = useBusy();
-    return (
-        <div className="space-y-4">
-            <LocalizedDrop accept="application/pdf" onFile={setFile} />
-            <Button
-                disabled={busy || !file}
-                onClick={() =>
-                    run(async () => {
-                        if (!file) return;
-                        const parts = await splitPdf(await file.arrayBuffer());
-                        const { zipSync } = await import("fflate");
-                        const record: Record<string, Uint8Array> = {};
-                        for (const part of parts) record[part.name] = part.bytes;
-                        downloadBytes(zipSync(record), "pages.zip", "application/zip");
-                    })
-                }
-            >
-                <Download className="size-4" /> {busy ? t("catalog.working") : localizedToolName(locale, "Split")}
-            </Button>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-        </div>
-    );
-}
-
-function RotatePdfTool() {
-    const { locale, t } = useI18n();
-    const [file, setFile] = useState<File | null>(null);
-    const [angle, setAngle] = useState<"90" | "180" | "270">("90");
-    const { error, busy, run } = useBusy();
-    return (
-        <div className="space-y-4">
-            <LocalizedDrop accept="application/pdf" onFile={setFile} />
-            <div className="space-y-2">
-                <Label htmlFor="rotate-angle">{localizedToolName(locale, "Rotate")}</Label>
-                <Select value={angle} onValueChange={(value) => setAngle(value as "90" | "180" | "270")}>
-                    <SelectTrigger id="rotate-angle" className="w-40">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="90">90°</SelectItem>
-                        <SelectItem value="180">180°</SelectItem>
-                        <SelectItem value="270">270°</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-            <Button
-                disabled={busy || !file}
-                onClick={() =>
-                    run(async () => {
-                        if (!file) return;
-                        const bytes = await rotatePdf(await file.arrayBuffer(), Number(angle) as 90 | 180 | 270);
-                        downloadBytes(bytes, "rotated.pdf", "application/pdf");
-                    })
-                }
-            >
-                <Download className="size-4" /> {busy ? t("catalog.working") : localizedToolName(locale, "Rotate")}
-            </Button>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-        </div>
-    );
-}
-
-function ImagesToPdfTool() {
-    const { t } = useI18n();
-    const [files, setFiles] = useState<File[]>([]);
-    const { error, busy, run } = useBusy();
-    return (
-        <div className="space-y-4">
-            <LocalizedDrop
-                accept="image/jpeg,image/png,.jpg,.jpeg,.png"
-                multiple
-                onFile={() => undefined}
-                onFiles={setFiles}
-            />
-            <Button
-                disabled={busy || files.length < 1}
-                onClick={() =>
-                    run(async () => {
-                        const images = await Promise.all(
-                            files.map(async (file) => ({ bytes: await file.arrayBuffer(), type: file.type || file.name })),
-                        );
-                        const bytes = await imagesToPdf(images);
-                        downloadBytes(bytes, "images.pdf", "application/pdf");
-                    })
-                }
-            >
-                <Download className="size-4" /> {busy ? t("catalog.working") : t("catalog.run")}
-            </Button>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-        </div>
-    );
 }
 
 function WordCounterTool() {
@@ -630,38 +485,6 @@ function ClassicalCiphersTool() {
             </Button>
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
             <Textarea readOnly value={result} rows={8} aria-label={t("catalog.result")} />
-        </div>
-    );
-}
-
-function ExcelToPdfTool() {
-    const { t } = useI18n();
-    const [file, setFile] = useState<File | null>(null);
-    const { error, busy, run } = useBusy();
-    return (
-        <div className="space-y-4">
-            <LocalizedDrop
-                accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                onFile={setFile}
-            />
-            <Button
-                disabled={busy || !file}
-                onClick={() =>
-                    run(async () => {
-                        if (!file) return;
-                        const bytes = new Uint8Array(await file.arrayBuffer());
-                        const name = file.name.toLowerCase();
-                        const rows = name.endsWith(".csv")
-                            ? parseCsv(new TextDecoder().decode(bytes))
-                            : (xlsxToSheets(bytes)[0]?.rows ?? []);
-                        const pdf = await tableToPdf(rows, file.name.replace(/\.[^.]+$/, "") || "Sheet");
-                        downloadBytes(pdf, "sheet.pdf", "application/pdf");
-                    })
-                }
-            >
-                <Download className="size-4" /> {busy ? t("catalog.working") : t("catalog.run")}
-            </Button>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
         </div>
     );
 }

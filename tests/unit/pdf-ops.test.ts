@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PDFDocument, degrees } from "pdf-lib";
-import { imagesToPdf, mergePdfs, pdfPageBoxes, rotatePdf, splitPdf, tableToPdf } from "@/lib/pdf-ops";
+import { imagesToPdf, mergePdfs, pdfPageBoxes, rotatePdf, splitPdf } from "@/lib/pdf-ops";
 import { formatPageBoxes, pageBoxOrientation, pageBoxPaperName, pageBoxesCsv } from "@/lib/page-boxes";
 
 async function onePagePdf(): Promise<Uint8Array> {
@@ -40,12 +40,6 @@ describe("pdf ops", () => {
 
     it("rejects an empty image list", async () => {
         await expect(imagesToPdf([])).rejects.toThrow(/image/i);
-    });
-
-    it("draws a table into a PDF", async () => {
-        const bytes = await tableToPdf([["a", "b"], ["1", "2"]], "Demo");
-        const doc = await PDFDocument.load(bytes);
-        expect(doc.getPageCount()).toBeGreaterThanOrEqual(1);
     });
 });
 

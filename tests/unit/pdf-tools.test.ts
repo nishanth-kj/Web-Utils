@@ -4,7 +4,6 @@ import {
     accessibilityCheck,
     batesNumber,
     booklet,
-    csvIntoPdf,
     editMetadata,
     extractOddEven,
     fontInspector,
@@ -118,9 +117,5 @@ describe("inspectors and text", () => {
         const hits = await searchPdfs([pdf, { ...(await makePdf(1)), name: "b.pdf" }], { query: "hello" });
         expect(hits.text).toMatch(/^"hello": 3 matches in 2 file\(s\)/);
         await expect(searchPdfs([pdf], { query: "" })).rejects.toThrow(/word or phrase/);
-    });
-    it("turns CSV into a PDF table", async () => {
-        const res = await csvIntoPdf([{ name: "t.csv", bytes: new TextEncoder().encode("a,b\n1,2\n3,4") }], {});
-        expect((await PDFDocument.load(outBytes(res))).getPageCount()).toBeGreaterThan(0);
     });
 });

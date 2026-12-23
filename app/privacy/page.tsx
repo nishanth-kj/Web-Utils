@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">3. Data stored in your browser</h2>
-                        <p>We store a few preferences in your browser&apos;s local storage: theme, editor settings, time and clock display preferences, whether you have seen the intro animation, and your cookie choice. The Settings page lets you export or clear them. Viewer drafts are kept in session storage so they survive a page reload and are cleared when you close the tab. None of this is sent to us.</p>
+                        <p>We store a few preferences in your browser&apos;s local storage: theme, editor settings, time and clock display preferences, whether you have seen the intro animation, and your cookie choice. The Settings page lets you export or clear them. Viewer drafts are kept in session storage so they survive a page reload and are cleared when you close the tab. The PDF Editor keeps documents you have open, so they survive a reload, and signatures you choose to save. Documents are deleted when you close them in the editor, or the next time you open it once they are a week old; signatures stay until you delete them or reset your data in Settings. None of this is sent to us.</p>
                     </section>
 
                     <section>

@@ -219,12 +219,13 @@ Convert subtitle files and pasted cues between SRT, WebVTT (`.vtt`), ASS/SSA, Yo
 
 These tools run in the tab. Files are not uploaded.
 
-- **Merge PDF** (`/merge-pdf`): Combine PDFs in the order you add them.
-- **Split PDF** (`/split-pdf`): One PDF per page, downloaded as a zip.
-- **Rotate PDF** (`/rotate-pdf`): Rotate every page 90, 180 or 270 degrees.
-- **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
-- **PDF Page Dimensions** (`/pdf-page-dimensions`): Width and height of every page in points and millimetres, with paper size names, mixed-size detection and a CSV export.
-- **PDF Page Counter** (`/pdf-page-counter`): Drop one or more PDFs to see each file's page count and size, with combined totals for several files and a copyable result. Files stay in the tab.
+- **PDF Editor** (`/pdf-editor`): The one PDF tool. Open PDFs, images (PNG, JPG, WebP, SVG, GIF, BMP, AVIF, HEIC), DOCX, PPTX, HTML, Markdown, text, CSV or XLSX; several files are joined into one PDF. Edits apply in sequence with undo and redo, over a live page preview. Several documents can be open in tabs, unfinished ones are offered again after a reload, text can be typed in any language, and one tool can run on many files at once with the results in a ZIP. Link straight to a tool with `/pdf-editor?tool=<id>` (ids are in `lib/pdf/operations.ts`). Limits and plans are in [PDF-EDITOR.md](PDF-EDITOR.md).
+  - **Pages**: reorder by dragging, rotate, duplicate, delete, extract, reverse, merge at any position, replace pages, page labels, insert or remove blank pages, interleave scans, resize, crop, margins, split spreads, pages per sheet, booklet.
+  - **Add**: text placed on the page, drawing, highlights and shapes, notes, links, form fields, page background, attachments, images, a drawn, typed, uploaded or saved signature picture, header and footer, page numbers, Bates numbers, date stamp, watermark, letterhead, address label sheets.
+  - **Edit**: text already on the page, find and replace, form filling and flattening, removing attachments, bookmarks, metadata, compression (including to a target size), OCR, grayscale, invert, flatten to images, scan effect.
+  - **Split and export**: split by page, size or bookmarks; images, long image, text, Markdown, HTML, DOCX, PPTX, EPUB, JSON, form data, tables as XLSX or CSV, embedded images, attachments.
+  - **Secure**: password protection, permission limits, redaction. Protected PDFs ask for their password when opened.
+  - **Inspect**: details, page dimensions, word and page counts, search and compare across PDFs, read aloud, accessibility, size, fonts, colours, form fields, comments, links, version.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
 - **Join Split Lines** (`/join-split-lines`): Text with several lines is joined into one line using the separator (default `,`), skipping empty lines; a single line is split on the separator into one item per line. Windows and mixed line endings are handled. Text stays in the tab.
@@ -242,7 +243,7 @@ These tools run in the tab. Files are not uploaded.
 - **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
 - **URL Parser** (`/url-parser`): Break any URL into scheme/protocol, origin, host, hostname, port, path segments, ordered & decoded query parameters (with duplicate keys and interactive param removal), and hash fragment, plus JSON export. URLs stay in the tab.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
-- **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
+- **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **HTML Formatter** (`/html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.
 - **HTML Entity Encoder** (`/html-entity-encoder`): Convert HTML special characters, quotes, and Unicode symbols (including surrogate-pair emoji) into named (`&amp;`, `&copy;`), decimal (`&#38;`), or hexadecimal (`&#x26;`) HTML entities, with scope controls (`non-ascii`, `special`, `all`), optional quote encoding, and preserve-existing-entities support. Text stays in the tab.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
@@ -265,14 +266,6 @@ These tools run in the tab. Files are not uploaded.
 - **Decrypt File** (`/decrypt-file`): Decrypt authenticated `WUEF` `.enc` binary files and `WU1` text files up to 100 MB locally in your browser with Web Crypto AES-256-GCM and PBKDF2-HMAC-SHA-256, featuring header inspection, SHA-256 checksum verification, custom output filename override, and safe in-memory UTF-8/image previews. Files and passphrases stay in the tab.
 - **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
 
-### 📝 PDF to Text (`/pdf-to-text`)
-
-Extract the embedded text from a PDF in this tab, then copy it or download it as a `.txt` file.
-
-- **Extract**: Choose one PDF; the text of every page is extracted in reading order and shown in a preview.
-- **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
-- **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
-- **Privacy**: The file is processed locally in the browser and is never uploaded.
 - **IP Address Converter** (`/ip-address-converter`): Convert IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms with auto-detection, explicit input-format modes, embedded IPv4 extraction (mapped, NAT64, 6to4), copy buttons and `.txt` export. Addresses stay in the tab.
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
 - **Classical Ciphers** (`/classical-ciphers`): Choose Caesar (any whole shift, negative or above 26 wraps), ROT13, Atbash or Vigenère (keyword letters only), then encrypt or decrypt; the result updates as you type and can be copied. Only A–Z letters change; case, digits, spaces and punctuation stay. For Caesar text with an unknown shift, list all 25 decryptions. Invalid shifts and keywords without letters get a clear error. Text stays in the tab.
@@ -774,40 +767,6 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **DTMF Tone Generator** (/dtmf-tone-generator): Generate telephone touch-tone (DTMF) sounds for any number. Processing stays in the browser.
 - **Metronome** (/metronome): Generate a metronome click track at any tempo and time signature. Processing stays in the browser.
 - **Speaker Test** (/speaker-test): Test your left and right speakers or headphones. Processing stays in the browser.
-- **Reverse PDF Pages** (/reverse-pdf-pages): Reverse the page order of a PDF. Processing stays in the browser.
-- **Remove PDF Page Ranges** (/remove-pdf-page-ranges): Delete pages or page ranges from a PDF. Processing stays in the browser.
-- **Extract Odd Even Pages** (/extract-odd-even-pages): Keep only the odd or the even pages of a PDF. Processing stays in the browser.
-- **Reorder PDF Pages** (/reorder-pdf-pages): Rearrange PDF pages into any order. Processing stays in the browser.
-- **Resize PDF To A4** (/resize-pdf-to-a4): Fit every page of a PDF onto A4 paper. Processing stays in the browser.
-- **Resize PDF To Letter** (/resize-pdf-to-letter): Fit every page of a PDF onto US Letter paper. Processing stays in the browser.
-- **Resize PDF Pages** (/resize-pdf-pages): Change the page size of a PDF to A4, Letter, Legal, A3, A5 or Tabloid. Processing stays in the browser.
-- **Split PDF By Size** (/split-pdf-by-size): Split a large PDF into files under a size limit, for email attachments. Processing stays in the browser.
-- **Split PDF Spreads** (/split-pdf-spreads): Split two-page scanned spreads into single pages. Processing stays in the browser.
-- **PDF N-Up** (/pdf-n-up): Print 2, 4, 6 or 9 PDF pages on one sheet. Processing stays in the browser.
-- **PDF Booklet** (/pdf-booklet): Arrange a PDF as a printable, foldable booklet. Processing stays in the browser.
-- **PDF Bates Numbering** (/pdf-bates-numbering): Add Bates numbers to every page of a PDF for legal documents. Processing stays in the browser.
-- **PDF Date Stamp** (/pdf-date-stamp): Stamp a date (and optional label and page numbers) on every PDF page. Processing stays in the browser.
-- **Watermark PDF** (/watermark-pdf): Add a diagonal text watermark to every page of a PDF. Processing stays in the browser.
-- **Remove PDF Metadata** (/remove-pdf-metadata): Strip the author, title, software and dates from a PDF. Processing stays in the browser.
-- **PDF Metadata Editor** (/pdf-metadata-editor): Edit a PDF's title, author, subject, keywords, creator and producer. Processing stays in the browser.
-- **PDF Version Checker** (/pdf-version-checker): Check the PDF version, linearization and incremental updates of PDF files. Processing stays in the browser.
-- **PDF Form Fields Inspector** (/pdf-form-fields-inspector): List every form field in a PDF with its type, value and options. Processing stays in the browser.
-- **PDF Link Extractor** (/pdf-link-extractor): Extract every web link from a PDF. Processing stays in the browser.
-- **PDF Annotations Exporter** (/pdf-annotations-exporter): Export comments, highlights and notes from a PDF as text. Processing stays in the browser.
-- **PDF Attachment Extractor** (/pdf-attachment-extractor): Extract files embedded inside a PDF. Processing stays in the browser.
-- **PDF Size Analyzer** (/pdf-size-analyzer): See what makes a PDF large: images, fonts or page content. Processing stays in the browser.
-- **PDF Font Inspector** (/pdf-font-inspector): List the fonts in a PDF and whether they are embedded. Processing stays in the browser.
-- **PDF Color Space Inspector** (/pdf-color-space-inspector): Check whether a PDF uses RGB, CMYK, grayscale or spot colours. Processing stays in the browser.
-- **PDF Structure Inspector** (/pdf-structure-inspector): Inspect a PDF's pages, sizes, objects, forms, bookmarks, tags and metadata. Processing stays in the browser.
-- **PDF Accessibility Checker** (/pdf-accessibility-checker): Check a PDF for common accessibility problems. Processing stays in the browser.
-- **PDF Word Counter** (/pdf-word-counter): Count the words, characters and pages in PDF files. Processing stays in the browser.
-- **Search Multiple PDFs** (/search-multiple-pdfs): Search for a word or phrase across many PDF files at once. Processing stays in the browser.
-- **Remove Blank PDF Pages** (/remove-blank-pdf-pages): Find and delete blank pages from a PDF. Processing stays in the browser.
-- **PNG To PDF** (/png-to-pdf): Combine PNG images into a PDF. Processing stays in the browser.
-- **JPG To PDF** (/jpg-to-pdf): Combine JPG photos into a PDF. Processing stays in the browser.
-- **CSV To PDF** (/csv-to-pdf): Turn a CSV spreadsheet into a printable PDF table. Processing stays in the browser.
-- **Text To PDF** (/text-to-pdf): Convert a plain-text file to a PDF. Processing stays in the browser.
-- **Markdown To PDF** (/markdown-to-pdf): Convert a Markdown file to a clean, readable PDF. Processing stays in the browser.
 - **Auto White Balance** (/auto-white-balance): Remove colour casts from photos automatically. Processing stays in the browser.
 - **Levels And Curves Editor** (/levels-curves-editor): Set black point, white point, gamma and output range. Processing stays in the browser.
 - **LUT Color Grading** (/lut-color-grading): Apply film-style colour grades to photos. Processing stays in the browser.
@@ -925,34 +884,6 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Image To SVG Tracer** (/image-to-svg-tracer): Convert logos, icons and pixel art into SVG vector files. Processing stays in the browser.
 - **Signature Extractor** (/signature-extractor): Turn a photo of a signature into a clean transparent PNG. Processing stays in the browser.
 - **Screenshot Studio** (/screenshot-studio): Make screenshots look polished with a gradient background, padding, rounded corners and shadow. Processing stays in the browser.
-- **PDF To PNG** (/pdf-to-png): Convert PDF pages to PNG images. Processing stays in the browser.
-- **PDF To JPG** (/pdf-to-jpg): Convert PDF pages to JPG images. Processing stays in the browser.
-- **PDF To WEBP** (/pdf-to-webp): Convert PDF pages to WebP images. Processing stays in the browser.
-- **PDF To Images** (/pdf-to-images): Turn every PDF page into PNG, JPG or WebP images. Processing stays in the browser.
-- **PDF To Long Image** (/pdf-to-long-image): Stack PDF pages into one tall image. Processing stays in the browser.
-- **Rasterize PDF** (/rasterize-pdf): Flatten a PDF so every page becomes an image. Processing stays in the browser.
-- **PDF Scan Effect** (/pdf-scan-effect): Make a PDF look like it was printed and scanned. Processing stays in the browser.
-- **PDF To Markdown** (/pdf-to-markdown): Convert PDF text to Markdown with headings and lists. Processing stays in the browser.
-- **PDF To HTML** (/pdf-to-html): Convert a PDF to clean, semantic HTML. Processing stays in the browser.
-- **PDF To CSV** (/pdf-to-csv): Extract tables from a PDF into a CSV file. Processing stays in the browser.
-- **PDF Table Extractor** (/pdf-table-extractor): Pull tables out of PDFs as CSV for Excel or Sheets. Processing stays in the browser.
-- **PDF To EPUB** (/pdf-to-epub): Convert a text PDF into a reflowable EPUB e-book. Processing stays in the browser.
-- **PDF To DOCX** (/pdf-to-docx): Convert PDF text to an editable Word document. Processing stays in the browser.
-- **PDF To PPTX** (/pdf-to-pptx): Turn PDF pages into PowerPoint slides. Processing stays in the browser.
-- **Redact PDF** (/redact-pdf): Permanently black out words, emails and phone numbers in a PDF. Processing stays in the browser.
-- **Protect PDF** (/protect-pdf): Add a password to a PDF with AES encryption. Processing stays in the browser.
-- **Unlock PDF** (/unlock-pdf): Remove the password from a PDF you can open. Processing stays in the browser.
-- **Change PDF Password** (/change-pdf-password): Change or remove the password of a PDF. Processing stays in the browser.
-- **Restrict PDF Permissions** (/restrict-pdf-permissions): Block printing, copying or editing of a PDF while keeping it open to read. Processing stays in the browser.
-- **Sign PDF** (/sign-pdf): Place your signature image on a PDF. Processing stays in the browser.
-- **PDF Letterhead Overlay** (/pdf-letterhead-overlay): Put your letterhead PDF behind every page of a document. Processing stays in the browser.
-- **PDF Bookmarks Editor** (/pdf-bookmarks-editor): Add a bookmark outline to a PDF. Processing stays in the browser.
-- **Split PDF By Bookmarks** (/split-pdf-by-bookmarks): Split a PDF into one file per top-level bookmark. Processing stays in the browser.
-- **PDF Page Organizer** (/pdf-page-organizer): Reorder, rotate and delete PDF pages in one step. Processing stays in the browser.
-- **HTML To PDF** (/html-to-pdf): Convert an HTML file to a PDF using your browser's layout. Processing stays in the browser.
-- **DOCX To PDF** (/docx-to-pdf): Convert Word documents to PDF in your browser. Processing stays in the browser.
-- **PPTX To PDF** (/pptx-to-pdf): Convert PowerPoint slide text into a PDF handout. Processing stays in the browser.
-- **HEIC To PDF** (/heic-to-pdf): Combine iPhone HEIC photos into a PDF. Processing stays in the browser.
 - **HEIC To JPG** (/heic-to-jpg): Convert iPhone HEIC photos to JPG. Processing stays in the browser.
 - **HEIC To PNG** (/heic-to-png): Convert HEIC photos to lossless PNG. Processing stays in the browser.
 - **HEIC To WEBP** (/heic-to-webp): Convert HEIC photos to WebP. Processing stays in the browser.
@@ -962,7 +893,6 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Text Favicon** (/text-favicon): Make a favicon from letters or an emoji, as PNG and favicon.ico. Processing stays in the browser.
 - **Placeholder Image Generator** (/placeholder-image-generator): Create placeholder images of any size as PNG, JPG or SVG. Processing stays in the browser.
 - **Invoice Generator** (/invoice-generator): Create a professional invoice with line items, discount and tax, ready to print or download. Processing stays in the browser.
-- **Label Sheet Printer** (/label-sheet-printer): Print address labels on Avery sheets as a ready-to-print PDF. Processing stays in the browser.
 - **Gantt Chart Maker** (/gantt-chart-maker): Type tasks with dates and durations and get a Gantt chart as SVG or PNG. Processing stays in the browser.
 - **Browser Fingerprint Viewer** (/browser-fingerprint-viewer): See what your browser reveals to every website it visits. Processing stays in the browser.
 - **Pixel Art Editor** (/pixel-art-editor): Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG. Processing stays in the browser.
@@ -981,7 +911,6 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Image Viewer** (/image-viewer): View images with zoom, pan, rotate and flip, and browse several at once. Processing stays in the browser.
 - **Image Compare** (/image-compare): Compare two images with a slider, side by side, blinking or a difference map. Processing stays in the browser.
 - **BASE64 To Image** (/base64-to-image): Paste a Base64 string or data URL to preview and download the image. Processing stays in the browser.
-- **Read PDF Aloud** (/read-pdf-aloud): Listen to a PDF read aloud with the current paragraph highlighted. Processing stays in the browser.
 - **Link In Bio Builder** (/link-in-bio-builder): Build a simple link-in-bio page as a single HTML file you can host anywhere. Processing stays in the browser.
 - **EXIF Editor** (/exif-editor): Edit the description, artist, copyright and dates stored in a JPG photo. Processing stays in the browser.
 - **Ideal Weight Calculator** (/ideal-weight-calculator): Estimate ideal body weight from height with the Devine, Robinson, Miller and Hamwi formulas. Processing stays in the browser.
@@ -1034,26 +963,6 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Folder Overview** (/folder-overview): Summarise a folder: file counts, sizes, types, largest files and structure. Processing stays in the browser.
 - **QR Code Generator** (/qr-code-generator): Make QR codes for links, text, Wi-Fi, email, phone and contacts. Processing stays in the browser.
 - **Signature Generator** (/signature-generator): Draw or type a signature and download it as a transparent PNG. Processing stays in the browser.
-- **Add Image To PDF** (/add-image-to-pdf): Place an image or logo on PDF pages. Processing stays in the browser.
-- **Combine PDF And Images** (/combine-pdf-and-images): Merge PDFs and images into one PDF in any order. Processing stays in the browser.
-- **PDF Header Footer** (/pdf-header-footer): Add headers and footers with page numbers, dates and file names. Processing stays in the browser.
-- **Add PDF Page Numbers** (/add-pdf-page-numbers): Number PDF pages in any corner, with Roman numerals or 'Page X of Y'. Processing stays in the browser.
-- **Add PDF Margins** (/add-pdf-margins): Add white space around every PDF page for binding or notes. Processing stays in the browser.
-- **Crop PDF** (/crop-pdf): Trim the edges of PDF pages. Processing stays in the browser.
-- **Delete PDF Pages** (/delete-pdf-pages): Delete selected pages from a PDF. Processing stays in the browser.
-- **Extract PDF Pages** (/extract-pdf-pages): Pull chosen pages out of a PDF into a new file. Processing stays in the browser.
-- **Duplicate PDF Pages** (/duplicate-pdf-pages): Repeat pages in a PDF, after themselves or at the end. Processing stays in the browser.
-- **Insert Blank PDF Pages** (/insert-blank-pdf-pages): Insert blank pages anywhere in a PDF. Processing stays in the browser.
-- **Interleave PDF Scans** (/interleave-pdf-scans): Merge separately scanned front and back pages into one double-sided PDF. Processing stays in the browser.
-- **Fill PDF Form** (/fill-pdf-form): Fill in PDF form fields and optionally flatten them. Processing stays in the browser.
-- **PDF Editor** (/pdf-editor): Add text and notes anywhere on PDF pages. Processing stays in the browser.
-- **Extract PDF Images** (/extract-pdf-images): Save the images embedded in a PDF at full resolution. Processing stays in the browser.
-- **Compress PDF** (/compress-pdf): Make PDFs smaller, losslessly or by downsampling pages. Processing stays in the browser.
-- **Compress PDF To Size** (/compress-pdf-to-size): Shrink a PDF under a target size, like 1 MB for email. Processing stays in the browser.
-- **Grayscale PDF** (/grayscale-pdf): Convert a colour PDF to black and white for printing. Processing stays in the browser.
-- **Invert PDF Colors** (/invert-pdf-colors): Invert PDF colours for a dark reading mode or night printing. Processing stays in the browser.
-- **Compare Pdfs** (/compare-pdfs): Find text differences between two PDF versions, page by page. Processing stays in the browser.
-- **OCR PDF** (/ocr-pdf): Make scanned PDFs searchable with OCR, entirely in your browser. Processing stays in the browser.
 - **Image To Text** (/image-to-text): Extract text from images and screenshots with OCR. Processing stays in the browser.
 - **Receipt Scanner** (/receipt-scanner): Read receipts with OCR and export the items and total to CSV. Processing stays in the browser.
 - **Parquet Viewer** (/parquet-viewer): Open Apache Parquet files: schema, row groups and rows, with CSV and JSON export. Processing stays in the browser.

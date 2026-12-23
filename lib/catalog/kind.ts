@@ -37,7 +37,7 @@ export function mergedCatalogFields(spec: CatalogSpec, fields: Record<string, st
 export function catalogSpec(slug: string): CatalogSpec {
     const entry = catalogEntry(slug);
     const category: CatalogCategoryId = entry?.category ?? "text";
-    if (category === "pdf") return pdfSpec(slug);
+    if (category === "pdf") return { ui: "files", op: "pdf", accept: "application/pdf,.pdf", multiple: true };
     if (category === "images") return imageSpec(slug);
     if (category === "audio") return audioSpec(slug);
     if (category === "files") return filesSpec(slug);
@@ -49,27 +49,6 @@ export function catalogSpec(slug: string): CatalogSpec {
     if (category === "developer") return developerSpec(slug);
     if (category === "social") return socialSpec(slug);
     return textSpec(slug);
-}
-
-function pdfSpec(slug: string): CatalogSpec {
-    const multiple = has(slug, "merge", "combine", "join", "interleave");
-    const accept = has(slug, "image", "jpg", "png", "heic", "html", "markdown", "csv", "text-to-pdf", "docx")
-        ? "application/pdf,.pdf,image/*,.txt,.md,.csv,.html"
-        : "application/pdf,.pdf";
-    if (has(slug, "text-to-pdf", "markdown-to-pdf", "html-to-pdf")) {
-        return { ui: "text", op: "pdf" };
-    }
-    const fields: CatalogField[] = [];
-    if (has(slug, "watermark", "stamp", "letterhead", "sign-pdf")) {
-        fields.push({ id: "text", label: "Text", type: "text", placeholder: "CONFIDENTIAL" });
-    }
-    if (has(slug, "extract", "delete", "remove-pdf-page", "odd-even")) {
-        fields.push(
-            { id: "a", label: "Start page", type: "number", placeholder: "1" },
-            { id: "b", label: "End page", type: "number", placeholder: "1" },
-        );
-    }
-    return { ui: "files", op: "pdf", accept, multiple, fields: fields.length ? fields : undefined };
 }
 
 function imageSpec(slug: string): CatalogSpec {
