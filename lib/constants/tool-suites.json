@@ -1,0 +1,436 @@
+[
+  {
+    "slug": "encoder-decoder",
+    "name": "Encoder & Decoder",
+    "description": "Encode and decode Base64, Base32, Base58, URLs, HTML entities and Punycode, or view text as Unicode, hex, binary or octal.",
+    "category": "developer",
+    "sharesText": true,
+    "tools": [
+      {
+        "id": "base64",
+        "name": "Base64 Encode & Decode",
+        "description": "Turn text into standard or URL-safe Base64, or decode Base64 back to UTF-8 text."
+      },
+      {
+        "id": "base64-decoder",
+        "name": "Base64 Decoder",
+        "description": "Decode Base64 or Base64URL to text, including line-wrapped input, missing padding and data: URLs."
+      },
+      {
+        "id": "base32-codec",
+        "name": "Base32",
+        "description": "Encode text as RFC 4648 Base32 (A-Z and 2-7), or decode it with or without = padding."
+      },
+      {
+        "id": "base58-base85-codec",
+        "name": "Base58 & Base85",
+        "description": "Convert text to and from Base58 with the Bitcoin alphabet, or Ascii85 with <~ ~> markers accepted."
+      },
+      {
+        "id": "url-encoder",
+        "name": "URL Encode & Decode",
+        "description": "Percent-encode one query value or a whole URL, or decode percent-encoded text."
+      },
+      {
+        "id": "url-decoder",
+        "name": "URL Decoder",
+        "description": "Turn %20-style text back into readable characters, with a choice to read + as a space."
+      },
+      {
+        "id": "html-entity-encoder",
+        "name": "HTML Entity Encoder",
+        "description": "Replace <, >, &, quotes and symbols with named, decimal or hex HTML entities."
+      },
+      {
+        "id": "html-entity-decoder",
+        "name": "HTML Entity Decoder",
+        "description": "Turn entities such as &amp;, &eacute; and &#8364; back into the characters they stand for."
+      },
+      {
+        "id": "punycode-converter",
+        "name": "Punycode",
+        "description": "Convert international domain names such as münchen.de to their xn-- form and back, one per line."
+      },
+      {
+        "id": "string-escaper",
+        "name": "String Escaper",
+        "description": "Escape or unescape text for JSON, JavaScript, HTML, SQL, CSV or a URL."
+      },
+      {
+        "id": "unicode-escape-converter",
+        "name": "Unicode Escapes",
+        "description": "Write characters as \\uXXXX, \\u{...}, Python, HTML or CSS escapes, or turn escapes back into text."
+      },
+      {
+        "id": "unicode-code-points",
+        "name": "Unicode Code Points",
+        "description": "List the code point of every character as U+XXXX, plain hex or decimal."
+      },
+      {
+        "id": "unicode-character-inspector",
+        "name": "Unicode Inspector",
+        "description": "See the code point, UTF-8 bytes, UTF-16 units and category of the first 500 characters."
+      },
+      {
+        "id": "text-to-hex",
+        "name": "Text to Hex",
+        "description": "Show the UTF-8 bytes of text in hex, with a separator, a 0x or \\x prefix and upper or lower case."
+      },
+      {
+        "id": "hex-to-text",
+        "name": "Hex to Text",
+        "description": "Decode hex bytes to UTF-8 text. Spaces, commas, colons, 0x and \\x are ignored."
+      },
+      {
+        "id": "text-to-binary",
+        "name": "Text to Binary",
+        "description": "Show each UTF-8 byte of your text as eight binary digits, with a separator you choose."
+      },
+      {
+        "id": "text-to-octal",
+        "name": "Text to Octal",
+        "description": "Show each UTF-8 byte of your text as a three-digit octal number."
+      },
+      {
+        "id": "text-to-ascii-codes",
+        "name": "Text to ASCII Codes",
+        "description": "List the character code of each letter or symbol in decimal, hex, octal or binary."
+      }
+    ]
+  },
+  {
+    "slug": "code-formatter",
+    "name": "Code Formatter & Converter",
+    "description": "Format, minify, check and convert HTML, CSS, JavaScript, TypeScript, SQL and GraphQL on one page.",
+    "category": "developer",
+    "sharesText": true,
+    "tools": [
+      {
+        "id": "html-formatter",
+        "name": "HTML Formatter",
+        "description": "Indent HTML with 2 spaces, 4 spaces or tabs, and keep short inline text such as links and bold words on one line."
+      },
+      {
+        "id": "css-formatter",
+        "name": "CSS Formatter",
+        "description": "Put each CSS declaration and selector on its own line, with comments, strings and url() values left as written."
+      },
+      {
+        "id": "javascript-formatter",
+        "name": "JavaScript Formatter",
+        "description": "Format JavaScript or TypeScript with Prettier, and choose the indent, quote style and semicolons."
+      },
+      {
+        "id": "sql-formatter",
+        "name": "SQL Formatter",
+        "description": "Put each SQL clause on its own line, indent subqueries, and write keywords in upper or lower case."
+      },
+      {
+        "id": "graphql-formatter",
+        "name": "GraphQL Formatter",
+        "description": "Format or minify GraphQL queries and schemas side by side, with the line and column of any syntax error.",
+        "fullHeight": true
+      },
+      {
+        "id": "html-minifier",
+        "name": "HTML Minifier",
+        "description": "Remove comments and unneeded spaces from HTML without changing pre, script, style or textarea content."
+      },
+      {
+        "id": "css-minifier",
+        "name": "CSS Minifier",
+        "description": "Shrink CSS by removing comments, spaces, last semicolons and the unit on zero where that is safe."
+      },
+      {
+        "id": "javascript-minifier",
+        "name": "JavaScript Minifier",
+        "description": "Remove spaces and comments from JavaScript and see how much smaller it is. Variable names stay the same."
+      },
+      {
+        "id": "sql-minifier",
+        "name": "SQL Minifier",
+        "description": "Fit a SQL query on one line by removing comments and extra spaces, while strings and optimizer hints stay intact."
+      },
+      {
+        "id": "html-validator",
+        "name": "HTML Validator",
+        "description": "Find closing tags that do not match, tags left open, and a missing doctype, html, head or body, with line numbers."
+      },
+      {
+        "id": "html-to-jsx",
+        "name": "HTML to JSX",
+        "description": "Turn HTML into JSX for React: className, htmlFor, style objects, closed tags and event handler functions."
+      },
+      {
+        "id": "typescript-to-javascript",
+        "name": "TypeScript to JavaScript",
+        "description": "Remove types and interfaces from TypeScript or TSX and turn enums into plain JavaScript."
+      },
+      {
+        "id": "json-to-typescript",
+        "name": "JSON to TypeScript",
+        "description": "Make TypeScript interfaces or type aliases from sample JSON, with optional fields where list items differ."
+      },
+      {
+        "id": "html-table-generator",
+        "name": "HTML Table Generator",
+        "description": "Turn CSV, semicolon or tab-separated rows into an HTML table with header cells, a caption and a class."
+      },
+      {
+        "id": "css-specificity-calculator",
+        "name": "CSS Specificity",
+        "description": "List CSS selectors from strongest to weakest, with the ID, class and element count for each one."
+      },
+      {
+        "id": "css-playground",
+        "name": "CSS Playground",
+        "description": "Write HTML and CSS and see the page change as you type, in a preview where scripts are turned off."
+      }
+    ]
+  },
+  {
+    "slug": "regex-tools",
+    "name": "Regex Tools",
+    "description": "Test, explain, extract and split text with JavaScript regular expressions, or start from a ready-made pattern.",
+    "category": "developer",
+    "sharesText": true,
+    "tools": [
+      {
+        "id": "regex-tester",
+        "name": "Regex Tester",
+        "description": "Run a pattern on your text and list every match with its position, numbered groups and named groups."
+      },
+      {
+        "id": "regex-explainer",
+        "name": "Regex Explainer",
+        "description": "Break a pattern into its parts and read what each one means in plain English."
+      },
+      {
+        "id": "regex-match-extractor",
+        "name": "Match Extractor",
+        "description": "Pull every match, or one capture group, out of text as a list, with duplicates removed if you like."
+      },
+      {
+        "id": "regex-splitter",
+        "name": "Regex Splitter",
+        "description": "Cut text into lines wherever a pattern matches, and trim or drop empty parts."
+      },
+      {
+        "id": "regex-escape",
+        "name": "Regex Escape",
+        "description": "Add backslashes before special characters so a pattern matches your text exactly."
+      },
+      {
+        "id": "regex-pattern-library",
+        "name": "Pattern Library",
+        "description": "Search 26 ready-made patterns for emails, URLs, dates, IP addresses, postcodes and more, with examples."
+      }
+    ]
+  },
+  {
+    "slug": "network-tools",
+    "name": "Network & HTTP Tools",
+    "description": "Calculate IPv4 and IPv6 subnets, turn IP ranges into CIDR blocks, convert addresses, and look up ports, HTTP headers and status codes.",
+    "category": "developer",
+    "sharesText": false,
+    "tools": [
+      {
+        "id": "subnet-calculator",
+        "name": "Subnet Calculator",
+        "description": "Enter an IPv4 address with a CIDR prefix or netmask to get its network, broadcast, host range and usable host count."
+      },
+      {
+        "id": "subnet-splitter",
+        "name": "Subnet Splitter",
+        "description": "Divide an IPv4 CIDR network into up to 4,096 equal subnets and list the host range of each one."
+      },
+      {
+        "id": "ip-range-to-cidr",
+        "name": "IP Range to CIDR",
+        "description": "Turn an IPv4 start and end address into the shortest list of CIDR blocks that covers exactly that range."
+      },
+      {
+        "id": "ip-address-converter",
+        "name": "IP Address Converter",
+        "description": "Convert an IPv4 or IPv6 address between dotted, integer, hex, binary, octal and reverse DNS forms."
+      },
+      {
+        "id": "ipv6-calculator",
+        "name": "IPv6 Calculator",
+        "description": "Get the network, first and last address, mask, type and total size of an IPv6 prefix such as 2001:db8::1/64."
+      },
+      {
+        "id": "random-ip-mac-generator",
+        "name": "Random IP & MAC",
+        "description": "Generate 1 to 1,000 random public IPv4, private IPv4, IPv6 or MAC addresses for test data."
+      },
+      {
+        "id": "http-status-codes",
+        "name": "HTTP Status Codes",
+        "description": "Find any of 62 HTTP status codes by number or name, or filter the list by class from 1xx to 5xx."
+      },
+      {
+        "id": "http-headers-reference",
+        "name": "HTTP Headers",
+        "description": "Search 75 HTTP headers, or paste a raw header block to find broken lines and see what each header does."
+      },
+      {
+        "id": "common-ports-reference",
+        "name": "Common Ports",
+        "description": "Look up 67 well-known TCP and UDP ports by port number, service name or protocol."
+      },
+      {
+        "id": "user-agent-parser",
+        "name": "User Agent Parser",
+        "description": "Read the browser, version, operating system, device type, engine and bot status from a user agent string."
+      },
+      {
+        "id": "browser-info",
+        "name": "Browser Info",
+        "description": "See what this browser reports about itself: version, screen size, language, time zone and supported features."
+      }
+    ]
+  },
+  {
+    "slug": "url-tools",
+    "name": "URL Tools",
+    "description": "Take links apart, build query strings and UTM campaign URLs, remove tracking parameters, and write redirect rules for six platforms.",
+    "category": "developer",
+    "sharesText": true,
+    "tools": [
+      {
+        "id": "url-parser",
+        "name": "URL Parser",
+        "description": "Split a URL into scheme, host, port, path segments, query parameters and fragment, then copy any part or export JSON."
+      },
+      {
+        "id": "query-string-parser",
+        "name": "Query String Parser",
+        "description": "Decode a URL or query string into JSON, with repeated parameters grouped into arrays."
+      },
+      {
+        "id": "query-string-builder",
+        "name": "Query String Builder",
+        "description": "Turn key=value lines or a JSON object into an encoded query string, with spaces written as + or %20."
+      },
+      {
+        "id": "utm-link-builder",
+        "name": "UTM Link Builder",
+        "description": "Add utm_source, utm_medium, utm_campaign and optional UTM tags to a landing page link."
+      },
+      {
+        "id": "utm-remover",
+        "name": "UTM Remover",
+        "description": "Strip utm_ tags from one link or a whole block of text and leave every other parameter unchanged."
+      },
+      {
+        "id": "tracking-link-cleaner",
+        "name": "Tracking Link Cleaner",
+        "description": "Remove UTM tags and click IDs such as gclid, fbclid and msclkid from all links in pasted text."
+      },
+      {
+        "id": "redirect-rule-generator",
+        "name": "Redirect Rules",
+        "description": "Convert a list of old and new addresses into redirects for Nginx, Apache, Netlify, Vercel, Next.js or Cloudflare."
+      },
+      {
+        "id": "github-url-parser",
+        "name": "GitHub URL Parser",
+        "description": "Read the owner, repository, issue or pull request number, commit, tag or file path from a GitHub link."
+      }
+    ]
+  },
+  {
+    "slug": "request-builder",
+    "name": "HTTP Request Code Generator",
+    "description": "Write cURL, fetch, Axios or HTTPie code for an HTTP request, or convert a cURL command to another language.",
+    "category": "developer",
+    "sharesText": false,
+    "tools": [
+      {
+        "id": "curl-generator",
+        "name": "cURL Generator",
+        "description": "Build a cURL command from a method, URL, headers and body, quoted so you can paste it into bash or zsh."
+      },
+      {
+        "id": "curl-converter",
+        "name": "cURL Converter",
+        "description": "Turn a cURL command, including one copied from browser DevTools, into fetch, Axios, Python, Go or PHP code."
+      },
+      {
+        "id": "fetch-code-generator",
+        "name": "Fetch Code",
+        "description": "Write a JavaScript fetch() call for your request, with the headers object and a JSON body already in place."
+      },
+      {
+        "id": "axios-code-generator",
+        "name": "Axios Code",
+        "description": "Write an Axios request with its method, URL, headers and data as an ES module you can run."
+      },
+      {
+        "id": "httpie-command-generator",
+        "name": "HTTPie Command",
+        "description": "Build an HTTPie command with headers in Name:value form and the body passed through --raw."
+      }
+    ]
+  },
+  {
+    "slug": "git-devops-tools",
+    "name": "Git & DevOps Tools",
+    "description": "Generate .gitignore files, commit messages, branch names and READMEs, and work with cron, chmod, SemVer and Docker Compose.",
+    "category": "developer",
+    "sharesText": false,
+    "tools": [
+      {
+        "id": "gitignore-generator",
+        "name": ".gitignore Generator",
+        "description": "Combine 24 language, framework, editor and system templates with your own rules into one .gitignore file."
+      },
+      {
+        "id": "git-command-reference",
+        "name": "Git Commands",
+        "description": "Search 28 everyday Git commands for their syntax and an example, or paste a command to see what it does."
+      },
+      {
+        "id": "conventional-commit-builder",
+        "name": "Conventional Commits",
+        "description": "Fill in type, scope, description and issue numbers to get a correctly formatted Conventional Commits message."
+      },
+      {
+        "id": "git-branch-name-generator",
+        "name": "Branch Names",
+        "description": "Turn issue titles into lower-case branch names with a prefix, ticket ID and length limit."
+      },
+      {
+        "id": "readme-generator",
+        "name": "README Generator",
+        "description": "Create a starter README.md with features, install and usage commands, badges and a license section."
+      },
+      {
+        "id": "semver-calculator",
+        "name": "SemVer Calculator",
+        "description": "Sort a list of versions by SemVer rules and see which ones satisfy an npm range such as ^1.2.0."
+      },
+      {
+        "id": "semver-parser",
+        "name": "SemVer Parser",
+        "description": "Break one version into its parts and see the next patch, minor and major release numbers."
+      },
+      {
+        "id": "cron-expression-helper",
+        "name": "Cron Expressions",
+        "description": "Read a five-field cron schedule in plain words and see the next five times it will run."
+      },
+      {
+        "id": "chmod-calculator",
+        "name": "Chmod Calculator",
+        "description": "Convert file permissions between octal and rwx form, including setuid, setgid and the sticky bit."
+      },
+      {
+        "id": "docker-run-to-compose",
+        "name": "Docker Run to Compose",
+        "description": "Rewrite a docker run command as a Compose service with its ports, volumes, networks and environment."
+      }
+    ]
+  }
+]

@@ -40,6 +40,7 @@ import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToo
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/i18n/locale-url";
 import { localeDir } from "@/lib/i18n";
+import { suiteMatches } from "@/lib/catalog/tool-suites";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,
@@ -95,6 +96,7 @@ export function AppSidebar() {
             if (tool.category !== cat.id) return false;
             const matchesSearch =
                 !query ||
+                suiteMatches(tool.href, query) ||
                 toolName(tool).toLowerCase().includes(query) ||
                 tool.name.toLowerCase().includes(query) ||
                 tool.description.toLowerCase().includes(query) ||

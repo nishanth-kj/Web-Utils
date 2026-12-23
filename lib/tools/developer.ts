@@ -159,7 +159,7 @@ function tokenizeHtml(html: string): HtmlToken[] {
         if (html.charAt(i) !== "<") {
             const lt = html.indexOf("<", i);
             const txt = lt !== -1 ? html.slice(i, lt) : html.slice(i);
-            if (txt.trim()) tokens.push({ kind: "text", raw: txt });
+            tokens.push({ kind: "text", raw: txt });
             i = lt !== -1 ? lt : html.length;
             continue;
         }
@@ -171,6 +171,12 @@ function tokenizeHtml(html: string): HtmlToken[] {
             continue;
         }
         const gt = findTagEnd(html, i);
+        if (gt !== -1 && !/^<[/!?a-zA-Z]/.test(html.slice(i, i + 2))) {
+            // A "<" in text, as in "a < b".
+            tokens.push({ kind: "text", raw: "<" });
+            i += 1;
+            continue;
+        }
         if (gt === -1) {
             tokens.push({ kind: "leaf", raw: html.slice(i) });
             break;
@@ -265,12 +271,10 @@ export function htmlFormatter(
         }
     }
 
-    // Single-line text keeps its spacing (` Hello `); multiline text is
-    // collapsed so pretty-printed input does not leak stray indentation.
-    const inlineText = (node: Extract<HtmlNode, { type: "text" }>): string => {
-        if (node.preserve) return node.raw;
-        return node.raw.includes("\n") ? node.raw.trim().replace(/\s+/g, " ") : node.raw;
-    };
+    // Single-line text keeps its spacing (` Hello `); line breaks collapse to
+    // one space, so words around them stay apart but stray indentation does not leak.
+    const inlineText = (node: Extract<HtmlNode, { type: "text" }>): string =>
+        node.preserve || !node.raw.includes("\n") ? node.raw : node.raw.replace(/\s+/g, " ");
 
     const isInline = (node: HtmlNode): boolean => {
         if (node.type === "text") return true;
@@ -285,28 +289,45 @@ export function htmlFormatter(
         return node.open + node.children.map(renderInline).join("") + (node.close ?? "");
     };
 
-    const render = (node: HtmlNode, depth: number): string => {
+    const spansLines = (node: HtmlNode | undefined) => node?.type === "text" && !node.preserve && node.raw.includes("\n");
+
+    const render = (node: HtmlElementNode, depth: number): string => {
         const pad = indentUnit.repeat(depth);
-        if (node.type === "text") {
-            return pad + (node.preserve ? node.raw : inlineText(node).trim());
-        }
-        if (node.type === "leaf") return pad + node.raw.trim();
         if (node.selfClosing) return pad + node.open.trim();
-        if (node.children.length === 0) {
-            return pad + node.open + (node.close ?? "");
-        }
         // Text-only and inline-content elements stay on one line, e.g.
         // `<p>Hello</p>`, `<span>inner</span>` or `<p>Hello <b>world</b></p>`.
         if (node.children.every(isInline)) {
-            return pad + renderInline(node);
+            let content = node.children.map(renderInline).join("");
+            if (spansLines(node.children[0])) content = content.trimStart();
+            if (spansLines(node.children[node.children.length - 1])) content = content.trimEnd();
+            return pad + node.open + content + (node.close ?? "");
         }
-        const lines = [pad + node.open];
-        for (const child of node.children) lines.push(render(child, depth + 1));
+        const lines = [pad + node.open, ...renderAll(node.children, depth + 1)];
         if (node.close) lines.push(pad + node.close);
         return lines.join("\n");
     };
 
-    return root.map((node) => render(node, 0)).join("\n").trim();
+    /** Neighbouring inline nodes share a line: a break between them would show up as a space. */
+    const renderAll = (nodes: HtmlNode[], depth: number): string[] => {
+        const pad = indentUnit.repeat(depth);
+        const lines: string[] = [];
+        let run = "";
+        const endRun = () => {
+            if (run.trim()) lines.push(pad + run.trim());
+            run = "";
+        };
+        for (const node of nodes) {
+            if (isInline(node)) run += renderInline(node);
+            else {
+                endRun();
+                lines.push(node.type === "element" ? render(node, depth) : pad + renderInline(node));
+            }
+        }
+        endRun();
+        return lines;
+    };
+
+    return renderAll(root, 0).join("\n").trim();
 }
 
 export function htmlValidator(text: string, fields: Record<string, string> = {}): string | Promise<string> {
@@ -330,7 +351,7 @@ interface HtmlElement {
     selfClosing: boolean;
 }
 
-type JsxHtmlNode = HtmlElement | { kind: "text"; value: string };
+type JsxHtmlNode = HtmlElement | { kind: "text"; value: string } | { kind: "code"; value: string };
 
 const VOID_HTML_TAGS = new Set([
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -443,7 +464,8 @@ function parseHtml(input: string): JsxHtmlNode[] {
             continue;
         }
 
-        const selfClosing = raw.endsWith("/");
+        // In <a href=/docs/> the last slash belongs to the unquoted value.
+        const selfClosing = raw.endsWith("/") && !/=[^\s"'=]*\/$/.test(raw);
         const content = selfClosing ? raw.slice(0, -1) : raw;
         const match = content.match(/^([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*)$/);
         if (!match) {
@@ -454,7 +476,8 @@ function parseHtml(input: string): JsxHtmlNode[] {
 
         const element: HtmlElement = {
             kind: "element",
-            tag: match[1],
+            // React reads a capitalised tag as a component.
+            tag: /^[A-Z]/.test(match[1]) ? match[1].toLowerCase() : match[1],
             attributes: parseHtmlAttributes(match[2]),
             children: [],
             selfClosing,
@@ -462,6 +485,15 @@ function parseHtml(input: string): JsxHtmlNode[] {
         stack[stack.length - 1].children.push(element);
 
         if (!selfClosing && !VOID_HTML_TAGS.has(element.tag.toLowerCase())) {
+            const tag = element.tag.toLowerCase();
+            if (tag === "script" || tag === "style") {
+                const rest = input.slice(index);
+                const close = rest.search(new RegExp(`</${tag}\\s*>`, "i"));
+                const code = close === -1 ? rest : rest.slice(0, close);
+                if (code.trim()) element.children.push({ kind: "code", value: code });
+                index = close === -1 ? input.length : input.indexOf(">", index + close) + 1;
+                continue;
+            }
             stack.push({ tag: element.tag, children: element.children });
         }
     }
@@ -534,10 +566,30 @@ function unquoteAttribute(value: string): string {
     return (quote === '"' || quote === "'") && value.length >= 2 && value.endsWith(quote) ? value.slice(1, -1) : value;
 }
 
+/** Splits on `separator`, ignoring it inside quotes and brackets, as in url(data:image/png;base64,...). */
+function splitCss(css: string, separator: string): string[] {
+    const parts = [""];
+    let quote = "";
+    let depth = 0;
+    for (const ch of css) {
+        if (quote) {
+            if (ch === quote) quote = "";
+        } else if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === "(") depth += 1;
+        else if (ch === ")") depth -= 1;
+        else if (ch === separator && depth <= 0) {
+            parts.push("");
+            continue;
+        }
+        parts[parts.length - 1] += ch;
+    }
+    return parts;
+}
+
 /** `color: red; font-size: 12px` → `{{ color: "red", fontSize: "12px" }}`. */
 export function cssToJsxStyle(css: string): string {
     const entries: string[] = [];
-    for (const declaration of css.split(";")) {
+    for (const declaration of splitCss(css, ";")) {
         const colon = declaration.indexOf(":");
         if (colon === -1) continue;
         const property = declaration.slice(0, colon).trim();
@@ -551,14 +603,32 @@ export function cssToJsxStyle(css: string): string {
     return entries.length ? `{{ ${entries.join(", ")} }}` : "{{}}";
 }
 
+/** React treats an empty string as false for these, but in HTML their presence alone turns them on. */
+const BOOLEAN_ATTRIBUTES = new Set(
+    "allowfullscreen async autofocus autoplay checked controls default defer disabled formnovalidate hidden inert ismap itemscope loop multiple muted nomodule novalidate open playsinline readonly required reversed selected".split(" "),
+);
+
+/** Entities are not decoded inside JavaScript code, so quotes and signs are decoded first. */
+function decodeCodeEntities(value: string): string {
+    return value
+        .replace(/&quot;|&#34;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&");
+}
+
 function htmlAttributeToJsx(attribute: HtmlAttribute): string {
     const name = jsxAttributeName(attribute.name);
 
     if (attribute.value === null) return name;
 
-    const raw = unquoteAttribute(attribute.value);
+    const lower = attribute.name.toLowerCase();
+    const text = unquoteAttribute(attribute.value);
+    if (BOOLEAN_ATTRIBUTES.has(lower) && (text === "" || text.toLowerCase() === lower)) return name;
+    const raw = decodeCodeEntities(text);
     if (name === "style") return `style=${cssToJsxStyle(raw)}`;
-    if (JSX_EVENT_NAMES[attribute.name.toLowerCase()]) return `${name}={() => { ${raw.trim().replace(/;$/, "")} }}`;
+    if (JSX_EVENT_NAMES[lower]) return `${name}={() => { ${raw.trim().replace(/;$/, "")} }}`;
 
     const value = attribute.value.startsWith('"') || attribute.value.startsWith("'")
         ? attribute.value
@@ -576,12 +646,14 @@ function htmlTextToJsx(value: string): string {
                 const body = part.replace(/^<!--/, "").replace(/-->$/, "").replace(/\*\//g, "* /").trim();
                 return `{/* ${body} */}`;
             }
-            return part.replace(/[{}]/g, (brace) => `{'${brace}'}`);
+            return part.replace(/[{}<>]/g, (sign) => `{'${sign}'}`);
         })
         .join("");
 }
 
 function htmlNodeToJsx(node: JsxHtmlNode): string {
+    // CSS and scripts go in a template literal, so their braces are not read as JSX.
+    if (node.kind === "code") return `{\`${node.value.replace(/[\\`]|\$(?=\{)/g, "\\$&")}\`}`;
     if (node.kind === "text") return htmlTextToJsx(node.value);
 
     const attributes = node.attributes.map(htmlAttributeToJsx).filter((attribute) => attribute.trim());
@@ -616,7 +688,11 @@ export function htmlToJsx(text: string): string | Promise<string> {
         html = html.replace(/<body[^>]*>/, "").replace(/<\/body>/i, "");
     }
 
-    return parseHtml(html).map(htmlNodeToJsx).join("").trim();
+    const nodes = parseHtml(html);
+    const jsx = nodes.map(htmlNodeToJsx).join("").trim();
+    const roots = nodes.filter((node) => node.kind === "element" || node.value.trim());
+    // A component returns one element, so several are wrapped in a fragment.
+    return roots.length > 1 ? `<>\n${jsx}\n</>` : jsx;
 }
 
 export function httpHeadersReference(text: string): string {

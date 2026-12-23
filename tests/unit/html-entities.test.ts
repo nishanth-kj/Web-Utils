@@ -14,7 +14,7 @@ describe("html entity encoder", () => {
         const spec = catalogSpec("html-entity-encoder");
         expect(spec.ui).toBe("text");
         expect(spec.op).toBe("developer");
-        expect(isThinCatalogPath("/html-entity-encoder")).toBe(false);
+        expect(isThinCatalogPath("/encoder-decoder")).toBe(false);
     });
 
     it("encodes HTML syntax characters, quotes, and Unicode symbols as named entities by default", () => {

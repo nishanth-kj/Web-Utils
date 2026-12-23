@@ -3,6 +3,7 @@
  * the input text plus the tool's option values and returns text or stat rows.
  * Invalid input throws an Error whose message says what to fix.
  */
+import { HTML_ENTITY_CHARACTERS } from "@/lib/html-entities";
 import type { StatRow } from "@/lib/text-stats";
 
 type Opts = Record<string, string>;
@@ -108,22 +109,27 @@ export function analyzeText(text: string): StatRow[] {
 
 // ---------------------------------------------------------------- HTML and quotes
 
-const NAMED_ENTITIES: Record<string, string> = {
-    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™", hellip: "…",
-    mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", bull: "•", middot: "·", deg: "°",
-    euro: "€", pound: "£", yen: "¥", cent: "¢", sect: "§", para: "¶", times: "×", divide: "÷", plusmn: "±",
-    frac12: "½", frac14: "¼", frac34: "¾", laquo: "«", raquo: "»", iexcl: "¡", iquest: "¿", larr: "←", rarr: "→",
-    uarr: "↑", darr: "↓", hearts: "♥", check: "✓", eacute: "é", egrave: "è", aacute: "á", agrave: "à", ntilde: "ñ",
-    ouml: "ö", uuml: "ü", auml: "ä", szlig: "ß", ccedil: "ç", oacute: "ó", iacute: "í", uacute: "ú", shy: "\u00ad",
+/** Names that decode but are never produced by the encoder: HTML5 punctuation, extra spaces and all-capital aliases. */
+const EXTRA_ENTITIES: Record<string, string> = {
+    check: "✓", cross: "✗", star: "☆", starf: "★", phone: "☎", female: "♀", male: "♂", excl: "!", num: "#", dollar: "$",
+    percnt: "%", lpar: "(", rpar: ")", ast: "*", plus: "+", comma: ",", period: ".", sol: "/", colon: ":", semi: ";",
+    equals: "=", quest: "?", commat: "@", lsqb: "[", lbrack: "[", rsqb: "]", rbrack: "]", bsol: "\\", lcub: "{",
+    lbrace: "{", rcub: "}", rbrace: "}", vert: "|", lowbar: "_", grave: "`", hyphen: "‐", dash: "‐", horbar: "―",
+    Tab: "\t", NewLine: "\n", numsp: "\u2007", puncsp: "\u2008", hairsp: "\u200a", emsp13: "\u2004", emsp14: "\u2005",
+    AMP: "&", LT: "<", GT: ">", QUOT: '"', COPY: "©", REG: "®",
 };
+
+/** The characters browsers show for &#128; to &#159;, which old pages wrote as Windows-1252 bytes. */
+const WINDOWS_1252 = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ";
 
 export function decodeHtmlEntities(text: string): string {
     return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, (match, body: string) => {
         if (body[0] === "#") {
             const code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+            if (code >= 0x80 && code <= 0x9f) return WINDOWS_1252[code - 0x80];
             return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : "\ufffd";
         }
-        return NAMED_ENTITIES[body] ?? NAMED_ENTITIES[body.toLowerCase()] ?? match;
+        return HTML_ENTITY_CHARACTERS.get(body) ?? (Object.hasOwn(EXTRA_ENTITIES, body) ? EXTRA_ENTITIES[body] : match);
     });
 }
 

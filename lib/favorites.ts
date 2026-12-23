@@ -1,5 +1,13 @@
+import { suiteForTool } from "@/lib/catalog/tool-suites";
+
 export const FAVORITES_STORAGE_KEY = "wu-favorites";
 export const FAVORITES_EVENT = "wu-favorites";
+
+/** A favorite saved before its tool moved into a suite now points to the suite. */
+function currentFavoriteId(id: string): string {
+    const suite = id.startsWith("catalog-") ? suiteForTool(id.slice("catalog-".length)) : undefined;
+    return suite ? `catalog-${suite.slug}` : id;
+}
 
 export function parseFavorites(raw: string | null, knownIds: Iterable<string>): string[] {
     if (!raw) return [];
@@ -9,8 +17,10 @@ export function parseFavorites(raw: string | null, knownIds: Iterable<string>): 
         const allowed = new Set(knownIds);
         const seen = new Set<string>();
         const ids: string[] = [];
-        for (const value of parsed) {
-            if (typeof value !== "string" || !allowed.has(value) || seen.has(value)) continue;
+        for (const saved of parsed) {
+            if (typeof saved !== "string") continue;
+            const value = currentFavoriteId(saved);
+            if (!allowed.has(value) || seen.has(value)) continue;
             seen.add(value);
             ids.push(value);
         }

@@ -408,6 +408,11 @@ function isRuleLine(line: string): boolean {
 /**
  * Generates a .gitignore file from selected templates and optional custom patterns.
  */
+/** Alphabetical, with ! exceptions last: git applies the last rule that matches. */
+function compareRules(a: string, b: string): number {
+    return Number(a.startsWith("!")) - Number(b.startsWith("!")) || a.localeCompare(b);
+}
+
 export function generateGitignore(partialOptions: Partial<GitignoreOptions> = {}): GitignoreResult {
     const options = validateGitignoreOptions(partialOptions);
     const templates = resolveGitignoreTemplates(options.templates);
@@ -440,7 +445,7 @@ export function generateGitignore(partialOptions: Partial<GitignoreOptions> = {}
         }
         if (options.sortPatterns) {
             const comments = kept.filter((line) => line.startsWith("#"));
-            const rules = kept.filter((line) => !line.startsWith("#")).sort((a, b) => a.localeCompare(b));
+            const rules = kept.filter((line) => !line.startsWith("#")).sort(compareRules);
             return [...comments, ...rules];
         }
         return kept;
@@ -455,7 +460,7 @@ export function generateGitignore(partialOptions: Partial<GitignoreOptions> = {}
         }
         combined.push(...filterLines(customLines));
         if (options.sortPatterns) {
-            combined.sort((a, b) => a.localeCompare(b));
+            combined.sort(compareRules);
         }
         if (combined.length > 0) sections.push(combined.join("\n"));
     } else {

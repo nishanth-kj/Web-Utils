@@ -50,7 +50,7 @@ Turn code snippets into animated typing recordings.
 - **Customization**: Select programming languages, syntax highlighting themes, typing speed, and background styles.
 - **Export Options**: Export as high-resolution MP4 video (up to 4K / 120 FPS) or take high-DPI PNG snapshots.
 
-### 🧾 Fetch Code Generator (`/fetch-code-generator`)
+### 🧾 Fetch Code Generator (`/request-builder?tool=fetch-code-generator`)
 
 Turn an HTTP request into a ready-to-paste JavaScript `fetch()` call.
 
@@ -68,7 +68,7 @@ Send HTTP requests straight from the browser and inspect the response.
 - **Extras**: Copy any request as a cURL command, `Ctrl + Enter` to send, cancel in-flight requests, and a history kept only in `localStorage`.
 - **Limits**: Requests go directly from the browser with no proxy, so the target server must allow CORS.
 
-### 🔢 HTTP Status Codes (`/http-status-codes`)
+### 🔢 HTTP Status Codes (`/network-tools?tool=http-status-codes`)
 
 Look up HTTP status codes and browse the full 1xx to 5xx reference.
 
@@ -236,16 +236,16 @@ These tools run in the tab. Files are not uploaded.
 
 - **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
 - **DOCX To Markdown** (`/docx-to-markdown`): Choose a Word `.docx` file to get Markdown with title/heading styles, bold, italic, strikethrough, hyperlinks, bullet and numbered lists (nested), quotes and tables. Copy the result or download a `.md` file. Invalid or empty files get a clear error; older `.doc` files are not supported. The file never leaves the tab.
-- **Base64** (`/base64`): Encode and decode UTF-8 text.
+- **Base64** (`/encoder-decoder?tool=base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
-- **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
-- **URL Encoder** (`/url-encoder`): Encode or decode URL components.
-- **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
-- **URL Parser** (`/url-parser`): Break any URL into scheme/protocol, origin, host, hostname, port, path segments, ordered & decoded query parameters (with duplicate keys and interactive param removal), and hash fragment, plus JSON export. URLs stay in the tab.
+- **HTML to JSX** (`/code-formatter?tool=html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
+- **URL Encoder** (`/encoder-decoder?tool=url-encoder`): Encode or decode URL components.
+- **Github URL Parser** (`/url-tools?tool=github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
+- **URL Parser** (`/url-tools?tool=url-parser`): Break any URL into scheme/protocol, origin, host, hostname, port, path segments, ordered & decoded query parameters (with duplicate keys and interactive param removal), and hash fragment, plus JSON export. URLs stay in the tab.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
-- **HTML Formatter** (`/html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.
-- **HTML Entity Encoder** (`/html-entity-encoder`): Convert HTML special characters, quotes, and Unicode symbols (including surrogate-pair emoji) into named (`&amp;`, `&copy;`), decimal (`&#38;`), or hexadecimal (`&#x26;`) HTML entities, with scope controls (`non-ascii`, `special`, `all`), optional quote encoding, and preserve-existing-entities support. Text stays in the tab.
+- **HTML Formatter** (`/code-formatter?tool=html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.
+- **HTML Entity Encoder** (`/encoder-decoder?tool=html-entity-encoder`): Convert HTML special characters, quotes, and Unicode symbols (including surrogate-pair emoji) into named (`&amp;`, `&copy;`), decimal (`&#38;`), or hexadecimal (`&#x26;`) HTML entities, with scope controls (`non-ascii`, `special`, `all`), optional quote encoding, and preserve-existing-entities support. Text stays in the tab.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
 - **Time Card Calculator** (`/time-card-calculator`): One shift per line (date, clock-in, clock-out, optional unpaid break minutes). Totals net hours by day, splits daily overtime (default after 8h) and weekly overtime (default after 40 regular hours), rounds shifts if asked, and prices the card at an hourly rate with an overtime multiplier. Overnight shifts clock out after midnight. Entries stay in the tab.
 - **Bold Text Generator** (`/bold-text-generator`): Convert ASCII letters (`A`–`Z`, `a`–`z`) and digits (`0`–`9`) into Unicode Mathematical Bold serif (`𝐀𝐛𝐜`) or sans-serif (`𝗔𝗯𝗰`) characters for posts and bios; punctuation, emoji and accented letters pass through unchanged. Copy the result in one click. Text stays in the tab.
@@ -266,26 +266,26 @@ These tools run in the tab. Files are not uploaded.
 - **Decrypt File** (`/decrypt-file`): Decrypt authenticated `WUEF` `.enc` binary files and `WU1` text files up to 100 MB locally in your browser with Web Crypto AES-256-GCM and PBKDF2-HMAC-SHA-256, featuring header inspection, SHA-256 checksum verification, custom output filename override, and safe in-memory UTF-8/image previews. Files and passphrases stay in the tab.
 - **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
 
-- **IP Address Converter** (`/ip-address-converter`): Convert IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms with auto-detection, explicit input-format modes, embedded IPv4 extraction (mapped, NAT64, 6to4), copy buttons and `.txt` export. Addresses stay in the tab.
-- **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
+- **IP Address Converter** (`/network-tools?tool=ip-address-converter`): Convert IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms with auto-detection, explicit input-format modes, embedded IPv4 extraction (mapped, NAT64, 6to4), copy buttons and `.txt` export. Addresses stay in the tab.
+- **IP Range To CIDR** (`/network-tools?tool=ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
 - **Classical Ciphers** (`/classical-ciphers`): Choose Caesar (any whole shift, negative or above 26 wraps), ROT13, Atbash or Vigenère (keyword letters only), then encrypt or decrypt; the result updates as you type and can be copied. Only A–Z letters change; case, digits, spaces and punctuation stay. For Caesar text with an unknown shift, list all 25 decryptions. Invalid shifts and keywords without letters get a clear error. Text stays in the tab.
 
 - **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
 
 - **Tap Tempo** (`/tap-tempo`): Tap a button, press Space, clap into the microphone, or tap along to a loaded audio/video file to measure BPM. A metronome can then click at the measured tempo, and the result can be copied or downloaded. Audio is analysed only in the browser.
 
-- **GIT Command Reference** (`/git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
-- **Gitignore Generator** (`/gitignore-generator`): Combine 24 built-in `.gitignore` templates (Node.js, Python, Java, Go, Rust, Next.js, Docker, VS Code, macOS, Windows, Linux, and more) with custom rules, automatic deduplication, section headers, and alphabetical sorting, then copy or download `.gitignore`. Inputs stay in the tab.
-- **Graphql Formatter** (`/graphql-formatter`): Format, validate, or minify GraphQL queries, mutations, fragments, and SDL schemas with 2-space, 4-space, or tab indentation, configurable line width (60–120 columns), line/column syntax error reporting, and `.graphql` download. Everything stays in the tab.
+- **GIT Command Reference** (`/git-devops-tools?tool=git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
+- **Gitignore Generator** (`/git-devops-tools?tool=gitignore-generator`): Combine 24 built-in `.gitignore` templates (Node.js, Python, Java, Go, Rust, Next.js, Docker, VS Code, macOS, Windows, Linux, and more) with custom rules, automatic deduplication, section headers, and alphabetical sorting, then copy or download `.gitignore`. Inputs stay in the tab.
+- **Graphql Formatter** (`/code-formatter?tool=graphql-formatter`): Format, validate, or minify GraphQL queries, mutations, fragments, and SDL schemas with 2-space, 4-space, or tab indentation, configurable line width (60–120 columns), line/column syntax error reporting, and `.graphql` download. Everything stays in the tab.
 - **ASCII Table** (`/ascii-table`): Browse and filter all 128 standard 7-bit ASCII characters (`0`–`127`) with decimal, hex, octal, binary, C/JS escape sequences, and HTML entities; look up by character, code (`65`, `0x41`, `0b01000001`, `0o101`), or control mnemonic (`LF`, `NUL`, `ESC`); and copy TSV or download CSV locally.
 - **Code To Image** (`/code-to-image`): Turn source code into syntax-highlighted PNG, SVG, WebP, or JPEG images with auto language detection, 8 themes, gradient or transparent backdrops, macOS/minimal/frameless window styles, line numbers, line highlights, and 1x–3x export scale. Everything stays in the tab.
 
-- **IPV6 Calculator** (`/ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
+- **IPV6 Calculator** (`/network-tools?tool=ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
 
 - **Stopwatch** (`/stopwatch`): Start, stop, reset and record lap times with millisecond precision, then copy the lap list. Timing stays in the tab.
 - **Unit Converter** (`/unit-converter`): Pick a category (length, mass, temperature, volume, area, speed, time or data size), a value and two units; the result updates as you type and a table shows the value in every unit of the category. Uses exact international factors (e.g. 1 mi = 1.609344 km, 1 lb = 0.45359237 kg, US gallon = 3.785411784 L); temperatures below absolute zero, negative amounts and non-numbers get a clear error.
 
-- **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
+- **HTML Validator** (`/code-formatter?tool=html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 
 - **Time Calculator** (`/time-calculator`): Three modes. **Add up durations**: one per line (`1h 30m`, `90m`, `1.5h`, `1:30:00`; start a line with `-` to subtract) for a total as H:MM:SS, in words, decimal hours and minutes. **Time between**: start and end clock times (24-hour or am/pm); an earlier end time counts as the next day. **Clock ± duration**: move a time forward or back and see whether it lands on another day. Invalid lines and times are reported by line. Inputs stay in the tab.
 
@@ -372,7 +372,7 @@ Build an expense report from line items and get the amount to reimburse.
 
 ## 6. Developer Utilities
 
-### 🧾 HTTP Headers Reference (`/http-headers-reference`)
+### 🧾 HTTP Headers Reference (`/network-tools?tool=http-headers-reference`)
 
 Searchable HTTP header reference with an inspector for pasted header blocks.
 
@@ -428,34 +428,34 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Markdown Table Generator** (/markdown-table-generator): Turn CSV, TSV or pipe-separated rows into a Markdown table. Processing stays in the browser.
 - **Letter Frequency** (/letter-frequency): Count how often each letter and digit appears. Processing stays in the browser.
 - **Duplicate Word Finder** (/duplicate-word-finder): Find repeated words and accidental doubles like 'the the'. Processing stays in the browser.
-- **HTML Entity Decoder** (/html-entity-decoder): Decode HTML entities like &amp;, &#39; and &eacute; to characters. Processing stays in the browser.
-- **URL Decoder** (/url-decoder): Decode percent-encoded URLs and query strings. Processing stays in the browser.
-- **UTM Remover** (/utm-remover): Strip utm_source, utm_medium and other UTM parameters from links. Processing stays in the browser.
-- **Tracking Link Cleaner** (/tracking-link-cleaner): Remove UTM, fbclid, gclid and other tracking parameters from links. Processing stays in the browser.
-- **Query String Parser** (/query-string-parser): Parse a URL or query string into readable JSON. Processing stays in the browser.
-- **Query String Builder** (/query-string-builder): Build an encoded query string from key=value lines or JSON. Processing stays in the browser.
-- **Text To Binary** (/text-to-binary): Convert text to binary (8-bit UTF-8 bytes). Processing stays in the browser.
-- **Text To Octal** (/text-to-octal): Convert text to octal UTF-8 byte values. Processing stays in the browser.
-- **Text To Hex** (/text-to-hex): Convert text to hexadecimal UTF-8 bytes. Processing stays in the browser.
-- **Text To ASCII Codes** (/text-to-ascii-codes): Convert each character to its ASCII or Unicode code number. Processing stays in the browser.
-- **Hex To Text** (/hex-to-text): Decode hexadecimal bytes back to UTF-8 text. Processing stays in the browser.
-- **Base64 Decoder** (/base64-decoder): Decode Base64 or Base64URL to text. Processing stays in the browser.
-- **Base32 Codec** (/base32-codec): Encode text to Base32 (RFC 4648) or decode Base32. Processing stays in the browser.
-- **Base58 Base85 Codec** (/base58-base85-codec): Encode and decode Base58 (Bitcoin alphabet) and Ascii85. Processing stays in the browser.
-- **Unicode Escape Converter** (/unicode-escape-converter): Escape text to \uXXXX sequences or unescape them back. Processing stays in the browser.
-- **Unicode Code Points** (/unicode-code-points): List the Unicode code point of every character. Processing stays in the browser.
-- **Unicode Character Inspector** (/unicode-character-inspector): Inspect each character's code point, UTF-8 and UTF-16 bytes and category. Processing stays in the browser.
-- **String Escaper** (/string-escaper): Escape or unescape strings for JSON, JavaScript, HTML, SQL, CSV and URLs. Processing stays in the browser.
-- **Regex Escape** (/regex-escape): Escape special characters so text matches literally in a regular expression. Processing stays in the browser.
-- **CSS Minifier** (/css-minifier): Minify CSS by removing comments and whitespace. Processing stays in the browser.
-- **SQL Minifier** (/sql-minifier): Minify SQL by stripping comments and collapsing whitespace. Processing stays in the browser.
-- **HTML Minifier** (/html-minifier): Minify HTML by removing comments and whitespace between tags. Processing stays in the browser.
-- **JSON To TypeScript** (/json-to-typescript): Generate TypeScript interfaces from a JSON sample. Processing stays in the browser.
-- **Git Branch Name Generator** (/git-branch-name-generator): Turn issue titles into clean git branch names. Processing stays in the browser.
-- **Semver Parser** (/semver-parser): Parse a semantic version into major, minor, patch, pre-release and build. Processing stays in the browser.
-- **Chmod Calculator** (/chmod-calculator): Convert between octal (755) and symbolic (rwxr-xr-x) file permissions. Processing stays in the browser.
-- **Punycode Converter** (/punycode-converter): Convert international domain names to Punycode (xn--) and back. Processing stays in the browser.
-- **Common Ports Reference** (/common-ports-reference): Look up common TCP and UDP port numbers and their services. Processing stays in the browser.
+- **HTML Entity Decoder** (/encoder-decoder?tool=html-entity-decoder): Decode HTML entities like &amp;, &#39; and &eacute; to characters. Processing stays in the browser.
+- **URL Decoder** (/encoder-decoder?tool=url-decoder): Decode percent-encoded URLs and query strings. Processing stays in the browser.
+- **UTM Remover** (/url-tools?tool=utm-remover): Strip utm_source, utm_medium and other UTM parameters from links. Processing stays in the browser.
+- **Tracking Link Cleaner** (/url-tools?tool=tracking-link-cleaner): Remove UTM, fbclid, gclid and other tracking parameters from links. Processing stays in the browser.
+- **Query String Parser** (/url-tools?tool=query-string-parser): Parse a URL or query string into readable JSON. Processing stays in the browser.
+- **Query String Builder** (/url-tools?tool=query-string-builder): Build an encoded query string from key=value lines or JSON. Processing stays in the browser.
+- **Text To Binary** (/encoder-decoder?tool=text-to-binary): Convert text to binary (8-bit UTF-8 bytes). Processing stays in the browser.
+- **Text To Octal** (/encoder-decoder?tool=text-to-octal): Convert text to octal UTF-8 byte values. Processing stays in the browser.
+- **Text To Hex** (/encoder-decoder?tool=text-to-hex): Convert text to hexadecimal UTF-8 bytes. Processing stays in the browser.
+- **Text To ASCII Codes** (/encoder-decoder?tool=text-to-ascii-codes): Convert each character to its ASCII or Unicode code number. Processing stays in the browser.
+- **Hex To Text** (/encoder-decoder?tool=hex-to-text): Decode hexadecimal bytes back to UTF-8 text. Processing stays in the browser.
+- **Base64 Decoder** (/encoder-decoder?tool=base64-decoder): Decode Base64 or Base64URL to text. Processing stays in the browser.
+- **Base32 Codec** (/encoder-decoder?tool=base32-codec): Encode text to Base32 (RFC 4648) or decode Base32. Processing stays in the browser.
+- **Base58 Base85 Codec** (/encoder-decoder?tool=base58-base85-codec): Encode and decode Base58 (Bitcoin alphabet) and Ascii85. Processing stays in the browser.
+- **Unicode Escape Converter** (/encoder-decoder?tool=unicode-escape-converter): Escape text to \uXXXX sequences or unescape them back. Processing stays in the browser.
+- **Unicode Code Points** (/encoder-decoder?tool=unicode-code-points): List the Unicode code point of every character. Processing stays in the browser.
+- **Unicode Character Inspector** (/encoder-decoder?tool=unicode-character-inspector): Inspect each character's code point, UTF-8 and UTF-16 bytes and category. Processing stays in the browser.
+- **String Escaper** (/encoder-decoder?tool=string-escaper): Escape or unescape strings for JSON, JavaScript, HTML, SQL, CSV and URLs. Processing stays in the browser.
+- **Regex Escape** (/regex-tools?tool=regex-escape): Escape special characters so text matches literally in a regular expression. Processing stays in the browser.
+- **CSS Minifier** (/code-formatter?tool=css-minifier): Minify CSS by removing comments and whitespace. Processing stays in the browser.
+- **SQL Minifier** (/code-formatter?tool=sql-minifier): Minify SQL by stripping comments and collapsing whitespace. Processing stays in the browser.
+- **HTML Minifier** (/code-formatter?tool=html-minifier): Minify HTML by removing comments and whitespace between tags. Processing stays in the browser.
+- **JSON To TypeScript** (/code-formatter?tool=json-to-typescript): Generate TypeScript interfaces from a JSON sample. Processing stays in the browser.
+- **Git Branch Name Generator** (/git-devops-tools?tool=git-branch-name-generator): Turn issue titles into clean git branch names. Processing stays in the browser.
+- **Semver Parser** (/git-devops-tools?tool=semver-parser): Parse a semantic version into major, minor, patch, pre-release and build. Processing stays in the browser.
+- **Chmod Calculator** (/git-devops-tools?tool=chmod-calculator): Convert between octal (755) and symbolic (rwxr-xr-x) file permissions. Processing stays in the browser.
+- **Punycode Converter** (/encoder-decoder?tool=punycode-converter): Convert international domain names to Punycode (xn--) and back. Processing stays in the browser.
+- **Common Ports Reference** (/network-tools?tool=common-ports-reference): Look up common TCP and UDP port numbers and their services. Processing stays in the browser.
 - **TSV To CSV** (/tsv-to-csv): Convert tab-separated values to CSV. Processing stays in the browser.
 - **CSV To TSV** (/csv-to-tsv): Convert CSV to tab-separated values. Processing stays in the browser.
 - **CSV Delimiter Converter** (/csv-delimiter-converter): Change a CSV's delimiter between comma, semicolon, tab and pipe. Processing stays in the browser.
@@ -523,7 +523,7 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Random Number Generator** (/random-number-generator): Generate random numbers in a range, with decimals, sorting and no repeats. Processing stays in the browser.
 - **Dice Roller** (/dice-roller): Roll dice using notation like 2d6+3, d20 or 4d6kh3. Processing stays in the browser.
 - **Backup Codes Generator** (/backup-codes-generator): Generate unique one-time backup codes for account recovery. Processing stays in the browser.
-- **Random IP MAC Generator** (/random-ip-mac-generator): Generate random public or private IPv4, IPv6 and MAC addresses for testing. Processing stays in the browser.
+- **Random IP MAC Generator** (/network-tools?tool=random-ip-mac-generator): Generate random public or private IPv4, IPv6 and MAC addresses for testing. Processing stays in the browser.
 - **Random Color Generator** (/random-color-generator): Generate random colours as HEX, RGB or HSL. Processing stays in the browser.
 - **Random Name Generator** (/random-name-generator): Generate random first and last names for test data and placeholders. Processing stays in the browser.
 - **Lorem Ipsum Generator** (/lorem-ipsum-generator): Generate lorem ipsum placeholder paragraphs, sentences or words. Processing stays in the browser.
@@ -541,29 +541,29 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **IBAN Validator** (/iban-validator): Validate IBANs with the country length and mod-97 check digits. Processing stays in the browser.
 - **Currency Formatter** (/currency-formatter): Format an amount in any currency across locales. Processing stays in the browser.
 - **Amount In Words** (/amount-in-words): Write a money amount in words for cheques and invoices. Processing stays in the browser.
-- **Regex Tester** (/regex-tester): Test a regular expression and see every match and capture group. Processing stays in the browser.
-- **Regex Match Extractor** (/regex-match-extractor): Extract every regex match or capture group from text. Processing stays in the browser.
-- **Regex Splitter** (/regex-splitter): Split text wherever a regular expression matches. Processing stays in the browser.
-- **Regex Explainer** (/regex-explainer): Explain a regular expression token by token in plain English. Processing stays in the browser.
-- **Regex Pattern Library** (/regex-pattern-library): Browse ready-made regular expressions for emails, URLs, dates, IPs and more. Processing stays in the browser.
-- **User Agent Parser** (/user-agent-parser): Parse a user agent string into browser, OS, device and engine. Processing stays in the browser.
-- **Cron Expression Helper** (/cron-expression-helper): Explain a cron expression in plain English and list its next run times. Processing stays in the browser.
-- **Semver Calculator** (/semver-calculator): Sort and compare versions and check which satisfy a range like ^1.2.0. Processing stays in the browser.
-- **Conventional Commit Builder** (/conventional-commit-builder): Build a Conventional Commits message with type, scope, body and footers. Processing stays in the browser.
-- **CSS Specificity Calculator** (/css-specificity-calculator): Calculate and compare the specificity of CSS selectors. Processing stays in the browser.
-- **Subnet Calculator** (/subnet-calculator): Calculate network, broadcast, host range and masks for an IPv4 subnet. Processing stays in the browser.
-- **Subnet Splitter** (/subnet-splitter): Split an IPv4 network into smaller subnets. Processing stays in the browser.
-- **UTM Link Builder** (/utm-link-builder): Build campaign URLs with utm_source, utm_medium and utm_campaign. Processing stays in the browser.
+- **Regex Tester** (/regex-tools?tool=regex-tester): Test a regular expression and see every match and capture group. Processing stays in the browser.
+- **Regex Match Extractor** (/regex-tools?tool=regex-match-extractor): Extract every regex match or capture group from text. Processing stays in the browser.
+- **Regex Splitter** (/regex-tools?tool=regex-splitter): Split text wherever a regular expression matches. Processing stays in the browser.
+- **Regex Explainer** (/regex-tools?tool=regex-explainer): Explain a regular expression token by token in plain English. Processing stays in the browser.
+- **Regex Pattern Library** (/regex-tools?tool=regex-pattern-library): Browse ready-made regular expressions for emails, URLs, dates, IPs and more. Processing stays in the browser.
+- **User Agent Parser** (/network-tools?tool=user-agent-parser): Parse a user agent string into browser, OS, device and engine. Processing stays in the browser.
+- **Cron Expression Helper** (/git-devops-tools?tool=cron-expression-helper): Explain a cron expression in plain English and list its next run times. Processing stays in the browser.
+- **Semver Calculator** (/git-devops-tools?tool=semver-calculator): Sort and compare versions and check which satisfy a range like ^1.2.0. Processing stays in the browser.
+- **Conventional Commit Builder** (/git-devops-tools?tool=conventional-commit-builder): Build a Conventional Commits message with type, scope, body and footers. Processing stays in the browser.
+- **CSS Specificity Calculator** (/code-formatter?tool=css-specificity-calculator): Calculate and compare the specificity of CSS selectors. Processing stays in the browser.
+- **Subnet Calculator** (/network-tools?tool=subnet-calculator): Calculate network, broadcast, host range and masks for an IPv4 subnet. Processing stays in the browser.
+- **Subnet Splitter** (/network-tools?tool=subnet-splitter): Split an IPv4 network into smaller subnets. Processing stays in the browser.
+- **UTM Link Builder** (/url-tools?tool=utm-link-builder): Build campaign URLs with utm_source, utm_medium and utm_campaign. Processing stays in the browser.
 - **AI Token Counter** (/ai-token-counter): Estimate how many LLM tokens a text uses. Processing stays in the browser.
-- **Docker Run To Compose** (/docker-run-to-compose): Convert a docker run command to a docker-compose.yml service. Processing stays in the browser.
-- **Curl Generator** (/curl-generator): Build a curl command from a method, URL, headers and body. Processing stays in the browser.
-- **HTTPie Command Generator** (/httpie-command-generator): Build an HTTPie command from a method, URL, headers and body. Processing stays in the browser.
-- **Axios Code Generator** (/axios-code-generator): Generate JavaScript axios request code from a method, URL, headers and body. Processing stays in the browser.
-- **HTML Table Generator** (/html-table-generator): Turn CSV or TSV into a clean, accessible HTML table. Processing stays in the browser.
-- **CSS Formatter** (/css-formatter): Beautify CSS with consistent indentation and one declaration per line. Processing stays in the browser.
-- **SQL Formatter** (/sql-formatter): Format SQL with keywords on new lines and consistent indentation. Processing stays in the browser.
-- **Redirect Rule Generator** (/redirect-rule-generator): Generate redirect rules for Nginx, Apache, Netlify, Vercel, Next.js and Cloudflare. Processing stays in the browser.
-- **README Generator** (/readme-generator): Generate a README.md with description, features, install, usage and license. Processing stays in the browser.
+- **Docker Run To Compose** (/git-devops-tools?tool=docker-run-to-compose): Convert a docker run command to a docker-compose.yml service. Processing stays in the browser.
+- **Curl Generator** (/request-builder?tool=curl-generator): Build a curl command from a method, URL, headers and body. Processing stays in the browser.
+- **HTTPie Command Generator** (/request-builder?tool=httpie-command-generator): Build an HTTPie command from a method, URL, headers and body. Processing stays in the browser.
+- **Axios Code Generator** (/request-builder?tool=axios-code-generator): Generate JavaScript axios request code from a method, URL, headers and body. Processing stays in the browser.
+- **HTML Table Generator** (/code-formatter?tool=html-table-generator): Turn CSV or TSV into a clean, accessible HTML table. Processing stays in the browser.
+- **CSS Formatter** (/code-formatter?tool=css-formatter): Beautify CSS with consistent indentation and one declaration per line. Processing stays in the browser.
+- **SQL Formatter** (/code-formatter?tool=sql-formatter): Format SQL with keywords on new lines and consistent indentation. Processing stays in the browser.
+- **Redirect Rule Generator** (/url-tools?tool=redirect-rule-generator): Generate redirect rules for Nginx, Apache, Netlify, Vercel, Next.js and Cloudflare. Processing stays in the browser.
+- **README Generator** (/git-devops-tools?tool=readme-generator): Generate a README.md with description, features, install, usage and license. Processing stays in the browser.
 - **PX REM EM Converter** (/px-rem-em-converter): Convert between px, rem, em, pt and percent. Processing stays in the browser.
 - **Golden Ratio Calculator** (/golden-ratio-calculator): Split a length by the golden ratio (φ ≈ 1.618). Processing stays in the browser.
 - **Grid Snap Calculator** (/grid-snap-calculator): Snap a value to the nearest grid step, up or down. Processing stays in the browser.
@@ -693,7 +693,7 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Cash Flow Forecast** (/cash-flow-forecast): Forecast monthly cash flow and runway from income, expenses and growth. Processing stays in the browser.
 - **Business Model Canvas** (/business-model-canvas): Fill in the nine blocks of a Business Model Canvas and export it as Markdown. Processing stays in the browser.
 - **Email Signature Generator** (/email-signature-generator): Create a clean HTML email signature for Gmail, Outlook and Apple Mail. Processing stays in the browser.
-- **Browser Info** (/browser-info): See your browser, screen, preferences and supported features. Nothing is sent anywhere. Processing stays in the browser.
+- **Browser Info** (/network-tools?tool=browser-info): See your browser, screen, preferences and supported features. Nothing is sent anywhere. Processing stays in the browser.
 - **Keyboard Event Inspector** (/keyboard-event-inspector): Press any key to see its key, code, keyCode, location and modifiers. Processing stays in the browser.
 - **CSV Splitter** (/csv-splitter): Split a large CSV into smaller files by rows or number of parts. Processing stays in the browser.
 - **WebP To PNG** (/webp-to-png): Convert WebP images to PNG in your browser. Files stay on this device. Processing stays in the browser.
@@ -805,10 +805,10 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Csr Generator** (/csr-generator): Create a certificate signing request and private key for TLS certificates. Processing stays in the browser.
 - **Certificate Decoder** (/certificate-decoder): Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints. Processing stays in the browser.
 - **Crypto Recipe Workbench** (/crypto-recipe-workbench): Chain encode, decode, hash and XOR steps, one per line, like a recipe. Processing stays in the browser.
-- **Curl Converter** (/curl-converter): Convert cURL commands to fetch, axios, Python requests, Go or PHP. Processing stays in the browser.
-- **Typescript To Javascript** (/typescript-to-javascript): Strip TypeScript types and get plain JavaScript. Processing stays in the browser.
-- **Javascript Minifier** (/javascript-minifier): Remove whitespace and comments from JavaScript. Processing stays in the browser.
-- **Javascript Formatter** (/javascript-formatter): Format JavaScript and TypeScript with Prettier. Processing stays in the browser.
+- **Curl Converter** (/request-builder?tool=curl-converter): Convert cURL commands to fetch, axios, Python requests, Go or PHP. Processing stays in the browser.
+- **Typescript To Javascript** (/code-formatter?tool=typescript-to-javascript): Strip TypeScript types and get plain JavaScript. Processing stays in the browser.
+- **Javascript Minifier** (/code-formatter?tool=javascript-minifier): Remove whitespace and comments from JavaScript. Processing stays in the browser.
+- **Javascript Formatter** (/code-formatter?tool=javascript-formatter): Format JavaScript and TypeScript with Prettier. Processing stays in the browser.
 - **ASCII Art Banner** (/ascii-art-banner): Turn text into large ASCII art banners. Processing stays in the browser.
 - **Color Gamut Checker** (/color-gamut-checker): Check whether colours fit in sRGB, Display P3 and Rec. 2020. Processing stays in the browser.
 - **RSS Feed Viewer** (/rss-feed-viewer): Read RSS and Atom feeds as a clean list of titles, dates and links. Processing stays in the browser.
@@ -901,7 +901,7 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Word Cloud Generator** (/word-cloud-generator): Turn text into a word cloud where frequent words are bigger. Processing stays in the browser.
 - **Typing Speed Test** (/typing-speed-test): Measure your typing speed in words per minute and your accuracy. Processing stays in the browser.
 - **Rich Text To Markdown** (/rich-text-to-markdown): Paste formatted text from Docs, Word or the web and get clean Markdown. Processing stays in the browser.
-- **CSS Playground** (/css-playground): Write HTML and CSS and see the result live in a sandboxed preview. Processing stays in the browser.
+- **CSS Playground** (/code-formatter?tool=css-playground): Write HTML and CSS and see the result live in a sandboxed preview. Processing stays in the browser.
 - **Virtual Piano** (/virtual-piano): Play the piano with your mouse, touch screen or computer keyboard. Processing stays in the browser.
 - **Text To Speech** (/text-to-speech): Read text aloud with your device's voices, with speed and pitch control. Processing stays in the browser.
 - **Sound Level Meter** (/sound-level-meter): Measure noise with your microphone and see the level in decibels. Processing stays in the browser.

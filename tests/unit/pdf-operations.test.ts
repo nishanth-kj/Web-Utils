@@ -17,7 +17,8 @@ async function samplePdf(pages = 3): Promise<Uint8Array> {
 const redirects = readFileSync(join(process.cwd(), "public/_redirects"), "utf8")
     .split(/\r?\n/)
     .filter((line) => line.startsWith("/"))
-    .map((line) => line.split(/\s+/));
+    .map((line) => line.split(/\s+/))
+    .filter(([, to]) => to.startsWith("/pdf-editor"));
 
 describe("pdf editor operations", () => {
     it("has unique ids, known groups and something to run", () => {

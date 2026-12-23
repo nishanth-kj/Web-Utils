@@ -118,7 +118,7 @@ describe("formatGraphql formatting & error handling", () => {
     });
 
     it("registers graphql-formatter as a shipped non-thin catalog route", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("graphql-formatter")).toBe(true);
-        expect(isThinCatalogPath("/graphql-formatter")).toBe(false);
+        expect(IMPLEMENTED_CATALOG_SLUGS.has("code-formatter")).toBe(true);
+        expect(isThinCatalogPath("/code-formatter")).toBe(false);
     });
 });

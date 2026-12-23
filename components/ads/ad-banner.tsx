@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { isEmptyAdSlot } from "@/lib/ads/ad-slot-state";
+import { AD_RESPONSE_TIMEOUT_MS, isEmptyAdSlot, isUnansweredAdSlot } from "@/lib/ads/ad-slot-state";
 
 type AdBannerProps = {
     dataAdSlot: string;
@@ -48,21 +48,25 @@ export function AdBanner({
         const ins = insRef.current;
         if (!ins) return;
         let reported = false;
-        const check = () => {
+        const check = (timedOut = false) => {
             if (reported) return;
-            if (!isEmptyAdSlot(ins.getAttribute("data-ad-status"), getComputedStyle(ins).display)) return;
+            const adStatus = ins.getAttribute("data-ad-status");
+            const unanswered = timedOut && isUnansweredAdSlot(requested.current, ins.getAttribute("data-adsbygoogle-status"), adStatus);
+            if (!unanswered && !isEmptyAdSlot(adStatus, getComputedStyle(ins).display)) return;
             reported = true;
             observer.disconnect();
             onEmptyRef.current?.();
         };
-        const observer = new MutationObserver(check);
+        const observer = new MutationObserver(() => check());
         observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status", "style", "class"] });
         // A cosmetic filter hides the slot without touching its attributes.
         const timer = window.setTimeout(check, 3000);
+        const deadline = window.setTimeout(() => check(true), AD_RESPONSE_TIMEOUT_MS);
         check();
         return () => {
             observer.disconnect();
             window.clearTimeout(timer);
+            window.clearTimeout(deadline);
         };
     }, []);
 

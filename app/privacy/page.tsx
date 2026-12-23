@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">5. Cookies, analytics and advertising</h2>
-                        <p>On your first visit we ask whether you accept cookies. Google Tag Manager (which loads our analytics), Google AdSense and Adsterra (an advertising network that fills ad spaces AdSense leaves empty) load only after you click &quot;Accept&quot;. If you decline, they are not loaded and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
+                        <p>On your first visit we ask whether you accept cookies. Google Tag Manager (which loads our analytics) and Adsterra (an advertising network that fills ad spaces AdSense leaves empty) load only after you click &quot;Accept&quot;. The Google AdSense script file loads on every visit, but it is told not to request any ads until you accept. If you decline, no ads are requested and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
                         <p className="mt-2">When you accept:</p>
                         <ul className="list-disc pl-6 mt-2 space-y-1">
                             <li>Analytics records which pages are visited, approximate location derived from IP address, device and browser type, and how the site is used, so we can see which tools are useful and fix problems.</li>

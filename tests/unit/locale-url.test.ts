@@ -60,7 +60,8 @@ describe("locale URLs", () => {
 
 describe("englishFallbackPath", () => {
     it("sends a locale URL for an English-only tool to the English page", () => {
-        expect(englishFallbackPath("/fr/base64")).toBe("/base64");
+        expect(englishFallbackPath("/fr/base64")).toBe("/encoder-decoder?tool=base64");
+        expect(englishFallbackPath("/fr/encoder-decoder")).toBe("/encoder-decoder");
         expect(englishFallbackPath("/de/word-counter/")).toBe("/word-counter");
     });
 

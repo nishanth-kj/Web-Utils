@@ -1,4 +1,5 @@
 import { LOCALES, type Locale, isLocale } from "@/lib/i18n";
+import { suiteForTool, suiteToolHref } from "@/lib/catalog/tool-suites";
 import { TOOLS } from "@/lib/constants/tools";
 
 export const SITE_ORIGIN = "https://webutils.site";
@@ -106,11 +107,14 @@ const ENGLISH_ONLY_PATHS = new Set(
 
 /**
  * For a URL like /fr/base64, whose tool has no French page, the English page
- * to send the visitor to. Null for any other URL.
+ * to send the visitor to. A tool that moved into a suite opens there, as
+ * /encoder-decoder?tool=base64. Null for any other URL.
  */
 export function englishFallbackPath(pathname: string): string | null {
     if (!localeFromPathname(pathname)) return null;
     const rest = stripLocalePrefix(pathname).replace(/\/+$/, "");
+    const suite = suiteForTool(rest.slice(1));
+    if (suite) return suiteToolHref(suite.slug, rest.slice(1));
     return ENGLISH_ONLY_PATHS.has(rest) ? rest : null;
 }
 

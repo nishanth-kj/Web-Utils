@@ -6,6 +6,7 @@ import {
     utf8ToBase64,
 } from "@/lib/encoding-ops";
 import { htmlToJsx } from "@/lib/tools/developer";
+import { buildFetchCode } from "@/lib/dev-helpers";
 import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
 import { validateHtml } from "@/lib/html-validator";
 import { encodeHtmlEntities, parseHtmlEntityOptionsFromFields } from "@/lib/html-entities";
@@ -18,54 +19,6 @@ import { formatIpv6Report } from "@/lib/ipv6";
 import { formatIpConversionReport } from "@/lib/ip-address-converter";
 import { has } from "@/lib/catalog/shared";
 import { formatParsedUrlReport, parseUrl, parseUrlOptionsFromFields } from "@/lib/url-parser";
-/** A single-quoted JavaScript string literal for any text (quotes, backslashes and line breaks escaped). */
-function jsString(value: string): string {
-    const escaped = value
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/\r/g, "\\r")
-        .replace(/\n/g, "\\n")
-        .replace(/\u2028/g, "\\u2028")
-        .replace(/\u2029/g, "\\u2029");
-    return `'${escaped}'`;
-}
-
-/**
- * fetch() code for a request. A JSON body is sent with JSON.stringify so the
- * request carries JSON (a bare object literal would be sent as
- * "[object Object]"); any other body is sent as a string.
- */
-export function buildFetchCode(url: string, method: string, headers: Record<string, string>, body: string): string {
-    const lines = [`fetch(${jsString(url)}, {`, `  method: ${jsString(method)},`];
-    const entries = Object.entries(headers);
-    if (entries.length > 0) {
-        lines.push("  headers: {");
-        for (const [key, value] of entries) lines.push(`    ${jsString(key)}: ${jsString(value)},`);
-        lines.push("  },");
-    }
-    const trimmed = body.trim();
-    if (trimmed) {
-        let json: unknown;
-        let isJson = false;
-        try {
-            json = JSON.parse(trimmed);
-            isJson = typeof json === "object" && json !== null;
-        } catch {
-            isJson = false;
-        }
-        if (isJson) {
-            const pretty = JSON.stringify(json, null, 2).split("\n").join("\n  ");
-            lines.push(`  body: JSON.stringify(${pretty}),`);
-        } else {
-            lines.push(`  body: ${jsString(body)},`);
-        }
-    }
-    lines.push("})");
-    lines.push(".then(response => response.json())");
-    lines.push(".then(data => console.log(data))");
-    lines.push(".catch(error => console.error('Error:', error))");
-    return lines.join("\n");
-}
 
 export async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
     if (has(slug, "fetch-code-generator")) {
@@ -131,7 +84,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
         }
     }
     if (has(slug, "github-url-parser")) {
-        const trimmed = text.trim();
+        const trimmed = text.trim().replace(/^(?:ssh:\/\/)?git@github\.com[:/]/i, "https://github.com/");
         const candidate = /^[a-z]+:\/\//i.test(trimmed)
             ? trimmed
             : `https://${trimmed.replace(/^\/+/, "")}`;
@@ -148,7 +101,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
         }
 
         const owner = pathParts[0];
-        const repo = pathParts[1];
+        const repo = pathParts[1].replace(/\.git$/, "");
         let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
         let number: string | undefined;
         let path = "";
@@ -170,7 +123,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
             path = pathParts.slice(4).join("/");
         } else if (segment === "releases" && pathParts[3] === "tag" && pathParts.length >= 5) {
             type = "release";
-            tagName = pathParts[4];
+            tagName = pathParts.slice(4).join("/");
         } else if (segment === "tree" || segment === "blob") {
             type = segment;
             commitSha = pathParts[3];

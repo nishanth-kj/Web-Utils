@@ -17,7 +17,7 @@ describe("gitignore generator", () => {
         const spec = catalogSpec("gitignore-generator");
         expect(spec.ui).toBe("text");
         expect(spec.op).toBe("developer");
-        expect(isThinCatalogPath("/gitignore-generator")).toBe(false);
+        expect(isThinCatalogPath("/git-devops-tools")).toBe(false);
     });
 
     it("resolves canonical template ids, aliases, and filters by query", () => {

@@ -44,7 +44,7 @@ const STATUS_CODES: Record<string, { description: string; category: "1xx" | "2xx
     "422": { description: "Unprocessable Entity", category: "4xx" },
     "423": { description: "Locked", category: "4xx" },
     "424": { description: "Failed Dependency", category: "4xx" },
-    "425": { description: "Unordered Collection", category: "4xx" },
+    "425": { description: "Too Early", category: "4xx" },
     "426": { description: "Upgrade Required", category: "4xx" },
     "428": { description: "Precondition Required", category: "4xx" },
     "429": { description: "Too Many Requests", category: "4xx" },

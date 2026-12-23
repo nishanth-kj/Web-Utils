@@ -6,8 +6,10 @@ import Link from "next/link";
 import { Search, Copy, Check, ArrowUpRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { AdsCard } from "@/components/ads/ads-card";
 import { type Category, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
+import { suiteMatches } from "@/lib/catalog/tool-suites";
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -36,6 +38,7 @@ export default function ToolsListingPage() {
         return LISTED_TOOLS.filter((tool: Tool) => {
             const matchesSearch =
                 !query ||
+                suiteMatches(tool.href, query) ||
                 toolName(tool).toLowerCase().includes(query) ||
                 toolDescription(tool).toLowerCase().includes(query) ||
                 tool.name.toLowerCase().includes(query) ||
@@ -212,7 +215,7 @@ export default function ToolsListingPage() {
                                         </div>
                                     </section>
                                 ) : null}
-                                {windowed.groups.map((category) => (
+                                {windowed.groups.map((category, index) => (
                                 <Fragment key={category.id}>
                                 <section aria-labelledby={`category-${category.id}`}>
                                     <div className="mb-4 flex items-end justify-between gap-4">
@@ -243,6 +246,7 @@ export default function ToolsListingPage() {
                                         ))}
                                     </div>
                                 </section>
+                                {index === 0 ? <AdSlot /> : null}
                                 </Fragment>
                                 ))}
                                 <LoadMoreSentinel

@@ -1036,7 +1036,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         faqs: [
             { question: "Are my files uploaded?", answer: "No. Opening, editing and exporting all happen in this browser tab." },
-            { question: "Can I change text that is already in the PDF?", answer: "No. You can add new text on top, redact existing words, or convert the PDF to Word and edit it there." },
+            { question: "Can I change text that is already in the PDF?", answer: "Yes. Choose Edit text and click a line to change, restyle or remove it. The old words are covered and stay hidden in the file, so use Redact when text must be gone for good." },
             { question: "Where did the separate PDF tools go?", answer: "They are all in this editor now. Old links open the matching tool here." },
             { question: "Is Sign a legal digital signature?", answer: "It places a picture of your signature. It does not add a certificate-based digital signature." },
         ],
@@ -1328,7 +1328,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "WPM counts correctly typed characters divided by five per minute; accuracy is correct keystrokes over all keystrokes." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/rich-text-to-markdown","/css-playground"],
+        relatedHrefs: ["/rich-text-to-markdown","/code-formatter"],
     },
     "/rich-text-to-markdown": {
         toolName: "Rich Text To Markdown",
@@ -1346,25 +1346,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The pasted HTML is converted to Markdown headings, lists, links, bold, italics and tables in the browser." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/css-playground","/virtual-piano"],
-    },
-    "/css-playground": {
-        toolName: "CSS Playground",
-        pagePath: "/css-playground",
-        what: "Write HTML and CSS and see the result live in a sandboxed preview.",
-        steps: [
-            "Edit the HTML.",
-            "Edit the CSS.",
-            "Watch the preview update."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The code is rendered in a sandboxed iframe with scripts disabled, refreshed as you type." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/virtual-piano","/text-to-speech"],
+        relatedHrefs: ["/code-formatter","/virtual-piano"],
     },
     "/virtual-piano": {
         toolName: "Virtual Piano",
@@ -2751,78 +2733,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
         relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
-    },
-    "/curl-converter": {
-        toolName: "Curl Converter",
-        pagePath: "/curl-converter",
-        what: "Convert cURL commands to fetch, axios, Python requests, Go or PHP.",
-        steps: [
-            "Paste a cURL command.",
-            "Choose the language.",
-            "Press Run and copy the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The command is split like a shell would, then -X, -H, -d, --json, -u and other flags are mapped to the request method, headers and body." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/javascript-minifier","/javascript-formatter"],
-    },
-    "/typescript-to-javascript": {
-        toolName: "Typescript To Javascript",
-        pagePath: "/typescript-to-javascript",
-        what: "Strip TypeScript types and get plain JavaScript.",
-        steps: [
-            "Paste TypeScript.",
-            "Press Run.",
-            "Copy the JavaScript."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Babel's TypeScript preset removes types, interfaces and type-only imports without type checking, then Prettier formats the result." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/javascript-formatter","/curl-converter"],
-    },
-    "/javascript-minifier": {
-        toolName: "Javascript Minifier",
-        pagePath: "/javascript-minifier",
-        what: "Remove whitespace and comments from JavaScript.",
-        steps: [
-            "Paste JavaScript.",
-            "Press Run.",
-            "Copy the minified code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Babel parses the code and prints it in compact form without comments. Variable names are kept, so the output stays debuggable." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/curl-converter","/typescript-to-javascript"],
-    },
-    "/javascript-formatter": {
-        toolName: "Javascript Formatter",
-        pagePath: "/javascript-formatter",
-        what: "Format JavaScript and TypeScript with Prettier.",
-        steps: [
-            "Paste code.",
-            "Choose the style.",
-            "Press Run and copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Prettier's standalone build parses and reprints the code with the chosen indent, quotes and semicolons." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/typescript-to-javascript","/javascript-minifier"],
     },
     "/ascii-art-banner": {
         toolName: "ASCII Art Banner",
@@ -5141,7 +5051,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/Los_Angeles time zone, which switches between PST and PDT automatically." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/browser-info","/keyboard-event-inspector"],
+        relatedHrefs: ["/network-tools","/keyboard-event-inspector"],
     },
     "/est-time-now": {
         toolName: "EST Time Now",
@@ -5608,7 +5518,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The preview uses a safe Markdown renderer that escapes raw HTML; drafts are kept in your browser's local storage." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/pomodoro-timer","/browser-info"],
+        relatedHrefs: ["/pomodoro-timer","/network-tools"],
     },
     "/timestamp-converter": {
         toolName: "Timestamp Converter",
@@ -5753,24 +5663,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/resolution-calculator","/matrix-calculator"],
     },
-    "/browser-info": {
-        toolName: "Browser Info",
-        pagePath: "/browser-info",
-        what: "See your browser, screen, preferences and supported features. Nothing is sent anywhere.",
-        steps: [
-            "Open the page.",
-            "Read your browser and device details.",
-            "Copy them for a bug report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Everything is read locally from browser APIs such as navigator, screen and matchMedia." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pomodoro-timer","/markdown-editor"],
-    },
     "/keyboard-event-inspector": {
         toolName: "Keyboard Event Inspector",
         pagePath: "/keyboard-event-inspector",
@@ -5787,7 +5679,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Shows the KeyboardEvent properties your code receives: key, code, the legacy keyCode, location and modifier keys." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/markdown-editor","/browser-info"],
+        relatedHrefs: ["/markdown-editor","/network-tools"],
     },
     "/csv-splitter": {
         toolName: "CSV Splitter",
@@ -6721,7 +6613,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "NdS rolls N dice with S sides. kh/kl keeps the highest or lowest dice; + and − add modifiers. Every face is equally likely." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/backup-codes-generator","/random-ip-mac-generator"],
+        relatedHrefs: ["/backup-codes-generator","/network-tools"],
     },
     "/backup-codes-generator": {
         toolName: "Backup Codes Generator",
@@ -6739,25 +6631,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Codes are unique and drawn from an alphabet without look-alike characters using the browser's cryptographic generator." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/random-ip-mac-generator","/random-color-generator"],
-    },
-    "/random-ip-mac-generator": {
-        toolName: "Random IP MAC Generator",
-        pagePath: "/random-ip-mac-generator",
-        what: "Generate random public or private IPv4, IPv6 and MAC addresses for testing.",
-        steps: [
-            "Choose an address type.",
-            "Press Run.",
-            "Copy the addresses."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Public IPv4 addresses skip private, loopback, link-local and CGNAT ranges. MAC addresses are locally administered unicast." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-color-generator","/random-name-generator"],
+        relatedHrefs: ["/network-tools","/random-color-generator"],
     },
     "/random-color-generator": {
         toolName: "Random Color Generator",
@@ -7058,234 +6932,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/relative-time-calculator","/calorie-calculator"],
     },
-    "/regex-tester": {
-        toolName: "Regex Tester",
-        pagePath: "/regex-tester",
-        what: "Test a regular expression and see every match and capture group.",
-        steps: [
-            "Enter a pattern and flags.",
-            "Paste test text.",
-            "Read each match with its position and groups."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The pattern runs with the browser's JavaScript RegExp engine, so results match what your code will see." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/user-agent-parser","/cron-expression-helper"],
-    },
-    "/regex-match-extractor": {
-        toolName: "Regex Match Extractor",
-        pagePath: "/regex-match-extractor",
-        what: "Extract every regex match or capture group from text.",
-        steps: [
-            "Enter a pattern.",
-            "Optionally pick a capture group.",
-            "Copy the extracted values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "All matches are collected with matchAll; you can keep the whole match, a numbered group or a named group." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/cron-expression-helper","/semver-calculator"],
-    },
-    "/regex-splitter": {
-        toolName: "Regex Splitter",
-        pagePath: "/regex-splitter",
-        what: "Split text wherever a regular expression matches.",
-        steps: [
-            "Enter the pattern to split on.",
-            "Paste text.",
-            "Copy one part per line."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "String.split runs with your pattern. Capture groups in the pattern are kept as separate parts." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/semver-calculator","/conventional-commit-builder"],
-    },
-    "/regex-explainer": {
-        toolName: "Regex Explainer",
-        pagePath: "/regex-explainer",
-        what: "Explain a regular expression token by token in plain English.",
-        steps: [
-            "Paste a pattern (with or without /slashes/flags).",
-            "Read the explanation for each part."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The pattern is checked with the JavaScript RegExp engine, then each token, group and quantifier is described in order." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/conventional-commit-builder","/css-specificity-calculator"],
-    },
-    "/regex-pattern-library": {
-        toolName: "Regex Pattern Library",
-        pagePath: "/regex-pattern-library",
-        what: "Browse ready-made regular expressions for emails, URLs, dates, IPs and more.",
-        steps: [
-            "Type a keyword to filter, or leave empty to see all.",
-            "Copy the pattern you need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pattern is a tested JavaScript regular expression with an example it matches." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-specificity-calculator","/subnet-calculator"],
-    },
-    "/user-agent-parser": {
-        toolName: "User Agent Parser",
-        pagePath: "/user-agent-parser",
-        what: "Parse a user agent string into browser, OS, device and engine.",
-        steps: [
-            "Paste a user agent string.",
-            "Read the browser, operating system and device type."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The string is matched against known browser, OS and bot tokens. User agents can be spoofed, so treat results as hints." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/subnet-calculator","/subnet-splitter"],
-    },
-    "/cron-expression-helper": {
-        toolName: "Cron Expression Helper",
-        pagePath: "/cron-expression-helper",
-        what: "Explain a cron expression in plain English and list its next run times.",
-        steps: [
-            "Enter a 5-field cron expression or a macro like @daily.",
-            "Read the description and next runs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Fields are minute, hour, day of month, month and day of week. When both day fields are set, cron runs when either matches." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/subnet-splitter","/utm-link-builder"],
-    },
-    "/semver-calculator": {
-        toolName: "Semver Calculator",
-        pagePath: "/semver-calculator",
-        what: "Sort and compare versions and check which satisfy a range like ^1.2.0.",
-        steps: [
-            "Enter one version per line.",
-            "Optionally enter a range.",
-            "Read the sorted list and matches."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Versions are compared by Semantic Versioning 2.0 precedence. Ranges follow npm's rules for ^, ~, x, hyphen ranges and ||." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/utm-link-builder","/ai-token-counter"],
-    },
-    "/conventional-commit-builder": {
-        toolName: "Conventional Commit Builder",
-        pagePath: "/conventional-commit-builder",
-        what: "Build a Conventional Commits message with type, scope, body and footers.",
-        steps: [
-            "Choose a type and write a description.",
-            "Add a scope, body or footers if needed.",
-            "Press Run and copy the message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The header follows type(scope)!: description, then an optional body and footers such as BREAKING CHANGE and Closes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ai-token-counter","/docker-run-to-compose"],
-    },
-    "/css-specificity-calculator": {
-        toolName: "CSS Specificity Calculator",
-        pagePath: "/css-specificity-calculator",
-        what: "Calculate and compare the specificity of CSS selectors.",
-        steps: [
-            "Enter selectors, one per line or comma-separated.",
-            "Read the (id, class, type) score, highest first."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "IDs count in the first column; classes, attributes and pseudo-classes in the second; types and pseudo-elements in the third. :is(), :not() and :has() take their most specific argument and :where() counts as zero." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/docker-run-to-compose","/curl-generator"],
-    },
-    "/subnet-calculator": {
-        toolName: "Subnet Calculator",
-        pagePath: "/subnet-calculator",
-        what: "Calculate network, broadcast, host range and masks for an IPv4 subnet.",
-        steps: [
-            "Enter an address with a prefix, like 192.168.1.10/24, or with a mask.",
-            "Read the network details."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The prefix sets how many leading bits are the network. Usable hosts exclude the network and broadcast addresses, except for /31 and /32." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/curl-generator","/httpie-command-generator"],
-    },
-    "/subnet-splitter": {
-        toolName: "Subnet Splitter",
-        pagePath: "/subnet-splitter",
-        what: "Split an IPv4 network into smaller subnets.",
-        steps: [
-            "Enter a network like 10.0.0.0/24.",
-            "Choose the new prefix length.",
-            "Copy the list of subnets."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A /n network splits into 2^(new − n) subnets of the new prefix length, each listed with its host range." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/httpie-command-generator","/axios-code-generator"],
-    },
-    "/utm-link-builder": {
-        toolName: "UTM Link Builder",
-        pagePath: "/utm-link-builder",
-        what: "Build campaign URLs with utm_source, utm_medium and utm_campaign.",
-        steps: [
-            "Enter the landing page.",
-            "Fill in source, medium and campaign.",
-            "Press Run and copy the link."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Parameters are added with URLSearchParams, so values are encoded correctly and existing query parameters are kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/axios-code-generator","/html-table-generator"],
-    },
     "/ai-token-counter": {
         toolName: "AI Token Counter",
         pagePath: "/ai-token-counter",
@@ -7301,168 +6947,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Tokens are estimated from characters (about 4 per token in English) and words (about 1.33 tokens each). Exact counts depend on each model's tokenizer." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/html-table-generator","/css-formatter"],
-    },
-    "/docker-run-to-compose": {
-        toolName: "Docker Run To Compose",
-        pagePath: "/docker-run-to-compose",
-        what: "Convert a docker run command to a docker-compose.yml service.",
-        steps: [
-            "Paste a docker run command.",
-            "Copy the compose YAML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Common flags (-p, -v, -e, --name, --restart, --network, -w, -u and more) map to compose keys; anything not converted is listed in a comment." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-formatter","/sql-formatter"],
-    },
-    "/curl-generator": {
-        toolName: "Curl Generator",
-        pagePath: "/curl-generator",
-        what: "Build a curl command from a method, URL, headers and body.",
-        steps: [
-            "Choose a method and enter the URL.",
-            "Add headers and a body if needed.",
-            "Press Run and copy the command."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values are shell-quoted with single quotes, so the command is safe to paste. A JSON body adds a Content-Type header automatically." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sql-formatter","/redirect-rule-generator"],
-    },
-    "/httpie-command-generator": {
-        toolName: "HTTPie Command Generator",
-        pagePath: "/httpie-command-generator",
-        what: "Build an HTTPie command from a method, URL, headers and body.",
-        steps: [
-            "Choose a method and enter the URL.",
-            "Add headers and a body if needed.",
-            "Press Run and copy the command."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headers use HTTPie's Name:value syntax and the body is passed on standard input." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/redirect-rule-generator","/readme-generator"],
-    },
-    "/axios-code-generator": {
-        toolName: "Axios Code Generator",
-        pagePath: "/axios-code-generator",
-        what: "Generate JavaScript axios request code from a method, URL, headers and body.",
-        steps: [
-            "Choose a method and enter the URL.",
-            "Add headers and a body if needed.",
-            "Press Run and copy the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The request becomes an axios config object; a JSON body is embedded as a JavaScript object." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/readme-generator","/regex-tester"],
-    },
-    "/html-table-generator": {
-        toolName: "HTML Table Generator",
-        pagePath: "/html-table-generator",
-        what: "Turn CSV or TSV into a clean, accessible HTML table.",
-        steps: [
-            "Paste CSV or TSV.",
-            "Choose header and caption options.",
-            "Copy the HTML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Cells are HTML-escaped, header cells get scope=\"col\" and the table is split into thead and tbody." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-tester","/regex-match-extractor"],
-    },
-    "/css-formatter": {
-        toolName: "CSS Formatter",
-        pagePath: "/css-formatter",
-        what: "Beautify CSS with consistent indentation and one declaration per line.",
-        steps: [
-            "Paste CSS.",
-            "Choose an indent.",
-            "Copy the formatted CSS."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rules, nested at-rules and declarations are re-indented; strings are kept exactly as written." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-match-extractor","/regex-splitter"],
-    },
-    "/sql-formatter": {
-        toolName: "SQL Formatter",
-        pagePath: "/sql-formatter",
-        what: "Format SQL with keywords on new lines and consistent indentation.",
-        steps: [
-            "Paste SQL.",
-            "Choose keyword case and indent.",
-            "Copy the formatted SQL."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Clauses such as SELECT, FROM, WHERE and JOIN start new lines, and lists and AND/OR conditions are indented. Quoted text is never changed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-splitter","/regex-explainer"],
-    },
-    "/redirect-rule-generator": {
-        toolName: "Redirect Rule Generator",
-        pagePath: "/redirect-rule-generator",
-        what: "Generate redirect rules for Nginx, Apache, Netlify, Vercel, Next.js and Cloudflare.",
-        steps: [
-            "Enter one 'old new' pair per line.",
-            "Choose the server and status.",
-            "Copy the rules."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each line's first value is the old path and the second the destination; lines starting with # are skipped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-explainer","/regex-pattern-library"],
-    },
-    "/readme-generator": {
-        toolName: "README Generator",
-        pagePath: "/readme-generator",
-        what: "Generate a README.md with description, features, install, usage and license.",
-        steps: [
-            "Fill in the project details.",
-            "Press Run.",
-            "Copy the Markdown into README.md."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sections are filled from your answers; a GitHub repo adds license and star badges and a clone command." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-pattern-library","/user-agent-parser"],
+        relatedHrefs: ["/code-formatter"],
     },
     "/px-rem-em-converter": {
         toolName: "PX REM EM Converter",
@@ -8558,7 +8043,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The delimiter is detected from the first row (tab, pipe or comma). Pipes inside cells are escaped and columns are padded to line up." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/duplicate-word-finder","/html-entity-decoder"],
+        relatedHrefs: ["/duplicate-word-finder","/encoder-decoder"],
     },
     "/letter-frequency": {
         toolName: "Letter Frequency",
@@ -8576,7 +8061,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Only letters and digits are counted. Percentages are of all counted characters." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/html-entity-decoder","/word-wrap"],
+        relatedHrefs: ["/encoder-decoder","/word-wrap"],
     },
     "/duplicate-word-finder": {
         toolName: "Duplicate Word Finder",
@@ -8594,495 +8079,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
         relatedHrefs: ["/word-wrap","/whitespace-visualizer"],
-    },
-    "/html-entity-decoder": {
-        toolName: "HTML Entity Decoder",
-        pagePath: "/html-entity-decoder",
-        what: "Decode HTML entities like &amp;, &#39; and &eacute; to characters.",
-        steps: [
-            "Paste text with HTML entities.",
-            "Copy the decoded text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Numeric entities (decimal and hex) and common named entities are decoded. Unknown names are left unchanged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/whitespace-visualizer","/unicode-normalizer"],
-    },
-    "/url-decoder": {
-        toolName: "URL Decoder",
-        pagePath: "/url-decoder",
-        what: "Decode percent-encoded URLs and query strings.",
-        steps: [
-            "Paste an encoded URL or string.",
-            "Copy the decoded text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Percent escapes like %20 and %C3%A9 are decoded as UTF-8. Broken escapes are reported." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/chmod-calculator","/punycode-converter"],
-    },
-    "/utm-remover": {
-        toolName: "UTM Remover",
-        pagePath: "/utm-remover",
-        what: "Strip utm_source, utm_medium and other UTM parameters from links.",
-        steps: [
-            "Paste one or more links (or text containing links).",
-            "Copy the cleaned links."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every URL found is parsed and any query parameter starting with utm_ is removed. Other parameters are kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/punycode-converter","/common-ports-reference"],
-    },
-    "/tracking-link-cleaner": {
-        toolName: "Tracking Link Cleaner",
-        pagePath: "/tracking-link-cleaner",
-        what: "Remove UTM, fbclid, gclid and other tracking parameters from links.",
-        steps: [
-            "Paste links or text with links.",
-            "Copy the clean links."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Known tracking parameters (utm_*, fbclid, gclid, msclkid, mc_eid, igshid, _ga and more) are removed; other parameters stay." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/common-ports-reference","/url-decoder"],
-    },
-    "/query-string-parser": {
-        toolName: "Query String Parser",
-        pagePath: "/query-string-parser",
-        what: "Parse a URL or query string into readable JSON.",
-        steps: [
-            "Paste a full URL or a query string.",
-            "Read the decoded keys and values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Keys and values are decoded with URLSearchParams. Repeated keys become arrays." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/url-decoder","/utm-remover"],
-    },
-    "/query-string-builder": {
-        toolName: "Query String Builder",
-        pagePath: "/query-string-builder",
-        what: "Build an encoded query string from key=value lines or JSON.",
-        steps: [
-            "Enter key=value pairs, one per line, or a JSON object.",
-            "Optionally add a base URL.",
-            "Copy the encoded query string or URL."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pair is percent-encoded with URLSearchParams. JSON arrays become repeated keys." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/utm-remover","/tracking-link-cleaner"],
-    },
-    "/text-to-binary": {
-        toolName: "Text To Binary",
-        pagePath: "/text-to-binary",
-        what: "Convert text to binary (8-bit UTF-8 bytes).",
-        steps: [
-            "Type text.",
-            "Choose a separator.",
-            "Copy the binary."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte is written as 8 binary digits, so emoji and accents use several bytes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/tracking-link-cleaner","/query-string-parser"],
-    },
-    "/text-to-octal": {
-        toolName: "Text To Octal",
-        pagePath: "/text-to-octal",
-        what: "Convert text to octal UTF-8 byte values.",
-        steps: [
-            "Type text.",
-            "Choose a separator.",
-            "Copy the octal values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte is written as a 3-digit octal number." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/query-string-parser","/query-string-builder"],
-    },
-    "/text-to-hex": {
-        toolName: "Text To Hex",
-        pagePath: "/text-to-hex",
-        what: "Convert text to hexadecimal UTF-8 bytes.",
-        steps: [
-            "Type text.",
-            "Choose separator, prefix and case.",
-            "Copy the hex."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte becomes two hex digits." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/query-string-builder","/text-to-binary"],
-    },
-    "/text-to-ascii-codes": {
-        toolName: "Text To ASCII Codes",
-        pagePath: "/text-to-ascii-codes",
-        what: "Convert each character to its ASCII or Unicode code number.",
-        steps: [
-            "Type text.",
-            "Choose the number base.",
-            "Copy the codes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each character becomes its code point. Plain ASCII characters give values 0-127; other characters give their Unicode value." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-to-binary","/text-to-octal"],
-    },
-    "/hex-to-text": {
-        toolName: "Hex To Text",
-        pagePath: "/hex-to-text",
-        what: "Decode hexadecimal bytes back to UTF-8 text.",
-        steps: [
-            "Paste hex bytes (spaces, 0x and \\x are ignored).",
-            "Copy the decoded text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pairs of hex digits are read as bytes and decoded as UTF-8. Invalid digits, odd lengths and invalid UTF-8 are reported." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-to-octal","/text-to-hex"],
-    },
-    "/base64-decoder": {
-        toolName: "Base64 Decoder",
-        pagePath: "/base64-decoder",
-        what: "Decode Base64 or Base64URL to text.",
-        steps: [
-            "Paste Base64 (a data: URL works too).",
-            "Copy the decoded text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Whitespace is ignored, URL-safe - and _ are accepted and missing = padding is added. The bytes must be valid UTF-8 text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-to-hex","/text-to-ascii-codes"],
-    },
-    "/base32-codec": {
-        toolName: "Base32 Codec",
-        pagePath: "/base32-codec",
-        what: "Encode text to Base32 (RFC 4648) or decode Base32.",
-        steps: [
-            "Choose encode or decode.",
-            "Paste your text or Base32.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Encoding uses the RFC 4648 alphabet A-Z and 2-7 with = padding. Decoding ignores case, spaces and padding." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-to-ascii-codes","/hex-to-text"],
-    },
-    "/base58-base85-codec": {
-        toolName: "Base58 Base85 Codec",
-        pagePath: "/base58-base85-codec",
-        what: "Encode and decode Base58 (Bitcoin alphabet) and Ascii85.",
-        steps: [
-            "Choose the encoding and direction.",
-            "Paste text or encoded data.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Base58 uses the Bitcoin alphabet with leading 1s for zero bytes. Ascii85 follows Adobe's variant with z for four zero bytes; <~ ~> wrappers are accepted." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/hex-to-text","/base64-decoder"],
-    },
-    "/unicode-escape-converter": {
-        toolName: "Unicode Escape Converter",
-        pagePath: "/unicode-escape-converter",
-        what: "Escape text to \\uXXXX sequences or unescape them back.",
-        steps: [
-            "Choose escape or unescape.",
-            "Pick a style.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Non-ASCII characters are written as escape sequences. Unescape understands \\uXXXX, \\u{...}, \\xXX, &#x...; and U+XXXX." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/base64-decoder","/base32-codec"],
-    },
-    "/unicode-code-points": {
-        toolName: "Unicode Code Points",
-        pagePath: "/unicode-code-points",
-        what: "List the Unicode code point of every character.",
-        steps: [
-            "Type or paste text.",
-            "Choose the format.",
-            "Copy the code points."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Characters are read by code point, so emoji outside the Basic Multilingual Plane give one value each, not two surrogates." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/base32-codec","/base58-base85-codec"],
-    },
-    "/unicode-character-inspector": {
-        toolName: "Unicode Character Inspector",
-        pagePath: "/unicode-character-inspector",
-        what: "Inspect each character's code point, UTF-8 and UTF-16 bytes and category.",
-        steps: [
-            "Paste text (up to 500 characters are shown).",
-            "Read one row per character."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each row shows the code point, decimal value, UTF-8 bytes, UTF-16 code units, an HTML entity and the general category." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/base58-base85-codec","/unicode-escape-converter"],
-    },
-    "/string-escaper": {
-        toolName: "String Escaper",
-        pagePath: "/string-escaper",
-        what: "Escape or unescape strings for JSON, JavaScript, HTML, SQL, CSV and URLs.",
-        steps: [
-            "Choose a format and direction.",
-            "Paste the string.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each format applies its own rules: backslash escapes for JSON and JavaScript, entities for HTML, doubled quotes for SQL and CSV, and percent-encoding for URLs." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unicode-escape-converter","/unicode-code-points"],
-    },
-    "/regex-escape": {
-        toolName: "Regex Escape",
-        pagePath: "/regex-escape",
-        what: "Escape special characters so text matches literally in a regular expression.",
-        steps: [
-            "Paste the literal text.",
-            "Copy the escaped pattern."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Characters with meaning in regular expressions (. * + ? ^ $ { } ( ) | [ ] \\ / -) get a backslash." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unicode-code-points","/unicode-character-inspector"],
-    },
-    "/css-minifier": {
-        toolName: "CSS Minifier",
-        pagePath: "/css-minifier",
-        what: "Minify CSS by removing comments and whitespace.",
-        steps: [
-            "Paste CSS.",
-            "Copy the minified CSS."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Comments and extra whitespace are removed outside of strings, the last semicolon in each block is dropped and zero units are shortened." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unicode-character-inspector","/string-escaper"],
-    },
-    "/sql-minifier": {
-        toolName: "SQL Minifier",
-        pagePath: "/sql-minifier",
-        what: "Minify SQL by stripping comments and collapsing whitespace.",
-        steps: [
-            "Paste SQL.",
-            "Copy the one-line SQL."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "-- and /* */ comments are removed and whitespace collapses to single spaces. Text inside quotes is left untouched." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/string-escaper","/regex-escape"],
-    },
-    "/html-minifier": {
-        toolName: "HTML Minifier",
-        pagePath: "/html-minifier",
-        what: "Minify HTML by removing comments and whitespace between tags.",
-        steps: [
-            "Paste HTML.",
-            "Copy the minified HTML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Whitespace runs collapse to one space and spaces between tags are removed. pre, textarea, script and style content is kept as-is." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/regex-escape","/css-minifier"],
-    },
-    "/json-to-typescript": {
-        toolName: "JSON To TypeScript",
-        pagePath: "/json-to-typescript",
-        what: "Generate TypeScript interfaces from a JSON sample.",
-        steps: [
-            "Paste a JSON sample.",
-            "Name the root type.",
-            "Copy the generated types."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Nested objects become their own interfaces. Arrays of objects are merged, and keys missing from some items are marked optional." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-minifier","/sql-minifier"],
-    },
-    "/git-branch-name-generator": {
-        toolName: "Git Branch Name Generator",
-        pagePath: "/git-branch-name-generator",
-        what: "Turn issue titles into clean git branch names.",
-        steps: [
-            "Type one title per line.",
-            "Choose a prefix and optional ticket ID.",
-            "Copy the branch names."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Titles are lowercased, accents removed and every other character run becomes a hyphen, then trimmed to the maximum length." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sql-minifier","/html-minifier"],
-    },
-    "/semver-parser": {
-        toolName: "Semver Parser",
-        pagePath: "/semver-parser",
-        what: "Parse a semantic version into major, minor, patch, pre-release and build.",
-        steps: [
-            "Enter a version like 2.1.0-rc.1+build.7.",
-            "Read its parts and the next versions."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The version is checked against the Semantic Versioning 2.0.0 grammar. A leading v is allowed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/html-minifier","/json-to-typescript"],
-    },
-    "/chmod-calculator": {
-        toolName: "Chmod Calculator",
-        pagePath: "/chmod-calculator",
-        what: "Convert between octal (755) and symbolic (rwxr-xr-x) file permissions.",
-        steps: [
-            "Enter an octal mode or symbolic permissions.",
-            "Read both forms and what each class may do."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each octal digit is the sum of read (4), write (2) and execute (1) for owner, group and others. A fourth leading digit sets setuid, setgid and sticky." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-to-typescript","/git-branch-name-generator"],
-    },
-    "/punycode-converter": {
-        toolName: "Punycode Converter",
-        pagePath: "/punycode-converter",
-        what: "Convert international domain names to Punycode (xn--) and back.",
-        steps: [
-            "Enter one domain per line.",
-            "Choose a direction or let it detect.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each label of the domain is converted with the RFC 3492 Punycode algorithm; ASCII labels are left as they are." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/git-branch-name-generator","/semver-parser"],
-    },
-    "/common-ports-reference": {
-        toolName: "Common Ports Reference",
-        pagePath: "/common-ports-reference",
-        what: "Look up common TCP and UDP port numbers and their services.",
-        steps: [
-            "Type a port number or a service name (leave empty to list all).",
-            "Read the matching ports."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The list covers well-known and popular registered ports such as 22 (SSH), 443 (HTTPS), 5432 (PostgreSQL) and 6379 (Redis)." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/semver-parser","/chmod-calculator"],
     },
     "/tsv-to-csv": {
         toolName: "TSV To CSV",
@@ -12678,7 +11674,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "PNG or SVG: which should I download?", answer: "PNG is easiest for documents, chats and websites. SVG is a vector file that stays sharp at any size, so use it for posters and print." },
             { question: "Why is there a length limit?", answer: "This tool builds small QR codes with low error correction, which hold up to 106 bytes. That covers most links and Wi-Fi details, and small codes scan quickly." },
         ],
-        relatedHrefs: ["/crypto", "/password", "/url-encoder", "/image-editor"],
+        relatedHrefs: ["/crypto","/password","/encoder-decoder","/image-editor"],
     },
 
     "/api-client": {
@@ -12703,7 +11699,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I export a request to use elsewhere?", answer: "Yes. Copy it as a cURL command and paste it into a terminal, a script or another API tool." },
             { question: "Is it safe to use API keys here?", answer: "Keys are sent only to the API you call and kept only in this browser's history. Avoid production secrets on a shared computer, and clear the history when you are done." },
         ],
-        relatedHrefs: ["/json-formatter", "/url-encoder", "/base64", "/signature"],
+        relatedHrefs: ["/json-formatter","/encoder-decoder","/signature"],
     },
 
     "/signature": {
@@ -12727,7 +11723,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Which algorithm should I pick?", answer: "Ed25519 gives short keys and fast signatures. ECDSA P-256 is the most widely supported. RSA-PSS suits systems that require RSA." },
             { question: "What does a valid result prove?", answer: "That this exact data was signed by whoever holds the private key matching the public key. It does not prove who that person is; that needs a certificate or another trusted way to share the public key." },
         ],
-        relatedHrefs: ["/hash-generator", "/crypto", "/password", "/base64"],
+        relatedHrefs: ["/hash-generator","/crypto","/password","/encoder-decoder"],
     },
 
     "/ai-image-checker": {
@@ -12836,30 +11832,9 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "When should I use snake_case or kebab-case?", answer: "snake_case is common for Python variables and database columns; kebab-case for URLs, CSS classes and file names. CONSTANT_CASE is used for constants and environment variables." },
             { question: "Is my text uploaded?", answer: "No. It is converted in your browser tab." },
         ],
-        relatedHrefs: ["/word-counter", "/url-encoder", "/base64"],
+        relatedHrefs: ["/word-counter","/encoder-decoder"],
     },
 
-    "/base64": {
-        toolName: "Base64 Encoder and Decoder",
-        pagePath: "/base64",
-        what: "This tool encodes text to Base64 and decodes Base64 back to text, with full UTF-8 support so accented letters, non-Latin scripts and emoji survive the round trip. Decoding also accepts the URL-safe alphabet (- and _) and missing = padding, as used in JWTs and data URLs. Everything runs in your browser.",
-        steps: [
-            "Paste the text or the Base64 string into the input box.",
-            "Choose Encode or Decode.",
-            "Click Convert.",
-            "Copy the result from the output box.",
-        ],
-        errors: [
-            { title: "That is not valid base64", description: "The input has characters outside the Base64 alphabet, such as spaces in the middle or stray quotes. Paste only the encoded value." },
-            { title: "Decoded text looks garbled", description: "The data is binary (an image, a zip or encrypted bytes), not text. It decoded correctly but cannot be shown as readable text." },
-        ],
-        faqs: [
-            { question: "Is Base64 encryption?", answer: "No. Base64 is an encoding that anyone can reverse. Never use it to hide passwords or secrets." },
-            { question: "Does it support URL-safe Base64?", answer: "Yes for decoding: - and _ are read as + and /, and missing padding is added. Encoding produces standard Base64." },
-            { question: "Why is the encoded text longer?", answer: "Base64 turns every 3 bytes into 4 characters, so output is about a third larger than the input." },
-        ],
-        relatedHrefs: ["/url-encoder", "/hash-generator", "/html-entity-encoder", "/json-formatter"],
-    },
 
     "/hash-generator": {
         toolName: "Hash Generator",
@@ -12880,29 +11855,9 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I hash passwords with SHA-256?", answer: "Not for storage. Passwords need a slow, salted algorithm such as bcrypt, scrypt or Argon2. Plain SHA hashes are too fast to resist guessing." },
             { question: "Is MD5 supported?", answer: "No. MD5 is not in the browser's Web Crypto API and is unsafe for security. Use SHA-256." },
         ],
-        relatedHrefs: ["/base64", "/signature", "/password", "/crypto"],
+        relatedHrefs: ["/encoder-decoder","/signature","/password","/crypto"],
     },
 
-    "/url-encoder": {
-        toolName: "URL Encoder and Decoder",
-        pagePath: "/url-encoder",
-        what: "The URL Encoder percent-encodes text so it is safe to use in a URL query string or path segment, and decodes percent-encoded text back to readable form. Encoding uses encodeURIComponent, so spaces, &, =, ?, / and non-ASCII characters are escaped, which is what you want for query parameter values. It runs in your browser.",
-        steps: [
-            "Paste the text or the encoded URL into the input box.",
-            "Click Encode to percent-encode it, or Decode to turn %XX sequences back into characters.",
-            "Copy the result.",
-        ],
-        errors: [
-            { title: "That is not a valid encoded URL", description: "A % sign is not followed by two hex digits, or the escapes form invalid UTF-8. Fix or remove the broken % sequence and decode again." },
-            { title: "The whole URL got encoded", description: "Encode only the values you put into a URL, not the full address, or its :// and / characters will be escaped too." },
-        ],
-        faqs: [
-            { question: "What is URL encoding?", answer: "Replacing characters that are not allowed or have special meaning in URLs with % followed by their byte value in hex. For example, a space becomes %20." },
-            { question: "Why does a space become %20 and not +?", answer: "%20 is the standard encoding everywhere in a URL. + means a space only in HTML form data." },
-            { question: "Is my text sent anywhere?", answer: "No. Encoding and decoding happen in your browser tab." },
-        ],
-        relatedHrefs: ["/base64", "/html-entity-encoder", "/api-client", "/qr"],
-    },
 
     "/zip-extractor": {
         toolName: "ZIP Extractor",
@@ -12994,7 +11949,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I use wildcards?", answer: "Yes. * matches any sequence of characters and $ marks the end of a URL, for example Disallow: /*.pdf$. Major search engines support both." },
             { question: "Where do I put the file?", answer: "At the root of your domain, so it loads at https://your-site.com/robots.txt. Crawlers don't look for it in subfolders." },
         ],
-        relatedHrefs: ["/gitignore-generator", "/html-validator", "/url-encoder"],
+        relatedHrefs: ["/git-devops-tools","/code-formatter","/encoder-decoder"],
     },
 
     "/ascii-table": {
@@ -13017,56 +11972,10 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Is extended ASCII (128–255) included?", answer: "No. Codes 128–255 differ between code pages, so the table sticks to the 7-bit standard." },
             { question: "Does the lookup work offline?", answer: "Yes. The table is built into the page, so nothing is fetched or uploaded." },
         ],
-        relatedHrefs: ["/html-entity-encoder", "/url-encoder", "/base64", "/hash-generator"],
+        relatedHrefs: ["/encoder-decoder","/hash-generator"],
     },
 
-    "/gitignore-generator": {
-        toolName: "Gitignore Generator",
-        pagePath: "/gitignore-generator",
-        what: "The Gitignore Generator builds a .gitignore file for your project by combining 24 built-in templates, including Node.js, Python, Java, Go, Rust, Next.js, Docker, VS Code, macOS, Windows and Linux, with your own rules. Duplicate patterns are removed automatically, each template gets its own section header, and you can sort the rules alphabetically before copying or downloading the file.",
-        steps: [
-            "Select the templates for your languages, frameworks, editors and operating systems.",
-            "Add any custom patterns, one per line.",
-            "Choose whether to keep section headers and sort the rules.",
-            "Review the combined .gitignore in the preview.",
-            "Copy it, or download .gitignore and save it in the root of your repository.",
-        ],
-        errors: [
-            { title: "Files are still tracked after adding them to .gitignore", description: ".gitignore only affects untracked files. Stop tracking a committed file with git rm --cached <file>, then commit." },
-            { title: "The downloaded file is named gitignore", description: "Some browsers strip the leading dot. Rename the file to .gitignore before committing it." },
-        ],
-        faqs: [
-            { question: "Can I combine several templates?", answer: "Yes. Pick as many as you need; patterns that appear in more than one template are kept only once." },
-            { question: "Does a pattern ending in / match files?", answer: "No. A trailing slash matches only directories, so build/ ignores the build folder but not a file named build." },
-            { question: "How do I make an exception to a rule?", answer: "Add a line starting with !, for example !.env.example after .env*, to keep that file tracked." },
-            { question: "Is my project information uploaded?", answer: "No. The templates are bundled with the page and the file is assembled in your browser." },
-        ],
-        relatedHrefs: ["/git-command-reference", "/robots-txt-generator", "/json-formatter"],
-    },
 
-    "/html-entity-encoder": {
-        toolName: "HTML Entity Encoder",
-        pagePath: "/html-entity-encoder",
-        what: "The HTML Entity Encoder converts special characters into HTML entities so text displays correctly and safely inside HTML. It can output named entities (&amp;, &copy;), decimal (&#38;) or hexadecimal (&#x26;) references, and handles quotes and Unicode symbols, including emoji made of surrogate pairs. Scope options let you encode only the HTML special characters, only non-ASCII characters or everything, and existing entities can be left untouched.",
-        steps: [
-            "Paste the text or HTML snippet you want to encode.",
-            "Choose the entity format: named, decimal or hexadecimal.",
-            "Choose the scope: HTML special characters, non-ASCII characters, or all characters.",
-            "Decide whether quotes are encoded and whether existing entities are preserved.",
-            "Copy the encoded result.",
-        ],
-        errors: [
-            { title: "Entities are encoded twice (&amp;amp;)", description: "The input already contained entities. Turn on preserving existing entities so &amp; and &#169; are kept as they are." },
-            { title: "No named entity for a character", description: "Many Unicode symbols have no named entity. The encoder falls back to a numeric reference, which every browser understands." },
-        ],
-        faqs: [
-            { question: "Which characters must be encoded in HTML?", answer: "& and < always in text; > is recommended; and \" or ' inside attribute values that use the same quote. Encoding them prevents the browser from reading text as markup." },
-            { question: "Does encoding entities prevent XSS?", answer: "Encoding output for the right context is one important defence, but secure apps also need context-aware escaping in attributes, URLs and scripts, plus a Content Security Policy." },
-            { question: "Named, decimal or hexadecimal: which should I use?", answer: "All three display the same. Named entities are easiest to read; numeric references work for every character." },
-            { question: "Is my text uploaded?", answer: "No. Encoding happens in your browser tab." },
-        ],
-        relatedHrefs: ["/url-encoder", "/base64", "/html-formatter", "/ascii-table"],
-    },
 
     "/code-to-image": {
         toolName: "Code To Image",
@@ -13089,7 +11998,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I make the background transparent?", answer: "Yes. Choose the transparent backdrop and export as PNG, SVG or WebP. JPEG doesn't support transparency." },
             { question: "Is my code uploaded?", answer: "No. Highlighting and rendering happen in your browser." },
         ],
-        relatedHrefs: ["/html-formatter", "/json-formatter", "/editor"],
+        relatedHrefs: ["/code-formatter","/json-formatter","/editor"],
     },
 
     "/social-character-counter": {
@@ -13159,29 +12068,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/word-counter", "/find-and-replace", "/time-calculator"],
     },
 
-    "/graphql-formatter": {
-        toolName: "Graphql Formatter",
-        pagePath: "/graphql-formatter",
-        what: "Graphql Formatter parses and reformats GraphQL queries, mutations, subscriptions, fragments, and SDL schemas in your browser. Pick 2-space, 4-space, or tab indentation and 60–120 column line wrapping, switch to Minify mode to strip comments and optional commas while preserving strings and block strings, inspect operation/definition counts, and spot syntax errors with exact line and column numbers.",
-        steps: [
-            "Paste a GraphQL query, mutation, fragment, or SDL schema into the input box, or load a sample or local .graphql file.",
-            "Choose Format (Pretty) to indent and wrap fields, or Minify (Compact) to compress the document.",
-            "Set your preferred indentation (2 spaces, 4 spaces, or tab) and line width (60–120 columns) when formatting.",
-            "Check the formatted preview and operation/definition counts, or fix any syntax error highlighted by line and column.",
-            "Copy the formatted GraphQL or download it as a .graphql file.",
-        ],
-        errors: [
-            { title: "GraphQL syntax error at line X, column Y", description: "Raised when braces, parentheses, arguments, or type definitions are malformed. Jump to the reported line and column to close the block or fix the token." },
-            { title: "GraphQL input exceeds 500,000 characters", description: "Large schema dumps above 500 KB are rejected so the browser stays responsive. Split the schema into smaller modules before formatting." },
-        ],
-        faqs: [
-            { question: "Does it format both queries and GraphQL schemas (SDL)?", answer: "Yes. Queries, mutations, subscriptions, named/inline fragments, variables, directives, and SDL declarations (type, interface, input, enum, scalar, union) are all parsed and formatted cleanly." },
-            { question: "What does Minify mode remove or keep?", answer: "Minify validates your GraphQL first, then strips # comments, redundant commas, and whitespace outside strings and triple-quoted block strings while keeping token boundaries intact." },
-            { question: "Can I load a local .graphql or .gql file?", answer: "Yes. Click Load file to read a local .graphql, .gql, or .txt file under 512 KB straight into the editor." },
-            { question: "Is my GraphQL query or schema uploaded anywhere?", answer: "No. All parsing, formatting, and minifying happen locally in your browser tab." },
-        ],
-        relatedHrefs: ["/json-formatter", "/yaml-formatter", "/html-formatter", "/api-client"],
-    },
 
     "/extract-emails": {
         toolName: "Extract Emails",
@@ -13619,265 +12505,17 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/video-converter", "/sprite-sheet-generator", "/screen-recorder"],
     },
 
-    "/fetch-code-generator": {
-        toolName: "Fetch Code Generator",
-        pagePath: "/fetch-code-generator",
-        what: "Fetch Code Generator writes JavaScript fetch() code for an HTTP request from a URL, method, headers and body. It saves you from remembering the options object and escaping strings by hand. A JSON body is wrapped in JSON.stringify so the request really sends JSON. Nothing is sent anywhere; the tool only writes code.",
-        steps: [
-            "Enter the request URL.",
-            "Enter the method, for example GET, POST, PUT or DELETE.",
-            "Add headers, one per line as Name: value, for example Content-Type: application/json.",
-            "Add a body if the request needs one, then click Generate code and copy or download the result.",
-        ],
-        errors: [
-            { title: "Enter a URL", description: "The URL field is empty. Paste the full address, including https://." },
-            { title: "A header line is ignored", description: "Each header needs a colon, as in Authorization: Bearer token. Lines without one are skipped." },
-            { title: "The server says the body is not JSON", description: "Add a Content-Type: application/json header. fetch() does not set it for you." },
-        ],
-        faqs: [
-            { question: "How is the body sent?", answer: "If the body is a JSON object or array, the code sends it with JSON.stringify. Anything else, such as form-encoded text, is sent as a string." },
-            { question: "Does it make the request?", answer: "No. It only writes the code. Run the code in your app or browser console, or use the API Client to send requests." },
-            { question: "Why does my request fail with a CORS error?", answer: "The server must allow requests from your page's origin. That is a server setting, not something the fetch code can change." },
-        ],
-        relatedHrefs: ["/api-client", "/http-headers-reference", "/http-status-codes", "/json-formatter"],
-    },
 
-    "/git-command-reference": {
-        toolName: "Git Command Reference",
-        pagePath: "/git-command-reference",
-        what: "Git Command Reference is a searchable list of 28 common git commands, grouped into getting started, everyday work, branching and history, syncing, and fixing mistakes. Each one shows its syntax and an example. You can also paste a git command to get a plain-English explanation of what it does.",
-        steps: [
-            "Search by command or keyword, for example undo, remote or stage.",
-            "Or filter by category to browse related commands.",
-            "Read the syntax and example for each command.",
-            "To explain a command, paste it into Explain a command and copy the result if you need it.",
-        ],
-        errors: [
-            { title: "No matching commands", description: "Try a shorter or different word, such as reset instead of uncommit, or clear the category filter." },
-            { title: "Could not copy", description: "The browser blocked clipboard access. Select the text and copy it manually." },
-        ],
-        faqs: [
-            { question: "How do I undo my last commit?", answer: "Search for undo. git reset --soft HEAD~1 undoes the commit but keeps your changes; git revert creates a new commit that reverses it, which is safer on shared branches." },
-            { question: "Does it run git?", answer: "No. It is a reference and explainer only. Nothing touches your repositories." },
-            { question: "Does it cover every git command?", answer: "No. It covers the commands most people use day to day. See the official git documentation for the rest." },
-        ],
-        relatedHrefs: ["/gitignore-generator", "/github-url-parser", "/editor"],
-    },
 
-    "/github-url-parser": {
-        toolName: "GitHub URL Parser",
-        pagePath: "/github-url-parser",
-        what: "GitHub URL Parser splits a github.com link into its owner, repository and type, plus the issue or pull request number, commit, release tag or file path. It is useful in scripts, bug triage and docs when you need the parts of a link rather than the whole thing. Parsing runs in your browser.",
-        steps: [
-            "Paste a GitHub URL, such as https://github.com/owner/repo/issues/123.",
-            "Click Parse URL.",
-            "Read the owner, repository, type and any number, commit, tag or path.",
-            "Click Copy result to copy the parsed fields.",
-        ],
-        errors: [
-            { title: "Paste a GitHub URL", description: "The link is not on github.com or has no owner and repository. Use a full link like https://github.com/owner/repo." },
-        ],
-        faqs: [
-            { question: "Which link types does it recognise?", answer: "Repositories, issues, pull requests, commits, releases (tags), and files or folders (blob and tree links)." },
-            { question: "Does it call the GitHub API?", answer: "No. It only reads the URL text, so it works for private repositories without signing in." },
-        ],
-        relatedHrefs: ["/git-command-reference", "/url-encoder", "/gitignore-generator"],
-    },
 
-    "/url-parser": {
-        toolName: "URL Parser",
-        pagePath: "/url-parser",
-        what: "URL Parser breaks any URL into its constituent components — scheme/protocol, origin, host, hostname, explicit or effective default port, path segments, file extension, decoded query parameters, and hash fragment. It handles URLs with or without an explicit https:// prefix, protocol-relative URLs, IPv6 host literals, duplicate query parameters, and embedded userinfo, letting you copy fields or export structured JSON.",
-        steps: [
-            "Paste a URL into the input box or pick one of the built-in examples.",
-            "Choose whether to assume https:// when no scheme is provided, or require an explicit scheme in Strict mode.",
-            "Optionally enable Sort query parameters by key to normalize parameter ordering.",
-            "Inspect the component cards, path segments, and query parameter table, or remove query parameters to rebuild the URL.",
-            "Copy individual values, copy the full breakdown, or download parsed-url.json.",
-        ],
-        errors: [
-            { title: "URL must include a scheme such as https://", description: "Strict mode requires an explicit scheme like https:// or mailto:. Switch Scheme handling to Assume https:// or prepend https:// to the URL." },
-            { title: "URLs cannot contain spaces or line breaks", description: "Unencoded spaces or newlines are invalid in URLs. Replace spaces with %20 or trim pasted text." },
-        ],
-        faqs: [
-            { question: "Does URL Parser handle duplicate query parameters?", answer: "Yes. Repeated keys such as ?tag=web&tag=dev stay listed in their original order instead of overwriting earlier values." },
-            { question: "Does it support URLs without https://?", answer: "Yes. By default Scheme handling assumes https:// when a domain or host:port omits the scheme, and notes that https:// was added." },
-            { question: "Is my URL sent anywhere to be parsed?", answer: "No. All parsing and decoding run locally in your browser using the standard WHATWG URL parser." },
-        ],
-        relatedHrefs: ["/url-encoder", "/github-url-parser", "/json-formatter"],
-    },
 
-    "/html-formatter": {
-        toolName: "HTML Formatter",
-        pagePath: "/html-formatter",
-        what: "HTML Formatter re-indents HTML so the structure is easy to read, with 2 spaces, 4 spaces or tabs. Short inline content such as <p>Hello</p> stays on one line, so the result does not sprawl. It is useful for cleaning up minified markup or HTML copied from a CMS or email. Everything runs in your browser.",
-        steps: [
-            "Paste HTML into the HTML to format box, or load the sample.",
-            "Choose an indent: 2 spaces, 4 spaces or Tab.",
-            "Read the formatted HTML on the right.",
-            "Click Copy formatted HTML.",
-        ],
-        errors: [
-            { title: "Could not format that HTML", description: "There is usually an unclosed quote inside a tag, such as class=\"box. Close it and try again." },
-            { title: "Paste some HTML to format first", description: "The input is empty. Paste HTML or load the sample." },
-        ],
-        faqs: [
-            { question: "Does it fix broken HTML?", answer: "No. It only changes whitespace and indentation. Use the HTML Validator to find unclosed or mismatched tags." },
-            { question: "Does it minify HTML?", answer: "No. It makes HTML more readable, not smaller." },
-            { question: "Is my HTML uploaded?", answer: "No. It is formatted in this tab only." },
-        ],
-        relatedHrefs: ["/html-validator", "/html-preview", "/html-to-jsx", "/html-to-markdown"],
-    },
 
-    "/html-validator": {
-        toolName: "HTML Validator",
-        pagePath: "/html-validator",
-        what: "HTML Validator checks HTML for structural mistakes: closing tags that do not match, closing tags with no opening tag, and tags that are never closed. It also notes a missing DOCTYPE, <html>, <head> or <body>. Each problem shows its line and column. Everything runs in your browser.",
-        steps: [
-            "Paste HTML into the HTML to validate box, or load the example.",
-            "Click Validate HTML.",
-            "Read the report. Each issue shows line:column and what is wrong.",
-            "Fix the issues and validate again until it says HTML is valid. Copy the report if you need it.",
-        ],
-        errors: [
-            { title: "Closing tag does not match", description: "A tag was closed out of order, such as <b><i>text</b></i>. Close the inner tag first." },
-            { title: "Unclosed tag", description: "An element was opened and never closed. Void elements like <br> and <img> do not need closing tags." },
-            { title: "Unexpected closing tag", description: "There is a closing tag with no matching opening tag. Remove it or add the opening tag." },
-        ],
-        faqs: [
-            { question: "Is this the same as the W3C validator?", answer: "No. It checks tag structure only. It does not check attributes, element nesting rules or accessibility. Use the W3C validator for a full standards check." },
-            { question: "Why is a missing DOCTYPE only a suggestion?", answer: "Snippets and fragments often have no DOCTYPE. Full pages should start with <!DOCTYPE html>." },
-            { question: "Is my HTML uploaded?", answer: "No. It is checked in this tab only." },
-        ],
-        relatedHrefs: ["/html-formatter", "/html-preview", "/xml-formatter"],
-    },
 
-    "/http-headers-reference": {
-        toolName: "HTTP Headers Reference",
-        pagePath: "/http-headers-reference",
-        what: "HTTP Headers Reference describes 75 common request and response headers, including caching, CORS, security and content headers. You can search them, filter by request or response, and paste a raw header block to check every line and get a cleaned-up, normalised copy. Everything runs in your browser.",
-        steps: [
-            "Search headers by name or topic, for example cache or CORS.",
-            "Filter by Request, Response or both.",
-            "To check headers, paste a block into Raw headers, one Name: value per line.",
-            "Read the normalised headers and any lines that could not be read, then click Copy headers.",
-        ],
-        errors: [
-            { title: "Some lines could not be read", description: "Each line must look like Name: value. Remove blank values, stray text or a status line such as HTTP/1.1 200 OK." },
-            { title: "Not in the reference list", description: "The header is valid but less common or custom, such as X-Request-ID. It is kept in the normalised output." },
-        ],
-        faqs: [
-            { question: "Are header names case-sensitive?", answer: "No. HTTP header names are case-insensitive. HTTP/2 and HTTP/3 send them in lower case." },
-            { question: "What does normalising change?", answer: "It trims extra spaces and writes each header in a consistent Name: value form, so the block is easy to compare and paste." },
-            { question: "Does it send any request?", answer: "No. It is a reference and checker only." },
-        ],
-        relatedHrefs: ["/http-status-codes", "/fetch-code-generator", "/api-client"],
-    },
 
-    "/http-status-codes": {
-        toolName: "HTTP Status Codes",
-        pagePath: "/http-status-codes",
-        what: "HTTP Status Codes explains 62 status codes, from 100 Continue to 511 Network Authentication Required. Look one up by number or name, or browse by class: 1xx informational, 2xx success, 3xx redirects, 4xx client errors and 5xx server errors. It runs in your browser.",
-        steps: [
-            "Type a code or name, such as 404 or Not Found.",
-            "Or pick a class (1xx to 5xx) to browse related codes.",
-            "Read the meaning of each code.",
-            "Click Copy list to copy the codes shown.",
-        ],
-        errors: [
-            { title: "Unknown status code", description: "The number is not in the standard list. Vendor codes such as Cloudflare's 520 are not included." },
-        ],
-        faqs: [
-            { question: "What is the difference between 401 and 403?", answer: "401 Unauthorized means you are not signed in or your credentials are missing. 403 Forbidden means the server knows who you are but you are not allowed." },
-            { question: "301 or 302?", answer: "301 is a permanent redirect that search engines follow and remember. 302 is temporary." },
-            { question: "What does 502 vs 504 mean?", answer: "502 Bad Gateway means a proxy got an invalid response from the server behind it. 504 Gateway Timeout means it got no response in time." },
-        ],
-        relatedHrefs: ["/http-headers-reference", "/api-client", "/fetch-code-generator"],
-    },
 
-    "/html-to-jsx": {
-        toolName: "HTML to JSX",
-        pagePath: "/html-to-jsx",
-        what: "HTML to JSX converts HTML into JSX you can paste into a React component. class becomes className and for becomes htmlFor, style strings become style objects, attributes such as tabindex and colspan get their React names, inline event handlers become functions, and HTML comments become JSX comments. Everything runs in your browser.",
-        steps: [
-            "Paste HTML into the input box.",
-            "Run the conversion.",
-            "Copy the JSX into your component. Wrap it in a single parent element or a fragment (<>...</>) if there are several top-level tags.",
-        ],
-        errors: [
-            { title: "React says adjacent JSX elements must be wrapped", description: "The HTML had several top-level elements. Wrap the output in <>...</> or a <div>." },
-            { title: "An event handler does nothing", description: "onclick=\"save()\" becomes onClick={() => { save() }}. The function save must exist in your component." },
-        ],
-        faqs: [
-            { question: "What does it convert?", answer: "class, for, style, about 30 attributes that React spells differently, hyphenated SVG attributes like stroke-width, inline event handlers, comments, self-closing void tags like <br />, and literal { and } in text." },
-            { question: "Does it change data- and aria- attributes?", answer: "No. React keeps them hyphenated, so they are left as they are." },
-            { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
-        ],
-        relatedHrefs: ["/react-preview", "/html-formatter", "/html-to-markdown"],
-    },
 
-    "/ip-address-converter": {
-        toolName: "IP Address Converter",
-        pagePath: "/ip-address-converter",
-        what: "IP Address Converter translates IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms. It auto-detects the input format and shows the address scope without uploading anything.",
-        steps: [
-            "Paste an IPv4 address, integer, hex, binary or octal value, or an IPv6 address.",
-            "Leave Input format on Auto-detect, or pick a specific format for ambiguous values like 0 or 0177.0.0.1.",
-            "Copy any converted row individually, or use Copy all or Download .txt.",
-        ],
-        errors: [
-            { title: "Ambiguous leading zero in octet", description: "Choose IPv4 octal mode for addresses like 0177.0.0.1, or remove leading zeros for decimal." },
-            { title: "IPv4 octet out of range", description: "Each dotted decimal octet must be a whole number from 0 to 255." },
-            { title: "Could not recognize format", description: "Check the spelling or select the input format manually from the dropdown." },
-        ],
-        faqs: [
-            { question: "Does it convert IPv4 to IPv6?", answer: "Yes. Every IPv4 input includes its IPv4-mapped IPv6 address (::ffff:...) and its 6to4 /48 prefix." },
-            { question: "Can it extract IPv4 from IPv6?", answer: "Yes. For IPv4-mapped (::ffff:0:0/96), NAT64 (64:ff9b::/96) and 6to4 (2002::/16) addresses, the embedded IPv4 value is shown automatically." },
-        ],
-        relatedHrefs: ["/ip-range-to-cidr", "/ipv6-calculator", "/http-headers-reference"],
-    },
 
-    "/ip-range-to-cidr": {
-        toolName: "IP Range to CIDR",
-        pagePath: "/ip-range-to-cidr",
-        what: "IP Range to CIDR turns an IPv4 start and end address into the smallest list of CIDR blocks that covers exactly that range. Use it for firewall rules, allow-lists and cloud security groups, which usually accept CIDR notation rather than ranges. Everything runs in your browser.",
-        steps: [
-            "Enter the start IP address, for example 192.168.1.0.",
-            "Enter the end IP address, for example 192.168.1.255.",
-            "Read the CIDR blocks. Use Swap start and end if you entered them the wrong way round.",
-            "Click Copy all to copy the blocks, one per line.",
-        ],
-        errors: [
-            { title: "Enter both a start IP and an end IP", description: "One field is empty. Fill in both, for example 192.168.1.0 to 192.168.1.255." },
-            { title: "Invalid IP address format", description: "Use four numbers from 0 to 255 separated by dots, such as 10.0.0.1." },
-        ],
-        faqs: [
-            { question: "Why do I get several blocks?", answer: "A CIDR block must start on a boundary that matches its size. A range like 10.0.0.5 to 10.0.0.20 needs several blocks to cover exactly." },
-            { question: "Does it support IPv6?", answer: "No, IPv4 only. Use the IPv6 Calculator for IPv6 subnets." },
-        ],
-        relatedHrefs: ["/ipv6-calculator", "/http-headers-reference", "/url-encoder"],
-    },
 
-    "/ipv6-calculator": {
-        toolName: "IPv6 Calculator",
-        pagePath: "/ipv6-calculator",
-        what: "IPv6 Calculator takes an IPv6 address with an optional prefix, such as 2001:db8::1/64, and shows the network, first and last address, subnet mask, wildcard, host bits, address type and total number of addresses. It also shows the full, expanded form of each address. Everything runs in your browser.",
-        steps: [
-            "Enter one IPv6 address, with a prefix length if you have one, for example 2001:db8::1/64.",
-            "Run the calculation.",
-            "Read the network, range, mask, address count and type.",
-        ],
-        errors: [
-            { title: "Not a valid IPv6 address", description: "Check for more than one :: or groups longer than four hex digits." },
-            { title: "This is an IPv4 address", description: "Enter an IPv6 address such as 2001:db8::1. Use IP Range to CIDR for IPv4." },
-            { title: "Prefix length out of range", description: "The prefix must be a whole number from 0 to 128." },
-        ],
-        faqs: [
-            { question: "What if I leave out the prefix?", answer: "The address is treated as a single host (/128)." },
-            { question: "What does :: mean?", answer: "It stands for one run of zero groups. 2001:db8::1 expands to 2001:0db8:0000:0000:0000:0000:0000:0001." },
-        ],
-        relatedHrefs: ["/ip-range-to-cidr", "/http-headers-reference", "/hash-generator"],
-    },
 
     "/braille-translator": {
         toolName: "Braille Translator",
@@ -14004,7 +12642,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I convert a whole web page?", answer: "Yes, paste its HTML. Scripts, styles and layout markup are left out of the result." },
             { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
         ],
-        relatedHrefs: ["/markdown-preview", "/docx-to-markdown", "/html-formatter", "/html-to-jsx"],
+        relatedHrefs: ["/markdown-preview","/docx-to-markdown","/code-formatter"],
     },
 
     "/join-split-lines": {
@@ -14525,5 +13163,500 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Are my subtitle files uploaded to a server?", answer: "No. Parsing, conversion, and file export all run inside your browser tab with zero network uploads." },
         ],
         relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
+    },
+    "/encoder-decoder": {
+        "toolName": "Encoder & Decoder",
+        "pagePath": "/encoder-decoder",
+        "what": "These 18 tools change how text is written without changing what it says. Base64, Base32, Base58 and Ascii85 turn text into a limited set of characters that can pass through email, URLs and config files. URL encoding, HTML entities, Punycode and the string escaper protect characters that have a special meaning in a web address, a page, a domain name or source code. The hex, binary, octal and code point tools show the numbers behind each character, which helps when text looks right but does not match. All of them treat text as UTF-8, so accented letters and emoji work. The result updates as you type, and your input stays in place when you switch tools, so you can compare several encodings of the same text.",
+        "steps": [
+            "Pick a tool from the list, or type part of its name in the search box.",
+            "Paste or type your text in the input box.",
+            "If the tool has a Mode option, choose whether to encode or decode, then set any other options.",
+            "Read the result below. If the input cannot be read, a message says why.",
+            "Select Copy, or Download to save the result as a text file."
+        ],
+        "errors": [
+            {
+                "title": "That is not valid Base64",
+                "description": "The input has a character outside A-Z, a-z, 0-9, + and / (or - and _), or an = sign in the middle. Check that you copied only the Base64 part."
+            },
+            {
+                "title": "That Base64 or Base32 is incomplete",
+                "description": "The number of characters cannot come from whole bytes, so part of the text was probably cut off when it was copied."
+            },
+            {
+                "title": "Those bytes are not valid UTF-8 text",
+                "description": "The input decoded correctly, but the result is not text. It may be an image, compressed or encrypted data, or text in another encoding."
+            },
+            {
+                "title": "The text has a broken percent escape",
+                "description": "A % must be followed by two hex digits. A plain percent sign in the text has to be written as %25 before the text can be decoded."
+            },
+            {
+                "title": "Hex input needs an even number of digits",
+                "description": "Each byte is two hex digits. Add a leading zero to single digits, for example 0a instead of a."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Is Base64 a form of encryption?",
+                "answer": "No. Anyone can decode Base64 without a key. Do not use it to hide passwords or other secrets."
+            },
+            {
+                "question": "What is the difference between standard and URL-safe Base64?",
+                "answer": "Standard Base64 uses + and / and ends with = padding. The URL-safe form uses - and _ and leaves the padding out, so it can go in a web address or file name. Decoding accepts both."
+            },
+            {
+                "question": "Should I encode one value or a whole URL?",
+                "answer": "Choose One value for text that goes inside a URL, such as a search term. It also encodes / ? & = and #. Choose Whole URL when the address is complete and only spaces and non-English letters need fixing."
+            },
+            {
+                "question": "Why did a + turn into a space?",
+                "answer": "HTML forms write a space as +, so the URL Decoder reads it that way by default. Turn off \"Treat + as a space\" if your + signs are real plus signs."
+            },
+            {
+                "question": "Which entities does the HTML Entity Decoder know?",
+                "answer": "It knows the named entities of HTML 4, a set of common HTML5 names such as &check; and &lbrace;, and every decimal or hex number. A name it does not know stays as it is. Upper and lower case matter: &Eacute; is É and &eacute; is é."
+            },
+            {
+                "question": "Why does one letter produce two or more bytes?",
+                "answer": "UTF-8 uses one byte for English letters and digits, two for most accented, Greek and Cyrillic letters, three for most Asian scripts and four for most emoji. The hex, binary and octal tools show bytes. Text to ASCII Codes shows one number per character."
+            },
+            {
+                "question": "Can the Punycode tool read a full web address?",
+                "answer": "Yes. Only the domain name is converted. The https:// part, port and path stay as you typed them. Put each address on its own line."
+            },
+            {
+                "question": "Does SQL escaping protect against SQL injection?",
+                "answer": "Not by itself. The String Escaper only doubles single quotes. In code that runs queries, use parameters instead of building SQL from text."
+            }
+        ],
+        "relatedHrefs": [
+            "/code-formatter",
+            "/regex-tools",
+            "/network-tools",
+            "/url-tools"
+        ]
+    },
+    "/code-formatter": {
+        "toolName": "Code Formatter & Converter",
+        "pagePath": "/code-formatter",
+        "what": "This page holds 16 tools for web code and SQL. Formatters add line breaks and indentation so code is easier to read. Minifiers do the opposite and make a file smaller before you publish it. The HTML validator reports tags that do not match or are never closed. Converters turn HTML into JSX, TypeScript into JavaScript, a JSON sample into TypeScript types, and spreadsheet rows into an HTML table. There is also a CSS specificity calculator and a small CSS playground. Most tools share one input, so you can format a stylesheet, open the CSS minifier, and find the same code already there. JavaScript and TypeScript are formatted with Prettier. Strings, comments and patterns inside your code are recognised, so a brace or an apostrophe in a comment does not break the result.",
+        "steps": [
+            "Pick a tool from the list, or type part of its name in the search box.",
+            "Paste your code into the input box.",
+            "Set the options you need, such as indent size, quote style or keyword case.",
+            "Read the output. The CSS, SQL, GraphQL, JSON and table tools update as you type. The HTML and JavaScript formatters, the HTML validator, the JavaScript minifier, HTML to JSX and TypeScript to JavaScript have a button to press.",
+            "Copy the result or download it as a file."
+        ],
+        "errors": [
+            {
+                "title": "Could not format or Could not parse",
+                "description": "The JavaScript has a syntax error. The message ends with the line and column where reading stopped. For TypeScript in the JavaScript formatter, set Language to TypeScript."
+            },
+            {
+                "title": "The CSS has an unclosed { block",
+                "description": "A rule or @media block has no closing brace. If the message says there is a } without a matching {, there is one brace too many."
+            },
+            {
+                "title": "The SQL has a quote that is not closed",
+                "description": "A string or quoted name starts but never ends. Inside a SQL string, write an apostrophe as two single quotes, as in 'it''s'."
+            },
+            {
+                "title": "Invalid JSON",
+                "description": "JSON to TypeScript needs strict JSON: double quotes around names and text, no comma after the last item, and no comments."
+            },
+            {
+                "title": "Closing tag does not match",
+                "description": "The validator met a closing tag while another tag was still open. Close the inner tag first, for example <b><i>text</i></b>."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Does the JavaScript minifier rename variables?",
+                "answer": "No. It removes white space and comments and keeps every name. That makes the output larger than a build tool such as Terser would give, but the code still works with scripts that use those names."
+            },
+            {
+                "question": "Are licence comments kept when I minify?",
+                "answer": "The JavaScript minifier removes all comments unless you set Comments to Keep. The CSS minifier always removes them, so add the licence line back if you need it."
+            },
+            {
+                "question": "Why did the HTML minifier leave some spaces?",
+                "answer": "A space between two inline tags, such as a link followed by bold text, is visible on the page. The minifier keeps one space there and removes the spaces around block tags such as div, p and li."
+            },
+            {
+                "question": "Does TypeScript to JavaScript check my types?",
+                "answer": "No. It only removes them. Type errors are not reported, and an ordinary import that is used only for types stays in the output. Write it as import type to have it removed. Decorators are not supported."
+            },
+            {
+                "question": "Is the HTML validator the same as the W3C validator?",
+                "answer": "No. It checks that tags match and are closed, and that the doctype, html, head and body are present. It does not check attribute names, nesting rules or accessibility. It also reports an open p or li tag, although HTML allows some of those."
+            },
+            {
+                "question": "Which SQL dialects can I use?",
+                "answer": "The formatter works on common SQL keywords instead of one dialect. It understands MySQL backticks and backslash escapes, SQL Server brackets and PostgreSQL dollar quotes. It does not check that the query is valid."
+            },
+            {
+                "question": "How does the specificity calculator count :is() and :where()?",
+                "answer": "As browsers do: :is(), :not() and :has() count as their strongest argument, and :where() counts as zero. You can paste single selectors or a whole stylesheet."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/regex-tools",
+            "/network-tools",
+            "/url-tools"
+        ]
+    },
+    "/regex-tools": {
+        "toolName": "Regex Tools",
+        "pagePath": "/regex-tools",
+        "what": "A regular expression, or regex, is a short pattern that describes text, such as \\d{4} for four digits in a row. These six tools cover the usual work with one. The tester lists each match with its position and capture groups. The explainer reads a pattern piece by piece. The match extractor and the splitter use a pattern to turn messy text into a clean list. The escape tool prepares plain text so that characters like . and ( are matched as themselves, and the pattern library gives you tested starting points. All of them use the regular expression engine of your browser, so results are the same as in JavaScript code. Other languages, such as Python or PHP, differ in some details. Your sample text stays in place when you move between the tester, extractor, splitter and escape tool.",
+        "steps": [
+            "Pick a tool, for example Regex Tester.",
+            "Paste the text you want to search. In the explainer, paste the pattern instead.",
+            "Type the pattern without slashes around it, and put flags such as i or m in the Flags box.",
+            "Read the result, which updates as you type.",
+            "Select Copy or Download to keep the result."
+        ],
+        "errors": [
+            {
+                "title": "Invalid pattern",
+                "description": "The pattern is not valid in JavaScript. The message gives the reason, most often a bracket that is not closed or a quantifier such as * with nothing before it."
+            },
+            {
+                "title": "No matches, but the text looks right",
+                "description": "Check for slashes around the pattern, and for ^ and $, which mean the start and end of the whole text. Add the m flag to match them on every line, or the i flag to ignore letter case."
+            },
+            {
+                "title": "The pattern has no such group",
+                "description": "The match extractor was asked for a capture group that is not in the pattern. Groups are numbered from 1 by their opening bracket. Groups that start with (?: are not counted."
+            },
+            {
+                "title": "The page stops responding",
+                "description": "Nested repeats such as (a+)+ can take an extremely long time on text that almost matches. Close the tab, then rewrite the pattern so that only one part can repeat over the same text."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Which flags can I use?",
+                "answer": "i ignores case, m makes ^ and $ work on each line, s lets . match line breaks, u and v turn on Unicode features, and y only matches where the last match ended. Letters that are not flags are ignored."
+            },
+            {
+                "question": "Why do I see every match without the g flag?",
+                "answer": "The tester and the extractor always search the whole text. In your own code, you need the g flag to get all matches."
+            },
+            {
+                "question": "How do I extract only part of each match?",
+                "answer": "Put round brackets around the part you want and enter its number in Capture group. With (\\w+)@(\\w+), group 1 is the name and group 2 is what follows the @. A named group such as (?<user>\\w+) works by name."
+            },
+            {
+                "question": "Is there a limit on the number of matches?",
+                "answer": "The tester stops counting at 5,000 matches and shows the details of the first 500. The extractor returns up to 100,000."
+            },
+            {
+                "question": "Why does splitting also return my separators?",
+                "answer": "JavaScript adds captured text to the result when the pattern has a capture group. Use (?:...) instead of (...) to leave the separators out."
+            },
+            {
+                "question": "Does the email pattern prove that an address is real?",
+                "answer": "No. The patterns in the library only check the form of the text. The date pattern accepts 2025-02-31, and the card pattern accepts any 13 to 19 digits."
+            },
+            {
+                "question": "Can I use an escaped pattern with the u flag?",
+                "answer": "Yes, unless it contains a hyphen. Regex Escape writes a hyphen as \\-, which JavaScript rejects outside square brackets when the u or v flag is on. Remove that backslash in this case."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/code-formatter",
+            "/network-tools",
+            "/url-tools"
+        ]
+    },
+    "/network-tools": {
+        "toolName": "Network & HTTP Tools",
+        "pagePath": "/network-tools",
+        "what": "This page holds eleven tools for network addresses and HTTP. The subnet calculator and splitter work with IPv4 networks written as 192.168.1.0/24 or as an address followed by a netmask. IP Range to CIDR produces the blocks that firewalls and cloud security groups expect, and the IPv6 calculator does the same kind of sums on 128-bit addresses. The address converter shows one address in every common notation, including its reverse DNS name. For HTTP work there are searchable lists of 62 status codes and 75 headers, plus a checker for pasted header blocks. A port list, a user agent parser, a random address generator and a report on your own browser complete the set. None of these tools contacts the addresses you type, so they cannot tell you whether a host is online.",
+        "steps": [
+            "Choose a tool from the list, or type a word such as port or subnet in the search box.",
+            "Enter an address, range, code or header. Each tool shows an example of the format it accepts.",
+            "Read the result. Most tools update as you type; the range, IPv6 and random address tools have a button to press.",
+            "Copy the result, or download it as a text file where the tool offers that."
+        ],
+        "errors": [
+            {
+                "title": "\"300.1.1.1\" is not a valid IPv4 address",
+                "description": "An IPv4 address needs four numbers from 0 to 255 separated by dots. Check for a missing part or a number above 255."
+            },
+            {
+                "title": "That subnet mask is not contiguous",
+                "description": "A netmask must be a run of 1 bits followed by 0 bits, such as 255.255.255.0. A value like 255.0.255.0 is not a mask."
+            },
+            {
+                "title": "The new prefix must be from /24 to /32",
+                "description": "The splitter can only make a network smaller, so the new prefix has to be at least as long as the one you entered. It also stops at 4,096 subnets."
+            },
+            {
+                "title": "Start IP must be less than or equal to end IP",
+                "description": "The two ends of the range are the wrong way round. Use the swap button between the two fields."
+            },
+            {
+                "title": "Ambiguous leading zero in octet",
+                "description": "Some systems read 010 as octal 8 and others as 10. In the address converter, remove the zero or choose the octal input format."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Why does a /24 have 254 usable hosts and not 256?",
+                "answer": "The first address names the network and the last one is the broadcast address, so neither is given to a host. The calculator subtracts both for every prefix up to /30."
+            },
+            {
+                "question": "How are /31 and /32 handled?",
+                "answer": "A /31 counts as two usable addresses, because point-to-point links use both (RFC 3021). A /32 is a single host. Neither has a broadcast address."
+            },
+            {
+                "question": "Why does one IP range give several CIDR blocks?",
+                "answer": "A block must start on a multiple of its own size. The range 10.0.0.5 to 10.0.0.20 therefore needs five blocks: a /32, a /31, a /29, a /30 and another /32."
+            },
+            {
+                "question": "What does the address type Mixed mean?",
+                "answer": "The block covers public addresses together with a private or reserved range. For example, 192.0.0.0/8 contains 192.168.0.0/16 but most of it is public."
+            },
+            {
+                "question": "What happens if I enter an address without a prefix?",
+                "answer": "It is treated as a single host: /32 in the IPv4 calculator and /128 in the IPv6 calculator."
+            },
+            {
+                "question": "How is an IPv6 address shortened?",
+                "answer": "Leading zeros are dropped, letters are lower case, and the longest run of two or more zero groups becomes ::. If two runs are equally long, the first one is shortened, as RFC 5952 requires."
+            },
+            {
+                "question": "Can generated MAC addresses clash with real hardware?",
+                "answer": "They should not match factory addresses. Each one has the locally administered bit set and the multicast bit cleared, which marks it as assigned by software."
+            },
+            {
+                "question": "Why does an iPad show up as a Mac?",
+                "answer": "Safari on iPad sends a desktop Mac user agent by default. The text contains nothing that identifies the iPad, so a parser cannot tell the difference."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/code-formatter",
+            "/regex-tools",
+            "/url-tools"
+        ]
+    },
+    "/url-tools": {
+        "toolName": "URL Tools",
+        "pagePath": "/url-tools",
+        "what": "These eight tools read, build and clean web addresses. The URL parser shows each part of a link in its own box and lets you delete single query parameters. The query string tools convert in both directions between encoded text and readable data. For campaigns, the UTM builder adds tags to a landing page. The two cleaning tools take tags away again, and they accept whole paragraphs or lists as well as single links. The redirect generator reads one old and new address per line and writes the matching configuration for your server or host. The GitHub parser splits repository, issue, pull request, commit, release and file links. The tools only work on the text of a link. They never open it, so they do not follow short links or check that a page exists.",
+        "steps": [
+            "Pick the tool you need. Text you enter stays in place when you move between tools that use the large input box.",
+            "Paste a link, a list of links, key=value lines or old and new addresses, depending on the tool.",
+            "Set the options, such as the redirect status, how to encode spaces or which tracking tags to remove.",
+            "Check the result, then copy it into your site, campaign or configuration file."
+        ],
+        "errors": [
+            {
+                "title": "Enter the full landing page URL, including https://",
+                "description": "The UTM builder needs a complete address. Type https://example.com/pricing rather than example.com/pricing."
+            },
+            {
+                "title": "Line 2 needs a source and a destination",
+                "description": "Every redirect line needs two addresses separated by a space, a comma, a tab or an arrow, for example /old-page /new-page. Lines that start with # are skipped."
+            },
+            {
+                "title": "The source must be a path that starts with /",
+                "description": "Nginx, Apache, Vercel and Next.js match the path only. Remove the domain from the old address. Cloudflare bulk redirects are the opposite and need the full address."
+            },
+            {
+                "title": "URLs cannot contain spaces or line breaks",
+                "description": "The URL parser reads one link at a time. Replace spaces with %20 and remove line breaks inside the link."
+            },
+            {
+                "title": "Paste a Github URL",
+                "description": "The link must be on github.com and include both an owner and a repository. Profile pages and GitHub Enterprise domains are not supported."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "What is the difference between UTM Remover and Tracking Link Cleaner?",
+                "answer": "They are the same cleaner with a different starting choice. UTM Remover deletes only utm_ tags. Tracking Link Cleaner also deletes click IDs from Google, Meta, Microsoft, TikTok, Mailchimp, HubSpot and others."
+            },
+            {
+                "question": "Will cleaning a link break it?",
+                "answer": "Parameters that are not on the tracking list are kept exactly as written and in the same order. A page can still depend on a removed tag, so test important links after cleaning."
+            },
+            {
+                "question": "Are links without https:// cleaned too?",
+                "answer": "No. The cleaner looks for addresses that start with http:// or https://, so example.com/?utm_source=x is left as it is."
+            },
+            {
+                "question": "How are repeated query parameters handled?",
+                "answer": "The query string parser groups them, so tag=a&tag=b becomes an array with a and b. In the builder, write the key on two lines or use a JSON array to get the same result."
+            },
+            {
+                "question": "Should spaces be + or %20?",
+                "answer": "Both mean a space in most query strings. Use %20 if the receiving system does not treat + as a space. A real plus sign is always written as %2B."
+            },
+            {
+                "question": "Which redirect status should I choose?",
+                "answer": "Use 301 or 308 for a permanent move and 302 or 307 for a temporary one. With 307 and 308 the browser must keep the request method, so a POST stays a POST."
+            },
+            {
+                "question": "Do the redirect rules match query strings?",
+                "answer": "No. The Nginx, Apache, Vercel and Next.js rules match the path. An old address such as /page?id=5 needs a rule written by hand."
+            },
+            {
+                "question": "Why are UTM values changed to lower case?",
+                "answer": "Analytics tools treat Email and email as two different sources. The builder lowercases values and turns spaces into underscores unless you choose Keep as typed."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/code-formatter",
+            "/regex-tools",
+            "/network-tools"
+        ]
+    },
+    "/request-builder": {
+        "toolName": "HTTP Request Code Generator",
+        "pagePath": "/request-builder",
+        "what": "Fill in a method, URL, headers and body once, then open any of the four generators to see the same request as a cURL command, a JavaScript fetch() call, an Axios call or an HTTPie command. What you typed stays in the form when you switch. The fifth tool works the other way: paste a cURL command and get JavaScript fetch, Axios, Python requests, Go net/http or PHP cURL code. The generated shell commands put every value in single quotes, so dollar signs, backticks, quotes and line breaks reach the server as you typed them. If you add a body without a Content-Type header, one is added to match it: JSON, form data or plain text. No request is sent from this page. It only writes the code, and you run it yourself.",
+        "steps": [
+            "Open the generator for the client you use, or cURL Converter if you already have a command.",
+            "Choose the method and enter the full URL, including https://.",
+            "Write one header per line, such as Authorization: Bearer token.",
+            "Add a body if the request needs one. The code below the form changes as you type.",
+            "Copy or download the code, or open another generator to see the same request there."
+        ],
+        "errors": [
+            {
+                "title": "The URL is not valid",
+                "description": "The URL needs http:// or https:// at the start. Write http://localhost:3000/items, not localhost:3000/items."
+            },
+            {
+                "title": "Header must look like Name: value",
+                "description": "A header line has no colon, or its name has a space in it. Put each header on its own line."
+            },
+            {
+                "title": "fetch() cannot send a body with GET",
+                "description": "Browsers refuse a body on GET. Choose POST or another method, or move the data into the URL. The cURL and HTTPie generators accept this request."
+            },
+            {
+                "title": "Reads the body from a file",
+                "description": "The cURL command uses -d @file.json. The page cannot open that file, so replace @file.json with the file's contents in single quotes."
+            },
+            {
+                "title": "Multipart -F forms are not supported",
+                "description": "The converter does not handle -F form uploads or -T file uploads. It reads bodies given with -d, --data-raw, --data-urlencode and --json."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Can I paste a command from Copy as cURL in Chrome?",
+                "answer": "Yes. Both forms work: Copy as cURL (bash), including the $'...' strings it sometimes uses, and Copy as cURL (cmd) from Windows."
+            },
+            {
+                "question": "Will the generated cURL command work on Windows?",
+                "answer": "It is written for bash, zsh and similar shells, so it works in Git Bash and WSL. Command Prompt and PowerShell use other quoting rules, and the command will not work there without changes."
+            },
+            {
+                "question": "Which cURL options does the converter use?",
+                "answer": "The method, URL, headers, body, query options (-G and --url-query), basic login (-u), bearer token, cookies, user agent, referer and range. Options such as -L, -k, --compressed, --proxy and timeouts are read but not added to the code."
+            },
+            {
+                "question": "Why is my cookie or user agent header missing when I run the fetch code?",
+                "answer": "Browsers do not let page scripts set headers such as Cookie. The generated code still lists them, because fetch in Node.js can send them."
+            },
+            {
+                "question": "Why does the cURL command contain --globoff?",
+                "answer": "cURL treats [ ] and { } in a URL as patterns to expand. The option is added when your URL contains them, so the address is used as written."
+            },
+            {
+                "question": "What happens to very large numbers in a JSON body?",
+                "answer": "JavaScript cannot hold whole numbers of more than about 16 digits exactly. When the body has one, the code sends the JSON as text instead of an object, so the number does not change."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/code-formatter",
+            "/regex-tools",
+            "/network-tools"
+        ]
+    },
+    "/git-devops-tools": {
+        "toolName": "Git & DevOps Tools",
+        "pagePath": "/git-devops-tools",
+        "what": "This page collects ten small jobs that come up around a Git repository and a server. Four tools write text for a project: a .gitignore built from templates, a Conventional Commits message, branch names made from issue titles, and a starter README. The Git command list explains 28 everyday commands with an example of each. The SemVer tools sort versions, test them against npm-style ranges and show the next release numbers. The cron helper describes a schedule and lists its next five run times in your local time zone. The chmod calculator converts permissions both ways, and the Docker converter turns one docker run command into a Compose file. Nothing here runs a command or connects to a repository or server. You copy the result and use it yourself.",
+        "steps": [
+            "Open a tool from the list, or search for a word such as cron or branch.",
+            "Fill in the form, choose templates, or paste your expression, versions or command.",
+            "Read the result and any note in it, such as Docker options that could not be converted.",
+            "Copy the result into your terminal, editor or commit."
+        ],
+        "errors": [
+            {
+                "title": "A cron expression has 5 fields",
+                "description": "Write minute, hour, day of month, month and day of week, separated by spaces. If you paste six fields, the first is read as seconds."
+            },
+            {
+                "title": "\"61\" is not a valid value for the minute field",
+                "description": "Minutes run from 0 to 59, hours from 0 to 23, days from 1 to 31, months from 1 to 12 and weekdays from 0 to 7. Special letters such as L, W and # are not supported."
+            },
+            {
+                "title": "\"1.2\" is not a valid semantic version",
+                "description": "The SemVer parser needs all three numbers, without leading zeros. Write 1.2.0. The calculator is less strict and reads 1.2 as 1.2.0."
+            },
+            {
+                "title": "Enter an octal mode like 755 or a symbolic mode like rwxr-xr-x",
+                "description": "Use three or four digits from 0 to 7, or nine rwx characters. Relative modes such as u+x are not supported."
+            },
+            {
+                "title": "No image name found after the options",
+                "description": "The docker run command stops before the image. Check that the whole command was pasted, including lines after a backslash."
+            }
+        ],
+        "faqs": [
+            {
+                "question": "What happens when a cron line sets both day of month and day of week?",
+                "answer": "Standard cron runs when either one matches, so 0 0 13 * 1 runs on the 13th and on every Monday. If one of the two fields starts with *, both must match. The helper follows this rule."
+            },
+            {
+                "question": "Is Sunday 0 or 7 in cron?",
+                "answer": "Both work here, and so does a range such as 5-7 for Friday to Sunday. Some schedulers, such as Quartz, number the days differently, so check the documentation of the one you use."
+            },
+            {
+                "question": "Why is 1.0.0-beta older than 1.0.0?",
+                "answer": "In SemVer a pre-release always comes before its final version. Pre-release parts that are numbers are compared as numbers, so beta.2 comes before beta.11."
+            },
+            {
+                "question": "Why does ^1.2.0 not match 1.3.0-beta?",
+                "answer": "The calculator follows npm. A pre-release only matches when the range itself names a pre-release of the same version, as ^1.3.0-alpha does."
+            },
+            {
+                "question": "What does the first digit in chmod 4755 do?",
+                "answer": "It sets the special bits: 4 is setuid, 2 is setgid and 1 is the sticky bit. In symbolic form they appear as s or t. A capital S or T means the execute bit below it is off."
+            },
+            {
+                "question": "Which docker run options are converted?",
+                "answer": "The common ones, including ports, volumes, mounts, environment, networks, restart, user, labels, capabilities, memory and CPU limits. Anything else, such as --gpus, is listed in a Not converted comment at the end."
+            },
+            {
+                "question": "Why does the Compose file mark my network as external?",
+                "answer": "docker run only joins a network that already exists. Marking it external tells Compose to use that network and not to create a new one."
+            },
+            {
+                "question": "Why is a file still tracked after I add it to .gitignore?",
+                "answer": "The file was already committed. Run git rm --cached with the file name, then commit. The file stays on your disk, but Git stops tracking it."
+            }
+        ],
+        "relatedHrefs": [
+            "/encoder-decoder",
+            "/code-formatter",
+            "/regex-tools",
+            "/network-tools"
+        ]
     },
 };
