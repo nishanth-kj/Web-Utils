@@ -164,10 +164,6 @@ export default function RootLayout({
                             "/signature",
                             "/ai-image-checker",
                             "/system-design",
-                            "/merge-pdf",
-                            "/split-pdf",
-                            "/rotate-pdf",
-                            "/images-to-pdf",
                             "/word-counter",
                             "/case-converter",
                             "/base64",
@@ -178,7 +174,7 @@ export default function RootLayout({
                             "/csv-to-xlsx",
                             "/xlsx-to-csv",
                             "/excel-viewer",
-                            "/excel-to-pdf"
+                            "/pdf-editor"
                           ].map(withBasePath)
                         }
                       }

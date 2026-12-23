@@ -3,9 +3,9 @@ import { CATALOG_CATEGORY_IDS, TOOLBOX_CATALOG } from "@/lib/catalog/categories"
 import { IMPLEMENTED_CATALOG_SLUGS, TOOLS, TOOL_CATEGORIES } from "@/lib/constants/tools";
 
 describe("toolbox catalog", () => {
-    it("lists at least 800 unique tools with original copy", () => {
+    it("lists at least 750 unique tools with original copy", () => {
         const slugs = TOOLBOX_CATALOG.map((entry) => entry.slug);
-        expect(slugs.length).toBeGreaterThanOrEqual(800);
+        expect(slugs.length).toBeGreaterThanOrEqual(750);
         expect(new Set(slugs).size).toBe(slugs.length);
         const blob = JSON.stringify(TOOLBOX_CATALOG);
         expect(blob).not.toMatch(/jellykit|openjellykit|open jellykit/i);
@@ -17,7 +17,7 @@ describe("toolbox catalog", () => {
     });
 
     it("registers catalog tools in the homepage list", () => {
-        expect(TOOLS.length).toBeGreaterThan(800);
+        expect(TOOLS.length).toBeGreaterThan(750);
         expect(TOOL_CATEGORIES.some((category) => category.id === "pdf")).toBe(true);
         for (const slug of IMPLEMENTED_CATALOG_SLUGS) {
             const tool = TOOLS.find((item) => item.href === `/${slug}`);

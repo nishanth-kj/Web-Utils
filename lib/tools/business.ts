@@ -41,10 +41,6 @@ export function invoiceGenerator(fields: Record<string, string>): Promise<string
     return runCatalogBusiness("invoice-generator", fields);
 }
 
-export function labelSheetPrinter(fields: Record<string, string>): Promise<string> {
-    return runCatalogBusiness("label-sheet-printer", fields);
-}
-
 export function ndaGenerator(fields: Record<string, string>): Promise<string> {
     return runCatalogBusiness("nda-generator", fields);
 }
@@ -104,4 +100,3 @@ export function swotAnalysis(fields: Record<string, string>): Promise<string> {
 export function upcABarcode(fields: Record<string, string>): Promise<string> {
     return runCatalogBusiness("upc-a-barcode", fields);
 }
-

@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { downloadBytes } from "@/lib/download";
 import { OptionSelect } from "@/components/tool-kit/option-select";
-
-const FONTS = ['"Brush Script MT", "Segoe Script", cursive', '"Lucida Handwriting", "Apple Chancery", cursive', '"Segoe Print", "Bradley Hand", cursive', 'Georgia, "Times New Roman", serif'];
+import { drawName, SIGNATURE_FONTS, trimmedPng } from "@/lib/signature";
 
 export function SignatureGeneratorPage() {
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -15,7 +14,7 @@ export function SignatureGeneratorPage() {
     const [color, setColor] = useState("#1e3a8a");
     const [width, setWidth] = useState(3);
     const [name, setName] = useState("Alex Morgan");
-    const [font, setFont] = useState(FONTS[0]);
+    const [font, setFont] = useState(SIGNATURE_FONTS[0]);
     const [empty, setEmpty] = useState(true);
     const last = useRef<{ x: number; y: number } | null>(null);
 
@@ -28,16 +27,8 @@ export function SignatureGeneratorPage() {
     useEffect(() => {
         if (mode !== "type") return;
         const c = canvas.current!;
-        const ctx = c.getContext("2d")!;
-        ctx.clearRect(0, 0, c.width, c.height);
+        drawName(c, name, font, color);
         if (!name.trim()) return setEmpty(true);
-        let size = 120;
-        do ctx.font = `${size}px ${font}`;
-        while (ctx.measureText(name).width > c.width - 80 && (size -= 4) > 20);
-        ctx.fillStyle = color;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(name, c.width / 2, c.height / 2);
         setEmpty(false);
     }, [mode, name, font, color]);
 
@@ -46,24 +37,9 @@ export function SignatureGeneratorPage() {
         return { x: ((e.clientX - r.left) / r.width) * e.currentTarget.width, y: ((e.clientY - r.top) / r.height) * e.currentTarget.height };
     };
 
-    const exportPng = () => {
-        const c = canvas.current!;
-        const ctx = c.getContext("2d")!;
-        const d = ctx.getImageData(0, 0, c.width, c.height).data;
-        let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
-        for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 8) {
-            x0 = Math.min(x0, x);
-            y0 = Math.min(y0, y);
-            x1 = Math.max(x1, x);
-            y1 = Math.max(y1, y);
-        }
-        if (x1 <= x0) return;
-        const pad = 12;
-        const out = document.createElement("canvas");
-        out.width = x1 - x0 + pad * 2;
-        out.height = y1 - y0 + pad * 2;
-        out.getContext("2d")!.drawImage(c, x0 - pad, y0 - pad, out.width, out.height, 0, 0, out.width, out.height);
-        out.toBlob((b) => b && void b.arrayBuffer().then((buf) => downloadBytes(new Uint8Array(buf), "signature.png", "image/png")));
+    const exportPng = async () => {
+        const png = await trimmedPng(canvas.current!);
+        if (png) downloadBytes(new Uint8Array(await png.arrayBuffer()), "signature.png", "image/png");
     };
 
     return (
@@ -95,7 +71,7 @@ export function SignatureGeneratorPage() {
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="sg-font">Style</Label>
-                                <OptionSelect id={"sg-font"} value={font} onValueChange={(v) => setFont(v)} options={FONTS.map((f, i) => ({ value: f, label: `Style ${i + 1}` }))} />
+                                <OptionSelect id={"sg-font"} value={font} onValueChange={(v) => setFont(v)} options={SIGNATURE_FONTS.map((f, i) => ({ value: f, label: `Style ${i + 1}` }))} />
                             </div>
                         </>
                     )}
@@ -135,7 +111,7 @@ export function SignatureGeneratorPage() {
                         Clear
                     </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">The PNG has a transparent background and is cropped to the signature. Use it with Sign PDF.</p>
+                <p className="text-xs text-muted-foreground">The PNG has a transparent background and is cropped to the signature. Place it on a document with Sign in the PDF Editor.</p>
             </div>
         </ToolFrame>
     );

@@ -5,7 +5,10 @@
 
 import { strToU8, zipSync } from "fflate";
 import { PDFDocument } from "pdf-lib";
-import type { PDFDocumentProxy, TextItem } from "pdfjs-dist/types/src/display/api";
+import { redactBoxes, redactPatterns, type RedactBox } from "@/lib/pdf/redact-boxes";
+import { replaceText, type TextEdit } from "@/lib/pdf/page-edits";
+import { pageLines, sampleColors, type Box, type PageLine, type RunFont } from "@/lib/pdf/page-text";
+import type { PDFDocumentProxy, PDFPageProxy, PDFWorker, TextItem } from "pdfjs-dist/types/src/display/api";
 
 export interface PdfInput {
     name: string;
@@ -27,16 +30,17 @@ const num = (f: Fields, k: string, d: number) => {
     return f[k] !== undefined && f[k] !== "" && Number.isFinite(v) ? v : d;
 };
 
-let worker: Worker | null = null;
+let sharedWorker: PDFWorker | null = null;
 
 export async function openPdf(bytes: Uint8Array, password?: string): Promise<PDFDocumentProxy> {
     const pdfjs = await import("pdfjs-dist");
-    if (!worker && typeof Worker !== "undefined") {
-        worker = new Worker(new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url), { type: "module" });
-        pdfjs.GlobalWorkerOptions.workerPort = worker;
+    if (!sharedWorker && typeof Worker !== "undefined") {
+        const port = new Worker(new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url), { type: "module" });
+        // Passed explicitly so that closing one document never shuts the worker down for another.
+        sharedWorker = new pdfjs.PDFWorker({ port: port as unknown as null }); // the bundled types omit Worker
     }
     try {
-        return await pdfjs.getDocument({ data: bytes.slice(), password, enableXfa: false }).promise;
+        return await pdfjs.getDocument({ data: bytes.slice(), password, enableXfa: false, worker: sharedWorker ?? undefined }).promise;
     } catch (e) {
         const name = (e as { name?: string }).name;
         if (name === "PasswordException") throw new Error(password ? "That password is not correct." : "This PDF is password-protected. Enter the password.");
@@ -59,7 +63,7 @@ export function pageList(spec: string | undefined, count: number): number[] {
     return [...new Set(out)];
 }
 
-async function renderPage(doc: PDFDocumentProxy, index: number, dpi: number): Promise<HTMLCanvasElement> {
+async function renderPage(doc: PDFDocumentProxy, index: number, dpi: number, keep = false): Promise<HTMLCanvasElement> {
     const page = await doc.getPage(index + 1);
     const viewport = page.getViewport({ scale: dpi / 72 });
     if (viewport.width * viewport.height > 50_000_000) throw new Error("A page would be larger than 50 megapixels at this DPI; lower it.");
@@ -70,7 +74,7 @@ async function renderPage(doc: PDFDocumentProxy, index: number, dpi: number): Pr
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvas, canvasContext: ctx, viewport }).promise;
-    page.cleanup();
+    if (!keep) page.cleanup();
     return canvas;
 }
 
@@ -107,9 +111,6 @@ export async function pdfToImages(files: PdfInput[], fields: Fields = {}, forced
     }
 }
 
-export const pdfToPng = (f: PdfInput[], x: Fields) => pdfToImages(f, x, "png");
-export const pdfToJpg = (f: PdfInput[], x: Fields) => pdfToImages(f, x, "jpeg");
-export const pdfToWebp = (f: PdfInput[], x: Fields) => pdfToImages(f, x, "webp");
 
 export async function pdfToLongImage(files: PdfInput[], fields: Fields = {}): Promise<PdfRenderResult> {
     const f = one(files);
@@ -417,10 +418,96 @@ export async function pdfTables(files: PdfInput[], fields: Fields = {}): Promise
         const width = Math.max(...rows.map((r) => r.length));
         const csv = rows.map((r) => [...r, ...new Array(width - r.length).fill("")].map(csvCell).join(",")).join("\n");
         const preview = rows.slice(0, 15).map((r) => r.join(" | ")).join("\n");
-        return { text: `${rows.length} rows × ${width} columns.\n\n${preview}${rows.length > 15 ? "\n…" : ""}`, files: [{ name: `${stem(f.name)}.csv`, bytes: strToU8(csv), mime: "text/csv" }] };
+        return { text: `${rows.length} rows × ${width} columns.\n\n${preview}${rows.length > 15 ? "\n…" : ""}`, files: [fields.format === "xlsx"
+            ? { name: `${stem(f.name)}.xlsx`, bytes: (await import("@/lib/xlsx-ops")).csvToXlsx(csv, "Tables"), mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
+            : { name: `${stem(f.name)}.csv`, bytes: strToU8(csv), mime: "text/csv" }] };
     } finally {
         void doc.loadingTask.destroy();
     }
+}
+
+/* ---------- text lines: JSON, find and replace ---------- */
+
+/** Lines on one page. Font names are known once the page has been drawn. */
+export async function readPageLines(page: PDFPageProxy): Promise<PageLine[]> {
+    const content = await page.getTextContent();
+    const fontOf = (id: string): RunFont => {
+        const family = content.styles[id]?.fontFamily;
+        try {
+            const font = page.commonObjs.has(id) ? (page.commonObjs.get(id) as { name?: string; bold?: boolean; black?: boolean; italic?: boolean }) : undefined;
+            return { family, name: font?.name, bold: font?.bold || font?.black, italic: font?.italic };
+        } catch {
+            return { family };
+        }
+    };
+    return pageLines((content.items as TextItem[]).filter((x) => "str" in x), page.getViewport({ scale: 1 }), fontOf);
+}
+
+/** Lines a reader can actually see, with their colours. Text hidden under a cover is left out. */
+export async function readVisibleLines(doc: PDFDocumentProxy, index: number): Promise<(PageLine & { background: string; ink: string })[]> {
+    const canvas = await renderPage(doc, index, 100, true);
+    const page = await doc.getPage(index + 1);
+    return (await readPageLines(page)).flatMap((line) => {
+        const { background, ink, blank } = lineColors(canvas, line);
+        return blank ? [] : [{ ...line, background, ink }];
+    });
+}
+
+/** Colours of a line, read from the drawn page. */
+function lineColors(canvas: HTMLCanvasElement, line: Box): ReturnType<typeof sampleColors> {
+    const x = Math.max(0, Math.floor((line.x / 100) * canvas.width)), y = Math.max(0, Math.floor((line.y / 100) * canvas.height));
+    const w = Math.min(canvas.width - x, Math.ceil((line.w / 100) * canvas.width)), h = Math.min(canvas.height - y, Math.ceil((line.h / 100) * canvas.height));
+    if (w < 1 || h < 1) return { background: "#ffffff", ink: "#000000", blank: true };
+    return sampleColors(canvas.getContext("2d")!.getImageData(x, y, w, h).data);
+}
+
+export async function pdfToJson(files: PdfInput[]): Promise<PdfRenderResult> {
+    const f = one(files);
+    const doc = await openPdf(f.bytes);
+    try {
+        const pages = [];
+        for (let i = 1; i <= doc.numPages; i++) {
+            const page = await doc.getPage(i);
+            const { width, height } = page.getViewport({ scale: 1 });
+            const lines = (await readPageLines(page)).map((l) => ({ text: l.text, x: +((l.x / 100) * width).toFixed(1), y: +((l.y / 100) * height).toFixed(1), width: +((l.w / 100) * width).toFixed(1), height: +((l.h / 100) * height).toFixed(1), size: l.size, bold: l.bold, italic: l.italic }));
+            pages.push({ page: i, width: +width.toFixed(1), height: +height.toFixed(1), lines });
+        }
+        const total = pages.reduce((n, p) => n + p.lines.length, 0);
+        if (!total) throw new Error("No text was found. Run OCR first if this is a scan.");
+        return { text: `${total} lines from ${pages.length} pages. Positions are in points from the top left.`, files: [{ name: `${stem(f.name)}.json`, bytes: strToU8(JSON.stringify({ file: f.name, pages }, null, 2)), mime: "application/json" }] };
+    } finally {
+        void doc.loadingTask.destroy();
+    }
+}
+
+export async function findAndReplace(files: PdfInput[], fields: Fields = {}): Promise<PdfRenderResult> {
+    const find = fields.find ?? "";
+    if (!find.trim()) throw new Error("Type the words to find.");
+    const pattern = new RegExp(find.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+"), fields.matchCase === "yes" ? "g" : "gi");
+    const f = one(files);
+    const doc = await openPdf(f.bytes);
+    const edits: TextEdit[] = [];
+    let hits = 0;
+    try {
+        for (const i of pageList(fields.pages, doc.numPages)) {
+            const page = await doc.getPage(i + 1);
+            if (!(await readPageLines(page)).some((l) => l.text.search(pattern) >= 0)) continue;
+            for (const { background, ink, ...line } of await readVisibleLines(doc, i)) {
+                const found = line.text.match(pattern)?.length ?? 0;
+                if (!found) continue;
+                hits += found;
+                edits.push({ ...line, id: `${i}-${edits.length}`, page: i, original: line.text, text: line.text.replace(pattern, () => fields.replace ?? ""), background, style: { font: line.font, bold: line.bold, italic: line.italic, size: line.size, color: ink } });
+            }
+            page.cleanup();
+        }
+    } finally {
+        void doc.loadingTask.destroy();
+    }
+    if (!hits) return { text: `"${find.trim()}" was not found on a single line, so nothing changed.` };
+    return {
+        text: `${hits} replaced across ${new Set(edits.map((e) => e.page)).size} page(s), using the closest built-in font. The old words are covered, not erased; use Redact to remove private text.`,
+        files: [{ name: `${stem(f.name)}-replaced.pdf`, bytes: await replaceText(f.bytes, edits), mime: "application/pdf" }],
+    };
 }
 
 /* ---------- EPUB / DOCX ---------- */
@@ -515,49 +602,44 @@ export async function pdfToPptx(files: PdfInput[], fields: Fields = {}): Promise
 
 export async function redactPdf(files: PdfInput[], fields: Fields = {}): Promise<PdfRenderResult> {
     const terms = (fields.terms ?? "").split(/\r?\n|,/).map((t) => t.trim()).filter(Boolean);
-    const patterns: RegExp[] = terms.map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    if (fields.emails === "yes") patterns.push(/[\w.+-]+@[\w-]+\.[\w.-]+/);
-    if (fields.phones === "yes") patterns.push(/\+?\d[\d\s().-]{7,}\d/);
+    const patterns = redactPatterns(terms, { emails: fields.emails === "yes", phones: fields.phones === "yes" });
     if (!patterns.length) throw new Error("Enter words to black out, or turn on email or phone redaction.");
     const f = one(files);
     const doc = await openPdf(f.bytes, fields.password || undefined);
-    const boxes = new Map<number, { x: number; y: number; w: number; h: number }[]>();
-    let hits = 0;
+    const boxes = new Map<number, RedactBox[]>();
+    const pen = document.createElement("canvas").getContext("2d")!;
+    let hits = 0, unread = 0;
     try {
         for (let i = 0; i < doc.numPages; i++) {
             const page = await doc.getPage(i + 1);
-            const vp = page.getViewport({ scale: 1 });
             const content = await page.getTextContent();
-            for (const it of content.items as TextItem[]) {
-                if (!("str" in it) || !it.str) continue;
-                for (const re of patterns) {
-                    const g = new RegExp(re.source, "gi");
-                    let m: RegExpExecArray | null;
-                    while ((m = g.exec(it.str))) {
-                        const size = Math.hypot(it.transform[2], it.transform[3]) || 10;
-                        const per = it.width / Math.max(1, it.str.length);
-                        const x = it.transform[4] + per * m.index, w = per * m[0].length;
-                        const y = vp.height - it.transform[5] - size * 0.85;
-                        const list = boxes.get(i) ?? [];
-                        list.push({ x: x - 1, y: y - 1, w: w + 2, h: size * 1.15 + 2 });
-                        boxes.set(i, list);
-                        hits++;
-                        if (!m[0]) g.lastIndex++;
-                    }
-                }
-            }
+            const runs = (content.items as TextItem[]).filter((it) => "str" in it);
+            if (!runs.some((it) => it.str.trim())) unread++;
+            const found = redactBoxes(
+                runs,
+                patterns,
+                page.getViewport({ scale: 1 }).transform,
+                (text, run) => {
+                    pen.font = `100px ${content.styles[run.fontName ?? ""]?.fontFamily ?? "sans-serif"}`;
+                    return pen.measureText(text).width;
+                },
+                (run) => Boolean(content.styles[run.fontName ?? ""]?.vertical),
+            );
+            hits += found.hits;
+            if (found.boxes.length) boxes.set(i, found.boxes);
         }
     } finally {
         void doc.loadingTask.destroy();
     }
-    if (!hits) return { text: "Nothing matched, so the PDF was not changed." };
+    const warning = unread ? ` ${unread} page${unread === 1 ? " has" : "s have"} no readable text and could not be checked; run OCR first if ${unread === 1 ? "it is a scan" : "they are scans"}.` : "";
+    if (!hits) return { text: `Nothing matched, so the PDF was not changed.${warning}` };
     const dpi = Math.max(72, Math.min(300, num(fields, "dpi", 200)));
     const k = dpi / 72;
     const res = await rebuildAsImages(files, { dpi: String(dpi), password: fields.password }, (ctx, _c, page) => {
         ctx.fillStyle = "#000000";
         for (const b of boxes.get(page) ?? []) ctx.fillRect(b.x * k, b.y * k, b.w * k, b.h * k);
     }, "redacted", 0.9);
-    return { ...res, text: `${hits} matches blacked out on ${boxes.size} pages. Every page was flattened to an image, so the hidden text is gone from the file, not just covered.` };
+    return { ...res, text: `${hits} matches blacked out on ${boxes.size} pages. Every page was flattened to an image, so the hidden text is gone from the file, not just covered. Check each page before sharing it.${warning}` };
 }
 
 /* ---------- read aloud helper ---------- */

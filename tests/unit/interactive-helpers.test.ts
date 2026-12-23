@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { readImageMetadata } from "@/lib/image/exif";
 import { buildExif, editExif, replaceExif } from "@/lib/image/exif-write";
 import { detectPitch, fingerprintBits, ganttSvg, linkInBio, nearestString, noteFor, parseGantt, typingScore, wordFrequencies } from "@/lib/interactive-helpers";
-import { LABEL_TEMPLATES, labelSheetPdf, parseLabels } from "@/lib/pdf/labels";
+import { LABEL_TEMPLATES } from "@/lib/pdf/label-templates";
+import { labelSheetPdf, parseLabels } from "@/lib/pdf/labels";
 import { placeholderSvg, placeholderImage } from "@/lib/graphics/cards";
 
 describe("pitch", () => {

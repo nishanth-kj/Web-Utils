@@ -8,7 +8,6 @@ import { runDesign } from "@/lib/catalog/design";
 import { runDeveloper } from "@/lib/catalog/developer";
 import { runFiles } from "@/lib/catalog/files";
 import { runImage } from "@/lib/catalog/image";
-import { runPdf } from "@/lib/catalog/pdf";
 import { runSecurity } from "@/lib/catalog/security";
 import type { CatalogRunFile, CatalogRunInput, CatalogRunResult } from "@/lib/catalog/shared";
 
@@ -17,7 +16,6 @@ export type { CatalogRunFile, CatalogRunInput, CatalogRunResult };
 type CatalogHandler = (slug: string, input: CatalogRunInput) => Promise<CatalogRunResult> | CatalogRunResult;
 
 const CATALOG_HANDLERS: Record<string, CatalogHandler> = {
-    pdf: runPdf,
     image: runImage,
     audio: runAudio,
     files: runFiles,

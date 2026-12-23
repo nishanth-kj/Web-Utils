@@ -21,8 +21,8 @@ import {
     type PDFObject,
     type PDFPage,
 } from "pdf-lib";
-import { extractPdfText, imagesToPdf, reversePdf, stripPdfMetadata, tableToPdf, textToPdf } from "@/lib/pdf-ops";
-import { parseCsv } from "@/lib/csv";
+import { extractPdfText, imagesToPdf, reversePdf, stripPdfMetadata } from "@/lib/pdf-ops";
+import { drawUpright, embedUpright } from "@/lib/pdf/upright";
 
 export interface PdfFile {
     name: string;
@@ -125,15 +125,13 @@ export async function resizePages(files: PdfFile[], fields: Fields): Promise<Pdf
     const target = SIZES[fields.size || "a4"];
     if (!target) throw new Error("Choose a page size.");
     const out = await PDFDocument.create();
-    const embedded = await out.embedPages(src.getPages());
     const margin = Number(fields.margin || 0);
-    src.getPages().forEach((page, i) => {
-        const { width, height } = page.getSize();
+    (await embedUpright(out, src.getPages())).forEach(({ page, width, height }) => {
         const landscape = fields.orientation === "auto" ? width > height : fields.orientation === "landscape";
         const [tw, th] = landscape ? [target[1], target[0]] : target;
         const scale = Math.min((tw - 2 * margin) / width, (th - 2 * margin) / height);
         const np = out.addPage([tw, th]);
-        np.drawPage(embedded[i], { x: (tw - width * scale) / 2, y: (th - height * scale) / 2, xScale: scale, yScale: scale });
+        np.drawPage(page, { x: (tw - width * scale) / 2, y: (th - height * scale) / 2, xScale: scale, yScale: scale });
     });
     return pdfOut(`${stem(f.name)}-${fields.size || "a4"}.pdf`, await out.save());
 }
@@ -169,18 +167,18 @@ export async function splitSpreads(files: PdfFile[], fields: Fields): Promise<Pd
     const vertical = fields.direction === "horizontal-cut";
     for (const i of src.getPageIndices()) {
         const [a, b] = await out.copyPages(src, [i, i]);
-        const { x, y, width, height } = a.getMediaBox();
-        if (vertical) {
-            a.setCropBox(x, y + height / 2, width, height / 2);
-            a.setMediaBox(x, y + height / 2, width, height / 2);
-            b.setCropBox(x, y, width, height / 2);
-            b.setMediaBox(x, y, width, height / 2);
-        } else {
-            a.setCropBox(x, y, width / 2, height);
-            a.setMediaBox(x, y, width / 2, height);
-            b.setCropBox(x + width / 2, y, width / 2, height);
-            b.setMediaBox(x + width / 2, y, width / 2, height);
-        }
+        const { x, y, width, height } = a.getCropBox();
+        const angle = ((a.getRotation().angle % 360) + 360) % 360;
+        // On a page turned sideways, a cut that looks vertical runs across the page's own height.
+        const halves: [number, number, number, number][] = vertical !== (angle % 180 !== 0)
+            ? [[x, y + height / 2, width, height / 2], [x, y, width, height / 2]]
+            : [[x, y, width / 2, height], [x + width / 2, y, width / 2, height]];
+        // Keep the reading order: left before right, top before bottom, as displayed.
+        if (angle === 180 || angle === (vertical ? 270 : 90)) halves.reverse();
+        [a, b].forEach((page, k) => {
+            page.setCropBox(...halves[k]);
+            page.setMediaBox(...halves[k]);
+        });
         out.addPage(a);
         out.addPage(b);
     }
@@ -196,7 +194,7 @@ export async function nUp(files: PdfFile[], fields: Fields): Promise<PdfToolResu
     const sheet = SIZES[fields.size || "a4"];
     const [sw, sh] = per === 2 || per === 6 ? [sheet[1], sheet[0]] : sheet;
     const out = await PDFDocument.create();
-    const embedded = await out.embedPages(src.getPages());
+    const embedded = await embedUpright(out, src.getPages());
     const gap = 12;
     for (let s = 0; s < embedded.length; s += per) {
         const page = out.addPage([sw, sh]);
@@ -206,7 +204,7 @@ export async function nUp(files: PdfFile[], fields: Fields): Promise<PdfToolResu
             const scale = Math.min(cw / e.width, ch / e.height);
             const x = gap + col * (cw + gap) + (cw - e.width * scale) / 2;
             const y = sh - gap - (row + 1) * ch - row * gap + (ch - e.height * scale) / 2;
-            page.drawPage(e, { x, y, xScale: scale, yScale: scale });
+            page.drawPage(e.page, { x, y, xScale: scale, yScale: scale });
             if (fields.border === "yes") page.drawRectangle({ x, y, width: e.width * scale, height: e.height * scale, borderColor: rgb(0.7, 0.7, 0.7), borderWidth: 0.5 });
         });
     }
@@ -219,7 +217,7 @@ export async function booklet(files: PdfFile[]): Promise<PdfToolResult> {
     const count = src.getPageCount();
     const total = Math.ceil(count / 4) * 4;
     const out = await PDFDocument.create();
-    const embedded = await out.embedPages(src.getPages());
+    const embedded = await embedUpright(out, src.getPages());
     const { width, height } = embedded[0];
     const order: (number | null)[] = [];
     for (let i = 0; i < total / 2; i += 2) order.push(total - 1 - i, i, i + 1, total - 2 - i);
@@ -229,7 +227,7 @@ export async function booklet(files: PdfFile[]): Promise<PdfToolResult> {
             if (idx === null || idx >= count) return;
             const e = embedded[idx];
             const scale = Math.min(width / e.width, height / e.height);
-            sheet.drawPage(e, { x: side * width + (width - e.width * scale) / 2, y: (height - e.height * scale) / 2, xScale: scale, yScale: scale });
+            sheet.drawPage(e.page, { x: side * width + (width - e.width * scale) / 2, y: (height - e.height * scale) / 2, xScale: scale, yScale: scale });
         });
     }
     return { ...pdfOut(`${stem(f.name)}-booklet.pdf`, await out.save()), text: `${total / 4} sheet(s), printed double-sided and folded in half. ${total - count ? `${total - count} blank page(s) were added to make a multiple of 4.` : ""}` };
@@ -249,11 +247,12 @@ async function stamp(files: PdfFile[], label: (i: number, n: number) => string, 
     const pages = doc.getPages();
     pages.forEach((page, i) => {
         const text = label(i, pages.length);
-        const { width, height } = page.getSize();
         const tw = font.widthOfTextAtSize(text, size);
-        const x = pos.endsWith("left") ? margin : pos.endsWith("right") ? width - margin - tw : (width - tw) / 2;
-        const y = pos.startsWith("top") ? height - margin - size : margin;
-        page.drawText(text, { x, y, size, font, color: rgb(0.1, 0.1, 0.1) });
+        drawUpright(page, ({ width, height }) => {
+            const x = pos.endsWith("left") ? margin : pos.endsWith("right") ? width - margin - tw : (width - tw) / 2;
+            const y = pos.startsWith("top") ? height - margin - size : margin;
+            page.drawText(text, { x, y, size, font, color: rgb(0.1, 0.1, 0.1) });
+        });
     });
     return pdfOut(`${stem(f.name)}-${suffix}.pdf`, await doc.save());
 }
@@ -286,11 +285,12 @@ export async function watermark(files: PdfFile[], fields: Fields): Promise<PdfTo
     const opacity = Math.max(0.05, Math.min(1, Number(fields.opacity || 20) / 100));
     const angle = Number(fields.angle || 45);
     for (const page of doc.getPages()) {
-        const { width, height } = page.getSize();
-        const size = Math.min(120, Number(fields.fontSize) || Math.min(width, height) / Math.max(4, text.length * 0.6));
-        const tw = font.widthOfTextAtSize(text, size);
-        const rad = (angle * Math.PI) / 180;
-        page.drawText(text, { x: width / 2 - (tw / 2) * Math.cos(rad) + (size / 2) * Math.sin(rad), y: height / 2 - (tw / 2) * Math.sin(rad) - (size / 2) * Math.cos(rad), size, font, color: rgb(0.5, 0.5, 0.5), opacity, rotate: degrees(angle) });
+        drawUpright(page, ({ width, height }) => {
+            const size = Math.min(120, Number(fields.fontSize) || Math.min(width, height) / Math.max(4, text.length * 0.6));
+            const tw = font.widthOfTextAtSize(text, size);
+            const rad = (angle * Math.PI) / 180;
+            page.drawText(text, { x: width / 2 - (tw / 2) * Math.cos(rad) + (size / 2) * Math.sin(rad), y: height / 2 - (tw / 2) * Math.sin(rad) - (size / 2) * Math.cos(rad), size, font, color: rgb(0.5, 0.5, 0.5), opacity, rotate: degrees(angle) });
+        });
     }
     return pdfOut(`${stem(f.name)}-watermarked.pdf`, await doc.save());
 }
@@ -714,31 +714,4 @@ export async function imagesIntoPdf(files: PdfFile[]): Promise<PdfToolResult> {
     if (bad) throw new Error(`${bad.name} is not a PNG or JPG image.`);
     const bytes = await imagesToPdf(files.map((f) => ({ bytes: f.bytes, type: f.type || (/\.png$/i.test(f.name) ? "image/png" : "image/jpeg") })));
     return { ...pdfOut(`${files.length === 1 ? stem(files[0].name) : "images"}.pdf`, bytes), text: `Created a ${files.length}-page PDF.` };
-}
-
-export async function csvIntoPdf(files: PdfFile[], fields: Fields): Promise<PdfToolResult> {
-    const f = one(files);
-    const text = new TextDecoder().decode(f.bytes);
-    const first = text.split(/\r?\n/, 1)[0];
-    const rows = parseCsv(text.trim().replace(/\r\n?/g, "\n"), first.includes("\t") ? "\t" : first.split(";").length > first.split(",").length ? ";" : ",");
-    if (!rows.length) throw new Error("The CSV file is empty.");
-    return pdfOut(`${stem(f.name)}.pdf`, await tableToPdf(rows, (fields.title ?? "").trim() || stem(f.name)));
-}
-
-export async function textFileIntoPdf(files: PdfFile[], fields: Fields): Promise<PdfToolResult> {
-    const f = one(files);
-    let text = new TextDecoder().decode(f.bytes);
-    if (fields.markdown === "yes" || /\.(md|markdown)$/i.test(f.name)) {
-        text = text
-            .replace(/^```[^\n]*\n?/gm, "")
-            .replace(/^#{1,6}\s+(.+)$/gm, (_, h: string) => h.toUpperCase())
-            .replace(/\*\*(.+?)\*\*|__(.+?)__/g, "$1$2")
-            .replace(/(^|\W)[*_](\S.*?)[*_](?=\W|$)/g, "$1$2")
-            .replace(/!\[([^\]]*)\]\([^)]*\)/g, "[image: $1]")
-            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
-            .replace(/^\s*[-*+]\s+/gm, "• ")
-            .replace(/^>\s?/gm, "  ");
-    }
-    if (!text.trim()) throw new Error("The file has no text.");
-    return pdfOut(`${stem(f.name)}.pdf`, await textToPdf(text, (fields.title ?? "").trim() || stem(f.name)));
 }

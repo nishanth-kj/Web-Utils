@@ -2,6 +2,7 @@
 
 import { strFromU8, unzipSync, zipSync } from "fflate";
 import { degrees, PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNull, PDFNumber, PDFRef, type PDFPage } from "pdf-lib";
+import { drawUpright, embedUpright } from "./upright";
 import { decryptPdf, encryptPdf, isEncrypted, PERMISSIONS } from "./security";
 
 export interface PdfIn {
@@ -119,12 +120,13 @@ export async function signPdf(files: PdfIn[], fields: Fields = {}): Promise<PdfO
     const font = dateText || fields.name ? await doc.embedFont("Helvetica") : null;
     for (const i of targets) {
         const page = doc.getPage(i);
-        const { width, height } = page.getSize();
-        const w = width * widthPct, h = (w / img.width) * img.height;
-        const x = margin + (width - w - margin * 2) * fx, y = margin + 14 + (height - h - margin * 2 - 14) * fy;
-        page.drawImage(img, { x, y, width: w, height: h });
-        const caption = [fields.name?.trim(), dateText].filter(Boolean).join("  ·  ");
-        if (caption && font) page.drawText(caption, { x, y: y - 12, size: 9, font });
+        drawUpright(page, ({ width, height }) => {
+            const w = width * widthPct, h = (w / img.width) * img.height;
+            const x = margin + (width - w - margin * 2) * fx, y = margin + 14 + (height - h - margin * 2 - 14) * fy;
+            page.drawImage(img, { x, y, width: w, height: h });
+            const caption = [fields.name?.trim(), dateText].filter(Boolean).join("  ·  ");
+            if (caption && font) page.drawText(caption, { x, y: y - 12, size: 9, font });
+        });
     }
     return { text: `Signature placed on ${targets.length === 1 ? `page ${targets[0] + 1}` : `${targets.length} pages`}. This is a visible signature image, not a certificate-based digital signature.`, files: [pdfFile(`${stem(f.name)}-signed.pdf`, await doc.save())] };
 }
@@ -135,24 +137,22 @@ export async function letterheadOverlay(files: PdfIn[], fields: Fields = {}): Pr
     const [docFile, headFile] = pdfs;
     const doc = await load(docFile);
     const head = await load(headFile);
-    const [first] = await doc.embedPdf(head, [0]);
-    const rest = head.getPageCount() > 1 ? (await doc.embedPdf(head, [1]))[0] : first;
+    const [first, rest = first] = await embedUpright(doc, head.getPages().slice(0, 2));
     const which = fields.pages || "all";
     const behind = fields.layer !== "over";
     doc.getPages().forEach((page: PDFPage, i) => {
         if (which === "first" && i > 0) return;
         const emb = i === 0 ? first : rest;
-        const { width, height } = page.getSize();
+        drawUpright(page, ({ width, height }) => page.drawPage(emb.page, { x: 0, y: 0, xScale: width / emb.width, yScale: height / emb.height }));
         if (behind) {
-            // Draw first, then move the page's original content after it so the letterhead sits underneath.
-            page.drawPage(emb, { x: 0, y: 0, width, height });
+            // Move the page's original content after the letterhead so it sits underneath.
             const contents = page.node.Contents();
             if (contents instanceof PDFArray && contents.size() > 1) {
                 const last = contents.get(contents.size() - 1);
                 const items = [last, ...Array.from({ length: contents.size() - 1 }, (_, k) => contents.get(k))];
                 page.node.set(PDFName.of("Contents"), doc.context.obj(items));
             }
-        } else page.drawPage(emb, { x: 0, y: 0, width, height });
+        }
     });
     return { text: `Letterhead applied ${behind ? "behind" : "over"} ${which === "first" ? "the first page" : "every page"}${head.getPageCount() > 1 ? " (its page 2 on following pages)" : ""}.`, files: [pdfFile(`${stem(docFile.name)}-letterhead.pdf`, await doc.save())] };
 }
@@ -318,53 +318,14 @@ export async function organizePages(files: PdfIn[], fields: Fields = {}): Promis
 /* ---------- HTML, DOCX, PPTX and HEIC to PDF (browser) ---------- */
 
 const A4: [number, number] = [595.28, 841.89];
-const LETTER: [number, number] = [612, 792];
-
-/** Render sanitised HTML in an off-screen element and cut it into PDF pages. */
-export async function renderHtmlToPdf(html: string, fields: Fields = {}, title = "document"): Promise<Uint8Array> {
-    const [pw, ph] = fields.paper === "letter" ? LETTER : A4;
-    const landscape = fields.orientation === "landscape";
-    const [W, H] = landscape ? [ph, pw] : [pw, ph];
-    const margin = Math.max(0, Number(fields.margin ?? 40));
-    const cssWidth = 794 * ((W - margin * 2) / (A4[0] - 80));
-    const host = document.createElement("div");
-    host.style.cssText = `position:fixed;left:-10000px;top:0;width:${cssWidth}px;background:#fff;color:#111;font:14px/1.55 system-ui,sans-serif;padding:0`;
-    const clean = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+="[^"]*"/gi, "").replace(/<(iframe|object|embed)[\s\S]*?>/gi, "");
-    host.innerHTML = `<style>img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 6px}pre{white-space:pre-wrap}</style>${clean}`;
-    document.body.appendChild(host);
-    try {
-        await Promise.all([...host.querySelectorAll("img")].map((img) => (img.complete ? null : new Promise((ok) => ((img.onload = ok), (img.onerror = ok))))));
-        const { toCanvas } = await import("html-to-image");
-        const scale = 2;
-        const canvas = await toCanvas(host, { pixelRatio: scale, backgroundColor: "#ffffff", cacheBust: false });
-        const doc = await PDFDocument.create();
-        doc.setTitle(title);
-        const contentW = W - margin * 2, contentH = H - margin * 2;
-        const pxPerPt = canvas.width / contentW;
-        const sliceH = Math.floor(contentH * pxPerPt);
-        for (let y = 0; y < canvas.height; y += sliceH) {
-            const h = Math.min(sliceH, canvas.height - y);
-            const part = document.createElement("canvas");
-            part.width = canvas.width;
-            part.height = h;
-            part.getContext("2d")!.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
-            const blob = await new Promise<Blob | null>((ok) => part.toBlob(ok, "image/jpeg", 0.92));
-            const img = await doc.embedJpg(new Uint8Array(await blob!.arrayBuffer()));
-            const page = doc.addPage([W, H]);
-            page.drawImage(img, { x: margin, y: H - margin - h / pxPerPt, width: contentW, height: h / pxPerPt });
-        }
-        return await doc.save();
-    } finally {
-        host.remove();
-    }
-}
+/** What to tell the reader about pictures that could not be loaded. */
+const missingNote = (count: number) => (count ? ` ${count} linked picture${count === 1 ? "" : "s"} could not be loaded and ${count === 1 ? "was" : "were"} left out.` : "");
 
 export async function htmlToPdf(files: PdfIn[], fields: Fields = {}): Promise<PdfOut> {
-    const html = fields.html?.trim() || (files[0] ? strFromU8(files[0].bytes) : "");
-    if (!html.trim()) throw new Error("Paste HTML or choose an .html file.");
-    const name = files[0] ? stem(files[0].name) : "page";
-    const bytes = await renderHtmlToPdf(html, fields, name);
-    return { text: "Rendered with your browser's layout engine. Scripts are removed and external images only load if the site allows it.", files: [pdfFile(`${name}.pdf`, bytes)] };
+    if (!files[0]) throw new Error("Choose an .html file.");
+    const { renderHtmlToPdf } = await import("@/lib/pdf/html-pages");
+    const { bytes, missingImages } = await renderHtmlToPdf(strFromU8(files[0].bytes), fields, stem(files[0].name));
+    return { text: `Laid out by your browser with scripts removed.${missingNote(missingImages)}`, files: [pdfFile(`${stem(files[0].name)}.pdf`, bytes)] };
 }
 
 const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -421,8 +382,9 @@ export async function docxToPdf(files: PdfIn[], fields: Fields = {}): Promise<Pd
     const f = files.find((x) => /\.docx$/i.test(x.name));
     if (!f) throw new Error("Choose a .docx file.");
     const { docxBytesToMarkdown } = await import("@/lib/docx-markdown");
-    const html = markdownToHtml(docxBytesToMarkdown(f.bytes));
-    return { text: "Converted through the document's text, headings, lists and tables. Fonts, columns and floating images are simplified.", files: [pdfFile(`${stem(f.name)}.pdf`, await renderHtmlToPdf(html, fields, stem(f.name)))] };
+    const { renderHtmlToPdf } = await import("@/lib/pdf/html-pages");
+    const { bytes, missingImages } = await renderHtmlToPdf(markdownToHtml(docxBytesToMarkdown(f.bytes)), fields, stem(f.name));
+    return { text: `Converted through the document's text, headings, lists and tables. Fonts, columns and floating images are simplified.${missingNote(missingImages)}`, files: [pdfFile(`${stem(f.name)}.pdf`, bytes)] };
 }
 
 /** Text of each slide in order: [title, ...paragraphs]. */
@@ -445,8 +407,9 @@ export async function pptxToPdf(files: PdfIn[], fields: Fields = {}): Promise<Pd
     const f = files.find((x) => /\.pptx$/i.test(x.name));
     if (!f) throw new Error("Choose a .pptx file.");
     const slides = pptxSlides(f.bytes);
-    const html = slides.map((s, i) => `<section style="height:540px;box-sizing:border-box;padding:48px 56px;border:1px solid #ddd;margin-bottom:24px;page-break-after:always"><div style="color:#888;font-size:12px">Slide ${i + 1}</div><h1 style="font-size:32px;margin:8px 0 20px">${escHtml(s[0] ?? "")}</h1><ul style="font-size:20px">${s.slice(1).map((p) => `<li>${escHtml(p)}</li>`).join("")}</ul></section>`).join("");
-    const bytes = await renderHtmlToPdf(html, { orientation: "landscape", margin: "24", ...fields }, stem(f.name));
+    const html = slides.map((s, i) => `<section style="height:640px;box-sizing:border-box;padding:48px 56px;border:1px solid #ddd;break-after:page"><div style="color:#888;font-size:12px">Slide ${i + 1}</div><h1 style="font-size:32px;margin:8px 0 20px">${escHtml(s[0] ?? "")}</h1><ul style="font-size:20px">${s.slice(1).map((p) => `<li>${escHtml(p)}</li>`).join("")}</ul></section>`).join("");
+    const { renderHtmlToPdf } = await import("@/lib/pdf/html-pages");
+    const { bytes } = await renderHtmlToPdf(html, { orientation: "landscape", margin: "24", ...fields }, stem(f.name));
     return { text: `${slides.length} slides converted as text outlines (titles and bullet points). Pictures, charts and slide designs are not kept.`, files: [pdfFile(`${stem(f.name)}.pdf`, bytes)] };
 }
 

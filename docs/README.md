@@ -14,6 +14,7 @@ Welcome to the **Web Utils** documentation. This directory provides comprehensiv
 | **[WebAssembly](./WASM.md)** | WASM decision matrix, JS API, `wasm-pack` build, and CI policy. |
 | **[Performance](./PERFORMANCE.md)** | Benchmark matrix, bundle budgets, and profiling notes. |
 | **[Tools Guide](./TOOLS.md)** | In-depth feature breakdown for all developer utilities, visualizers, editors, and formatters. |
+| **[PDF Editor](./PDF-EDITOR.md)** | How the PDF Editor is built, its limits, and what is not built yet. |
 | **[Contributing](./CONTRIBUTING.md)** | How to set up local development, follow commit conventions, and open pull requests. |
 | **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, GitHub Pages deploys behind Cloudflare, IndexNow, and SEO. |
 | **[Design System](./DESIGN.md)** | Visual language, colours, typography, layout and component rules for every page. |

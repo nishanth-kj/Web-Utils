@@ -1,6 +1,7 @@
 /** More pdf-lib page tools: images, headers and footers, page numbers, margins, crop, combine, duplicate, insert, interleave, extract, forms, image export, compression and text edits. */
 
 import { strToU8, zipSync } from "fflate";
+import { displayedSize, drawUpright } from "@/lib/pdf/upright";
 import { decodePDFRawStream, PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, rgb, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
 
 export interface PIn {
@@ -75,16 +76,17 @@ export async function addImageToPdf(files: PIn[], fields: Fields = {}): Promise<
     const opacity = Math.max(0.05, Math.min(1, num(fields, "opacity", 100) / 100));
     for (const i of targets) {
         const page = doc.getPage(i);
-        const { width, height } = page.getSize();
-        const w = (width * Math.max(1, Math.min(100, num(fields, "size", 40)))) / 100, h = (w / embedded.width) * embedded.height;
-        const m = num(fields, "margin", 36);
-        page.drawImage(embedded, { x: m + (width - w - m * 2) * fx, y: m + (height - h - m * 2) * fy, width: w, height: h, opacity });
+        drawUpright(page, ({ width, height }) => {
+            const w = (width * Math.max(1, Math.min(100, num(fields, "size", 40)))) / 100, h = (w / embedded.width) * embedded.height;
+            const m = num(fields, "margin", 36);
+            page.drawImage(embedded, { x: m + (width - w - m * 2) * fx, y: m + (height - h - m * 2) * fy, width: w, height: h, opacity });
+        });
     }
     return { text: `${img.name} placed on ${targets.length} page${targets.length === 1 ? "" : "s"}.`, files: [out(`${stem(f.name)}-with-image.pdf`, await doc.save())] };
 }
 
 export async function combinePdfAndImages(files: PIn[], fields: Fields = {}): Promise<POut> {
-    if (files.length < 2) throw new Error("Choose at least two PDFs or images; they are combined in the order chosen.");
+    if (!files.length) throw new Error("Choose PDFs or images; they are combined in the order chosen.");
     const doc = await PDFDocument.create();
     const fit = fields.page || "a4";
     const A4: [number, number] = [595.28, 841.89];
@@ -113,11 +115,12 @@ export function fillTokens(template: string, n: number, total: number, file: str
 }
 
 function drawLine(page: PDFPage, text: string, font: PDFFont, size: number, where: "top" | "bottom", align: string, margin: number, color = rgb(0.2, 0.2, 0.2)) {
-    const { width, height } = page.getSize();
     const t = winAnsi(text);
     const w = font.widthOfTextAtSize(t, size);
-    const x = align === "left" ? margin : align === "right" ? width - margin - w : (width - w) / 2;
-    page.drawText(t, { x, y: where === "top" ? height - margin - size : margin, size, font, color });
+    drawUpright(page, ({ width, height }) => {
+        const x = align === "left" ? margin : align === "right" ? width - margin - w : (width - w) / 2;
+        page.drawText(t, { x, y: where === "top" ? height - margin - size : margin, size, font, color });
+    });
 }
 
 export async function headerFooter(files: PIn[], fields: Fields = {}): Promise<POut> {
@@ -169,31 +172,6 @@ export function toRoman(n: number): string {
     return s;
 }
 
-export async function addTextToPdf(files: PIn[], fields: Fields = {}): Promise<POut> {
-    const f = firstPdf(files);
-    const doc = await load(f);
-    const fonts = { sans: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold), serif: await doc.embedFont(StandardFonts.TimesRoman), mono: await doc.embedFont(StandardFonts.Courier) };
-    const lines = (fields.edits ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    if (!lines.length) throw new Error("Add lines like: 1, 10, 90, 14, Approved — page, x %, y % from top, size, text.");
-    const hex = /^#?([0-9a-f]{6})$/i.exec(fields.color ?? "");
-    const color = hex ? rgb(parseInt(hex[1].slice(0, 2), 16) / 255, parseInt(hex[1].slice(2, 4), 16) / 255, parseInt(hex[1].slice(4), 16) / 255) : rgb(0, 0, 0);
-    for (const [i, line] of lines.entries()) {
-        const m = /^(\d+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*(.+)$/.exec(line);
-        if (!m) throw new Error(`Line ${i + 1}: use page, x %, y %, size, text.`);
-        const pi = Number(m[1]) - 1;
-        if (pi < 0 || pi >= doc.getPageCount()) throw new Error(`Line ${i + 1}: the PDF has ${doc.getPageCount()} pages.`);
-        const page = doc.getPage(pi);
-        const { width, height } = page.getSize();
-        const size = Number(m[4]);
-        page.drawText(winAnsi(m[5]), { x: (Number(m[2]) / 100) * width, y: height - (Number(m[3]) / 100) * height - size, size, font: fonts[(fields.font as keyof typeof fonts) || "sans"] ?? fonts.sans, color });
-        if (fields.box === "yes") {
-            const w = fonts.sans.widthOfTextAtSize(winAnsi(m[5]), size);
-            page.drawRectangle({ x: (Number(m[2]) / 100) * width - 2, y: height - (Number(m[3]) / 100) * height - size * 1.25, width: w + 4, height: size * 1.4, borderColor: color, borderWidth: 0.75 });
-        }
-    }
-    return { text: `${lines.length} text item${lines.length === 1 ? "" : "s"} added.`, files: [out(`${stem(f.name)}-edited.pdf`, await doc.save())] };
-}
-
 /* ---------- page boxes ---------- */
 
 export async function addMargins(files: PIn[], fields: Fields = {}): Promise<POut> {
@@ -203,7 +181,7 @@ export async function addMargins(files: PIn[], fields: Fields = {}): Promise<POu
     const m = num(fields, "margin", fields.unit === "mm" ? 10 : 36) * unit;
     if (m <= 0 || m > 400) throw new Error("Use a margin between 0 and about 14 cm.");
     for (const p of doc.getPages()) {
-        const box = p.getMediaBox();
+        const box = p.getCropBox();
         p.setMediaBox(box.x - m, box.y - m, box.width + m * 2, box.height + m * 2);
         p.setCropBox(box.x - m, box.y - m, box.width + m * 2, box.height + m * 2);
         if (fields.color && /^#[0-9a-f]{6}$/i.test(fields.color) && fields.color.toLowerCase() !== "#ffffff") {
@@ -225,8 +203,11 @@ export async function cropPdf(files: PIn[], fields: Fields = {}): Promise<POut> 
     const targets = new Set(pages(fields.pages, doc.getPageCount()));
     doc.getPages().forEach((p, i) => {
         if (!targets.has(i)) return;
-        const b = p.getMediaBox();
-        const [t, r, bo, l] = vals.map((v, k) => (unit === "%" ? (v / 100) * (k % 2 ? b.width : b.height) : unit === "mm" ? (v * 72) / 25.4 : v));
+        const b = p.getCropBox();
+        // Edges are named as displayed, so turn them back to the page's own edges.
+        const quarter = (((p.getRotation().angle / 90) % 4) + 4) % 4;
+        const own = vals.map((_, k) => vals[(k + quarter) % 4]);
+        const [t, r, bo, l] = own.map((v, k) => (unit === "%" ? (v / 100) * (k % 2 ? b.width : b.height) : unit === "mm" ? (v * 72) / 25.4 : v));
         if (l + r >= b.width - 10 || t + bo >= b.height - 10) throw new Error(`The crop removes all of page ${i + 1}.`);
         p.setCropBox(b.x + l, b.y + bo, b.width - l - r, b.height - t - bo);
         if (fields.hard === "yes") p.setMediaBox(b.x + l, b.y + bo, b.width - l - r, b.height - t - bo);
@@ -296,7 +277,7 @@ export async function insertBlankPages(files: PIn[], fields: Fields = {}): Promi
     const after = Math.round(num(fields, "after", count));
     if (after < 0 || after > count) throw new Error(`"Insert after page" must be from 0 (at the start) to ${count}.`);
     const n = Math.max(1, Math.min(100, Math.round(num(fields, "count", 1))));
-    const ref = doc.getPage(Math.max(0, Math.min(count - 1, after - 1))).getSize();
+    const ref = displayedSize(doc.getPage(Math.max(0, Math.min(count - 1, after - 1))));
     const size: [number, number] = fields.size === "a4" ? [595.28, 841.89] : fields.size === "letter" ? [612, 792] : [ref.width, ref.height];
     for (let i = 0; i < n; i++) doc.insertPage(after + i, size);
     if (fields.every === "yes") {
@@ -305,7 +286,7 @@ export async function insertBlankPages(files: PIn[], fields: Fields = {}): Promi
         const d = await PDFDocument.create();
         for (const [i, p] of (await d.copyPages(fresh, fresh.getPageIndices())).entries()) {
             d.addPage(p);
-            const s = fresh.getPage(i).getSize();
+            const s = displayedSize(fresh.getPage(i));
             d.addPage([s.width, s.height]);
         }
         return { text: `A blank page was added after each of ${count} pages.`, files: [out(`${stem(f.name)}-blank-pages.pdf`, await d.save())] };
