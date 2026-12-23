@@ -15,6 +15,7 @@ import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useHasMounted } from '@/hooks/use-has-mounted';
 import { useI18n } from '@/components/layout/locale-provider';
 import { filterLocales } from '@/lib/i18n';
+import { clearSavedWork } from "@/lib/pdf/saved-work";
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -301,7 +302,7 @@ export default function SettingsPage() {
                                 onClick={() => {
                                     if (confirm(t("settings.resetConfirm"))) {
                                         localStorage.clear();
-                                        window.location.reload();
+                                        void clearSavedWork().catch(() => undefined).finally(() => window.location.reload());
                                     }
                                 }}
                             >

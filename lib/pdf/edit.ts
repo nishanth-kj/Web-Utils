@@ -2,6 +2,7 @@
 
 import { strFromU8, unzipSync, zipSync } from "fflate";
 import { degrees, PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNull, PDFNumber, PDFRef, type PDFPage } from "pdf-lib";
+import { textWriter, type TextFace } from "@/lib/pdf/any-text";
 import { drawUpright, embedUpright } from "./upright";
 import { decryptPdf, encryptPdf, isEncrypted, PERMISSIONS } from "./security";
 
@@ -117,15 +118,16 @@ export async function signPdf(files: PdfIn[], fields: Fields = {}): Promise<PdfO
     const [fx, fy] = POS[fields.position || "bottom-right"] ?? POS["bottom-right"];
     const margin = Number(fields.margin) || 36;
     const dateText = fields.date === "yes" ? new Date().toISOString().slice(0, 10) : "";
-    const font = dateText || fields.name ? await doc.embedFont("Helvetica") : null;
+    const caption = [fields.name?.trim(), dateText].filter(Boolean).join("  ·  ");
+    const face: TextFace = { font: "sans" };
+    const writer = caption ? await textWriter(doc, [{ text: caption, face }]) : null;
     for (const i of targets) {
         const page = doc.getPage(i);
         drawUpright(page, ({ width, height }) => {
             const w = width * widthPct, h = (w / img.width) * img.height;
             const x = margin + (width - w - margin * 2) * fx, y = margin + 14 + (height - h - margin * 2 - 14) * fy;
             page.drawImage(img, { x, y, width: w, height: h });
-            const caption = [fields.name?.trim(), dateText].filter(Boolean).join("  ·  ");
-            if (caption && font) page.drawText(caption, { x, y: y - 12, size: 9, font });
+            writer?.draw(page, caption, face, { x, y: y - 12, size: 9 });
         });
     }
     return { text: `Signature placed on ${targets.length === 1 ? `page ${targets[0] + 1}` : `${targets.length} pages`}. This is a visible signature image, not a certificate-based digital signature.`, files: [pdfFile(`${stem(f.name)}-signed.pdf`, await doc.save())] };

@@ -3,7 +3,8 @@
  * receipt scanning and searchable PDFs. Pure receipt parsing is exported for tests.
  */
 
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { PDFDocument } from "pdf-lib";
+import { HiddenText } from "@/lib/pdf/hidden-text";
 import { withBasePath } from "@/lib/base-path";
 
 export interface OcrIn {
@@ -191,7 +192,7 @@ export async function ocrPdf(files: OcrIn[], fields: Fields = {}): Promise<OcrOu
         sizes.push([(c.width / dpi) * 72, (c.height / dpi) * 72]);
     }
     const out = await PDFDocument.create();
-    const font = await out.embedFont(StandardFonts.Helvetica);
+    const hidden = new HiddenText(out);
     let words = 0, confSum = 0;
     const allText: string[] = [];
     for (const [i, c] of canvases.entries()) {
@@ -204,17 +205,17 @@ export async function ocrPdf(files: OcrIn[], fields: Fields = {}): Promise<OcrOu
         page.drawImage(await out.embedJpg(new Uint8Array(await blob!.arrayBuffer())), { x: 0, y: 0, width: pw, height: ph });
         const k = pw / c.width;
         for (const w of r.words) {
-            const text = w.text.replace(/[^\x20-\x7e\xa0-\xff]/g, "");
+            const { text } = w;
             if (!text.trim() || w.confidence < 30) continue;
             const h = (w.bbox.y1 - w.bbox.y0) * k;
             const width = (w.bbox.x1 - w.bbox.x0) * k;
             const size = Math.max(4, h * 0.9);
-            const natural = font.widthOfTextAtSize(text, size) || 1;
             // Invisible text sized to cover each word, so search and selection line up with the scan.
-            page.drawText(text, { x: w.bbox.x0 * k, y: ph - w.bbox.y1 * k + h * 0.15, size: size * Math.min(3, width / natural), font, opacity: 0 });
+            hidden.draw(page, text, { x: w.bbox.x0 * k, y: ph - w.bbox.y1 * k + h * 0.15, size, width });
             words++;
         }
     }
+    hidden.finish();
     const bytes = await out.save();
     return {
         text: `${canvases.length} page${canvases.length === 1 ? "" : "s"} recognised, ${words} words added as a hidden text layer (average confidence ${Math.round(confSum / canvases.length)}%). The PDF is now searchable and its text can be copied.`,

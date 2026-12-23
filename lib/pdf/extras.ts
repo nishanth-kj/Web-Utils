@@ -3,7 +3,7 @@
 import { AFRelationship, PDFDict, PDFDocument, PDFHexString, PDFName, PDFArray } from "pdf-lib";
 import type { PdfFile, PdfResult } from "@/lib/pdf/operations";
 import { pages as pageSpec } from "@/lib/pdf/more";
-import { hexColor } from "@/lib/pdf/page-edits";
+import { hexColor } from "@/lib/pdf/any-text";
 import { drawUpright } from "@/lib/pdf/upright";
 
 type Fields = Record<string, string>;

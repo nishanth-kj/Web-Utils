@@ -80,8 +80,8 @@ describe("placeText", () => {
         expect([m[4], m[5]]).toEqual([25, 243]);
     });
 
-    it("names characters the built-in fonts cannot draw", async () => {
-        await expect(placeText(await sample(1), [{ ...item, text: "नमस्ते" }], style)).rejects.toThrow(/built-in PDF fonts/);
+    it("leaves shaped alphabets to the browser", async () => {
+        await expect(placeText(await sample(1), [{ ...item, text: "नमस्ते" }], style)).rejects.toThrow(/need a browser/);
         await expect(placeText(await sample(1), [{ ...item, text: "Café – €5" }], style)).resolves.toBeInstanceOf(Uint8Array);
     });
 

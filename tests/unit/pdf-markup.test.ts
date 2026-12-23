@@ -121,7 +121,7 @@ describe("text on the page", () => {
         const style = { font: "sans", size: 12, color: "#000000", bold: true } as const;
         const out = await replaceText(await sample(), [{ ...line, id: "a", page: 0, original: "Line 1", text: "Changed", background: "#ffffff", style }]);
         expect(await words(out)).toContain("Changed");
-        await expect(replaceText(await sample(), [{ ...line, id: "a", page: 0, original: "", text: "日本", background: "#ffffff", style }])).rejects.toThrow(/built-in PDF fonts/);
+        await expect(replaceText(await sample(), [{ ...line, id: "a", page: 0, original: "", text: "日本", background: "#ffffff", style }])).rejects.toThrow(/need a browser/);
     });
 });
 

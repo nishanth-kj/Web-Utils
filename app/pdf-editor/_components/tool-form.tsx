@@ -52,6 +52,8 @@ export function ToolForm({
     values,
     extra,
     busy,
+    disabled = false,
+    submitLabel,
     onValues,
     onExtra,
     onRun,
@@ -60,6 +62,8 @@ export function ToolForm({
     values: Record<string, string>;
     extra: File[];
     busy: boolean;
+    disabled?: boolean;
+    submitLabel?: string;
     onValues: (values: Record<string, string>) => void;
     onExtra: (files: File[]) => void;
     onRun: () => void;
@@ -93,8 +97,8 @@ export function ToolForm({
             {op.fields?.map((field) => (
                 <Field key={field.id} field={field} value={values[field.id] ?? ""} onChange={(value) => onValues({ ...values, [field.id]: value })} />
             ))}
-            <Button type="submit" className="w-full" disabled={busy || Boolean(op.extra && !op.extra.optional && !extra.length)}>
-                {busy ? "Working…" : op.kind === "edit" ? "Apply" : "Run"}
+            <Button type="submit" className="w-full" disabled={busy || disabled || Boolean(op.extra && !op.extra.optional && !extra.length)}>
+                {busy ? "Working…" : submitLabel ? submitLabel : op.kind === "edit" ? "Apply" : "Run"}
             </Button>
         </form>
     );

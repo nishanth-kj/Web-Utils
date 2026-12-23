@@ -9,16 +9,16 @@ import { cn } from "@/lib/utils";
 import { toolIcon } from "./tool-icons";
 
 /** Search and category filter over every PDF tool. Typing shows only the tools that match. */
-export function ToolBrowser({ wide = false, onChoose }: { wide?: boolean; onChoose: (op: PdfOperation) => void }) {
+export function ToolBrowser({ wide = false, only, onChoose }: { wide?: boolean; only?: (op: PdfOperation) => boolean; onChoose: (op: PdfOperation) => void }) {
     const [query, setQuery] = useState("");
     const [group, setGroup] = useState<string | null>(null);
     const input = useRef<HTMLInputElement>(null);
     const list = useRef<HTMLDivElement>(null);
     const searching = query.trim() !== "";
-    const matches = searchOperations(query);
+    const matches = only ? searchOperations(query).filter(only) : searchOperations(query);
     const sections = searching
         ? [{ title: `${matches.length} ${matches.length === 1 ? "tool" : "tools"}`, tools: matches }]
-        : PDF_GROUPS.filter((g) => !group || g === group).map((g) => ({ title: g, tools: matches.filter((op) => op.group === g) }));
+        : PDF_GROUPS.filter((g) => !group || g === group).map((g) => ({ title: g, tools: matches.filter((op) => op.group === g) })).filter((s) => s.tools.length);
 
     useEffect(() => {
         const focus = (e: KeyboardEvent) => {

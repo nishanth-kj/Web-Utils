@@ -1,7 +1,7 @@
 /** Drawings, highlights, notes, links and form fields placed on pages in the PDF editor. */
 
 import { BlendMode, LineCapStyle, PDFDocument, PDFHexString, PDFName, PDFString, type PDFPage } from "pdf-lib";
-import { hexColor } from "@/lib/pdf/page-edits";
+import { hexColor } from "@/lib/pdf/any-text";
 import type { Box } from "@/lib/pdf/page-text";
 import { drawUpright, pageRect } from "@/lib/pdf/upright";
 

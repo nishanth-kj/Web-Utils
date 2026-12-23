@@ -2,7 +2,8 @@
 
 import { strToU8, zipSync } from "fflate";
 import { displayedSize, drawUpright } from "@/lib/pdf/upright";
-import { decodePDFRawStream, PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, rgb, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
+import { decodePDFRawStream, PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, rgb, type PDFPage } from "pdf-lib";
+import { fieldFont, textWriter, type TextFace } from "@/lib/pdf/any-text";
 
 export interface PIn {
     name: string;
@@ -59,8 +60,6 @@ export function pages(spec: string | undefined, count: number, fallback: "all" |
     return [...set].sort((x, y) => x - y);
 }
 
-const winAnsi = (s: string) => s.normalize("NFC").replace(/[^\x20-\x7e\xa0-\xff€‘’“”–—•…]/g, "?");
-
 /* ---------- images on pages ---------- */
 
 const POS: Record<string, [number, number]> = { "top-left": [0, 1], top: [0.5, 1], "top-right": [1, 1], left: [0, 0.5], center: [0.5, 0.5], right: [1, 0.5], "bottom-left": [0, 0], bottom: [0.5, 0], "bottom-right": [1, 0] };
@@ -114,13 +113,24 @@ export function fillTokens(template: string, n: number, total: number, file: str
     return template.replace(/\{page\}|\{n\}/g, String(n)).replace(/\{pages\}|\{total\}/g, String(total)).replace(/\{date\}/g, date).replace(/\{file\}/g, file);
 }
 
-function drawLine(page: PDFPage, text: string, font: PDFFont, size: number, where: "top" | "bottom", align: string, margin: number, color = rgb(0.2, 0.2, 0.2)) {
-    const t = winAnsi(text);
-    const w = font.widthOfTextAtSize(t, size);
-    drawUpright(page, ({ width, height }) => {
-        const x = align === "left" ? margin : align === "right" ? width - margin - w : (width - w) / 2;
-        page.drawText(t, { x, y: where === "top" ? height - margin - size : margin, size, font, color });
-    });
+interface StampLine {
+    page: PDFPage;
+    text: string;
+    where: "top" | "bottom";
+    align: string;
+}
+
+/** Write one line at the top or bottom of each page. */
+async function drawStampLines(doc: PDFDocument, lines: StampLine[], font: "sans" | "serif", size: number, margin: number) {
+    const face: TextFace = { font, color: "#333333" };
+    const writer = await textWriter(doc, lines.map(({ text }) => ({ text, face })));
+    for (const { page, text, where, align } of lines) {
+        const w = writer.width(text, face, size);
+        drawUpright(page, ({ width, height }) => {
+            const x = align === "left" ? margin : align === "right" ? width - margin - w : (width - w) / 2;
+            writer.draw(page, text, face, { x, y: where === "top" ? height - margin - size : margin, size });
+        });
+    }
 }
 
 export async function headerFooter(files: PIn[], fields: Fields = {}): Promise<POut> {
@@ -128,7 +138,7 @@ export async function headerFooter(files: PIn[], fields: Fields = {}): Promise<P
     const header = fields.header ?? "", footer = fields.footer ?? "Page {page} of {pages}";
     if (!header.trim() && !footer.trim()) throw new Error("Type a header, a footer or both. Use {page}, {pages}, {date} and {file}.");
     const doc = await load(f);
-    const font = await doc.embedFont(fields.font === "serif" ? StandardFonts.TimesRoman : StandardFonts.Helvetica);
+    const lines: StampLine[] = [];
     const size = Math.max(5, Math.min(36, num(fields, "size", 10)));
     const margin = num(fields, "margin", 28);
     const total = doc.getPageCount();
@@ -137,16 +147,17 @@ export async function headerFooter(files: PIn[], fields: Fields = {}): Promise<P
     const skipFirst = fields.skipFirst === "yes";
     doc.getPages().forEach((p, i) => {
         if (!targets.has(i) || (skipFirst && i === 0)) return;
-        if (header.trim()) drawLine(p, fillTokens(header, i + 1, total, stem(f.name), date), font, size, "top", fields.align || "center", margin);
-        if (footer.trim()) drawLine(p, fillTokens(footer, i + 1, total, stem(f.name), date), font, size, "bottom", fields.align || "center", margin);
+        if (header.trim()) lines.push({ page: p, text: fillTokens(header, i + 1, total, stem(f.name), date), where: "top", align: fields.align || "center" });
+        if (footer.trim()) lines.push({ page: p, text: fillTokens(footer, i + 1, total, stem(f.name), date), where: "bottom", align: fields.align || "center" });
     });
+    await drawStampLines(doc, lines, fields.font === "serif" ? "serif" : "sans", size, margin);
     return { text: `Header and footer added to ${[...targets].filter((i) => !(skipFirst && i === 0)).length} pages.`, files: [out(`${stem(f.name)}-header-footer.pdf`, await doc.save())] };
 }
 
 export async function addPageNumbers(files: PIn[], fields: Fields = {}): Promise<POut> {
     const f = firstPdf(files);
     const doc = await load(f);
-    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const lines: StampLine[] = [];
     const total = doc.getPageCount();
     const start = Math.round(num(fields, "start", 1));
     const format = fields.format || "{n}";
@@ -158,9 +169,10 @@ export async function addPageNumbers(files: PIn[], fields: Fields = {}): Promise
         if (skip && i === 0) return;
         const label = format === "roman" ? toRoman(n) : fillTokens(format, n, total - (skip ? 1 : 0) + start - 1, stem(f.name), "");
         const al = align === "outside" ? (i % 2 ? "left" : "right") : align;
-        drawLine(p, label, font, size, pos, al === "center" ? "center" : al, num(fields, "margin", 28));
+        lines.push({ page: p, text: label, where: pos, align: al });
         n++;
     });
+    await drawStampLines(doc, lines, "sans", size, num(fields, "margin", 28));
     return { text: `Numbered ${n - start} pages starting at ${start}.`, files: [out(`${stem(f.name)}-numbered.pdf`, await doc.save())] };
 }
 
@@ -327,7 +339,7 @@ export async function fillForm(files: PIn[], fields: Fields = {}): Promise<POut>
         });
     const lines = (fields.values ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     if (!lines.length) return { text: `${all.length} fields. Copy these lines into the values box, change the right-hand side and run again:\n\n${describe().join("\n")}` };
-    const changed: string[] = [];
+    const changed: string[] = [], values: string[] = [];
     for (const line of lines) {
         const m = /^(.+?)\s*=\s*(.*)$/.exec(line);
         if (!m) throw new Error(`"${line}" should look like Field name = value.`);
@@ -335,13 +347,20 @@ export async function fillForm(files: PIn[], fields: Fields = {}): Promise<POut>
         const fl = all.find((x) => x.getName() === name.trim());
         if (!fl) throw new Error(`No field is named "${name.trim()}".`);
         const any = fl as unknown as Record<string, (v?: unknown) => unknown>;
-        if ("setText" in fl) any.setText(value);
+        if ("setText" in fl) {
+            any.setText(value);
+            values.push(value);
+        }
         else if ("check" in fl) /^(true|yes|x|1|on|checked)$/i.test(value.trim()) ? any.check() : any.uncheck();
-        else if ("select" in fl) any.select(value.trim());
+        else if ("select" in fl) {
+            any.select(value.trim());
+            values.push(value.trim());
+        }
         else continue;
         changed.push(name.trim());
     }
-    if (fields.flatten === "yes") form.flatten();
+    form.updateFieldAppearances(await fieldFont(doc, values));
+    if (fields.flatten === "yes") form.flatten({ updateFieldAppearances: false });
     return { text: `Filled ${changed.length} fields${fields.flatten === "yes" ? " and flattened the form so it can no longer be edited" : ""}.`, files: [out(`${stem(f.name)}-filled.pdf`, await doc.save())] };
 }
 

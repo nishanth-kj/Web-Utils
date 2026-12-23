@@ -1,6 +1,7 @@
 /** Turns HTML, text and tables into PDF pages with the browser's own layout engine. */
 
 import { PDFDocument, StandardFonts } from "pdf-lib";
+import { HiddenText } from "@/lib/pdf/hidden-text";
 
 export interface HtmlPageOptions {
     paper?: string;
@@ -193,8 +194,10 @@ export async function renderHtmlToPdf(html: string, options: HtmlPageOptions = {
 
         const doc = await PDFDocument.create();
         doc.setTitle(title);
+        // Western words keep a real font, so the editor can tell bold and regular apart.
         const fonts = [await doc.embedFont(StandardFonts.Helvetica), await doc.embedFont(StandardFonts.HelveticaBold)];
         const known = new Set(fonts[0].getCharacterSet());
+        const hidden = new HiddenText(doc);
         const canvas = document.createElement("canvas");
         for (let i = 0; i + 1 < cuts.length; i++) {
             const y = cuts[i], h = Math.max(1, cuts[i + 1] - y);
@@ -212,12 +215,13 @@ export async function renderHtmlToPdf(html: string, options: HtmlPageOptions = {
             sheet.drawImage(await doc.embedJpg(await blob.arrayBuffer()), { x: margin, y: H - margin - height, width: width * pt, height });
             for (const word of words) {
                 if (word.y < y - 0.5 || word.y >= y + h - 0.5) continue;
-                const text = [...word.text.normalize("NFC")].filter((ch) => known.has(ch.codePointAt(0)!)).join("");
-                if (!text) continue;
+                const text = word.text.normalize("NFC");
                 const baseline = word.y - y + (word.h + word.size * 0.72) / 2;
-                sheet.drawText(text, { x: margin + word.x * pt, y: H - margin - baseline * pt, size: word.size * pt, font: fonts[word.bold ? 1 : 0], opacity: 0 });
+                if ([...text].some((ch) => !known.has(ch.codePointAt(0)!))) hidden.draw(sheet, text, { x: margin + word.x * pt, y: H - margin - baseline * pt, size: word.size * pt, width: word.w * pt });
+                else sheet.drawText(text, { x: margin + word.x * pt, y: H - margin - baseline * pt, size: word.size * pt, font: fonts[word.bold ? 1 : 0], opacity: 0 });
             }
         }
+        hidden.finish();
         return { bytes: await doc.save(), missingImages };
     } finally {
         frame.remove();

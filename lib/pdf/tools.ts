@@ -14,14 +14,13 @@ import {
     PDFRef,
     PDFStream,
     PDFString,
-    StandardFonts,
     decodePDFRawStream,
-    degrees,
     rgb,
     type PDFObject,
     type PDFPage,
 } from "pdf-lib";
 import { extractPdfText, imagesToPdf, reversePdf, stripPdfMetadata } from "@/lib/pdf-ops";
+import { textWriter, type TextFace } from "@/lib/pdf/any-text";
 import { drawUpright, embedUpright } from "@/lib/pdf/upright";
 
 export interface PdfFile {
@@ -240,18 +239,20 @@ type Corner = "bottom-right" | "bottom-left" | "bottom-center" | "top-right" | "
 async function stamp(files: PdfFile[], label: (i: number, n: number) => string, fields: Fields, suffix: string): Promise<PdfToolResult> {
     const f = one(files);
     const doc = await load(f);
-    const font = await doc.embedFont(fields.bold === "yes" ? StandardFonts.HelveticaBold : StandardFonts.Helvetica);
+    const face: TextFace = { font: "sans", bold: fields.bold === "yes", color: "#1a1a1a" };
     const size = Number(fields.fontSize || 10);
     const pos = (fields.position || "bottom-right") as Corner;
     const margin = 24;
     const pages = doc.getPages();
+    const labels = pages.map((_, i) => label(i, pages.length));
+    const writer = await textWriter(doc, labels.map((text) => ({ text, face })));
     pages.forEach((page, i) => {
-        const text = label(i, pages.length);
-        const tw = font.widthOfTextAtSize(text, size);
+        const text = labels[i];
+        const tw = writer.width(text, face, size);
         drawUpright(page, ({ width, height }) => {
             const x = pos.endsWith("left") ? margin : pos.endsWith("right") ? width - margin - tw : (width - tw) / 2;
             const y = pos.startsWith("top") ? height - margin - size : margin;
-            page.drawText(text, { x, y, size, font, color: rgb(0.1, 0.1, 0.1) });
+            writer.draw(page, text, face, { x, y, size });
         });
     });
     return pdfOut(`${stem(f.name)}-${suffix}.pdf`, await doc.save());
@@ -281,15 +282,16 @@ export async function watermark(files: PdfFile[], fields: Fields): Promise<PdfTo
     const text = (fields.text ?? "").trim();
     if (!text) throw new Error("Enter the watermark text.");
     const doc = await load(f);
-    const font = await doc.embedFont(StandardFonts.HelveticaBold);
+    const face: TextFace = { font: "sans", bold: true, color: "#808080" };
+    const writer = await textWriter(doc, [{ text, face }]);
     const opacity = Math.max(0.05, Math.min(1, Number(fields.opacity || 20) / 100));
     const angle = Number(fields.angle || 45);
     for (const page of doc.getPages()) {
         drawUpright(page, ({ width, height }) => {
             const size = Math.min(120, Number(fields.fontSize) || Math.min(width, height) / Math.max(4, text.length * 0.6));
-            const tw = font.widthOfTextAtSize(text, size);
+            const tw = writer.width(text, face, size);
             const rad = (angle * Math.PI) / 180;
-            page.drawText(text, { x: width / 2 - (tw / 2) * Math.cos(rad) + (size / 2) * Math.sin(rad), y: height / 2 - (tw / 2) * Math.sin(rad) - (size / 2) * Math.cos(rad), size, font, color: rgb(0.5, 0.5, 0.5), opacity, rotate: degrees(angle) });
+            writer.draw(page, text, face, { x: width / 2 - (tw / 2) * Math.cos(rad) + (size / 2) * Math.sin(rad), y: height / 2 - (tw / 2) * Math.sin(rad) - (size / 2) * Math.cos(rad), size, opacity, rotate: angle });
         });
     }
     return pdfOut(`${stem(f.name)}-watermarked.pdf`, await doc.save());

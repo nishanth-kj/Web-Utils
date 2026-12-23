@@ -1,6 +1,7 @@
 /** Page arranging and free text placement for the PDF editor. */
 
-import { degrees, PDFDocument, PDFName, rgb, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
+import { degrees, PDFDocument, PDFName, type PDFPage } from "pdf-lib";
+import { hexColor, textWriter, type TextWriter } from "@/lib/pdf/any-text";
 import { drawUpright } from "@/lib/pdf/upright";
 
 export interface PagePlan {
@@ -29,50 +30,20 @@ export interface TextStyle {
     underline?: boolean;
 }
 
-/** Regular, bold, italic, bold italic. */
-const FONTS = {
-    sans: [StandardFonts.Helvetica, StandardFonts.HelveticaBold, StandardFonts.HelveticaOblique, StandardFonts.HelveticaBoldOblique],
-    serif: [StandardFonts.TimesRoman, StandardFonts.TimesRomanBold, StandardFonts.TimesRomanItalic, StandardFonts.TimesRomanBoldItalic],
-    mono: [StandardFonts.Courier, StandardFonts.CourierBold, StandardFonts.CourierOblique, StandardFonts.CourierBoldOblique],
-} as const;
 export const LINE_HEIGHT = 1.2;
-
-export function hexColor(hex: string) {
-    const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
-    if (!m) throw new Error("Choose a colour such as #000000.");
-    return rgb(parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255);
-}
-
-/** Loads the matching built-in font once per document. */
-function fontLoader(doc: PDFDocument) {
-    const loaded = new Map<string, Promise<PDFFont>>();
-    return (style: Pick<TextStyle, "font" | "bold" | "italic">) => {
-        const name = FONTS[style.font][(style.bold ? 1 : 0) + (style.italic ? 2 : 0)];
-        if (!loaded.has(name)) loaded.set(name, doc.embedFont(name));
-        return loaded.get(name)!;
-    };
-}
-
-function drawable(text: string, font: PDFFont): string {
-    const supported = new Set(font.getCharacterSet());
-    const clean = text.normalize("NFC");
-    const missing = [...clean].find((ch) => ch !== "\n" && !supported.has(ch.codePointAt(0)!));
-    if (missing) throw new Error(`"${missing}" is not in the built-in PDF fonts. They cover Western European letters, digits and punctuation.`);
-    return clean;
-}
 
 function checkSize(size: number) {
     if (!(size >= 1 && size <= 400)) throw new Error("Use a text size between 1 and 400.");
 }
 
 /** Draw lines with the first baseline at (x, y), in displayed coordinates. */
-function drawLines(page: PDFPage, text: string, x: number, y: number, font: PDFFont, style: TextStyle) {
+function drawLines(page: PDFPage, text: string, x: number, y: number, writer: TextWriter, style: TextStyle) {
     const color = hexColor(style.color);
     text.split("\n").forEach((line, k) => {
         const at = y - k * style.size * LINE_HEIGHT;
-        if (!line) return;
-        page.drawText(line, { x, y: at, size: style.size, font, color });
-        if (style.underline) page.drawLine({ start: { x, y: at - style.size * 0.12 }, end: { x: x + font.widthOfTextAtSize(line, style.size), y: at - style.size * 0.12 }, thickness: Math.max(0.5, style.size * 0.05), color });
+        if (!line.trim()) return;
+        writer.draw(page, line, style, { x, y: at, size: style.size });
+        if (style.underline) page.drawLine({ start: { x, y: at - style.size * 0.12 }, end: { x: x + writer.width(line, style, style.size), y: at - style.size * 0.12 }, thickness: Math.max(0.5, style.size * 0.05), color });
     });
 }
 
@@ -144,11 +115,10 @@ export async function placeText(bytes: Uint8Array, items: TextItem[], style: Tex
     hexColor(style.color);
     checkSize(style.size);
     const doc = await PDFDocument.load(bytes, { updateMetadata: false });
-    const font = await fontLoader(doc)(style);
+    const writer = await textWriter(doc, wanted.flatMap((item) => item.text.split("\n").map((text) => ({ text, face: style }))));
     for (const item of wanted) {
-        const text = drawable(item.text, font);
         const page = doc.getPage(item.page);
-        drawUpright(page, ({ width, height }) => drawLines(page, text, (item.x / 100) * width, height - (item.y / 100) * height - style.size * ASCENT, font, style));
+        drawUpright(page, ({ width, height }) => drawLines(page, item.text, (item.x / 100) * width, height - (item.y / 100) * height - style.size * ASCENT, writer, style));
     }
     return doc.save();
 }
@@ -173,16 +143,14 @@ export interface TextEdit {
 export async function replaceText(bytes: Uint8Array, edits: TextEdit[]): Promise<Uint8Array> {
     if (!edits.length) throw new Error("Click a line of text to change it first.");
     const doc = await PDFDocument.load(bytes, { updateMetadata: false });
-    const load = fontLoader(doc);
+    edits.forEach((edit) => checkSize(edit.style.size));
+    const writer = await textWriter(doc, edits.flatMap((edit) => edit.text.split("\n").map((text) => ({ text, face: edit.style }))));
     for (const edit of edits) {
-        checkSize(edit.style.size);
-        const font = await load(edit.style);
-        const text = drawable(edit.text, font);
         const page = doc.getPage(edit.page);
         drawUpright(page, ({ width, height }) => {
             const px = (n: number) => (n / 100) * width, py = (n: number) => height - (n / 100) * height;
             page.drawRectangle({ x: px(edit.x) - 0.5, y: py(edit.y + edit.h), width: px(edit.w) + 1, height: (edit.h / 100) * height, color: hexColor(edit.background) });
-            if (text.trim()) drawLines(page, text, px(edit.x), py(edit.baseline), font, edit.style);
+            if (edit.text.trim()) drawLines(page, edit.text, px(edit.x), py(edit.baseline), writer, edit.style);
         });
     }
     return doc.save();
