@@ -111,7 +111,7 @@ export function AppSidebar() {
             className="border-e bg-background/95 backdrop-blur-xl"
         >
             <SidebarHeader className="gap-0 p-0">
-                <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-3">
+                <div className="flex h-12 items-center gap-2.5 border-b border-sidebar-border px-3">
                     <Link
                         href={hrefFor("/")}
                         onClick={closeMobile}

@@ -27,22 +27,22 @@ export function SiteMenuButton({ className }: { className?: string }) {
 }
 
 /**
- * The navbar's buttons, for a tool that hides the navbar (NO_NAVBAR_PATHS). The tool places
- * them in its own toolbar, or over its canvas with `floating`.
+ * The site's buttons, the same ones in the same order everywhere: in the navbar, over a canvas
+ * (`floating`), or in the toolbar of a tool without a navbar (NO_NAVBAR_PATHS).
  */
-export function SiteButtons({ floating = false, className }: { floating?: boolean; className?: string }) {
+export function SiteButtons({ floating = false, navbar = false, className }: { floating?: boolean; navbar?: boolean; className?: string }) {
     const tool = toolByPath(usePathname());
     const { isFavorite, setFavorite } = useFavorites();
     const links = (
         <>
             {tool ? <FavoriteToggle isFavorite={isFavorite(tool.id)} onToggle={() => setFavorite(tool.id, !isFavorite(tool.id))} /> : null}
-            <GithubLinks className={cn("hidden", floating ? "sm:flex" : "xl:flex")} />
+            <GithubLinks className={cn("hidden", floating || navbar ? "sm:flex" : "xl:flex")} />
             <LanguageSwitcher />
         </>
     );
     const view = (
         <>
-            <CommandMenu compact />
+            <CommandMenu />
             <ThemeToggle />
             <FullScreenToggle />
         </>
@@ -57,7 +57,7 @@ export function SiteButtons({ floating = false, className }: { floating?: boolea
     }
     return (
         <div className={cn("ml-auto flex shrink-0 items-center gap-1", className)}>
-            <div className="hidden items-center gap-1 md:flex">{links}</div>
+            <div className={cn("items-center gap-1", navbar ? "flex" : "hidden md:flex")}>{links}</div>
             {view}
         </div>
     );
