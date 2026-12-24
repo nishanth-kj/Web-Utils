@@ -23,7 +23,8 @@ export type AnalogKind =
     | "voltmeter"
     | "ammeter"
     | "oscilloscope"
-    | "ground";
+    | "ground"
+    | "junction";
 // Transistors use "b" (base), "c" (collector) and "e" (emitter).
 export type Terminal = "a" | "b" | "w" | "c" | "e";
 export type LedColor = "red" | "yellow" | "green" | "blue" | "white";
@@ -89,10 +90,12 @@ export const PART_DEFS: Record<AnalogKind, PartDefinition> = {
     // Channel A on terminal a, channel B on terminal b, each measured against ground.
     oscilloscope: { label: "Oscilloscope", defaultValue: 0, terminals: ["a", "b"], prefix: "osc" },
     ground: { label: "Ground", defaultValue: 0, terminals: ["a"], prefix: "gnd" },
+    // A joint where wires meet: one terminal and nothing electrical of its own.
+    junction: { label: "Wire joint", defaultValue: 0, terminals: ["a"], prefix: "j" },
 };
 
 export const PALETTE_GROUPS: { label: string; kinds: AnalogKind[] }[] = [
-    { label: "Sources", kinds: ["battery", "ac", "ground"] },
+    { label: "Sources & wiring", kinds: ["battery", "ac", "ground", "junction"] },
     { label: "Passive", kinds: ["resistor", "potentiometer", "capacitor", "inductor"] },
     { label: "Semiconductors", kinds: ["diode", "zener", "led", "npn", "pnp"] },
     { label: "Switches & protection", kinds: ["switch", "button", "fuse"] },

@@ -95,6 +95,15 @@ const part = (id: string, kind: AnalogKind, x: number, y: number, rotation: Rota
 });
 const wire = (id: string, from: string, to: string): Wire => ({ id, from, to });
 
+/** A wire joint whose dot sits at (x, y). */
+const joint = (id: string, x: number, y: number) => part(id, "junction", x - 20, y - 20, 0);
+/** Wires written as "from to", numbered w1, w2… */
+const wires = (...pairs: string[]): Wire[] =>
+    pairs.map((pair, i) => {
+        const [from, to] = pair.split(" ");
+        return wire(`w${i + 1}`, from, to);
+    });
+
 export interface AnalogExample {
     id: string;
     label: string;
@@ -408,6 +417,90 @@ export const ANALOG_EXAMPLES: AnalogExample[] = [
                 part("b2", "bulb", 320, 120, 90),
             ],
             wires: [wire("w1", "bat1:a", "b1:a"), wire("w2", "b1:b", "b2:a"), wire("w3", "b2:b", "bat1:b")],
+        },
+    },
+    {
+        id: "wheatstone",
+        label: "Wheatstone bridge",
+        description: "The bridge is balanced, so the meter reads 0 V. Change any resistor and it moves.",
+        circuit: {
+            parts: [
+                part("bat1", "battery", 0, 140, 90, { value: 10 }),
+                joint("j1", 240, 20),
+                part("r1", "resistor", 200, 60, 90, { value: 1000 }),
+                part("r2", "resistor", 200, 220, 90, { value: 2000 }),
+                part("r3", "resistor", 460, 60, 90, { value: 2000 }),
+                part("r4", "resistor", 460, 220, 90, { value: 4000 }),
+                joint("j2", 240, 180),
+                part("vm1", "voltmeter", 320, 140, 0),
+                joint("j3", 500, 180),
+                joint("j4", 240, 340),
+            ],
+            wires: wires("bat1:a j1:a", "j1:a r1:a", "j1:a r3:a", "r1:b j2:a", "j2:a r2:a", "r3:b j3:a", "j3:a r4:a", "j2:a vm1:a", "vm1:b j3:a", "r2:b j4:a", "r4:b j4:a", "j4:a bat1:b"),
+        },
+    },
+    {
+        id: "bridge-rectifier",
+        label: "Bridge rectifier with smoothing",
+        description: "Four diodes turn both halves of the AC wave the same way up, and the capacitor smooths it into DC.",
+        circuit: {
+            parts: [
+                part("ac1", "ac", 240, 120, 0, { value: 10, frequency: 5 }),
+                joint("j1", 200, 160),
+                joint("j2", 380, 160),
+                part("d1", "diode", 160, 40, 270),
+                part("d2", "diode", 340, 40, 270),
+                part("d3", "diode", 160, 200, 270),
+                part("d4", "diode", 340, 200, 270),
+                joint("j3", 380, 0),
+                joint("j4", 540, 0),
+                joint("j5", 380, 320),
+                joint("j6", 540, 320),
+                part("c1", "capacitor", 500, 120, 90, { value: 1e-3 }),
+                part("r1", "resistor", 660, 120, 90, { value: 1000 }),
+                part("gnd1", "ground", 340, 360, 0),
+                { ...part("osc1", "oscilloscope", 840, 60, 0), timePerDiv: 0.1 },
+            ],
+            wires: wires(
+                "ac1:a j1:a", "ac1:b j2:a", "j1:a d1:a", "d3:b j1:a", "j2:a d2:a", "d4:b j2:a", "d1:b j3:a", "d2:b j3:a", "d3:a j5:a", "d4:a j5:a",
+                "j3:a j4:a", "j4:a c1:a", "j4:a r1:a", "c1:b j6:a", "r1:b j6:a", "j5:a j6:a", "j5:a gnd1:a", "r1:a osc1:a",
+            ),
+        },
+    },
+    {
+        id: "blinker",
+        label: "Two-transistor blinker",
+        description: "Each transistor switches the other off through a capacitor, so the two LEDs take turns.",
+        circuit: {
+            parts: [
+                part("bat1", "battery", 0, 200, 90),
+                joint("j1", 200, 0),
+                joint("j2", 340, 0),
+                joint("j3", 520, 0),
+                part("r1", "resistor", 160, 20, 90, { value: 470 }),
+                part("led1", "led", 160, 120, 90, { color: "red" }),
+                part("r2", "resistor", 300, 20, 90, { value: 47_000 }),
+                part("r3", "resistor", 480, 20, 90, { value: 47_000 }),
+                part("r4", "resistor", 640, 20, 90, { value: 470 }),
+                part("led2", "led", 640, 120, 90, { color: "green" }),
+                joint("j4", 200, 240),
+                joint("j5", 680, 240),
+                part("c1", "capacitor", 240, 200, 0, { value: 10e-6 }),
+                part("c2", "capacitor", 560, 200, 180, { value: 11e-6 }),
+                joint("j6", 340, 240),
+                joint("j7", 520, 240),
+                part("q1", "npn", 200, 320, 0),
+                part("q2", "npn", 640, 320, 0),
+                joint("j8", 240, 460),
+                // The two crossing base wires.
+                joint("j9", 520, 300),
+                joint("j10", 160, 300),
+                joint("j11", 420, 240),
+            ],
+            wires: wires(
+                "bat1:a j1:a", "j1:a j2:a", "j2:a j3:a", "j1:a r1:a", "j2:a r2:a", "j3:a r3:a", "j3:a r4:a", "r1:b led1:a", "r4:b led2:a", "led1:b j4:a", "led2:b j5:a",
+                "j4:a c1:a", "c1:b j6:a", "r2:b j6:a", "j5:a c2:a", "c2:b j7:a", "r3:b j7:a", "j4:a q1:c", "j5:a q2:c", "j7:a j9:a", "j9:a j10:a", "j10:a q1:b", "j6:a j11:a", "j11:a q2:b", "q1:e j8:a", "q2:e j8:a", "j8:a bat1:b",
+            ),
         },
     },
 ];

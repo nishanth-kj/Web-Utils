@@ -1,54 +1,43 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ReactFlow, {
-    Background,
-    ConnectionLineType,
-    ConnectionMode,
-    Controls,
-    ReactFlowProvider,
-    addEdge,
-    useEdgesState,
-    useNodesState,
-    useReactFlow,
-    type Connection,
-    type Edge,
-    type Node,
-    type NodeChange,
-} from "reactflow";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import ReactFlow, { Background, ConnectionLineType, ConnectionMode, ReactFlowProvider, addEdge, useReactFlow, type Connection, type Edge, type Node, type OnConnectStartParams } from "reactflow";
 import "reactflow/dist/style.css";
 import { toast } from "sonner";
-import { AlertTriangle, ChevronDown, Download, Eraser, FolderOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ANALOG_EXAMPLES, CIRCUIT_FILE_VERSION, parseCircuitDocument, type CircuitDocument } from "@/lib/circuit/analog/document";
+import { AlertTriangle, Table2 } from "lucide-react";
+import { BoardShell } from "@/components/board/board-shell";
+import { useText } from "@/components/layout/page-text";
+import { GRID, snap, useBoard } from "@/hooks/use-board";
+import { nextFreeId } from "@/lib/board/board";
+import { downloadJson } from "@/lib/board/download";
+import { checkBoard } from "@/lib/circuit/analog/check";
+import { ANALOG_EXAMPLES, CIRCUIT_FILE_VERSION, parseCircuitDocument, type CircuitDocument, type PlacedPart } from "@/lib/circuit/analog/document";
 import { AC_DEFAULT_FREQUENCY, PALETTE_GROUPS, PART_DEFS, TIME_DEPENDENT, type AnalogKind, type AnalogPart, type Rotation, type Wire } from "@/lib/circuit/analog/parts";
 import { DEFAULT_TIME_PER_DIV, ScopeBuffer } from "@/lib/circuit/analog/scope";
-import { SHORT_CIRCUIT_CURRENT, initialSimState, solveCircuit, type SolveResult } from "@/lib/circuit/analog/solver";
+import { SHORT_CIRCUIT_CURRENT, initialSimState, solveCircuit, timeStep, type SolveResult } from "@/lib/circuit/analog/solver";
 import { formatSI } from "@/lib/circuit/units";
 import { cn } from "@/lib/utils";
-import { downloadJson } from "../download";
 import { SimulationControls, SimulationNotice, type SimStatus } from "../simulation-controls";
 import { PartNode } from "./part-node";
 import { PartSymbol } from "./part-symbol";
 import { PropertiesPanel } from "./properties-panel";
+import { ResultsPanel } from "./results-panel";
 import { AnalogRuntimeContext, type PartNodeData } from "./runtime";
 import { WireEdge } from "./wire-edge";
-import { useText } from "@/components/layout/page-text";
 
 const NODE_TYPES = { part: PartNode };
 const EDGE_TYPES = { wire: WireEdge };
 const STORAGE_KEY = "web-circuit-analog";
-// Simulated seconds per solver step for circuits with capacitors.
-const DT = 1e-3;
-const EMPTY_RESULT: SolveResult = solveCircuit([], [], initialSimState(), DT);
-// Generous padding: part labels sit outside the parts' own boxes.
-const FIT_OPTIONS = { padding: 0.45 };
+// Time the solver may use per screen frame. A big board then runs in slow motion instead of freezing the page.
+const FRAME_BUDGET_MS = 9;
+// Readings on screen are redrawn 20 times a second: easier to read, and light on big boards.
+const REDRAW_MS = 50;
+const EMPTY_RESULT: SolveResult = solveCircuit([], [], initialSimState(), 1e-3);
+const JOINT_SIZE = GRID * 2;
+const PALETTE = PALETTE_GROUPS.map((group) => ({
+    label: group.label,
+    items: group.kinds.map((kind) => ({ kind, name: PART_DEFS[kind].label, symbol: <PartSymbol kind={kind} size={34} closed /> })),
+}));
 
 type PartNodeT = Node<PartNodeData>;
 
@@ -63,6 +52,8 @@ function toFlow(doc: CircuitDocument): { nodes: PartNodeT[]; edges: Edge[] } {
             id,
             type: "part",
             position: { x, y },
+            // Only the dot of a joint takes clicks, so it never covers the wires around it.
+            ...(kind === "junction" && { style: { pointerEvents: "none" as const } }),
             data: {
                 kind,
                 value,
@@ -99,55 +90,34 @@ function toModel(nodes: PartNodeT[], edges: Edge[]): CircuitModel {
     };
 }
 
-// Proteus-style reference designators: R1, C2, LED1, FU1…
-function nextId(kind: AnalogKind, nodes: PartNodeT[]) {
-    const prefix = PART_DEFS[kind].prefix;
-    let n = 1;
-    while (nodes.some((node) => node.id === `${prefix}${n}`)) n++;
-    return `${prefix}${n}`;
-}
+// A push button is only held while pressed, so that is neither saved nor undone.
+const settled = (part: PlacedPart): PlacedPart => (part.kind === "button" ? { ...part, closed: false } : part);
 
-export function AnalogSimulator() {
+export function AnalogSimulator({ modes }: { modes: ReactNode }) {
     return (
         <ReactFlowProvider>
-            <AnalogSimulatorInner />
+            <AnalogSimulatorInner modes={modes} />
         </ReactFlowProvider>
     );
 }
 
-function AnalogSimulatorInner() {
+function AnalogSimulatorInner({ modes }: { modes: ReactNode }) {
     const tx = useText();
-    const initial = useMemo(() => toFlow(ANALOG_EXAMPLES[0].circuit), []);
-    const [nodes, setNodes, onNodesChange] = useNodesState<PartNodeData>(initial.nodes);
-    const [edges, setEdges, onEdgesChange] = useEdgesState(initial.edges);
-    const { fitView, screenToFlowPosition } = useReactFlow();
-    const canvasRef = useRef<HTMLDivElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const addCount = useRef(0);
-
-    // Fit the view once newly loaded parts have been measured: fitting right
-    // after setNodes would use the previous circuit's bounds. React Flow
-    // reports measurements as "dimensions" changes; the timer covers a
-    // circuit whose parts kept the same ids and sizes.
-    const fitPending = useRef(false);
-    const fitLoadedCircuit = useCallback(() => {
-        if (!fitPending.current) return;
-        fitPending.current = false;
-        fitView(FIT_OPTIONS);
-    }, [fitView]);
-    const requestFit = useCallback(() => {
-        fitPending.current = true;
-        window.setTimeout(fitLoadedCircuit, 200);
-    }, [fitLoadedCircuit]);
-    const handleNodesChange = useCallback(
-        (changes: NodeChange[]) => {
-            onNodesChange(changes);
-            if (fitPending.current && changes.some((change) => change.type === "dimensions")) {
-                requestAnimationFrame(fitLoadedCircuit);
-            }
-        },
-        [onNodesChange, fitLoadedCircuit]
-    );
+    const { screenToFlowPosition } = useReactFlow();
+    const resetRef = useRef<() => void>(() => {});
+    const board = useBoard<PartNodeData, PlacedPart, Wire>({
+        storageKey: STORAGE_KEY,
+        initial: ANALOG_EXAMPLES[0].circuit,
+        parse: parseCircuitDocument,
+        toFlow,
+        toDocument,
+        settled,
+        onLoad: useCallback(() => resetRef.current(), []),
+        // Part labels sit outside the parts' own boxes.
+        fitPadding: 0.45,
+    });
+    const { nodes, edges, setNodes, setEdges, load } = board;
+    const [showResults, setShowResults] = useState(false);
 
     // --- Simulation
     const circuitKey = useMemo(() => JSON.stringify(toModel(nodes, edges)), [nodes, edges]);
@@ -159,14 +129,14 @@ function AnalogSimulatorInner() {
 
     // Without memory, solve once per change.
     const staticResult = useMemo(
-        () => (stateful ? null : solveCircuit(model.parts, model.wires, initialSimState(), DT)),
+        () => (stateful ? null : solveCircuit(model.parts, model.wires, initialSimState(), timeStep(model.parts))),
         [model, stateful]
     );
 
     // With capacitors, step simulated time in real time while running.
     const simState = useRef(initialSimState());
     const simTime = useRef(0);
-    // One sample per step for each oscilloscope; 12 000 steps covers the
+    // One sample per step for each oscilloscope; 12 000 steps at 1 ms covers the
     // widest screen (1 s/div × 10 divisions) with room to spare.
     const [scopeBuffers] = useState(() => new Map<string, ScopeBuffer>());
     const [status, setStatus] = useState<SimStatus>("running");
@@ -179,14 +149,17 @@ function AnalogSimulatorInner() {
         if (!stateful || status !== "running") return;
         let frame = 0;
         let last = performance.now();
+        let drawn = 0;
+        const dt = timeStep(model.parts);
         const tick = (now: number) => {
-            const steps = Math.max(1, Math.round(Math.min((now - last) / 1000, 0.05) / DT));
+            const steps = Math.max(1, Math.round(Math.min((now - last) / 1000, 0.05) / dt));
+            const deadline = performance.now() + FRAME_BUDGET_MS;
             last = now;
             let result = EMPTY_RESULT;
             const scopes = model.parts.filter((part) => part.kind === "oscilloscope");
-            for (let i = 0; i < steps; i++) {
-                simTime.current += DT;
-                result = solveCircuit(model.parts, model.wires, simState.current, DT, simTime.current);
+            for (let i = 0; i < steps && (i === 0 || performance.now() < deadline); i++) {
+                simTime.current += dt;
+                result = solveCircuit(model.parts, model.wires, simState.current, dt, simTime.current);
                 simState.current = result.state;
                 for (const scope of scopes) {
                     if (!scopeBuffers.has(scope.id)) scopeBuffers.set(scope.id, new ScopeBuffer(12_000));
@@ -195,7 +168,10 @@ function AnalogSimulatorInner() {
                         .push(simTime.current, result.terminalVoltages[`${scope.id}:a`] ?? 0, result.terminalVoltages[`${scope.id}:b`] ?? 0);
                 }
             }
-            setDynamic({ result, time: simTime.current });
+            if (now - drawn >= REDRAW_MS) {
+                drawn = now;
+                setDynamic({ result, time: simTime.current });
+            }
             frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -228,38 +204,14 @@ function AnalogSimulatorInner() {
         setStatus("stopped");
     };
 
-    // --- Persistence for this tab
-    useEffect(() => {
-        try {
-            const saved = sessionStorage.getItem(STORAGE_KEY);
-            if (!saved) return;
-            const flow = toFlow(parseCircuitDocument(JSON.parse(saved)));
-            setNodes(flow.nodes);
-            setEdges(flow.edges);
-            requestFit();
-        } catch {
-            sessionStorage.removeItem(STORAGE_KEY);
-        }
-    }, [setNodes, setEdges, requestFit]);
-
-    useEffect(() => {
-        const timer = setTimeout(() => sessionStorage.setItem(STORAGE_KEY, JSON.stringify(toDocument(nodes, edges))), 400);
-        return () => clearTimeout(timer);
-    }, [nodes, edges]);
-
     // --- Editing
-    const loadDocument = useCallback(
-        (doc: CircuitDocument) => {
-            const flow = toFlow(doc);
-            setNodes(flow.nodes);
-            setEdges(flow.edges);
+    useEffect(() => {
+        resetRef.current = () => {
             resetSimulation();
             // Frozen readings belong to the previous circuit.
             setStatus((current) => (current === "paused" ? "running" : current));
-            requestFit();
-        },
-        [setNodes, setEdges, resetSimulation, requestFit]
-    );
+        };
+    }, [resetSimulation]);
 
     const updatePart = useCallback(
         (id: string, patch: Partial<PartNodeData>) =>
@@ -285,80 +237,99 @@ function AnalogSimulatorInner() {
         [setNodes]
     );
 
-    const deleteSelected = useCallback(() => {
-        const removed = new Set(nodes.filter((node) => node.selected).map((node) => node.id));
-        setNodes((current) => current.filter((node) => !node.selected));
-        setEdges((current) => current.filter((edge) => !edge.selected && !removed.has(edge.source) && !removed.has(edge.target)));
-    }, [nodes, setNodes, setEdges]);
+    const newPart = (kind: AnalogKind, position: { x: number; y: number }): PartNodeT => ({
+        id: nextFreeId(PART_DEFS[kind].prefix, nodes.map((node) => node.id)),
+        type: "part",
+        position,
+        ...(kind === "junction" && { style: { pointerEvents: "none" as const } }),
+        selected: kind !== "junction",
+        data: {
+            kind,
+            value: PART_DEFS[kind].defaultValue,
+            rotation: 0,
+            ...(kind === "switch" && { closed: true }),
+            ...(kind === "button" && { closed: false }),
+            ...(kind === "led" && { color: "red" as const }),
+            ...(kind === "potentiometer" && { position: 0.5 }),
+            ...(kind === "ac" && { frequency: AC_DEFAULT_FREQUENCY }),
+            ...(kind === "oscilloscope" && { timePerDiv: DEFAULT_TIME_PER_DIV }),
+        },
+    });
 
-    const addPart = (kind: AnalogKind) => {
-        const rect = canvasRef.current?.getBoundingClientRect();
-        const center = rect ? screenToFlowPosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }) : { x: 0, y: 0 };
-        const offset = (addCount.current++ % 5) * 24;
-        const id = nextId(kind, nodes);
-        setNodes((current) => [
-            ...current.map((node) => ({ ...node, selected: false })),
-            {
-                id,
-                type: "part",
-                position: { x: Math.round(center.x - 40 + offset), y: Math.round(center.y - 40 + offset) },
-                selected: true,
-                data: {
-                    kind,
-                    value: PART_DEFS[kind].defaultValue,
-                    rotation: 0,
-                    ...(kind === "switch" && { closed: true }),
-                    ...(kind === "button" && { closed: false }),
-                    ...(kind === "led" && { color: "red" as const }),
-                    ...(kind === "potentiometer" && { position: 0.5 }),
-                    ...(kind === "ac" && { frequency: AC_DEFAULT_FREQUENCY }),
-                    ...(kind === "oscilloscope" && { timePerDiv: DEFAULT_TIME_PER_DIV }),
-                },
-            },
+    const addPart = (kind: string, at?: { x: number; y: number }) => {
+        const part = newPart(kind as AnalogKind, board.place(kind === "junction" ? JOINT_SIZE : 80, at));
+        setNodes((current) => [...current.map((node) => (node.selected ? { ...node, selected: false } : node)), part]);
+    };
+
+    const wireBetween = (from: { source: string; sourceHandle?: string | null }, to: { target: string; targetHandle?: string | null }): Edge => ({
+        id: `w-${crypto.randomUUID().slice(0, 8)}`,
+        type: "wire",
+        source: from.source,
+        sourceHandle: from.sourceHandle,
+        target: to.target,
+        targetHandle: to.targetHandle,
+    });
+
+    const onConnect = (connection: Connection) => {
+        const { source, target, sourceHandle, targetHandle } = connection;
+        pulling.current = null;
+        if (!source || !target || (source === target && sourceHandle === targetHandle)) return;
+        // Already joined, in either direction.
+        const same = (edge: Edge) =>
+            (edge.source === source && edge.sourceHandle === sourceHandle && edge.target === target && edge.targetHandle === targetHandle) ||
+            (edge.source === target && edge.sourceHandle === targetHandle && edge.target === source && edge.targetHandle === sourceHandle);
+        setEdges((current) => (current.some(same) ? current : addEdge(wireBetween({ source, sourceHandle }, { target, targetHandle }), current)));
+    };
+
+    /** Puts a joint on a wire, and optionally wires a terminal to it. */
+    const splitWire = (id: string, at: { x: number; y: number }, terminal?: OnConnectStartParams) => {
+        const wire = edges.find((edge) => edge.id === id);
+        if (!wire) return;
+        const point = screenToFlowPosition(at);
+        const joint = newPart("junction", { x: snap(point.x) - GRID, y: snap(point.y) - GRID });
+        const end = { target: joint.id, targetHandle: "a" };
+        setNodes((current) => [...current, joint]);
+        setEdges((current) => [
+            ...current.filter((edge) => edge.id !== id),
+            wireBetween(wire, end),
+            wireBetween({ source: joint.id, sourceHandle: "a" }, wire),
+            ...(terminal?.nodeId ? [wireBetween({ source: terminal.nodeId, sourceHandle: terminal.handleId }, end)] : []),
         ]);
     };
 
-    const onConnect = useCallback(
-        (connection: Connection) => {
-            if (!connection.source || !connection.target) return;
-            if (connection.source === connection.target && connection.sourceHandle === connection.targetHandle) return;
-            setEdges((current) => addEdge({ ...connection, id: `w-${crypto.randomUUID().slice(0, 8)}`, type: "wire" }, current));
-        },
-        [setEdges]
-    );
+    // A new wire can end on another wire: a joint is added where it lands.
+    const pulling = useRef<OnConnectStartParams | null>(null);
+    const onConnectEnd = (event: MouseEvent | TouchEvent) => {
+        const terminal = pulling.current;
+        pulling.current = null;
+        if (!terminal?.nodeId) return;
+        const at = "changedTouches" in event ? event.changedTouches[0] : event;
+        const under = document.elementsFromPoint(at.clientX, at.clientY).map((element) => element.closest(".react-flow__edge")?.getAttribute("data-testid"));
+        const wireId = under.find((testId) => testId)?.replace("rf__edge-", "");
+        const wire = edges.find((edge) => edge.id === wireId);
+        if (wire && wire.source !== terminal.nodeId && wire.target !== terminal.nodeId) splitWire(wire.id, { x: at.clientX, y: at.clientY }, terminal);
+    };
 
     const clearCircuit = () => {
-        const previous = toDocument(nodes, edges);
-        loadDocument({ parts: [], wires: [] });
-        toast(tx("Circuit cleared"), { action: { label: "Undo", onClick: () => loadDocument(previous) } });
+        const previous = board.doc;
+        load({ parts: [], wires: [] });
+        toast(tx("Circuit cleared"), { action: { label: tx("Undo"), onClick: () => load(previous) } });
     };
 
     const saveCircuit = () => {
-        downloadJson({ version: CIRCUIT_FILE_VERSION, mode: "analog", ...toDocument(nodes, edges) }, "circuit.json");
+        downloadJson({ version: CIRCUIT_FILE_VERSION, mode: "analog", ...board.doc }, "circuit.json");
     };
 
-    const openCircuit = async (file: File | undefined) => {
-        if (!file) return;
+    const openCircuit = async (file: File) => {
         try {
             const json = JSON.parse(await file.text());
             if (json?.mode === "logic") throw new Error("This is a logic circuit. Open it from the Logic tab.");
-            loadDocument(parseCircuitDocument(json));
+            load(parseCircuitDocument(json));
             toast.success(tx("Opened {0}", file.name));
         } catch (error) {
             toast.error(tx("Couldn't open that file"), { description: error instanceof Error ? tx(error.message) : String(error) });
         }
     };
-
-    // R rotates the selection (outside text fields).
-    useEffect(() => {
-        const onKey = (event: KeyboardEvent) => {
-            const target = event.target as HTMLElement;
-            if (event.key.toLowerCase() !== "r" || event.ctrlKey || event.metaKey || target.closest("input, textarea, [contenteditable]")) return;
-            rotateSelected();
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [rotateSelected]);
 
     const replaceFuse = useCallback((id: string) => {
         const blownFuses = { ...simState.current.blownFuses };
@@ -370,144 +341,115 @@ function AnalogSimulatorInner() {
         () => ({ result, toggleSwitch, updatePart, scopes: scopeBuffers }),
         [result, toggleSwitch, updatePart, scopeBuffers]
     );
-    const selectedNode = nodes.find((node) => node.selected);
+    const chosen = nodes.filter((node) => node.selected);
+    const selectedNode = chosen.length === 1 ? chosen[0] : undefined;
     const selectedEdge = edges.find((edge) => edge.selected);
-    const batteryCurrent = Math.max(0, ...model.parts.filter((p) => p.kind === "battery").map((p) => Math.abs(result.readings[p.id]?.current ?? 0)));
+    const batteryCurrent = Math.max(0, ...model.parts.filter((p) => p.kind === "battery" || p.kind === "ac").map((p) => Math.abs(result.readings[p.id]?.current ?? 0)));
+
+    const problems = useMemo(() => (status === "stopped" ? [] : checkBoard(model.parts, model.wires, result)), [model, result, status]);
+    const warning = "flex gap-2 rounded-xl border border-destructive/40 bg-background/95 px-3 py-2 text-xs text-destructive shadow-sm backdrop-blur";
 
     return (
         <AnalogRuntimeContext.Provider value={runtime}>
-            <div className="flex h-full min-h-0 flex-col">
-                {/* Toolbar */}
-                <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">
-                                {tx("Examples")}{" "}<ChevronDown className="size-3.5" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="max-w-xs">
-                            {ANALOG_EXAMPLES.map((example) => (
-                                <DropdownMenuItem key={example.id} onClick={() => loadDocument(example.circuit)} className="flex-col items-start gap-0.5">
-                                    <span className="text-xs font-semibold">{tx(example.label)}</span>
-                                    <span className="text-[11px] text-muted-foreground">{tx(example.description)}</span>
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-                    <SimulationControls
-                        status={status}
-                        onRun={runSimulation}
-                        onPause={pauseSimulation}
-                        onStop={stopSimulation}
-                        detail={stateful ? `t = ${(dynamic?.time ?? 0).toFixed(1)} s` : undefined}
-                    />
-
-                    <div className="ml-auto flex items-center gap-1">
-                        <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={clearCircuit}>
-                            <Eraser className="size-3.5" />{" "}{tx("Clear")}
-                        </Button>
-                        <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={() => fileInputRef.current?.click()}>
-                            <FolderOpen className="size-3.5" />{" "}{tx("Open")}
-                        </Button>
-                        <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={saveCircuit}>
-                            <Download className="size-3.5" />{" "}{tx("Save")}
-                        </Button>
-                        <input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="application/json,.json"
-                            className="hidden"
-                            onChange={(event) => {
-                                void openCircuit(event.target.files?.[0]);
-                                event.target.value = "";
-                            }}
+            <BoardShell
+                board={board}
+                empty={!nodes.length}
+                emptyText="Add a part and wire it up"
+                palette={PALETTE}
+                onAdd={addPart}
+                examples={ANALOG_EXAMPLES}
+                onExample={(id) => load(ANALOG_EXAMPLES.find((example) => example.id === id)!.circuit)}
+                onOpen={(file) => void openCircuit(file)}
+                onSave={saveCircuit}
+                onClear={clearCircuit}
+                fileName="circuit"
+                keys={{ r: rotateSelected, " ": () => (status === "running" ? pauseSimulation() : runSimulation()) }}
+                keyHelp={[
+                    ["Rotate", "R"],
+                    ["Run or pause", "Space"],
+                    ["Join a wire to another wire", "Drop it on the wire"],
+                    ["Bend a wire", "Double-click it, then drag the joint"],
+                ]}
+                controls={
+                    <>
+                        {modes}
+                        <SimulationControls
+                            status={status}
+                            onRun={runSimulation}
+                            onPause={pauseSimulation}
+                            onStop={stopSimulation}
+                            detail={stateful ? `t = ${(dynamic?.time ?? 0).toFixed(1)} s` : undefined}
                         />
-                    </div>
-                </div>
-
-                <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-                    {/* Palette */}
-                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label={tx("Add a part")}>
-                        {PALETTE_GROUPS.map((group) => (
-                            <div key={group.label} className="flex shrink-0 gap-1 md:flex-col">
-                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{tx(group.label)}</span>
-                                {group.kinds.map((kind) => (
-                                    <button
-                                        key={kind}
-                                        type="button"
-                                        onClick={() => addPart(kind)}
-                                        className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-left text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                        title={tx("Add a {0}", PART_DEFS[kind].label.toLowerCase())}
-                                    >
-                                        <span className="shrink-0 text-muted-foreground">
-                                            <PartSymbol kind={kind} size={28} closed />
-                                        </span>
-                                        {tx(PART_DEFS[kind].label)}
-                                    </button>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Canvas */}
-                    <div ref={canvasRef} className={cn("relative min-h-[320px] min-w-0 flex-1", status === "paused" && "circuit-paused")}>
-                        <SimulationNotice status={status} />
-                        {(result.shortCircuit || result.overloadedLeds.length > 0) && (
-                            <div role="alert" className="absolute inset-x-3 top-3 z-10 space-y-1 rounded-lg border border-destructive/40 bg-background/95 px-3 py-2 text-xs text-destructive shadow-sm backdrop-blur">
-                                {result.shortCircuit && (
-                                    <p className="flex gap-2">
-                                        <AlertTriangle className="size-4 shrink-0" />
-                                        {tx("Short circuit: the battery is driving")}{" "}{formatSI(batteryCurrent, "A")}{" "}{tx("(over")}{" "}{SHORT_CIRCUIT_CURRENT}{" "}{tx("A). Put a load such as a resistor in the loop.")}
-                                    </p>
-                                )}
-                                {result.overloadedLeds.map((id) => (
-                                    <p key={id} className="flex gap-2">
-                                        <AlertTriangle className="size-4 shrink-0" />
-                                        {id}{" "}{tx("draws")}{" "}{formatSI(result.readings[id]?.current ?? 0, "A")}{tx(", more than an LED can take. Add a resistor in series (about 330 Ω for 9 V).")}
-                                    </p>
-                                ))}
-                            </div>
+                    </>
+                }
+                alerts={
+                    <>
+                        {result.shortCircuit && (
+                            <p role="alert" className={warning}>
+                                <AlertTriangle className="size-4 shrink-0" />
+                                <span>{tx("Short circuit: {0} is flowing from the source (over {1} A). Put a load such as a resistor in the loop.", formatSI(batteryCurrent, "A"), SHORT_CIRCUIT_CURRENT)}</span>
+                            </p>
                         )}
-                        <ReactFlow
-                            nodes={nodes}
-                            edges={edges}
-                            onNodesChange={handleNodesChange}
-                            onEdgesChange={onEdgesChange}
-                            onConnect={onConnect}
-                            nodeTypes={NODE_TYPES}
-                            edgeTypes={EDGE_TYPES}
-                            connectionMode={ConnectionMode.Loose}
-                            connectionLineType={ConnectionLineType.Step}
-                            defaultEdgeOptions={{ type: "wire" }}
-                            snapToGrid
-                            snapGrid={[20, 20]}
-                            deleteKeyCode={["Backspace", "Delete"]}
-                            fitView
-                            fitViewOptions={FIT_OPTIONS}
-                            minZoom={0.2}
-                            maxZoom={3}
-                            proOptions={{ hideAttribution: true }}
-                            className="bg-transparent"
-                        >
-                            <Background gap={20} size={1} />
-                            <Controls showInteractive={false} />
-                        </ReactFlow>
-                    </div>
-
-                    {/* Properties */}
-                    <aside className="max-h-60 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label={tx("Selected part")}>
+                        {result.overloadedLeds.length > 0 && (
+                            <p role="alert" className={warning}>
+                                <AlertTriangle className="size-4 shrink-0" />
+                                <span>{tx("Too much current for {0}. Add a resistor in series (about 330 Ω for 9 V).", result.overloadedLeds.map((id) => id.toUpperCase()).join(", "))}</span>
+                            </p>
+                        )}
+                        <SimulationNotice status={status} />
+                    </>
+                }
+                details={
+                    selectedNode || (selectedEdge && !chosen.length) ? (
                         <PropertiesPanel
                             part={selectedNode && { id: selectedNode.id, data: selectedNode.data, reading: result.readings[selectedNode.id] }}
-                            wire={selectedEdge && { id: selectedEdge.id, current: result.wireCurrents[selectedEdge.id] ?? 0 }}
+                            wire={selectedEdge && { id: selectedEdge.id, current: result.wireCurrents[selectedEdge.id] ?? 0, voltage: result.terminalVoltages[`${selectedEdge.source}:${selectedEdge.sourceHandle}`] ?? 0 }}
                             onUpdate={(patch) => selectedNode && updatePart(selectedNode.id, patch)}
                             onRotate={rotateSelected}
-                            onDelete={deleteSelected}
+                            onDelete={board.remove}
                             onReplaceFuse={replaceFuse}
                         />
-                    </aside>
-                </div>
-            </div>
+                    ) : null
+                }
+                views={[
+                    {
+                        label: "Results",
+                        icon: Table2,
+                        open: showResults,
+                        onToggle: () => setShowResults(!showResults),
+                        content: <ResultsPanel parts={model.parts} result={result} problems={problems} onSelect={(id) => board.select([id])} />,
+                    },
+                ]}
+            >
+                <ReactFlow
+                    nodes={nodes}
+                    edges={edges}
+                    onNodesChange={board.handleNodesChange}
+                    onEdgesChange={board.onEdgesChange}
+                    onConnect={onConnect}
+                    onConnectStart={(_, params) => {
+                        pulling.current = params;
+                    }}
+                    onConnectEnd={onConnectEnd}
+                    onEdgeDoubleClick={(event, edge) => splitWire(edge.id, { x: event.clientX, y: event.clientY })}
+                    nodeTypes={NODE_TYPES}
+                    edgeTypes={EDGE_TYPES}
+                    connectionMode={ConnectionMode.Loose}
+                    connectionLineType={ConnectionLineType.Step}
+                    connectionRadius={26}
+                    zoomOnDoubleClick={false}
+                    snapToGrid
+                    snapGrid={[GRID, GRID]}
+                    deleteKeyCode={["Backspace", "Delete"]}
+                    onInit={board.onInit}
+                    minZoom={0.1}
+                    maxZoom={3}
+                    proOptions={{ hideAttribution: true }}
+                    className={cn("bg-transparent", status === "paused" && "circuit-paused")}
+                >
+                    <Background gap={GRID} size={1} />
+                </ReactFlow>
+            </BoardShell>
         </AnalogRuntimeContext.Provider>
     );
 }

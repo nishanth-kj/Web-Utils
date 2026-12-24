@@ -142,6 +142,22 @@ function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
         );
     }
 
+    if (data.kind === "junction") {
+        // Drag the ring to move the joint; drag from the dot to start a wire.
+        return (
+            <div className="relative size-10">
+                <div className={cn("pointer-events-auto absolute inset-1.5 rounded-full hover:bg-primary/15", selected && "bg-primary/15 ring-2 ring-primary/60")}>
+                    <Handle
+                        id="a"
+                        type="source"
+                        position={Position.Left}
+                        style={{ ...HANDLE_STYLE, border: "none", background: "var(--muted-foreground)", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}
+                    />
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div
             className={cn(

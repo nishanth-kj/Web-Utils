@@ -206,6 +206,13 @@ export function PartSymbol({ kind, size = 80, glow = 0, closed, color = "red", b
                     </text>
                 </svg>
             );
+        case "junction":
+            return (
+                <svg {...common}>
+                    <path d="M0 40H80M40 40V80" />
+                    <circle cx="40" cy="40" r="7" fill="currentColor" />
+                </svg>
+            );
         case "ground":
             return (
                 <svg {...common}>

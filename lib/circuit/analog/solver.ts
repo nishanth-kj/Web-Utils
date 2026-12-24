@@ -1,4 +1,5 @@
 import {
+    AC_DEFAULT_FREQUENCY,
     BJT_RBE,
     BJT_RCE_SAT,
     BJT_VBE,
@@ -43,10 +44,17 @@ const WIRE_CONDUCTANCE = 1e3;
 const OPEN_CONDUCTANCE = 1e-15;
 // Ties floating nodes weakly to the reference so they don't make the system
 // singular.
-const GMIN = 1e-9;
+const GMIN = 1e-11;
 const BATTERY_INTERNAL_RESISTANCE = 0.01;
 export const SHORT_CIRCUIT_CURRENT = 10;
 const MAX_ITERATIONS = 40;
+
+/** Solver step in seconds: 1 ms, or finer so the fastest AC source gets 40 steps a cycle. */
+export function timeStep(parts: AnalogPart[]): number {
+    const fastest = Math.max(0, ...parts.filter((part) => part.kind === "ac").map((part) => part.frequency ?? AC_DEFAULT_FREQUENCY));
+    return Math.min(1e-3, 1 / (40 * Math.max(fastest, 1)));
+}
+
 // A diode only counts as conducting if real current flows; a forward
 // voltage across it with no return path (e.g. in series with an open
 // switch or a cut-off transistor) isn't enough.
@@ -238,6 +246,7 @@ export function solveCircuit(parts: AnalogPart[], wires: Wire[], previous: SimSt
                 return state === "saturation" ? [baseBranch(part), saturationBranch(part)] : [baseBranch(part)];
             }
             case "ground":
+            case "junction":
             case "oscilloscope":
                 return [];
         }
@@ -251,7 +260,7 @@ export function solveCircuit(parts: AnalogPart[], wires: Wire[], previous: SimSt
     let voltages: number[] = new Array(size).fill(0);
     const noPath = new Set<string>();
     for (let iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
-        const matrix = Array.from({ length: size }, () => new Array<number>(size).fill(0));
+        const matrix = Array.from({ length: size }, () => new Float64Array(size));
         const rhs = new Array<number>(size).fill(0);
         const stamp = ({ a, b, g, e }: Branch) => {
             if (a >= 0) {
@@ -286,18 +295,17 @@ export function solveCircuit(parts: AnalogPart[], wires: Wire[], previous: SimSt
         voltages = solveLinear(matrix, rhs);
 
         let changed = false;
+        const idle: string[] = [];
         for (const part of parts) {
             if (isJunction(part)) {
                 const v = at(voltages, node(part, "a")) - at(voltages, node(part, "b"));
                 const current = branchCurrent(branchesFor(part)[0], voltages);
                 const state = junctions[part.id] ?? "off";
                 let next: JunctionState = state;
-                if (state === "on" && current < MIN_CONDUCTION_CURRENT) {
+                if (state !== "off" && Math.abs(current) < MIN_CONDUCTION_CURRENT) {
+                    idle.push(part.id);
+                } else if (state === "on" ? current < 0 : state === "reverse" && current > 0) {
                     next = "off";
-                    if (current >= 0) noPath.add(part.id);
-                } else if (state === "reverse" && current > -MIN_CONDUCTION_CURRENT) {
-                    next = "off";
-                    if (current <= 0) noPath.add(part.id);
                 } else if (state === "off" && !noPath.has(part.id)) {
                     if (v > forwardModel(part).voltage) next = "on";
                     else if (part.kind === "zener" && v < -part.value) next = "reverse";
@@ -326,6 +334,15 @@ export function solveCircuit(parts: AnalogPart[], wires: Wire[], previous: SimSt
                     blownFuses[part.id] = true;
                     changed = true;
                 }
+            }
+        }
+        // Give up on a diode only once nothing else is switching: in a bridge
+        // rectifier, the second diode opening is what gives the first its path.
+        if (!changed) {
+            for (const id of idle) {
+                junctions[id] = "off";
+                noPath.add(id);
+                changed = true;
             }
         }
         if (!changed) break;
@@ -444,11 +461,12 @@ function difference(a: number, b: number) {
 // Currents this small are numerical leakage, not real current.
 const snap = (current: number) => (Math.abs(current) < 1e-10 ? 0 : current);
 
-// Gaussian elimination with partial pivoting; circuits here are small.
-export function solveLinear(matrix: number[][], rhs: number[]): number[] {
+// Gaussian elimination with partial pivoting. Each terminal touches only a few
+// others, so skipping the zeros is what keeps a large board running live.
+export function solveLinear(matrix: ArrayLike<number>[], rhs: ArrayLike<number>): number[] {
     const n = rhs.length;
-    const a = matrix.map((row) => row.slice());
-    const b = rhs.slice();
+    const a = matrix.map((row) => new Float64Array(row));
+    const b = new Float64Array(rhs);
 
     for (let col = 0; col < n; col++) {
         let pivot = col;
@@ -456,21 +474,29 @@ export function solveLinear(matrix: number[][], rhs: number[]): number[] {
             if (Math.abs(a[row][col]) > Math.abs(a[pivot][col])) pivot = row;
         }
         if (Math.abs(a[pivot][col]) < 1e-300) continue;
+        // Rows keep their place unless that would lose accuracy: swapping them fills in the zeros.
+        if (Math.abs(a[col][col]) >= 1e-3 * Math.abs(a[pivot][col])) pivot = col;
         [a[col], a[pivot]] = [a[pivot], a[col]];
         [b[col], b[pivot]] = [b[pivot], b[col]];
+        const pivotRow = a[col];
+        const filled: number[] = [];
+        for (let k = col; k < n; k++) if (pivotRow[k] !== 0) filled.push(k);
         for (let row = col + 1; row < n; row++) {
-            const factor = a[row][col] / a[col][col];
-            if (factor === 0) continue;
-            for (let k = col; k < n; k++) a[row][k] -= factor * a[col][k];
+            const target = a[row];
+            if (target[col] === 0) continue;
+            const factor = target[col] / pivotRow[col];
+            for (const k of filled) target[k] -= factor * pivotRow[k];
             b[row] -= factor * b[col];
         }
     }
 
     const x = new Array<number>(n).fill(0);
     for (let row = n - 1; row >= 0; row--) {
+        const values = a[row];
+        if (Math.abs(values[row]) < 1e-300) continue;
         let sum = b[row];
-        for (let k = row + 1; k < n; k++) sum -= a[row][k] * x[k];
-        x[row] = Math.abs(a[row][row]) < 1e-300 ? 0 : sum / a[row][row];
+        for (let k = row + 1; k < n; k++) if (values[k] !== 0) sum -= values[k] * x[k];
+        x[row] = sum / values[row];
     }
     return x;
 }

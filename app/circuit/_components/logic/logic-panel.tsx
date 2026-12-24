@@ -24,39 +24,29 @@ const PART_TITLES: Partial<Record<LogicKind, string>> = {
     tff: "T flip-flop",
 };
 
-interface LogicPanelProps {
+interface SelectionPanelProps {
     part?: { id: string; data: LogicNodeData; value: boolean; display?: number };
     wire?: { id: string; value: boolean };
-    table: TruthTable | { reason: string };
-    currentInputs: boolean[];
     onUpdate: (patch: Partial<LogicNodeData>) => void;
     onDelete: () => void;
 }
 
-export function LogicPanel({ part, wire, table, currentInputs, onUpdate, onDelete }: LogicPanelProps) {
+export function TruthTablePanel({ table, currentInputs }: { table: TruthTable | { reason: string }; currentInputs: boolean[] }) {
     const tx = useText();
     return (
-        <div className="divide-y">
-            <div className="space-y-3 p-4">{renderSelection(tx, part, wire, onUpdate, onDelete)}</div>
-            <div className="space-y-2 p-4">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("Truth table")}</h2>
-                {"reason" in table ? (
-                    <p className="text-xs leading-relaxed text-muted-foreground">{table.reason}</p>
-                ) : (
-                    <TruthTableView table={table} currentInputs={currentInputs} />
-                )}
-            </div>
+        <div className="space-y-1.5 p-2.5">
+            <h2 className="text-xs font-semibold">{tx("Truth table")}</h2>
+            {"reason" in table ? <p className="text-xs leading-relaxed text-muted-foreground">{tx(table.reason)}</p> : <TruthTableView table={table} currentInputs={currentInputs} />}
         </div>
     );
 }
 
-function renderSelection(
-    tx: Tx,
-    part: LogicPanelProps["part"],
-    wire: LogicPanelProps["wire"],
-    onUpdate: LogicPanelProps["onUpdate"],
-    onDelete: LogicPanelProps["onDelete"]
-) {
+export function SelectionPanel(props: SelectionPanelProps) {
+    const tx = useText();
+    return <div className="space-y-3 p-4">{renderSelection(tx, props)}</div>;
+}
+
+function renderSelection(tx: Tx, { part, wire, onUpdate, onDelete }: SelectionPanelProps) {
     if (wire && !part) {
         return (
             <>
@@ -71,20 +61,7 @@ function renderSelection(
         );
     }
 
-    if (!part) {
-        return (
-            <>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("How to use")}</h2>
-                <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-muted-foreground">
-                    <li>{tx("Add switches, gates and LEDs from the palette.")}</li>
-                    <li>{tx("Drag from an output dot (right side) to an input dot (left side) to connect them.")}</li>
-                    <li>{tx("Click a switch to flip it. Green wires carry 1, grey wires carry 0.")}</li>
-                    <li>{tx("Run, Pause and Stop control the simulation: pause holds the clocks, stop powers everything off.")}</li>
-                    <li>{tx("Select a gate to change its type; press Delete to remove the selection.")}</li>
-                </ul>
-            </>
-        );
-    }
+    if (!part) return null;
 
     const { data } = part;
     return (
@@ -167,14 +144,14 @@ function TruthTableView({ table, currentInputs }: { table: TruthTable; currentIn
     const bit = (value: boolean) => (value ? "1" : "0");
     return (
         <div className="overflow-x-auto">
-            <table className="w-full border-collapse font-mono text-xs tabular-nums">
+            <table className="border-collapse font-mono text-[11px] leading-4 tabular-nums">
                 <thead>
                     <tr className="border-b">
                         {table.inputs.map((name, i) => (
-                            <th key={`i${i}`} scope="col" className="px-1.5 py-1 text-center font-semibold">{name}</th>
+                            <th key={`i${i}`} scope="col" className="min-w-7 px-1.5 pb-1 text-center font-semibold">{name}</th>
                         ))}
                         {table.outputs.map((name, i) => (
-                            <th key={`o${i}`} scope="col" className={cn("px-1.5 py-1 text-center font-semibold text-emerald-600 dark:text-emerald-400", i === 0 && "border-l")}>
+                            <th key={`o${i}`} scope="col" className={cn("min-w-7 px-1.5 pb-1 text-center font-semibold text-emerald-600 dark:text-emerald-400", i === 0 && "border-l")}>
                                 {name}
                             </th>
                         ))}
@@ -186,10 +163,10 @@ function TruthTableView({ table, currentInputs }: { table: TruthTable; currentIn
                         return (
                             <tr key={r} className={cn(current && "bg-primary/10 font-semibold")} aria-current={current ? "true" : undefined}>
                                 {row.inputs.map((value, i) => (
-                                    <td key={`i${i}`} className="px-1.5 py-0.5 text-center">{bit(value)}</td>
+                                    <td key={`i${i}`} className={cn("px-1.5 py-0.5 text-center", !value && "text-muted-foreground")}>{bit(value)}</td>
                                 ))}
                                 {row.outputs.map((value, i) => (
-                                    <td key={`o${i}`} className={cn("px-1.5 py-0.5 text-center", i === 0 && "border-l")}>{bit(value)}</td>
+                                    <td key={`o${i}`} className={cn("px-1.5 py-0.5 text-center", value ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground", i === 0 && "border-l")}>{bit(value)}</td>
                                 ))}
                             </tr>
                         );

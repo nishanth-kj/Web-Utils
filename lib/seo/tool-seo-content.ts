@@ -1187,16 +1187,17 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         what: "The Circuit Simulator lets you build and run electronic circuits in the browser. The analog mode has batteries, AC sources, resistors, capacitors, inductors, diodes, LEDs, NPN and PNP transistors, potentiometers, bulbs, motors, buzzers and fuses, plus voltmeters, ammeters and an oscilloscope. The logic mode has gates, flip-flops, clocks and a timing diagram. Ready-made examples, from an LED with a resistor to a 4-bit counter with a 7-segment display, help students see how circuits behave.",
         steps: [
             "Choose the analog or logic simulator.",
-            "Start from an example circuit, or drag parts onto the canvas.",
-            "Wire the parts by dragging between their terminals.",
+            "Start from an example circuit, or click parts in the list to add them.",
+            "Drag from the dot on one part to the dot on another to add a wire. Drop a wire on another wire to join them, or double-click a wire to bend it.",
             "Select a part to change its values, such as resistance or capacitance.",
-            "Run the simulation and watch the meters, the oscilloscope or the timing diagram.",
+            "Open Results for every part's voltage, current and power, or the truth table and timing diagram in logic mode.",
         ],
         errors: [
-            { title: "Nothing happens when the circuit runs", description: "Analog circuits need a closed loop back to the source. Check that every wire ends on a terminal and the loop is complete." },
+            { title: "Nothing happens when the circuit runs", description: "Analog circuits need a closed loop back to the source. Open Results: it lists parts with loose ends and points out an open switch or a backwards diode." },
         ],
         faqs: [
             { question: "Is this suitable for learning electronics?", answer: "Yes. The examples cover series and parallel bulbs, RC charging, rectifiers, transistors, adders and counters, and you can change values and watch the effect." },
+            { question: "Is my circuit saved?", answer: "Yes, in this browser on this device as you work. Use Save file to keep a copy or move it to another device, and Download PNG for a picture." },
             { question: "Can it simulate digital logic?", answer: "Yes. The logic mode has gates, D and JK flip-flops, clocks and outputs, with a timing diagram of the signals." },
             { question: "Do I need to install anything?", answer: "No. The simulator runs in the browser tab." },
         ],

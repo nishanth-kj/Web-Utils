@@ -19,7 +19,7 @@ import { PAPER, type FontFamilies, type Theme } from "@/lib/draw/render";
 import { loadSavedDrawing, saveDrawing } from "@/lib/draw/saved-drawing";
 import type { Measure } from "@/lib/draw/text";
 import { cn } from "@/lib/utils";
-import { DrawButton, PANEL } from "./draw-button";
+import { CanvasButton, PANEL } from "@/components/tool-kit/canvas-button";
 import { DrawCanvas } from "./draw-canvas";
 import { DrawMenu } from "./draw-menu";
 import { LayersPanel } from "./layers-panel";
@@ -431,18 +431,18 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
 
             <div className="absolute bottom-3 left-2 z-20 flex items-center gap-2 md:left-3">
                 <div className={cn(PANEL, "flex items-center p-1")}>
-                    <DrawButton side="top" label={tx("Undo")} shortcut="Ctrl Z" disabled={!state.canUndo} onClick={editor.undo}><Undo2 className="size-4" /></DrawButton>
-                    <DrawButton side="top" label={tx("Redo")} shortcut="Ctrl Shift Z" disabled={!state.canRedo} onClick={editor.redo}><Redo2 className="size-4" /></DrawButton>
+                    <CanvasButton side="top" label={tx("Undo")} shortcut="Ctrl Z" disabled={!state.canUndo} onClick={editor.undo}><Undo2 className="size-4" /></CanvasButton>
+                    <CanvasButton side="top" label={tx("Redo")} shortcut="Ctrl Shift Z" disabled={!state.canRedo} onClick={editor.redo}><Redo2 className="size-4" /></CanvasButton>
                 </div>
                 <div className={cn(PANEL, "flex items-center p-1")}>
-                    <DrawButton side="top" label={tx("Zoom out")} shortcut="Ctrl −" onClick={() => editor.zoomBy(0.8)}><Minus className="size-4" /></DrawButton>
+                    <CanvasButton side="top" label={tx("Zoom out")} shortcut="Ctrl −" onClick={() => editor.zoomBy(0.8)}><Minus className="size-4" /></CanvasButton>
                     <Button type="button" variant="ghost" aria-label={tx("Zoom {0}%. Set to 100%", Math.round(state.view.zoom * 100))} className="h-9 w-14 rounded-lg px-0 text-xs tabular-nums" onClick={() => editor.zoomTo(1)}>
                         {Math.round(state.view.zoom * 100)}%
                     </Button>
-                    <DrawButton side="top" label={tx("Zoom in")} shortcut="Ctrl +" onClick={() => editor.zoomBy(1.25)}><Plus className="size-4" /></DrawButton>
+                    <CanvasButton side="top" label={tx("Zoom in")} shortcut="Ctrl +" onClick={() => editor.zoomBy(1.25)}><Plus className="size-4" /></CanvasButton>
                 </div>
                 <div className={cn(PANEL, "p-1")}>
-                    <DrawButton
+                    <CanvasButton
                         side="top"
                         label={tx("Layers")}
                         active={layersOpen}
@@ -453,11 +453,11 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                         }}
                     >
                         <Layers className="size-4" />
-                    </DrawButton>
+                    </CanvasButton>
                 </div>
                 {hasStyle ? (
                     <div className={cn(PANEL, "p-1 md:hidden")}>
-                        <DrawButton
+                        <CanvasButton
                             side="top"
                             label={tx("Style")}
                             active={styleOpen}
@@ -465,7 +465,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                                 setStyleOpen(!styleOpen);
                                 setLayersOpen(false);
                             }}
-                        ><Palette className="size-4" /></DrawButton>
+                        ><Palette className="size-4" /></CanvasButton>
                     </div>
                 ) : null}
             </div>

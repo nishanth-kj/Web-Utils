@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 import { useText } from "@/components/layout/page-text";
 
-interface DrawButtonProps extends ComponentProps<typeof Button> {
+interface CanvasButtonProps extends ComponentProps<typeof Button> {
     label: string;
     shortcut?: string;
     active?: boolean;
@@ -13,7 +13,7 @@ interface DrawButtonProps extends ComponentProps<typeof Button> {
 }
 
 /** An icon button with a name for screen readers and a tooltip showing its shortcut. */
-export function DrawButton({ label, shortcut, active, side = "bottom", className, children, ...props }: DrawButtonProps) {
+export function CanvasButton({ label, shortcut, active, side = "bottom", className, children, ...props }: CanvasButtonProps) {
     const tx = useText();
     return (
         <Tooltip>
