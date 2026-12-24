@@ -30,16 +30,17 @@ export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire
     const [edges, setEdges, onEdgesChange] = useEdgesState(start.edges);
     const { getNodes, setViewport, screenToFlowPosition } = useReactFlow();
     const canvasRef = useRef<HTMLDivElement>(null);
-    /** Shows the whole board in the space the floating panels leave free. */
+    /** Shows the whole board in the space the floating panels leave free. False when its parts have no size yet. */
     const fitBoard = useCallback(
         (duration = 0) => {
             const canvas = canvasRef.current;
             const all = getNodes().filter((node) => node.width && node.height);
-            if (!canvas || !all.length) return;
+            if (!canvas || !all.length || all.length < getNodes().length) return false;
             const wide = canvas.clientWidth >= 768;
             const space = wide ? { left: 224, top: 72, bottom: 64 } : { left: 0, top: 112, bottom: 64 };
             const view = getViewportForBounds(getNodesBounds(all), canvas.clientWidth - space.left, canvas.clientHeight - space.top - space.bottom, 0.1, 1.5, fitPadding);
             setViewport({ x: view.x + space.left, y: view.y + space.top, zoom: view.zoom }, { duration });
+            return true;
         },
         [getNodes, setViewport, fitPadding],
     );
@@ -48,9 +49,7 @@ export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire
     // still the previous board's. The timer covers parts that kept their ids and sizes.
     const fitPending = useRef(false);
     const fitLoaded = useCallback(() => {
-        if (!fitPending.current) return;
-        fitPending.current = false;
-        fitBoard();
+        if (fitPending.current && fitBoard()) fitPending.current = false;
     }, [fitBoard]);
     const requestFit = useCallback(() => {
         fitPending.current = true;
@@ -212,7 +211,7 @@ export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire
         canUndo: history.past.length > 0 || key !== history.present,
         canRedo: history.future.length > 0 && key === history.present,
         undo, redo, load, copy, cut, paste, duplicate, remove, select, place, picture,
-        fit: useCallback(() => fitBoard(200), [fitBoard]),
+        fit: useCallback(() => void fitBoard(200), [fitBoard]),
         /** Once the canvas is ready. */
         onInit: requestFit,
     };

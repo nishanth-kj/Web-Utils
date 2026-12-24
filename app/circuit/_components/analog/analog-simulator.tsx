@@ -114,7 +114,7 @@ function AnalogSimulatorInner({ modes }: { modes: ReactNode }) {
         settled,
         onLoad: useCallback(() => resetRef.current(), []),
         // Part labels sit outside the parts' own boxes.
-        fitPadding: 0.45,
+        fitPadding: 0.3,
     });
     const { nodes, edges, setNodes, setEdges, load } = board;
     const [showResults, setShowResults] = useState(false);

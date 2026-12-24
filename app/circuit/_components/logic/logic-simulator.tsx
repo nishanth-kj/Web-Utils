@@ -148,7 +148,7 @@ function LogicSimulatorInner({ modes }: { modes: ReactNode }) {
         toDocument,
         settled,
         onLoad: useCallback(() => resetRef.current(), []),
-        fitPadding: 0.4,
+        fitPadding: 0.3,
     });
     const { nodes, edges, setNodes, setEdges, load } = board;
     const [showTable, setShowTable] = useState(true);
