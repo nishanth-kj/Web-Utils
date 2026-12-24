@@ -4,7 +4,7 @@ import {
     getVideoBitrate,
     webcamRecordingFilename,
 } from "@/lib/webcam-recorder";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { isThinCatalogPath } from "@/lib/catalog";
 
 describe("webcam-recorder helpers", () => {
@@ -31,7 +31,7 @@ describe("webcam-recorder helpers", () => {
         ).toBe("webcam-recording-20261221-112233.mp4");
         expect(webcamRecordingFilename("video/webm")).toBe("webcam-recording.webm");
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("webcam-recorder")).toBe(true);
-        expect(isThinCatalogPath("/webcam-recorder")).toBe(false);
+        expect(suiteForTool("webcam-recorder")?.slug).toBe("video-tools");
+        expect(isThinCatalogPath("/video-tools")).toBe(false);
     });
 });

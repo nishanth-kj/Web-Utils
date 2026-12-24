@@ -7,6 +7,7 @@ import { CompactNavbar } from "@/components/layout/compact-navbar";
 import { Navbar } from "@/components/layout/navbar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { LocaleProvider } from "@/components/layout/locale-provider";
+import { SkipLink } from "@/components/layout/skip-link";
 import { DoodleBackground } from "@/components/layout/doodle-background";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { useRecordRecentTool } from "@/hooks/use-recent-tools";
@@ -21,6 +22,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
     return (
         <LocaleProvider>
+            <SkipLink />
             <SidebarProvider
                 defaultOpen={!toolByPath(pathname)}
                 className="h-svh max-h-svh min-h-0 overflow-hidden"

@@ -15,7 +15,9 @@
       "favorite": "Kedvenc",
       "unfavorite": "Eltávolítás",
       "favorites": "Kedvencek",
-      "languageSearch": "Nyelvek keresése"
+      "languageSearch": "Nyelvek keresése",
+      "new": "Új",
+      "skipToContent": "Ugrás a fő tartalomhoz"
     },
     "sidebar": {
       "tools": "Eszközök",

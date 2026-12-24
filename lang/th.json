@@ -15,7 +15,9 @@
       "favorite": "รายการโปรด",
       "unfavorite": "นำออกจากรายการโปรด",
       "favorites": "รายการโปรด",
-      "languageSearch": "ค้นหาภาษา"
+      "languageSearch": "ค้นหาภาษา",
+      "new": "ใหม่",
+      "skipToContent": "ข้ามไปยังเนื้อหาหลัก"
     },
     "sidebar": {
       "tools": "เครื่องมือ",

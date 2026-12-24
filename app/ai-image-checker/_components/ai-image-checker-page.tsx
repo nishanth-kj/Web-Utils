@@ -5,6 +5,7 @@ import { FileSearch, ImageUp, Info, Loader2, ShieldAlert, ShieldCheck, ShieldQue
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { type ProvenanceReport, inspectImage } from "@/lib/ai-provenance";
+import { useText } from "@/components/layout/page-text";
 
 const VERDICTS = {
     "ai-marked": {
@@ -28,6 +29,7 @@ const VERDICTS = {
 } as const;
 
 export function AiImageCheckerPage() {
+    const tx = useText();
     const [file, setFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
     const [report, setReport] = useState<ProvenanceReport | null>(null);
@@ -72,12 +74,10 @@ export function AiImageCheckerPage() {
             <div className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 md:p-6">
                 <header className="space-y-1">
                     <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight md:text-3xl">
-                        <FileSearch className="size-7 text-primary" /> AI Image Checker
+                        <FileSearch className="size-7 text-primary" />{" "}{tx("AI Image Checker")}
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        See whether an image carries AI-generation or provenance metadata: C2PA Content Credentials, the IPTC
-                        &quot;digital source type&quot;, Stable Diffusion, ComfyUI and other generator parameters, and EXIF
-                        generator names. The image is read in your browser and never uploaded.
+                        {tx("See whether an image carries AI-generation or provenance metadata: C2PA Content Credentials, the IPTC \"digital source type\", Stable Diffusion, ComfyUI and other generator parameters, and EXIF generator names. The image is read in your browser and never uploaded.")}
                     </p>
                 </header>
 
@@ -99,8 +99,8 @@ export function AiImageCheckerPage() {
                     )}
                 >
                     <ImageUp className="size-8 text-muted-foreground" />
-                    <span className="font-semibold">Drop an image, paste it, or click to choose</span>
-                    <span className="text-xs text-muted-foreground">PNG, JPEG or WebP</span>
+                    <span className="font-semibold">{tx("Drop an image, paste it, or click to choose")}</span>
+                    <span className="text-xs text-muted-foreground">{tx("PNG, JPEG or WebP")}</span>
                     <input
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
@@ -114,27 +114,27 @@ export function AiImageCheckerPage() {
 
                 {busy && (
                     <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Loader2 className="size-4 animate-spin" /> Reading metadata…
+                        <Loader2 className="size-4 animate-spin" />{" "}{tx("Reading metadata…")}
                     </p>
                 )}
-                {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
+                {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{tx(error)}</p>}
 
                 {file && report && verdict && (
                     <div className="grid gap-6 md:grid-cols-[200px_1fr]" aria-live="polite">
                         <div className="space-y-2">
                             {preview && (
                                 // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
-                                <img src={preview} alt={`Preview of ${file.name}`} className="w-full rounded-lg border object-contain" />
+                                <img src={preview} alt={tx("Preview of {0}", file.name)} className="w-full rounded-lg border object-contain" />
                             )}
                             <p className="break-all text-xs text-muted-foreground">
-                                {file.name} · {report.format.toUpperCase()} · {file.size.toLocaleString()} bytes
+                                {file.name} · {report.format.toUpperCase()} · {file.size.toLocaleString()}{" "}{tx("bytes")}
                             </p>
                         </div>
                         <div className="space-y-4">
                             <div className={cn("flex gap-3 rounded-lg p-4", verdict.tone)}>
                                 <verdict.icon className="mt-0.5 size-6 shrink-0" />
                                 <div>
-                                    <p className="font-bold">{verdict.title}</p>
+                                    <p className="font-bold">{tx(verdict.title)}</p>
                                     <p className="text-sm">{verdict.body}</p>
                                 </div>
                             </div>
@@ -144,18 +144,18 @@ export function AiImageCheckerPage() {
                                     {report.findings.map((f, i) => (
                                         <li key={i} className="space-y-1 p-3">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <span className="font-semibold">{f.label}</span>
+                                                <span className="font-semibold">{tx(f.label)}</span>
                                                 <span
                                                     className={cn(
                                                         "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase",
                                                         f.strength === "strong" ? "bg-amber-500/20 text-amber-800 dark:text-amber-200" : "bg-muted text-muted-foreground",
                                                     )}
                                                 >
-                                                    {f.strength === "strong" ? "explicit" : "hint"}
+                                                    {f.strength === "strong" ? tx("explicit") : tx("hint")}
                                                 </span>
                                             </div>
                                             <p className="text-xs text-muted-foreground">{f.source}</p>
-                                            <p className="break-all font-mono text-xs">{f.detail}</p>
+                                            <p className="break-all font-mono text-xs">{tx(f.detail)}</p>
                                         </li>
                                     ))}
                                 </ul>
@@ -164,14 +164,13 @@ export function AiImageCheckerPage() {
                             {report.hasC2pa && (
                                 <p className="flex gap-2 text-xs text-muted-foreground">
                                     <Info className="size-4 shrink-0" />
-                                    This checker detects the C2PA manifest and reads its labels. It doesn&apos;t validate the
-                                    manifest&apos;s cryptographic signature. Use a Content Credentials verifier for that.
+                                    {tx("This checker detects the C2PA manifest and reads its labels. It doesn't validate the manifest's cryptographic signature. Use a Content Credentials verifier for that.")}
                                 </p>
                             )}
 
                             {report.metadata.length > 0 && (
                                 <details className="rounded-lg border p-3">
-                                    <summary className="cursor-pointer text-sm font-semibold">Raw metadata ({report.metadata.length})</summary>
+                                    <summary className="cursor-pointer text-sm font-semibold">{tx("Raw metadata (")}{report.metadata.length})</summary>
                                     <div className="mt-3 space-y-3">
                                         {report.metadata.map((m, i) => (
                                             <div key={i}>
@@ -184,18 +183,18 @@ export function AiImageCheckerPage() {
                             )}
 
                             <Button variant="outline" size="sm" onClick={() => { setFile(null); setReport(null); setPreview(null); }}>
-                                Check another image
+                                {tx("Check another image")}
                             </Button>
                         </div>
                     </div>
                 )}
 
                 <section className="space-y-2 rounded-lg bg-muted/40 p-4 text-sm text-muted-foreground">
-                    <h2 className="font-semibold text-foreground">What this can and can&apos;t tell you</h2>
+                    <h2 className="font-semibold text-foreground">{tx("What this can and can't tell you")}</h2>
                     <ul className="list-disc space-y-1 pl-5">
-                        <li>It reads labels that generators and editors write into the file. It doesn&apos;t analyse the pixels.</li>
-                        <li>Invisible watermarks embedded in the pixels (such as SynthID) can&apos;t be read in a browser.</li>
-                        <li>Screenshots, re-saving and most social networks strip metadata, so a missing marker is not evidence either way.</li>
+                        <li>{tx("It reads labels that generators and editors write into the file. It doesn't analyse the pixels.")}</li>
+                        <li>{tx("Invisible watermarks embedded in the pixels (such as SynthID) can't be read in a browser.")}</li>
+                        <li>{tx("Screenshots, re-saving and most social networks strip metadata, so a missing marker is not evidence either way.")}</li>
                     </ul>
                 </section>
             </div>

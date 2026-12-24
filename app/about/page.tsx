@@ -43,7 +43,7 @@ export default function AboutPage() {
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">Who builds it</h2>
                         <p>
-                            Web Utils is an independent, open-source project. The full source code is public on{" "}
+                            Web Utils is an independent, open-source project created and maintained by Nishanth KJ, with help from contributors on GitHub. The full source code is public on{" "}
                             <a href="https://github.com/nishanth-kj/Web-Utils" className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">GitHub</a>,
                             where anyone can read how each tool works, report a bug or suggest a tool.
                         </p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">How it is funded</h2>
                         <p>
-                            Web Utils is free to use. To pay for hosting and development, some pages show ads from Google AdSense. Ads load only after you accept cookies, are clearly labelled, and are placed away from tool controls so they never get in the way of your work. Details are in the{" "}
+                            Web Utils is free to use. To pay for hosting and development, some pages show ads from Google AdSense, and Adsterra fills ad spaces that AdSense leaves empty. In most countries no ads load until you accept cookies; the privacy policy explains the exceptions. Ads are clearly labelled and are placed away from tool controls so they never get in the way of your work. Details are in the{" "}
                             <Link href="/privacy" className="text-primary underline underline-offset-4">privacy policy</Link>.
                         </p>
                     </section>

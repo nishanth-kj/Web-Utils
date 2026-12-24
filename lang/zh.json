@@ -15,7 +15,9 @@
       "favorite": "收藏",
       "unfavorite": "取消收藏",
       "favorites": "收藏",
-      "languageSearch": "搜索语言"
+      "languageSearch": "搜索语言",
+      "new": "新",
+      "skipToContent": "跳到主要内容"
     },
     "sidebar": {
       "tools": "工具",

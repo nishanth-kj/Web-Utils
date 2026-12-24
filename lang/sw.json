@@ -15,7 +15,9 @@
       "favorite": "Pendwa",
       "unfavorite": "Ondoa pendwa",
       "favorites": "Vipendwa",
-      "languageSearch": "Tafuta lugha"
+      "languageSearch": "Tafuta lugha",
+      "new": "Mpya",
+      "skipToContent": "Nenda kwenye maudhui makuu"
     },
     "sidebar": {
       "tools": "Zana",

@@ -8,6 +8,7 @@ import { INK, type Theme } from "@/lib/draw/render";
 import { cn } from "@/lib/utils";
 import { DrawButton, PANEL } from "./draw-button";
 import { useDrawState } from "./use-draw-state";
+import { useText } from "@/components/layout/page-text";
 
 const KINDS: Record<ElementType, [string, LucideIcon]> = {
     rectangle: ["Rectangle", Square],
@@ -24,6 +25,7 @@ const nameOf = (el: DrawElement) => el.text?.trim().split("\n")[0] || KINDS[el.t
 
 /** Everything in the drawing, front first. Click to select, drag to change what covers what. */
 export function LayersPanel({ editor, theme, className, onClose }: { editor: DrawEditor; theme: Theme; className?: string; onClose: () => void }) {
+    const tx = useText();
     const { elements, selected } = useDrawState(editor);
     const [dragged, setDragged] = useState<string | null>(null);
     const [over, setOver] = useState<string | null>(null);
@@ -48,10 +50,10 @@ export function LayersPanel({ editor, theme, className, onClose }: { editor: Dra
     };
 
     return (
-        <aside aria-label="Layers" className={cn(PANEL, "flex w-60 flex-col p-2", className)}>
+        <aside aria-label={tx("Layers")} className={cn(PANEL, "flex w-60 flex-col p-2", className)}>
             <div className="flex items-center justify-between pl-1">
-                <p className="text-xs font-medium text-muted-foreground">Layers ({elements.length})</p>
-                <DrawButton className="size-7" side="top" label="Close layers" onClick={onClose}><X className="size-4" /></DrawButton>
+                <p className="text-xs font-medium text-muted-foreground">{tx("Layers (")}{elements.length})</p>
+                <DrawButton className="size-7" side="top" label={tx("Close layers")} onClick={onClose}><X className="size-4" /></DrawButton>
             </div>
             {elements.length ? (
                 <ul className="min-h-0 overflow-y-auto custom-scrollbar">
@@ -91,12 +93,12 @@ export function LayersPanel({ editor, theme, className, onClose }: { editor: Dra
                                     <span className="truncate">{name}</span>
                                 </button>
                                 {el.locked ? (
-                                    <Lock className="mx-2 size-3.5 shrink-0 text-muted-foreground" aria-label="Locked" />
+                                    <Lock className="mx-2 size-3.5 shrink-0 text-muted-foreground" aria-label={tx("Locked")} />
                                 ) : (
                                     <DrawButton
                                         className="size-7 text-muted-foreground opacity-0 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                                         side="left"
-                                        label={`Delete ${name}`}
+                                        label={tx("Delete {0}", name)}
                                         onClick={() => editor.remove([el.id])}
                                     >
                                         <Trash2 className="size-3.5" />
@@ -107,7 +109,7 @@ export function LayersPanel({ editor, theme, className, onClose }: { editor: Dra
                     })}
                 </ul>
             ) : (
-                <p className="px-1 py-3 text-xs text-muted-foreground">Nothing drawn yet.</p>
+                <p className="px-1 py-3 text-xs text-muted-foreground">{tx("Nothing drawn yet.")}</p>
             )}
         </aside>
     );

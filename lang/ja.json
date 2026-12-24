@@ -15,7 +15,9 @@
       "favorite": "お気に入り",
       "unfavorite": "お気に入りを解除",
       "favorites": "お気に入り",
-      "languageSearch": "言語を検索"
+      "languageSearch": "言語を検索",
+      "new": "新着",
+      "skipToContent": "メインコンテンツへ移動"
     },
     "sidebar": {
       "tools": "ツール",

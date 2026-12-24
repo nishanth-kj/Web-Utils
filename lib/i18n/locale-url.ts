@@ -21,6 +21,19 @@ export const INDEXABLE_PATHS = ["/", ...TOOL_ROUTES, ...INFO_ROUTES] as const;
 
 export type IndexablePath = (typeof INDEXABLE_PATHS)[number];
 
+/**
+ * Languages whose pages search engines may index. The other languages translate the
+ * menus and titles but still show the tool pages mostly in English, which Google treats
+ * as duplicate, low-value content: they work for visitors but are noindex, carry no ads
+ * and stay out of the sitemap and hreflang. Add a language only once the full page text
+ * (body, help and info pages) is translated.
+ */
+export const INDEXED_LOCALES: readonly Locale[] = ["en", "hi", "es"];
+
+export function isIndexedLocale(locale: Locale): boolean {
+    return INDEXED_LOCALES.includes(locale);
+}
+
 const LOCALE_PREFIX_PATHS = new Set<string>([...INDEXABLE_PATHS, "/settings", "/documentation", "/ide"]);
 
 export function isLocalizedPath(path: string): boolean {
@@ -59,14 +72,14 @@ export function absoluteUrl(path: string): string {
     return `${SITE_ORIGIN}${path === "/" ? "" : path}`;
 }
 
-/** Full hreflang map including self, every locale, and x-default (English). */
+/** hreflang map of every indexed language, plus x-default (English). */
 export function languageAlternates(path: string): Record<string, string> {
     const canonical = stripLocalePrefix(path);
     const languages: Record<string, string> = {
         "x-default": pathForLocale("en", canonical),
     };
-    for (const locale of LOCALES) {
-        languages[hreflangCode(locale.id)] = pathForLocale(locale.id, canonical);
+    for (const locale of INDEXED_LOCALES) {
+        languages[hreflangCode(locale)] = pathForLocale(locale, canonical);
     }
     return languages;
 }
@@ -86,9 +99,8 @@ export function hasLocaleVariants(path: string): boolean {
 
 export function metadataAlternates(path: string) {
     const canonical = stripLocalePrefix(path);
-    // English-only pages (catalog tools) get no hreflang map: every language
-    // would point back at the same English URL.
-    if (!hasLocaleVariants(canonical)) return { canonical: pathForLocale("en", canonical) };
+    // Pages indexed only in English get no hreflang map: there is no other version to point at.
+    if (INDEXED_LOCALES.length < 2 || !hasLocaleVariants(canonical)) return { canonical: pathForLocale("en", canonical) };
     return {
         canonical: pathForLocale("en", canonical),
         languages: languageAlternates(canonical),

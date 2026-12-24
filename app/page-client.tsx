@@ -14,6 +14,7 @@ import { CATEGORY_ICONS, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAc
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
+import { useText } from "@/components/layout/page-text";
 import { RequestTool } from "@/components/layout/request-tool";
 import { SponsorSection } from "@/components/layout/sponsor-section";
 import { useAnimatedNumber } from "@/hooks/use-animated-number";
@@ -443,6 +444,8 @@ const ToolCard = React.memo(function ToolCard({
     onToggleFavorite: (id: string, next: boolean) => void;
 }) {
     const { hrefFor, t, toolName, toolDescription, categoryLabel } = useI18n();
+    const tx = useText();
+    const description = tx(tool.description);
     const available = tool.status === "Available";
     const className = cn(
         "tool-card group flex flex-col rounded-xl border border-border bg-card transition-colors hover:border-foreground/15 hover:bg-accent/40",
@@ -460,7 +463,7 @@ const ToolCard = React.memo(function ToolCard({
     const details = (
         <>
             <p className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {toolDescription(tool)}
+                {description === tool.description ? toolDescription(tool) : description}
             </p>
             <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
                 <span>{categoryLabel(tool.category)}</span>
@@ -491,7 +494,7 @@ const ToolCard = React.memo(function ToolCard({
                     />
                     {tool.isNew ? (
                         <span className="rounded-full bg-foreground px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-background">
-                            New
+                            {t("nav.new")}
                         </span>
                     ) : tool.status !== "Available" ? (
                         <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">

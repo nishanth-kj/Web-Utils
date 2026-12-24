@@ -80,7 +80,7 @@ Web-Utils/
 │   ├── editor/  workspace/  format-tool/  preview-pane/  json/   # Features shared by several routes
 │   └── ui/                     # Radix & Tailwind UI primitives
 ├── hooks/                      # Shared React hooks
-├── lang/                       # One JSON file per language: en.json, fr.json, … (UI text, tool names); page titles in lang/pages/
+├── lang/                       # One JSON file per language: en.json, fr.json, … (UI text, tool names); page titles in lang/pages/, full page text in lang/text/
 ├── lib/                        # Framework-free logic
 │   ├── catalog/                # Catalog registry (index.ts) and per-domain handlers
 │   ├── i18n/  seo/  og/        # Locale logic (loads lang/*.json), tool metadata, OG cards

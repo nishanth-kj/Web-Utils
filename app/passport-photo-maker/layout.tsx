@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/passport-photo-maker",
     title: "Passport Photo Maker",
-    description: "Passport Photo Maker runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Crop a photo to passport and visa sizes such as 35×45 mm or 2×2 in, and get a 6×4 inch print sheet. Your photo is not uploaded. Works in your browser.",
     keywords: [
         "passport photo maker",
         "passport",
@@ -23,7 +23,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "MultimediaApplication",
     featureList: [
         "Make passport and visa photos at the right size, with a 6×4 print sheet",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

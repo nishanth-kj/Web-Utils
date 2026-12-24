@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/video-to-gif",
     title: "Video To GIF",
-    description: "Turn a clip from a video into an animated GIF. Nothing is uploaded.",
+    description: "Turn a clip from a video into an animated GIF. Nothing is uploaded. Works in your browser.",
     keywords: ["video to gif", "convert video to gif", "mp4 to gif", "make gif from video"],
     applicationCategory: "MultimediaApplication",
     featureList: [

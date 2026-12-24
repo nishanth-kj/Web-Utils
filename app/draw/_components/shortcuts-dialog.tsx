@@ -2,6 +2,7 @@
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TOOLS } from "./toolbar";
+import { useText } from "@/components/layout/page-text";
 
 const GROUPS: [string, [string, string][]][] = [
     ["Tools", TOOLS.map((item) => [item.label, item.key.toUpperCase() + (item.digit ? ` or ${item.digit}` : "")])],
@@ -35,17 +36,18 @@ const GROUPS: [string, [string, string][]][] = [
 ];
 
 export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+    const tx = useText();
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-3xl">
                 <DialogHeader>
-                    <DialogTitle>Keyboard shortcuts</DialogTitle>
-                    <DialogDescription>On a Mac, use Cmd instead of Ctrl and Option instead of Alt.</DialogDescription>
+                    <DialogTitle>{tx("Keyboard shortcuts")}</DialogTitle>
+                    <DialogDescription>{tx("On a Mac, use Cmd instead of Ctrl and Option instead of Alt.")}</DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-6 sm:grid-cols-2">
                     {GROUPS.map(([title, rows]) => (
                         <section key={title}>
-                            <h3 className="mb-2 text-sm font-semibold">{title}</h3>
+                            <h3 className="mb-2 text-sm font-semibold">{tx(title)}</h3>
                             <dl className="space-y-1.5 text-sm">
                                 {rows.map(([name, keys]) => (
                                     <div key={name} className="flex items-baseline justify-between gap-4">

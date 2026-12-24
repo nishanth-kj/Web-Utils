@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { GoogleAdsGate } from "@/components/consent/consent-gate";
-import { isAdsInventoryPath } from "@/lib/catalog";
+import { useAdsAllowed } from "@/hooks/use-ads-allowed";
 
 function UnpauseAds() {
     useEffect(() => {
@@ -18,8 +17,7 @@ function UnpauseAds() {
 }
 
 export function AdsScript() {
-    const pathname = usePathname();
-    if (!isAdsInventoryPath(pathname)) return null;
+    if (!useAdsAllowed()) return null;
     return (
         <GoogleAdsGate>
             <UnpauseAds />

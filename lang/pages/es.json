@@ -138,5 +138,9 @@
   "/terms": {
     "title": "Términos del servicio",
     "description": "Lee los términos para usar el conjunto de utilidades para desarrolladores de Web Utils."
+  },
+  "/barcode-scanner": {
+    "title": "Lector de códigos de barras en línea",
+    "description": "Lee códigos de barras 1D (EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF y Codabar) con la cámara, imágenes o el portapapeles, sin salir de tu navegador."
   }
 }

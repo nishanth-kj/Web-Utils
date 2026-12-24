@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
 import { ConsentGate } from "@/components/consent/consent-gate";
 import { ADSTERRA_UNITS } from "@/lib/ads/adsterra";
-import { setRailShowing } from "@/lib/ads/rail-state";
+import { useAdsAllowed } from "@/hooks/use-ads-allowed";
 
-/** Below this width there is no side rail or slide-in card, so the ad goes in the column. */
+/** Below this width there is no side rail, so the ad goes in the column. */
 const NARROW_QUERY = "(max-width: 1023px)";
 
 function subscribe(onChange: () => void) {
@@ -17,8 +17,8 @@ function subscribe(onChange: () => void) {
 
 /**
  * Phones and tablets: one ad directly under a centered tool, where people
- * look after using it. Wider screens use the right-hand rail or the
- * slide-in card instead. Hidden until it has an ad; removed if it stays empty.
+ * look after using it. Wider screens use the right-hand rail
+ * instead. Hidden until it has an ad; removed if it stays empty.
  */
 export function ToolColumnAd() {
     const narrow = useSyncExternalStore(
@@ -26,7 +26,8 @@ export function ToolColumnAd() {
         () => window.matchMedia(NARROW_QUERY).matches,
         () => false,
     );
-    if (!narrow) return null;
+    const allowed = useAdsAllowed();
+    if (!narrow || !allowed) return null;
     return (
         <ConsentGate>
             <ColumnAd />
@@ -36,13 +37,6 @@ export function ToolColumnAd() {
 
 function ColumnAd() {
     const [state, setState] = useState<"loading" | "filled" | "empty">("loading");
-
-    // Counts as the page's Adsterra placement, so the in-page help slot stays AdSense-only.
-    useEffect(() => {
-        if (state !== "filled") return;
-        setRailShowing(true);
-        return () => setRailShowing(false);
-    }, [state]);
 
     if (state === "empty") return null;
     return (

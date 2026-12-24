@@ -26,6 +26,7 @@ import {
     rotateCanvas90,
 } from "./canvas-ops";
 import { buildCanvasFilter, CropRect, DEFAULT_ADJUSTMENTS, DEFAULT_CROP_RECT, ExportFormat, ImageAdjustments, withExtension } from "./types";
+import { useText } from "@/components/layout/page-text";
 
 interface ToolOp {
     phase: OperationPhase;
@@ -35,6 +36,7 @@ interface ToolOp {
 }
 
 export function ImageEditorContainer() {
+    const tx = useText();
     const [originalCanvas, setOriginalCanvas] = useState<HTMLCanvasElement | null>(null);
     const [workingCanvas, setWorkingCanvas] = useState<HTMLCanvasElement | null>(null);
     const [fileName, setFileName] = useState("image");
@@ -79,7 +81,7 @@ export function ImageEditorContainer() {
 
     const loadFile = async (f: File) => {
         if (!f.type.startsWith("image/")) {
-            toast.error("Please choose an image file.");
+            toast.error(tx("Please choose an image file."));
             return;
         }
         try {
@@ -97,7 +99,7 @@ export function ImageEditorContainer() {
             setOp({ phase: "idle" });
         } catch (e) {
             console.error(e);
-            toast.error(e instanceof Error ? e.message : "Could not load that image.");
+            toast.error(e instanceof Error ? tx(e.message) : tx("Could not load that image."));
         }
     };
 
@@ -121,7 +123,7 @@ export function ImageEditorContainer() {
             }
             const message = e instanceof Error ? e.message : "That operation failed.";
             setOp({ phase: "failed", error: message });
-            toast.error(message);
+            toast.error(tx(message));
         } finally {
             if (abortRef.current === controller) abortRef.current = null;
         }
@@ -266,7 +268,7 @@ export function ImageEditorContainer() {
                 blob = await exportCanvas(filtered, exportFormat, exportQuality);
             }
             downloadBlob(blob, withExtension(fileName, exportFormat === "png" ? "png" : "jpg"));
-            toast.success("Image exported.");
+            toast.success(tx("Image exported."));
         });
     };
 
@@ -275,8 +277,8 @@ export function ImageEditorContainer() {
             <div className="flex h-full w-full items-center justify-center p-6">
                 <FileDropZone
                     accept="image/*"
-                    label="Drop an image here, or click to upload"
-                    description="Crop, resize, and adjust — everything stays in your browser."
+                    label={tx("Drop an image here, or click to upload")}
+                    description={tx("Crop, resize, and adjust — everything stays in your browser.")}
                     icon={<ImageIcon className="size-8 text-muted-foreground" />}
                     warnBytes={IMAGE_SIZE_WARN_BYTES}
                     onFile={loadFile}
@@ -319,7 +321,7 @@ export function ImageEditorContainer() {
                     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
                         <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
                             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                                Preview · {workingCanvas.width}×{workingCanvas.height}
+                                {tx("Preview ·")}{" "}{workingCanvas.width}×{workingCanvas.height}
                                 {fileMeta ? ` · ${formatBytes(fileMeta.size)}` : ""}
                             </span>
                             <Button
@@ -334,7 +336,7 @@ export function ImageEditorContainer() {
                                     setOp({ phase: "idle" });
                                 }}
                             >
-                                <X className="size-3" /> New file
+                                <X className="size-3" />{" "}{tx("New file")}
                             </Button>
                         </div>
                         {op.phase !== "idle" && (

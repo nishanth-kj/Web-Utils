@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { useText } from "@/components/layout/page-text";
 
 interface DrawButtonProps extends ComponentProps<typeof Button> {
     label: string;
@@ -13,6 +14,7 @@ interface DrawButtonProps extends ComponentProps<typeof Button> {
 
 /** An icon button with a name for screen readers and a tooltip showing its shortcut. */
 export function DrawButton({ label, shortcut, active, side = "bottom", className, children, ...props }: DrawButtonProps) {
+    const tx = useText();
     return (
         <Tooltip>
             <TooltipTrigger asChild>
@@ -20,7 +22,7 @@ export function DrawButton({ label, shortcut, active, side = "bottom", className
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={label}
+                    aria-label={tx(label)}
                     aria-pressed={active}
                     className={cn("size-9 shrink-0 rounded-lg", active && "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:hover:bg-primary/90", className)}
                     {...props}
@@ -29,7 +31,7 @@ export function DrawButton({ label, shortcut, active, side = "bottom", className
                 </Button>
             </TooltipTrigger>
             <TooltipContent side={side} sideOffset={6}>
-                {label}
+                {tx(label)}
                 {shortcut ? <kbd className="ml-2 font-mono opacity-70">{shortcut}</kbd> : null}
             </TooltipContent>
         </Tooltip>

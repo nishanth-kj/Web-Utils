@@ -39,6 +39,7 @@ import { PartSymbol } from "./part-symbol";
 import { PropertiesPanel } from "./properties-panel";
 import { AnalogRuntimeContext, type PartNodeData } from "./runtime";
 import { WireEdge } from "./wire-edge";
+import { useText } from "@/components/layout/page-text";
 
 const NODE_TYPES = { part: PartNode };
 const EDGE_TYPES = { wire: WireEdge };
@@ -115,6 +116,7 @@ export function AnalogSimulator() {
 }
 
 function AnalogSimulatorInner() {
+    const tx = useText();
     const initial = useMemo(() => toFlow(ANALOG_EXAMPLES[0].circuit), []);
     const [nodes, setNodes, onNodesChange] = useNodesState<PartNodeData>(initial.nodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initial.edges);
@@ -328,7 +330,7 @@ function AnalogSimulatorInner() {
     const clearCircuit = () => {
         const previous = toDocument(nodes, edges);
         loadDocument({ parts: [], wires: [] });
-        toast("Circuit cleared", { action: { label: "Undo", onClick: () => loadDocument(previous) } });
+        toast(tx("Circuit cleared"), { action: { label: "Undo", onClick: () => loadDocument(previous) } });
     };
 
     const saveCircuit = () => {
@@ -341,9 +343,9 @@ function AnalogSimulatorInner() {
             const json = JSON.parse(await file.text());
             if (json?.mode === "logic") throw new Error("This is a logic circuit. Open it from the Logic tab.");
             loadDocument(parseCircuitDocument(json));
-            toast.success(`Opened ${file.name}`);
+            toast.success(tx("Opened {0}", file.name));
         } catch (error) {
-            toast.error("Couldn't open that file", { description: error instanceof Error ? error.message : String(error) });
+            toast.error(tx("Couldn't open that file"), { description: error instanceof Error ? tx(error.message) : String(error) });
         }
     };
 
@@ -380,14 +382,14 @@ function AnalogSimulatorInner() {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">
-                                Examples <ChevronDown className="size-3.5" />
+                                {tx("Examples")}{" "}<ChevronDown className="size-3.5" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="max-w-xs">
                             {ANALOG_EXAMPLES.map((example) => (
                                 <DropdownMenuItem key={example.id} onClick={() => loadDocument(example.circuit)} className="flex-col items-start gap-0.5">
-                                    <span className="text-xs font-semibold">{example.label}</span>
-                                    <span className="text-[11px] text-muted-foreground">{example.description}</span>
+                                    <span className="text-xs font-semibold">{tx(example.label)}</span>
+                                    <span className="text-[11px] text-muted-foreground">{tx(example.description)}</span>
                                 </DropdownMenuItem>
                             ))}
                         </DropdownMenuContent>
@@ -403,13 +405,13 @@ function AnalogSimulatorInner() {
 
                     <div className="ml-auto flex items-center gap-1">
                         <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={clearCircuit}>
-                            <Eraser className="size-3.5" /> Clear
+                            <Eraser className="size-3.5" />{" "}{tx("Clear")}
                         </Button>
                         <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={() => fileInputRef.current?.click()}>
-                            <FolderOpen className="size-3.5" /> Open
+                            <FolderOpen className="size-3.5" />{" "}{tx("Open")}
                         </Button>
                         <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={saveCircuit}>
-                            <Download className="size-3.5" /> Save
+                            <Download className="size-3.5" />{" "}{tx("Save")}
                         </Button>
                         <input
                             ref={fileInputRef}
@@ -426,22 +428,22 @@ function AnalogSimulatorInner() {
 
                 <div className="flex min-h-0 flex-1 flex-col md:flex-row">
                     {/* Palette */}
-                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label="Add a part">
+                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label={tx("Add a part")}>
                         {PALETTE_GROUPS.map((group) => (
                             <div key={group.label} className="flex shrink-0 gap-1 md:flex-col">
-                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{group.label}</span>
+                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{tx(group.label)}</span>
                                 {group.kinds.map((kind) => (
                                     <button
                                         key={kind}
                                         type="button"
                                         onClick={() => addPart(kind)}
                                         className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-left text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                        title={`Add a ${PART_DEFS[kind].label.toLowerCase()}`}
+                                        title={tx("Add a {0}", PART_DEFS[kind].label.toLowerCase())}
                                     >
                                         <span className="shrink-0 text-muted-foreground">
                                             <PartSymbol kind={kind} size={28} closed />
                                         </span>
-                                        {PART_DEFS[kind].label}
+                                        {tx(PART_DEFS[kind].label)}
                                     </button>
                                 ))}
                             </div>
@@ -456,13 +458,13 @@ function AnalogSimulatorInner() {
                                 {result.shortCircuit && (
                                     <p className="flex gap-2">
                                         <AlertTriangle className="size-4 shrink-0" />
-                                        Short circuit: the battery is driving {formatSI(batteryCurrent, "A")} (over {SHORT_CIRCUIT_CURRENT} A). Put a load such as a resistor in the loop.
+                                        {tx("Short circuit: the battery is driving")}{" "}{formatSI(batteryCurrent, "A")}{" "}{tx("(over")}{" "}{SHORT_CIRCUIT_CURRENT}{" "}{tx("A). Put a load such as a resistor in the loop.")}
                                     </p>
                                 )}
                                 {result.overloadedLeds.map((id) => (
                                     <p key={id} className="flex gap-2">
                                         <AlertTriangle className="size-4 shrink-0" />
-                                        {id} draws {formatSI(result.readings[id]?.current ?? 0, "A")}, more than an LED can take. Add a resistor in series (about 330 Ω for 9 V).
+                                        {id}{" "}{tx("draws")}{" "}{formatSI(result.readings[id]?.current ?? 0, "A")}{tx(", more than an LED can take. Add a resistor in series (about 330 Ω for 9 V).")}
                                     </p>
                                 ))}
                             </div>
@@ -494,7 +496,7 @@ function AnalogSimulatorInner() {
                     </div>
 
                     {/* Properties */}
-                    <aside className="max-h-60 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label="Selected part">
+                    <aside className="max-h-60 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label={tx("Selected part")}>
                         <PropertiesPanel
                             part={selectedNode && { id: selectedNode.id, data: selectedNode.data, reading: result.readings[selectedNode.id] }}
                             wire={selectedEdge && { id: selectedEdge.id, current: result.wireCurrents[selectedEdge.id] ?? 0 }}

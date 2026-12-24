@@ -5,7 +5,7 @@ import {
     getPhotoFilterCss,
     photoFilename,
 } from "@/lib/webcam-photo";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { isThinCatalogPath } from "@/lib/catalog";
 
 describe("webcam-photo helpers", () => {
@@ -34,7 +34,7 @@ describe("webcam-photo helpers", () => {
         );
         expect(photoFilename("image/png")).toBe("webcam-photo.png");
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("webcam-photo")).toBe(true);
-        expect(isThinCatalogPath("/webcam-photo")).toBe(false);
+        expect(suiteForTool("webcam-photo")?.slug).toBe("video-tools");
+        expect(isThinCatalogPath("/video-tools")).toBe(false);
     });
 });

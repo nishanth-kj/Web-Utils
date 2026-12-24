@@ -15,7 +15,9 @@
       "favorite": "Paborito",
       "unfavorite": "Alisin sa paborito",
       "favorites": "Mga Paborito",
-      "languageSearch": "Maghanap ng wika"
+      "languageSearch": "Maghanap ng wika",
+      "new": "Bago",
+      "skipToContent": "Lumaktaw sa pangunahing nilalaman"
     },
     "sidebar": {
       "tools": "Mga Tool",

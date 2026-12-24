@@ -15,7 +15,9 @@
       "favorite": "즐겨찾기",
       "unfavorite": "즐겨찾기 해제",
       "favorites": "즐겨찾기",
-      "languageSearch": "언어 검색"
+      "languageSearch": "언어 검색",
+      "new": "신규",
+      "skipToContent": "본문으로 건너뛰기"
     },
     "sidebar": {
       "tools": "도구",

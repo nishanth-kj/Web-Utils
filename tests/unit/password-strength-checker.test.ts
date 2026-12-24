@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import {
     MAX_CHECKED_PASSWORD_LENGTH,
     analyzePasswordStrength,
@@ -92,7 +92,7 @@ describe("password strength checker", () => {
             runCatalogTool("password-strength-checker", { files: [], text: "", fields: {} }),
         ).rejects.toThrow(/Enter a password/);
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("password-strength-checker")).toBe(true);
-        expect(isThinCatalogPath("/password-strength-checker")).toBe(false);
+        expect(suiteForTool("password-strength-checker")?.slug).toBe("security-tools");
+        expect(isThinCatalogPath("/security-tools")).toBe(false);
     });
 });

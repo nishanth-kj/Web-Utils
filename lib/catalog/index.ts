@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { toolOgImages } from "@/lib/og/og-image";
 import { LOCALES } from "@/lib/i18n";
 import { TOOLBOX_CATALOG, type CatalogEntry } from "@/lib/catalog/categories";
-import { metadataAlternates, stripLocalePrefix } from "@/lib/i18n/locale-url";
+import { isIndexedLocale, localeFromPathname, metadataAlternates, stripLocalePrefix } from "@/lib/i18n/locale-url";
 import { DEDICATED_CATALOG_PAGES } from "@/lib/catalog/dedicated-pages";
+import { SEARCH_CATALOG_SLUGS } from "@/lib/catalog/search-pages";
 
 const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
@@ -75,9 +76,14 @@ export function isShippedCatalogSlug(slug: string): boolean {
     return DEDICATED_CATALOG_PAGES.has(slug);
 }
 
-/** Implemented catalog tools: indexable, so they belong in the sitemap. */
+/** Every implemented catalog tool, whether or not search engines may index it. */
 export function shippedCatalogSlugs(): string[] {
     return [...DEDICATED_CATALOG_PAGES];
+}
+
+/** Whether search engines may index a page: core pages, and the catalog tools in SEARCH_CATALOG_SLUGS. */
+export function isSearchPath(path: string): boolean {
+    return !isCatalogPath(path) || SEARCH_CATALOG_SLUGS.has(path.slice(1));
 }
 
 /** Unimplemented catalog routes: thin Coming Soon pages, not ad inventory. */
@@ -91,10 +97,13 @@ export function isThinCatalogPath(path: string): boolean {
 
 const NO_ADS_PATHS = new Set(["/settings", "/documentation", "/ide"]);
 
+/** Whether a page may show ads: never on pages kept out of search. */
 export function isAdsInventoryPath(pathname: string): boolean {
+    const locale = localeFromPathname(pathname);
+    if (locale && !isIndexedLocale(locale)) return false;
     const path = stripLocalePrefix(pathname);
     if (NO_ADS_PATHS.has(path)) return false;
-    return !isThinCatalogPath(path);
+    return isSearchPath(path);
 }
 
 const INDEXABLE_ROBOTS = {
@@ -119,8 +128,12 @@ const NOINDEX_ROBOTS = {
     },
 };
 
+/** Working tools kept out of search; their links still count. */
+const UNLISTED_ROBOTS = { index: false, follow: true };
+
 export function robotsForPath(path: string) {
-    return isThinCatalogPath(path) ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS;
+    if (isThinCatalogPath(path)) return NOINDEX_ROBOTS;
+    return isSearchPath(path) ? INDEXABLE_ROBOTS : UNLISTED_ROBOTS;
 }
 
 export function catalogRobots(slug: string) {

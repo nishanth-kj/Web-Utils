@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import {
     englishFallbackPath,
+    isIndexedLocale,
     languageAlternates,
     localeStaticParams,
     pathForLocale,
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const indexed = isIndexablePath(path);
     const noindex = path === "/settings" || path === "/documentation" || path === "/ide";
     if (!indexed && !noindex) notFound();
+    const searchable = indexed && isIndexedLocale(locale);
     const seo = indexed ? pageSeo(path, locale) : { title: fallbackTitle, description: "" };
     const canonical = pathForLocale(locale, path);
     // Translated tool pages share the English tool's image; other pages keep the site-wide image.
@@ -43,10 +45,10 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     return {
         title: seo.title,
         description: seo.description || undefined,
-        robots: noindex ? { index: false, follow: true } : undefined,
+        robots: searchable ? undefined : { index: false, follow: true },
         alternates: {
             canonical,
-            languages: indexed ? languageAlternates(path) : undefined,
+            languages: searchable ? languageAlternates(path) : undefined,
         },
         openGraph: seo.description
             ? {

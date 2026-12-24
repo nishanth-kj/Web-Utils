@@ -15,7 +15,9 @@
       "favorite": "Favoriet",
       "unfavorite": "Favoriet verwijderen",
       "favorites": "Favorieten",
-      "languageSearch": "Talen zoeken"
+      "languageSearch": "Talen zoeken",
+      "new": "Nieuw",
+      "skipToContent": "Naar hoofdinhoud"
     },
     "sidebar": {
       "tools": "Hulpmiddelen",

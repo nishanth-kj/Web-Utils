@@ -3,6 +3,7 @@
 import { ToolAdRail } from "@/components/ads/tool-ad-rail";
 import { ToolColumnAd } from "@/components/ads/tool-column-ad";
 import { useI18n } from "@/components/layout/locale-provider";
+import { useText } from "@/components/layout/page-text";
 import { useSuite } from "@/components/tool-kit/suite-context";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,8 @@ export function ToolFrame({
     const { toolName, toolDescription } = useI18n();
     const suite = useSuite();
     const title = toolName({ name });
-    const summary = toolDescription({ name, description });
+    const tx = useText();
+    const summary = toolDescription({ name, description: tx(description) });
     // Inside a suite the page already has the heading, card and ads.
     if (suite) return <div className="min-w-0">{children}</div>;
     return (

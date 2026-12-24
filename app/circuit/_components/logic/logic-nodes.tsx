@@ -5,6 +5,7 @@ import { Handle, Position, type NodeProps } from "reactflow";
 import { PINS, type FlipFlopKind, type GateKind } from "@/lib/circuit/logic/logic";
 import { cn } from "@/lib/utils";
 import { HIGH_COLOR, LogicRuntimeContext, type LogicNodeData } from "./logic-runtime";
+import { useText } from "@/components/layout/page-text";
 
 const handleStyle = (high: boolean): React.CSSProperties => ({
     width: 11,
@@ -60,16 +61,17 @@ function GateNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
 }
 
 function SwitchNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const on = Boolean(data.on);
     return (
         <div className={cn("relative flex h-12 w-20 items-center gap-2 rounded-lg border bg-card px-2", selected && "ring-2 ring-primary/60")}>
-            <span className="w-6 truncate text-xs font-bold">{data.label}</span>
+            <span className="w-6 truncate text-xs font-bold">{tx(data.label)}</span>
             <button
                 type="button"
                 role="switch"
                 aria-checked={on}
-                aria-label={`Switch ${data.label ?? id}`}
+                aria-label={tx("Switch {0}", data.label ?? id)}
                 onClick={() => runtime?.toggleSwitch(id)}
                 className={cn(
                     "nodrag relative h-6 w-10 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-ring",
@@ -84,15 +86,16 @@ function SwitchNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
 }
 
 function ButtonNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const pressed = Boolean(data.on);
     const press = (value: boolean) => runtime?.setPressed(id, value);
     return (
         <div className={cn("relative flex h-12 w-20 items-center gap-2 rounded-lg border bg-card px-2", selected && "ring-2 ring-primary/60")}>
-            <span className="w-6 truncate text-xs font-bold">{data.label}</span>
+            <span className="w-6 truncate text-xs font-bold">{tx(data.label)}</span>
             <button
                 type="button"
-                aria-label={`Push button ${data.label ?? id}: hold to press`}
+                aria-label={tx("Push button {0}: hold to press", data.label ?? id)}
                 aria-pressed={pressed}
                 onPointerDown={(event) => {
                     event.currentTarget.setPointerCapture(event.pointerId);
@@ -111,7 +114,7 @@ function ButtonNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
                     "nodrag size-8 rounded-full border-2 shadow transition-all focus-visible:outline-2 focus-visible:outline-ring",
                     pressed ? "translate-y-px border-emerald-700 bg-emerald-500 shadow-inner" : "border-zinc-400 bg-zinc-200 dark:bg-zinc-700"
                 )}
-                title="Hold to press"
+                title={tx("Hold to press")}
             />
             <Handle id="out" type="source" position={Position.Right} style={handleStyle(pressed)} />
         </div>
@@ -119,12 +122,13 @@ function ButtonNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
 }
 
 function ClockNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const high = Boolean(runtime?.result.outputs[`${id}:out`]);
     return (
         <div className={cn("relative flex h-12 w-20 flex-col justify-center rounded-lg border bg-card px-2", selected && "ring-2 ring-primary/60")}>
             <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-bold">{data.label ?? "CLK"}</span>
+                <span className="truncate text-xs font-bold">{tx(data.label) ?? tx("CLK")}</span>
                 <span className="size-2.5 rounded-full transition-colors" style={{ background: high ? HIGH_COLOR : "var(--muted)" }} />
             </div>
             <svg viewBox="0 0 48 12" className="mt-0.5 h-3 w-12 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
@@ -137,6 +141,7 @@ function ClockNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
 }
 
 function LedNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const lit = Boolean(runtime?.result.leds[id]);
     return (
@@ -149,9 +154,9 @@ function LedNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
                     boxShadow: lit ? "0 0 18px 4px rgba(239, 68, 68, 0.55)" : "none",
                 }}
                 role="img"
-                aria-label={`${data.label ?? id} is ${lit ? "on" : "off"}`}
+                aria-label={tx("{0} is {1}", data.label ?? id, lit ? "on" : "off")}
             />
-            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{data.label}</span>
+            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{tx(data.label)}</span>
             <Handle id="in0" type="target" position={Position.Left} style={handleStyle(lit)} />
         </div>
     );
@@ -159,6 +164,7 @@ function LedNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
 
 // Proteus-style logic probe: a red 1 or a blue 0.
 function ProbeNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const high = Boolean(runtime?.result.leds[id]);
     return (
@@ -169,11 +175,11 @@ function ProbeNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
                     high ? "border-red-700 bg-red-500" : "border-blue-800 bg-blue-600"
                 )}
                 role="img"
-                aria-label={`${data.label ?? id} reads ${high ? 1 : 0}`}
+                aria-label={tx("{0} reads {1}", data.label ?? id, high ? 1 : 0)}
             >
                 {high ? 1 : 0}
             </span>
-            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{data.label}</span>
+            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{tx(data.label)}</span>
             <Handle id="in0" type="target" position={Position.Left} style={handleStyle(high)} />
         </div>
     );
@@ -207,22 +213,23 @@ export function SevenSegmentDigit({ value, size = 64 }: { value: number | null; 
 }
 
 function Seg7NodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const value = runtime?.result.displays[id] ?? null;
     const pins = PINS.seg7.inputs;
     return (
         <div className={cn("relative flex h-[104px] w-[88px] items-center justify-end rounded-lg border-2 border-zinc-700 bg-zinc-950 pr-3", selected && "ring-2 ring-primary/60")}>
             <SevenSegmentDigit value={value} size={72} />
-            <span className="sr-only" role="img" aria-label={`${data.label ?? id} shows ${value === null ? "nothing" : value.toString(16).toUpperCase()}`} />
+            <span className="sr-only" role="img" aria-label={tx("{0} shows {1}", data.label ?? id, value === null ? "nothing" : value.toString(16).toUpperCase())} />
             {pins.map((pin, i) => (
                 <React.Fragment key={pin.id}>
                     <span className="pointer-events-none absolute left-2 font-mono text-[9px] text-zinc-400" style={{ top: 14 + i * 22 }}>
-                        {pin.label}
+                        {tx(pin.label)}
                     </span>
                     <Handle id={pin.id} type="target" position={Position.Left} style={{ ...handleStyle(false), top: 20 + i * 22 }} />
                 </React.Fragment>
             ))}
-            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold text-foreground">{data.label}</span>
+            <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold text-foreground">{tx(data.label)}</span>
         </div>
     );
 }
@@ -231,6 +238,7 @@ const FLIP_FLOP_TITLE: Record<FlipFlopKind, string> = { dff: "D", jkff: "JK", tf
 
 // Edge-triggered flip-flop block: inputs on the left (clock marked ▷), Q and Q̄ on the right.
 function FlipFlopNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
+    const tx = useText();
     const runtime = useContext(LogicRuntimeContext);
     const { inputs, outputs } = PINS[data.kind];
     const height = Math.max(inputs.length, outputs.length) * 26 + 22;
@@ -238,12 +246,12 @@ function FlipFlopNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
     return (
         <div className={cn("relative w-24 rounded-md border-2 border-foreground/70 bg-card", selected && "ring-2 ring-primary/60")} style={{ height }}>
             <span className="pointer-events-none absolute inset-x-0 top-1 text-center text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                {FLIP_FLOP_TITLE[data.kind as FlipFlopKind]} FF
+                {tx(FLIP_FLOP_TITLE[data.kind as FlipFlopKind])}{" "}{tx("FF")}
             </span>
             {inputs.map((pin, i) => (
                 <React.Fragment key={pin.id}>
                     <span className="pointer-events-none absolute left-2 -translate-y-1/2 font-mono text-[10px] font-semibold" style={{ top: y(i, inputs.length) }}>
-                        {pin.clock ? "▷" : pin.label}
+                        {pin.clock ? "▷" : tx(pin.label)}
                     </span>
                     <Handle id={pin.id} type="target" position={Position.Left} style={{ ...handleStyle(false), top: y(i, inputs.length) }} />
                 </React.Fragment>
@@ -253,13 +261,13 @@ function FlipFlopNodeImpl({ id, data, selected }: NodeProps<LogicNodeData>) {
                 return (
                     <React.Fragment key={pin.id}>
                         <span className="pointer-events-none absolute right-2 -translate-y-1/2 font-mono text-[10px] font-semibold" style={{ top: y(i, outputs.length), color: high ? HIGH_COLOR : undefined }}>
-                            {pin.label}
+                            {tx(pin.label)}
                         </span>
                         <Handle id={pin.id} type="source" position={Position.Right} style={{ ...handleStyle(high), top: y(i, outputs.length) }} />
                     </React.Fragment>
                 );
             })}
-            {data.label && <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{data.label}</span>}
+            {data.label && <span className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold">{tx(data.label)}</span>}
         </div>
     );
 }

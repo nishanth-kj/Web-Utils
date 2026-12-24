@@ -8,6 +8,11 @@ export interface ToolErrorEntry {
     description: string;
 }
 
+export interface ToolExample {
+    title: string;
+    body: string;
+}
+
 export interface ToolSeoContent {
     /** Human name used in headings, e.g. "JSON Formatter". */
     toolName: string;
@@ -17,6 +22,10 @@ export interface ToolSeoContent {
     what: string;
     /** 3-6 short imperative steps. */
     steps: string[];
+    /** Worked examples with real input and results. */
+    examples?: ToolExample[];
+    /** What the tool cannot do, so visitors know before they rely on it. */
+    limits?: string[];
     errors: ToolErrorEntry[];
     faqs: ToolFaqEntry[];
     /** hrefs from lib/constants/tools.ts to cross-link. */
@@ -29,995 +38,151 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
-    "/ideal-weight-calculator": {
-        toolName: "Ideal Weight Calculator",
-        pagePath: "/ideal-weight-calculator",
-        what: "Estimate ideal body weight from height with the Devine, Robinson, Miller and Hamwi formulas.",
-        steps: [
-            "Choose metric or imperial and your sex.",
-            "Enter your height.",
-            "Compare the four formulas and the healthy BMI range."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each formula adds a fixed weight per inch above 5 feet to a base weight; the healthy range uses BMI 18.5 to 24.9." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/italic-text-generator": {
-        toolName: "Italic Text Generator",
-        pagePath: "/italic-text-generator",
-        what: "Turn text into 𝘪𝘵𝘢𝘭𝘪𝘤 Unicode letters you can paste anywhere.",
-        steps: [
-            "Type or paste your text.",
-            "Copy the styled result.",
-            "Paste it into your bio, post or message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Letters are swapped for their Mathematical Italic Unicode code points, which display in bios and posts where formatting is not allowed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/strikethrough-text","/upside-down-text"],
-    },
-    "/small-caps-generator": {
-        toolName: "Small Caps Generator",
-        pagePath: "/small-caps-generator",
-        what: "Convert text to sᴍᴀʟʟ ᴄᴀᴘs Unicode letters.",
-        steps: [
-            "Type or paste your text.",
-            "Copy the styled result.",
-            "Paste it into your bio, post or message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each lowercase letter is replaced by its small-capital Unicode equivalent; digits and punctuation stay as they are." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/upside-down-text","/italic-text-generator"],
-    },
-    "/strikethrough-text": {
-        toolName: "Strikethrough Text",
-        pagePath: "/strikethrough-text",
-        what: "Cross out text with s̶t̶r̶i̶k̶e̶t̶h̶r̶o̶u̶g̶h̶ that works in any app.",
-        steps: [
-            "Type or paste your text.",
-            "Copy the styled result.",
-            "Paste it into your bio, post or message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A combining overlay character is added after every letter, so the line shows wherever Unicode text does." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/italic-text-generator","/small-caps-generator"],
-    },
-    "/upside-down-text": {
-        toolName: "Upside Down Text",
-        pagePath: "/upside-down-text",
-        what: "Flip text upside down: ʇxǝʇ uʍop ǝpısdn.",
-        steps: [
-            "Type or paste your text.",
-            "Copy the styled result.",
-            "Paste it into your bio, post or message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Letters are mapped to rotated look-alike Unicode characters and the order is reversed so it reads correctly when turned over." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/small-caps-generator","/strikethrough-text"],
-    },
-    "/line-break-formatter": {
-        toolName: "Line Break Formatter",
-        pagePath: "/line-break-formatter",
-        what: "Keep line breaks and paragraph spacing in Instagram, LinkedIn and TikTok captions.",
-        steps: [
-            "Paste your caption.",
-            "Choose the mode.",
-            "Copy and paste into the app."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Social apps drop empty lines, so each paragraph gap gets one invisible Braille blank character that the apps keep." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/yaml-formatter","/json-formatter"],
-    },
-    "/instagram-post-image": {
-        toolName: "Instagram Post Image",
-        pagePath: "/instagram-post-image",
-        what: "Resize photos to Instagram's 1080×1080 post size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/x-post-image","/youtube-banner-image"],
-    },
-    "/instagram-story-image": {
-        toolName: "Instagram Story Image",
-        pagePath: "/instagram-story-image",
-        what: "Fit photos to Instagram and TikTok's 1080×1920 story size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/youtube-banner-image","/youtube-thumbnail-image"],
-    },
-    "/linkedin-banner-image": {
-        toolName: "LinkedIn Banner Image",
-        pagePath: "/linkedin-banner-image",
-        what: "Make a 1584×396 LinkedIn profile banner from any photo.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/youtube-thumbnail-image","/folder-size-analyzer"],
-    },
-    "/linkedin-post-image": {
-        toolName: "LinkedIn Post Image",
-        pagePath: "/linkedin-post-image",
-        what: "Resize images to LinkedIn's 1200×627 link and post size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/folder-size-analyzer","/folder-tree-generator"],
-    },
-    "/open-graph-image-maker": {
-        toolName: "Open Graph Image Maker",
-        pagePath: "/open-graph-image-maker",
-        what: "Resize images to the 1200×630 Open Graph size used by link previews.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/folder-tree-generator","/folder-overview"],
-    },
-    "/pinterest-pin-image": {
-        toolName: "Pinterest Pin Image",
-        pagePath: "/pinterest-pin-image",
-        what: "Fit images to Pinterest's 1000×1500 pin size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/folder-overview","/markdown-preview"],
-    },
-    "/x-header-image": {
-        toolName: "X Header Image",
-        pagePath: "/x-header-image",
-        what: "Make a 1500×500 X (Twitter) header from any photo.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-preview","/svg-viewer"],
-    },
-    "/x-post-image": {
-        toolName: "X Post Image",
-        pagePath: "/x-post-image",
-        what: "Resize images to X's 1600×900 in-feed size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-viewer","/qr-code-generator"],
-    },
-    "/youtube-banner-image": {
-        toolName: "Youtube Banner Image",
-        pagePath: "/youtube-banner-image",
-        what: "Make a 2560×1440 YouTube channel banner, safe area included.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/qr-code-generator","/signature-generator"],
-    },
-    "/youtube-thumbnail-image": {
-        toolName: "Youtube Thumbnail Image",
-        pagePath: "/youtube-thumbnail-image",
-        what: "Resize images to YouTube's 1280×720 thumbnail size.",
-        steps: [
-            "Choose an image.",
-            "Pick crop or fit and check the preview.",
-            "Download at the exact pixel size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped or padded to the slot's aspect ratio and resampled to its exact pixel dimensions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/signature-generator","/instagram-post-image"],
-    },
-    "/instagram-carousel-splitter": {
-        toolName: "Instagram Carousel Splitter",
-        pagePath: "/instagram-carousel-splitter",
-        what: "Split a wide panorama into seamless Instagram carousel slides.",
-        steps: [
-            "Choose a wide image.",
-            "Set the number of slides.",
-            "Upload the slides in order as one carousel post."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cut into equal-width tiles so the slides line up when swiped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-processor"],
-    },
-    "/batch-image-processor": {
-        toolName: "Batch Image Processor",
-        pagePath: "/batch-image-processor",
-        what: "Run a chain of image filters on many images at once.",
-        steps: [
-            "Choose the images.",
-            "Write the filter steps.",
-            "Download the processed images."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each step is one of the site's pixel filters, applied in order to every image." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/instagram-carousel-splitter"],
-    },
-    "/checksum-file-tool": {
-        toolName: "Checksum File Tool",
-        pagePath: "/checksum-file-tool",
-        what: "Verify downloads by computing CRC32 and SHA checksums.",
-        steps: [
-            "Choose files.",
-            "Paste the published checksum.",
-            "See whether it matches."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Hashes come from WebCrypto and a CRC32 table; files never leave the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/file-type-detector": {
-        toolName: "File Type Detector",
-        pagePath: "/file-type-detector",
-        what: "Find out what a file really is from its contents, not its extension.",
-        steps: [
-            "Choose files.",
-            "Press Run.",
-            "Compare the detected type with the extension."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The first bytes are matched against more than 40 file signatures, with a text sniff for plain-text formats." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/file-splitter-joiner","/dummy-file-generator"],
-    },
-    "/file-inspector": {
-        toolName: "File Inspector",
-        pagePath: "/file-inspector",
-        what: "Inspect a file's type, size, hash, entropy and first bytes.",
-        steps: [
-            "Choose a file.",
-            "Set the options.",
-            "Download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The file is read locally to report its signature, SHA-256, byte entropy, line endings and a hex dump of the start." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dummy-file-generator","/file-compare"],
-    },
-    "/hex-viewer": {
-        toolName: "Hex Viewer",
-        pagePath: "/hex-viewer",
-        what: "View any file as a hex dump with offsets and ASCII.",
-        steps: [
-            "Choose a file.",
-            "Pick the offset and length.",
-            "Read or download the dump."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Bytes are printed in hexadecimal with their offset and printable ASCII beside them." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/file-compare","/duplicate-file-finder"],
-    },
-    "/bom-remover": {
-        toolName: "BOM Remover",
-        pagePath: "/bom-remover",
-        what: "Remove or add the byte order mark (BOM) in text files.",
-        steps: [
-            "Choose text files.",
-            "Pick remove or add.",
-            "Download the fixed files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "UTF-8 BOMs are stripped; UTF-16 and UTF-32 BOMs are removed and the text converted to UTF-8." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/duplicate-file-finder","/batch-file-rename"],
-    },
-    "/line-ending-converter": {
-        toolName: "Line Ending Converter",
-        pagePath: "/line-ending-converter",
-        what: "Convert line endings between Windows (CRLF), Unix (LF) and old Mac (CR).",
-        steps: [
-            "Choose text files.",
-            "Pick the line ending.",
-            "Download the converted files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every CRLF, LF and CR is replaced by the chosen ending; a UTF-8 BOM is kept if present." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-file-rename","/zip-browser"],
-    },
-    "/text-encoding-converter": {
-        toolName: "Text Encoding Converter",
-        pagePath: "/text-encoding-converter",
-        what: "Convert text files between UTF-8, UTF-16, Windows-1252, Latin-1 and other encodings.",
-        steps: [
-            "Choose a text file.",
-            "Pick the source and target encodings.",
-            "Download the converted file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser's TextDecoder reads the source encoding; the text is written in the target encoding, and characters it cannot hold are reported." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/zip-browser","/encrypted-zip-creator"],
-    },
-    "/gzip-tool": {
-        toolName: "Gzip Tool",
-        pagePath: "/gzip-tool",
-        what: "Compress files to .gz or decompress gzip files.",
-        steps: [
-            "Choose files.",
-            "Pick compress or decompress.",
-            "Download the results."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Gzip runs in the browser with fflate; compressed files keep their original name inside." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/encrypted-zip-creator","/file-type-detector"],
-    },
-    "/file-splitter-joiner": {
-        toolName: "File Splitter Joiner",
-        pagePath: "/file-splitter-joiner",
-        what: "Split large files into parts and join them back.",
-        steps: [
-            "Choose a file to split, or all its .001, .002… parts to join.",
-            "Set the part size.",
-            "Download the parts or the joined file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Parts are exact byte slices numbered .001, .002…; joining sorts them by number and reports a SHA-256 so you can verify the result." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/file-type-detector","/file-inspector"],
-    },
-    "/dummy-file-generator": {
-        toolName: "Dummy File Generator",
-        pagePath: "/dummy-file-generator",
-        what: "Create files of any size for upload and storage testing.",
-        steps: [
-            "Set the size and content.",
-            "Press Run (no input file is needed; choose any file to start).",
-            "Download the file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The bytes are generated in the browser; random content comes from crypto.getRandomValues." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/file-inspector","/hex-viewer"],
-    },
-    "/file-compare": {
-        toolName: "File Compare",
-        pagePath: "/file-compare",
-        what: "Compare two files: text line diff or binary byte comparison.",
-        steps: [
-            "Choose two files.",
-            "Press Run.",
-            "Read the differences."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Identical files are detected by SHA-256; text files get a line diff and binary files the first differing offset with hex context." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/hex-viewer","/bom-remover"],
-    },
-    "/duplicate-file-finder": {
-        toolName: "Duplicate File Finder",
-        pagePath: "/duplicate-file-finder",
-        what: "Find identical files by content hash, whatever their names.",
-        steps: [
-            "Choose many files.",
-            "Press Run.",
-            "Review the duplicate groups and the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every file is hashed with SHA-256; files with the same hash are byte-for-byte identical." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/bom-remover","/line-ending-converter"],
-    },
-    "/batch-file-rename": {
-        toolName: "Batch File Rename",
-        pagePath: "/batch-file-rename",
-        what: "Rename many files with patterns, numbering and find/replace.",
-        steps: [
-            "Choose the files.",
-            "Write the pattern and options.",
-            "Download a ZIP of renamed files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each name is built from the pattern, cleaned of invalid characters and de-duplicated; the files are returned in a ZIP." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/line-ending-converter","/text-encoding-converter"],
-    },
-    "/zip-browser": {
-        toolName: "ZIP Browser",
-        pagePath: "/zip-browser",
-        what: "Look inside ZIP files and extract only the files you need.",
-        steps: [
-            "Choose a ZIP.",
-            "Read the tree; enter a pattern to extract.",
-            "Download the matching files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The archive is unpacked in memory with fflate and shown as a folder tree with sizes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-encoding-converter","/gzip-tool"],
-    },
-    "/encrypted-zip-creator": {
-        toolName: "Encrypted ZIP Creator",
-        pagePath: "/encrypted-zip-creator",
-        what: "Create AES-256 password-protected ZIP files.",
-        steps: [
-            "Choose files.",
-            "Type a strong password twice.",
-            "Download the encrypted ZIP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Files are deflated and encrypted with AES-256 in WinZip AE-2 format (PBKDF2 key, HMAC-SHA1 check); open them with 7-Zip, WinZip or Keka." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gzip-tool","/file-splitter-joiner"],
-    },
-    "/torrent-file-inspector": {
-        toolName: "Torrent File Inspector",
-        pagePath: "/torrent-file-inspector",
-        what: "Read a .torrent file: name, files, size, trackers and magnet link.",
-        steps: [
-            "Choose a .torrent file.",
-            "Press Run.",
-            "Copy the magnet link or review the files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The bencoded metadata is parsed locally and the info hash is the SHA-1 of the info dictionary." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/plist-viewer","/pe-elf-inspector"],
-    },
-    "/plist-viewer": {
-        toolName: "Plist Viewer",
-        pagePath: "/plist-viewer",
-        what: "View XML and binary Apple property lists as readable JSON.",
-        steps: [
-            "Choose a .plist file.",
-            "Press Run.",
-            "Read or download the JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Both bplist00 binary and XML plists are decoded; data blobs are shortened and dates shown in ISO format." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pe-elf-inspector","/apk-inspector"],
-    },
-    "/pe-elf-inspector": {
-        toolName: "PE ELF Inspector",
-        pagePath: "/pe-elf-inspector",
-        what: "Inspect Windows .exe/.dll and Linux ELF binaries.",
-        steps: [
-            "Choose an executable.",
-            "Press Run.",
-            "Review architecture, sections and security flags."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headers are parsed in the browser: machine type, sections, entry point and hardening such as ASLR, DEP, NX, PIE and RELRO." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/apk-inspector","/ics-calendar-tool"],
-    },
-    "/apk-inspector": {
-        toolName: "APK Inspector",
-        pagePath: "/apk-inspector",
-        what: "Read an Android APK's package name, version, SDKs and permissions.",
-        steps: [
-            "Choose an .apk file.",
-            "Press Run.",
-            "Review the manifest and permissions."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The APK is unzipped and its binary AndroidManifest.xml decoded into readable XML." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ics-calendar-tool","/vcf-contacts-converter"],
-    },
-    "/ics-calendar-tool": {
-        toolName: "ICS Calendar Tool",
-        pagePath: "/ics-calendar-tool",
-        what: "Read .ics calendar files as a list and CSV, or create an event file.",
-        steps: [
-            "Choose .ics files, or switch to create.",
-            "Fill in the event if creating.",
-            "Download the CSV or .ics."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "iCalendar text is unfolded and VEVENT fields read; created events follow RFC 5545 with UTC times." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/vcf-contacts-converter","/eml-viewer"],
-    },
-    "/vcf-contacts-converter": {
-        toolName: "VCF Contacts Converter",
-        pagePath: "/vcf-contacts-converter",
-        what: "Convert vCard contacts to CSV, or CSV to vCard.",
-        steps: [
-            "Choose a .vcf or .csv file.",
-            "Press Run.",
-            "Download the converted contacts."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "vCards are parsed for name, organisation, emails, phones, address and notes; CSV columns are matched by header name." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/eml-viewer","/outlook-msg-viewer"],
-    },
-    "/eml-viewer": {
-        toolName: "EML Viewer",
-        pagePath: "/eml-viewer",
-        what: "Open .eml email files: headers, body, attachments and authentication.",
-        steps: [
-            "Choose an .eml file.",
-            "Press Run.",
-            "Read the message and download attachments."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "MIME parts are decoded (base64, quoted-printable, encoded words); scripts are removed from the HTML copy." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/outlook-msg-viewer","/odt-viewer"],
-    },
-    "/outlook-msg-viewer": {
-        toolName: "Outlook MSG Viewer",
-        pagePath: "/outlook-msg-viewer",
-        what: "Open Outlook .msg files without Outlook.",
-        steps: [
-            "Choose a .msg file.",
-            "Press Run.",
-            "Read the message and save attachments."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The OLE compound file is read in the browser and the MAPI properties for sender, recipients, subject, body and attachments extracted." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/odt-viewer","/docx-viewer"],
-    },
-    "/odt-viewer": {
-        toolName: "ODT Viewer",
-        pagePath: "/odt-viewer",
-        what: "Read OpenDocument text (.odt) files and save them as HTML.",
-        steps: [
-            "Choose an .odt file.",
-            "Press Run.",
-            "Read the text or download HTML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "content.xml is unzipped and its headings, paragraphs, lists, tables and links converted to HTML." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/docx-viewer","/notebook-viewer"],
-    },
-    "/docx-viewer": {
-        toolName: "DOCX Viewer",
-        pagePath: "/docx-viewer",
-        what: "Read Word .docx files in the browser and save them as HTML or Markdown.",
-        steps: [
-            "Choose a .docx file.",
-            "Press Run.",
-            "Read it or download HTML/Markdown."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The document's paragraphs, headings, lists, tables and links are converted to Markdown and HTML." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/notebook-viewer","/mime-type-lookup"],
-    },
-    "/notebook-viewer": {
-        toolName: "Notebook Viewer",
-        pagePath: "/notebook-viewer",
-        what: "View Jupyter .ipynb notebooks with outputs, and export HTML or Python.",
-        steps: [
-            "Choose a notebook.",
-            "Press Run.",
-            "Download the HTML view or the .py script."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Cells and saved outputs (text, images, HTML without scripts) are rendered; nothing is executed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mime-type-lookup","/torrent-file-inspector"],
-    },
-    "/mime-type-lookup": {
-        toolName: "MIME Type Lookup",
-        pagePath: "/mime-type-lookup",
-        what: "Find the MIME type of a file extension, or the extensions of a MIME type.",
-        steps: [
-            "Type extensions or a MIME type.",
-            "Press Run.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A built-in table of more than 140 common types is searched in both directions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/torrent-file-inspector","/plist-viewer"],
-    },
-    "/folder-size-analyzer": {
-        toolName: "Folder Size Analyzer",
-        pagePath: "/folder-size-analyzer",
-        what: "Find which folders and file types take up the most space, without uploading anything.",
-        steps: [
-            "Choose a folder.",
-            "Skip folders like node_modules if needed.",
-            "Review the largest folders and files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the names and sizes the browser reports are used; file contents are never read." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-viewer","/qr-code-generator"],
-    },
-    "/folder-tree-generator": {
-        toolName: "Folder Tree Generator",
-        pagePath: "/folder-tree-generator",
-        what: "Turn a folder into a text tree for READMEs, docs and support tickets.",
-        steps: [
-            "Choose a folder.",
-            "Set depth, sizes and style.",
-            "Copy or download the tree."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Paths from the folder picker are built into a sorted tree drawn with box characters or ASCII." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/qr-code-generator","/signature-generator"],
-    },
-    "/folder-overview": {
-        toolName: "Folder Overview",
-        pagePath: "/folder-overview",
-        what: "Summarise a folder: file counts, sizes, types, largest files and structure.",
-        steps: [
-            "Choose a folder.",
-            "Skip folders you do not care about.",
-            "Read the overview."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sizes are totalled per folder and per extension from the folder picker's file list." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/signature-generator","/instagram-post-image"],
-    },
     "/json-formatter": {
         toolName: "JSON Formatter",
         pagePath: "/json-formatter",
-        what: "Format, validate and minify JSON with exact error positions.",
+        what: "Paste JSON to format, validate and explore it. The formatted text sits next to a collapsible tree or table, so you can check both the syntax and the shape of the data. It suits API responses, config files and log lines that arrive as one long row.",
         steps: [
-            "Paste JSON.",
-            "Choose format or minify.",
-            "Press Run and copy the result."
+            "Paste JSON or open a file. A status line says whether it is valid and, if not, where it breaks.",
+            "Choose 2 spaces, 4 spaces or tabs, then format. Minify does the reverse for the smallest text.",
+            "Use Repair for JSON copied from code, or sort the keys before comparing two versions.",
+            "Filter the tree by key or value, and copy a value or the path to it.",
+            "Copy the result, download it, or convert it to YAML or CSV.",
+        ],
+        examples: [
+            { title: "Repairing a JavaScript object", body: "{name: 'Ana', tags: ['a','b',], ok: True} is not valid JSON. Repair adds the double quotes, drops the trailing comma and turns True into true, giving {\"name\": \"Ana\", \"tags\": [\"a\", \"b\"], \"ok\": true}." },
+            { title: "Reading JSON Lines", body: "Two objects on separate lines, as many log exports write them, are formatted as two documents instead of being rejected." },
+        ],
+        limits: [
+            "Whole numbers beyond 9,007,199,254,740,991 lose their last digits: 12345678901234567890 becomes 12345678901234567000. Keep long IDs in quotes.",
+            "Repair makes a best guess. Read the result before you use it, above all when the text was cut off.",
         ],
         errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+            { title: "Expected double-quoted property name", description: "Usually a comma after the last item, as in {\"a\":1,}, or a key without quotes. The message gives the line and column; remove the comma or use Repair." },
+            { title: "Unexpected token < at the start", description: "You pasted an HTML page, often an error or sign-in page the server sent in place of JSON. Check the request's address and login." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The browser's JSON parser validates the text; errors show the line, column and a caret under the problem." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "What is the difference between formatting and validating?", answer: "Formatting changes only spaces and line breaks. Validating checks that the text follows the JSON rules. Text has to be valid before it can be formatted." },
+            { question: "Can JSON contain comments?", answer: "No. Standard JSON has no comments, though some config files allow them. Repair removes them so that strict parsers accept the file." },
+            { question: "Is my JSON uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/line-break-formatter","/xml-formatter"],
+        relatedHrefs: ["/yaml-formatter", "/xml-formatter", "/csv-json-converter", "/jwt-decoder"],
     },
     "/xml-formatter": {
         toolName: "XML Formatter",
         pagePath: "/xml-formatter",
-        what: "Format, validate and minify XML.",
+        what: "Turn XML on a single line into an indented document you can read, and find the tag that breaks it. Use it for SOAP responses, RSS feeds, sitemaps, Maven files and exports from older business software.",
         steps: [
-            "Paste XML.",
-            "Choose format or minify.",
-            "Press Run."
+            "Paste XML or open a file.",
+            "Press Format. The structure is checked first, so a broken document is reported and left unchanged.",
+            "Read the highlighted copy beside the source.",
+            "Copy the result or download it.",
+        ],
+        examples: [
+            { title: "One line to a readable tree", body: "<a><b>1</b><c/></a> becomes four lines, with <b>1</b> and <c/> indented by two spaces inside <a>. Short text stays on the same line as its tag." },
+            { title: "Finding an unclosed tag", body: "For <a><b></a> the tool reports: Expected </b> but found </a> on line 1. The fix is to close b before a." },
+        ],
+        limits: [
+            "It checks that the XML is well formed, not that it matches an XSD schema or DTD.",
+            "Spaces between tags change. That matters only for formats where white space is part of the content.",
         ],
         errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+            { title: "Expected one closing tag but found another", description: "Tags must close in the reverse order they were opened. XML is also case-sensitive, so <Item> does not match </item>." },
+            { title: "A bare & in the text", description: "Write &amp; for an ampersand and &lt; for a less-than sign, or wrap the text in a CDATA section." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Tags are checked for balance and well-formedness, then re-indented one element per line." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "What does well formed mean?", answer: "There is one root element, every tag is closed and nested correctly, and attribute values are in quotes. Any XML parser refuses a file that breaks these rules." },
+            { question: "Are comments and CDATA kept?", answer: "Yes. Comments, CDATA sections and the XML declaration stay in the formatted result." },
+            { question: "Is my XML uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/json-formatter","/yaml-formatter"],
+        relatedHrefs: ["/json-formatter", "/yaml-formatter", "/svg-viewer", "/android-xml-viewer"],
     },
     "/yaml-formatter": {
         toolName: "YAML Formatter",
         pagePath: "/yaml-formatter",
-        what: "Format and validate YAML, or convert it to JSON.",
+        what: "Tidy YAML and check that it parses before it reaches a deployment. Formatting reads the file and writes it back with consistent indentation, which quickly shows a key that sits at the wrong level in a Kubernetes manifest, Docker Compose file or CI workflow.",
         steps: [
-            "Paste YAML.",
-            "Pick the output.",
-            "Press Run."
+            "Paste YAML or open a .yml file.",
+            "Press Format. If the file cannot be read, the message shows the line and column.",
+            "Check that nested keys still sit under the parent you expect.",
+            "Convert it to JSON to see exactly which types each value became, or copy the result.",
+        ],
+        examples: [
+            { title: "Values that change type", body: "version: 1.10 is read as the number 1.1, and zip: 01234 as 1234. Write version: \"1.10\" and zip: \"01234\" to keep them as text. Converting to JSON makes this visible." },
+            { title: "Several documents in one file", body: "Files with documents separated by --- are formatted one document at a time and stay separated." },
+        ],
+        limits: [
+            "Formatting removes comments, because they are not part of the data. Keep your original if the comments matter.",
+            "It checks YAML syntax only. It does not know whether a key is valid for Kubernetes, GitHub Actions or another product.",
         ],
         errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+            { title: "Tab characters must not be used in indentation", description: "YAML allows only spaces for indentation. Replace each tab with two spaces; the message points at the first one." },
+            { title: "A key ends up under the wrong parent", description: "The file is valid but the indentation is off by a level. Items that belong together must start in the same column." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "js-yaml parses every document in the stream and reports the line and column of syntax errors." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Is \"no\" read as false?", answer: "Not here: no stays the text \"no\". Older YAML 1.1 parsers read it as false, so quote yes, no, on and off if other software also reads the file." },
+            { question: "Should I use two or four spaces?", answer: "Either works as long as each level is consistent. Two is the common choice for Kubernetes and CI files." },
+            { question: "Is my file uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded. Even so, avoid pasting live passwords into any web page." },
         ],
-        relatedHrefs: ["/xml-formatter","/line-break-formatter"],
+        relatedHrefs: ["/json-formatter", "/xml-formatter", "/csv-json-converter"],
     },
     "/markdown-preview": {
         toolName: "Markdown Preview",
         pagePath: "/markdown-preview",
-        what: "Write Markdown and see GitHub-flavoured output live.",
+        what: "Write Markdown and see the finished page next to it. It supports GitHub-style tables, task lists, strikethrough and automatic links, so you can check a README, issue or documentation page before you publish it.",
         steps: [
-            "Type Markdown on the left.",
-            "See the rendered result on the right.",
-            "Copy the Markdown."
+            "Paste Markdown or open an .md file.",
+            "Edit on one side and read the result on the other.",
+            "Press Format to tidy spacing, lists and tables.",
+            "Copy the source or download it as a file.",
+        ],
+        examples: [
+            { title: "A table", body: "Write | Plan | Price | on one line, | --- | ---: | on the next and | Basic | $5 | below. The colon after the dashes aligns the price column to the right." },
+            { title: "A task list", body: "- [ ] Write tests and - [x] Fix the bug show an empty and a ticked box, as they do in a GitHub issue." },
+        ],
+        limits: [
+            "Raw HTML inside the Markdown is not rendered, which keeps pasted text from running anything in the page.",
+            "GitHub extras such as @mentions, alert boxes and Mermaid diagrams are not drawn.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "A table shows as plain text", description: "It needs a row of dashes under the header, such as | --- | --- |, and usually a blank line above the table." },
+            { title: "A list or heading does not start", description: "Leave a space after the marker: write # Title and - item, not #Title or -item." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "react-markdown with GitHub-flavoured Markdown renders tables, task lists and code; raw HTML is skipped for safety." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Will it look the same on GitHub?", answer: "The structure will match, since both follow GitHub Flavored Markdown. Fonts, spacing and colors depend on the site that shows it." },
+            { question: "How do I start a new line without a new paragraph?", answer: "End the line with two spaces or a backslash. A single line break on its own joins the lines." },
+            { question: "Is my text uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/linkedin-post-image","/open-graph-image-maker"],
+        relatedHrefs: ["/html-preview", "/word-counter", "/diff-checker", "/editor"],
     },
     "/svg-viewer": {
         toolName: "SVG Viewer",
         pagePath: "/svg-viewer",
-        what: "Preview SVG code safely and inspect its size, colours and elements.",
+        what: "See an SVG drawing and its code side by side. Edit a color, path or size in the source and the picture updates as you type, which is quicker than saving a file and reloading a page for every change to an icon or logo.",
         steps: [
-            "Paste or open an SVG.",
-            "Change the background and zoom.",
-            "Read the inspection report."
+            "Paste SVG code or open an .svg file.",
+            "Change the source and watch the preview.",
+            "Press Format to indent the markup so shapes and groups are easy to find.",
+            "Copy the code or download the file.",
+        ],
+        examples: [
+            { title: "Recoloring an icon", body: "Many icons use fill=\"currentColor\", which previews as black. Replace it with fill=\"#2563eb\" to see it in blue, or leave it so that the icon follows the text color on your site." },
+            { title: "Making an icon scale", body: "An SVG with width and height but no viewBox gets cropped instead of resized. Add viewBox=\"0 0 24 24\", using its own width and height, and it scales cleanly." },
+        ],
+        limits: [
+            "The preview shows the SVG as an image, so scripts inside it do not run and linked fonts or pictures do not load.",
+            "It is a viewer and code editor, not a drawing program.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "This SVG could not be rendered", description: "Check that the code starts with an <svg> element, that every tag is closed and that it includes xmlns=\"http://www.w3.org/2000/svg\"." },
+            { title: "The preview is empty but there is no error", description: "The shapes may lie outside the viewBox, or be white on a white page. Compare the path coordinates with the viewBox numbers." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The SVG is shown through an image element so embedded scripts never run, and its structure is analysed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Is it safe to open an SVG from someone else?", answer: "SVG files can contain scripts. Here the file is shown as an image, where browsers do not run them. Clean an untrusted file before you put it on your own site." },
+            { question: "When is SVG better than PNG?", answer: "For logos, icons and charts, because they stay sharp at any size. Photos belong in JPG or WebP." },
+            { question: "Is my file uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/open-graph-image-maker","/pinterest-pin-image"],
-    },
-    "/qr-code-generator": {
-        toolName: "QR Code Generator",
-        pagePath: "/qr-code-generator",
-        what: "Make QR codes for links, text, Wi-Fi, email, phone and contacts.",
-        steps: [
-            "Choose the content type.",
-            "Fill in the details and style.",
-            "Download PNG or SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The ZXing encoder builds the QR matrix with the chosen error correction, drawn as crisp SVG." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pinterest-pin-image","/x-header-image"],
-    },
-    "/signature-generator": {
-        toolName: "Signature Generator",
-        pagePath: "/signature-generator",
-        what: "Draw or type a signature and download it as a transparent PNG.",
-        steps: [
-            "Draw with a mouse, pen or finger, or type your name.",
-            "Pick the ink colour.",
-            "Download the cropped PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Strokes are drawn on a canvas with pressure-sensitive width and exported with a transparent background." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/x-header-image","/x-post-image"],
+        relatedHrefs: ["/image-converter", "/xml-formatter", "/css-gradient-generator"],
     },
     "/pdf-editor": {
         toolName: "PDF Editor",
@@ -1040,61 +205,37 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Where did the separate PDF tools go?", answer: "They are all in this editor now. Old links open the matching tool here." },
             { question: "Is Sign a legal digital signature?", answer: "It places a picture of your signature. It does not add a certificate-based digital signature." },
         ],
-        relatedHrefs: ["/signature-generator", "/image-editor", "/docx-to-markdown"],
+        relatedHrefs: ["/invoice-generator", "/image-editor", "/markdown-tools"],
     },
     "/image-to-text": {
         toolName: "Image To Text",
         pagePath: "/image-to-text",
-        what: "Extract text from images and screenshots with OCR.",
+        what: "Pull the words out of a screenshot, scan or photo so you can edit, search or quote them. Text recognition (OCR) runs on your own device, which makes it suitable for letters and forms you would not want to send to a website.",
         steps: [
-            "Choose images.",
-            "Pick the layout.",
-            "Copy or download the text."
+            "Choose one image or several.",
+            "Leave Layout on Automatic for a normal page. Use Single block for one paragraph and Scattered text for signs, labels and diagrams.",
+            "Keep Enhance contrast on for photos. Try it off if light text disappears.",
+            "Run it, check the confidence score, then copy the text or download it as a .txt file.",
+        ],
+        examples: [
+            { title: "A screenshot of an error message", body: "Crop it to the message first. Buttons and icons around the text are often read as stray letters." },
+            { title: "Several scanned pages", body: "Choose all the pages together. The result starts each one with its file name and confidence, and the download holds them in one text file." },
+        ],
+        limits: [
+            "It reads printed English. Other languages, handwriting and decorative lettering give poor results.",
+            "Columns and tables come out as plain lines of text.",
+            "The first run downloads the recognition engine and English data, so it takes longer.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "(no text found)", description: "The letters may be too small, tilted or faint. Take the photo straight on in even light, or try the Scattered text layout." },
+            { title: "0 and O, or 1 and l, are mixed up", description: "These shapes look alike. Check codes, prices and phone numbers by eye, whatever the confidence score says." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Images are upscaled and contrast-enhanced, then Tesseract's LSTM model recognises English text locally." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "What does the confidence score mean?", answer: "It is the engine's own estimate of how well it read the page. Above 90% usually needs few corrections; below 70%, a sharper image helps more than editing." },
+            { question: "Can it read a PDF?", answer: "Not on this page. Use the text recognition tool in the PDF Editor for scanned PDFs." },
+            { question: "Is my image uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/receipt-scanner", "/pdf-editor"],
-    },
-    "/receipt-scanner": {
-        toolName: "Receipt Scanner",
-        pagePath: "/receipt-scanner",
-        what: "Read receipts with OCR and export the items and total to CSV.",
-        steps: [
-            "Photograph receipts flat and well lit.",
-            "Choose the photos.",
-            "Check the total and download the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Tesseract reads the receipt locally; the merchant, date, line items, subtotal, tax and total are parsed from the text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pdf-editor", "/image-to-text"],
-    },
-    "/parquet-viewer": {
-        toolName: "Parquet Viewer",
-        pagePath: "/parquet-viewer",
-        what: "Open Apache Parquet files: schema, row groups and rows, with CSV and JSON export.",
-        steps: [
-            "Choose a .parquet file.",
-            "Pick which rows to read.",
-            "Read the table or download CSV/JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "hyparquet reads the footer metadata and only the requested rows, decoding Snappy and GZIP pages in the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
+        relatedHrefs: ["/pdf-editor", "/image-converter", "/word-counter", "/image-editor"],
     },
     "/social-image-maker": {
         toolName: "Social Image Maker",
@@ -1112,79 +253,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The image is drawn on a canvas at the exact pixel size of the chosen platform, with the headline sized to fit." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/quote-card-maker","/business-card-maker"],
-    },
-    "/quote-card-maker": {
-        toolName: "Quote Card Maker",
-        pagePath: "/quote-card-maker",
-        what: "Turn a quote into a shareable image card with the author's name.",
-        steps: [
-            "Fill in the text and pick the colours.",
-            "Watch the live preview.",
-            "Download the image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The quote is wrapped and scaled to fit the card, drawn on a canvas with a large quotation mark and the author line." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/business-card-maker","/text-favicon"],
-    },
-    "/business-card-maker": {
-        toolName: "Business Card Maker",
-        pagePath: "/business-card-maker",
-        what: "Design a print-ready business card at 300 DPI.",
-        steps: [
-            "Enter your name, title and contact details.",
-            "Pick the size, layout and colours.",
-            "Download the PNG and print it."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The card is drawn at 1050 × 600 px (3.5 × 2 in) or 85 × 55 mm, both at 300 DPI, so it prints sharply." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-favicon","/placeholder-image-generator"],
-    },
-    "/text-favicon": {
-        toolName: "Text Favicon",
-        pagePath: "/text-favicon",
-        what: "Make a favicon from letters or an emoji, as PNG and favicon.ico.",
-        steps: [
-            "Type one to three letters or an emoji.",
-            "Pick the shape and colours.",
-            "Download the PNG and favicon.ico."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The letters are drawn centred on the shape at each size; the ICO bundles 16, 32 and 48 px PNG versions." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/placeholder-image-generator","/invoice-generator"],
-    },
-    "/placeholder-image-generator": {
-        toolName: "Placeholder Image Generator",
-        pagePath: "/placeholder-image-generator",
-        what: "Create placeholder images of any size as PNG, JPG or SVG.",
-        steps: [
-            "Set the width, height and label.",
-            "Pick the colours.",
-            "Download PNG, JPG or SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A solid image of the given size is drawn with its dimensions written in the middle, or exported as a tiny SVG." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/invoice-generator", "/pdf-editor"],
+        relatedHrefs: ["/social-image-maker", "/invoice-generator"],
     },
     "/invoice-generator": {
         toolName: "Invoice Generator",
@@ -1202,205 +271,37 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Totals are computed with exact decimal maths in the browser, and the invoice is rendered as a printable page." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/pdf-editor", "/gantt-chart-maker"],
-    },
-    "/gantt-chart-maker": {
-        toolName: "Gantt Chart Maker",
-        pagePath: "/gantt-chart-maker",
-        what: "Type tasks with dates and durations and get a Gantt chart as SVG or PNG.",
-        steps: [
-            "List tasks as name, start date, end date or days.",
-            "Add an optional group to colour them.",
-            "Download the chart as SVG or PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Tasks are placed on a day scale with one bar per task, coloured by group, and drawn as SVG." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/browser-fingerprint-viewer","/pixel-art-editor"],
-    },
-    "/browser-fingerprint-viewer": {
-        toolName: "Browser Fingerprint Viewer",
-        pagePath: "/browser-fingerprint-viewer",
-        what: "See what your browser reveals to every website it visits.",
-        steps: [
-            "Open the page.",
-            "Review the signals in each group.",
-            "Compare with other browsers or private mode."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The page reads the same values trackers use (user agent, screen, time zone, canvas and WebGL rendering, fonts) and estimates how identifying they are together." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pixel-art-editor","/font-preview"],
-    },
-    "/pixel-art-editor": {
-        toolName: "Pixel Art Editor",
-        pagePath: "/pixel-art-editor",
-        what: "Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG.",
-        steps: [
-            "Choose a canvas size.",
-            "Draw with the pen, fill and eyedropper.",
-            "Export a PNG at 1×, 8× or 16×."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels are stored in a grid and exported with nearest-neighbour scaling so edges stay sharp." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/font-preview","/font-pairing"],
-    },
-    "/font-preview": {
-        toolName: "Font Preview",
-        pagePath: "/font-preview",
-        what: "Preview text in installed fonts or font files you load, at several sizes.",
-        steps: [
-            "Type the sample text.",
-            "Load font files or type an installed font name.",
-            "Compare them at several sizes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Font files are loaded with the FontFace API straight from your disk and never uploaded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/font-pairing","/word-cloud-generator"],
-    },
-    "/font-pairing": {
-        toolName: "Font Pairing",
-        pagePath: "/font-pairing",
-        what: "Try heading and body font combinations with a type scale and copy the CSS.",
-        steps: [
-            "Pick a suggested pair or choose two fonts.",
-            "Set the scale and body size.",
-            "Copy the CSS."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Heading sizes follow a modular scale: the body size multiplied by the ratio once, twice and three times." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/word-cloud-generator","/typing-speed-test"],
-    },
-    "/word-cloud-generator": {
-        toolName: "Word Cloud Generator",
-        pagePath: "/word-cloud-generator",
-        what: "Turn text into a word cloud where frequent words are bigger.",
-        steps: [
-            "Paste your text.",
-            "Pick the number of words, colours and shape.",
-            "Download the PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Words are counted without common stop words and placed largest first along a spiral, skipping spots that would overlap." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/typing-speed-test","/rich-text-to-markdown"],
+        relatedHrefs: ["/pdf-editor", "/invoice-generator"],
     },
     "/typing-speed-test": {
         toolName: "Typing Speed Test",
         pagePath: "/typing-speed-test",
-        what: "Measure your typing speed in words per minute and your accuracy.",
+        what: "Find out how fast and how accurately you type. Copy the text on screen for 30, 60 or 120 seconds and get your words per minute, accuracy and number of errors. Your best score is saved in this browser so you can follow your progress.",
         steps: [
-            "Pick 30, 60 or 120 seconds.",
-            "Start typing the text shown.",
-            "See your WPM and accuracy."
+            "Choose 30, 60 or 120 seconds.",
+            "Start typing. The timer begins with your first key.",
+            "Watch the colors: green is correct and red is a mistake. You can go back and fix it.",
+            "Read your score when the time runs out, then try again with a new text.",
+        ],
+        examples: [
+            { title: "How the score is worked out", body: "A word counts as five characters, including spaces. If you type 300 correct characters in one minute, that is 300 ÷ 5 = 60 WPM." },
+            { title: "Raw speed and speed", body: "Raw WPM counts every character, while WPM counts only the correct ones. If you type 320 characters in a minute and 300 are right, the raw score is 64 and the score is 60." },
+        ],
+        limits: [
+            "Texts are in English.",
+            "If you skip a letter, everything after it is out of step and counts as wrong until you go back and fix it.",
+            "Phone keyboards that suggest or replace words change the result. Use a real keyboard for a fair score.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "Everything suddenly turns red", description: "You missed or added a character. Press Backspace to the first red letter and carry on from there." },
+            { title: "My best score disappeared", description: "It is stored in this browser only. Clearing site data, private windows and other devices start from zero." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "WPM counts correctly typed characters divided by five per minute; accuracy is correct keystrokes over all keystrokes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "What is a good typing speed?", answer: "Around 40 WPM is a common average for adults. Many office jobs are comfortable at 50 to 70, and experienced typists go beyond 80." },
+            { question: "How do I get faster?", answer: "Practice for ten minutes a day, keep your eyes on the screen and aim for at least 95% accuracy before you push for speed. Fixing mistakes costs more time than typing a little slower." },
+            { question: "Is what I type sent anywhere?", answer: "No. The score is worked out in this tab, and only your best result is saved on this device." },
         ],
-        relatedHrefs: ["/rich-text-to-markdown","/code-formatter"],
-    },
-    "/rich-text-to-markdown": {
-        toolName: "Rich Text To Markdown",
-        pagePath: "/rich-text-to-markdown",
-        what: "Paste formatted text from Docs, Word or the web and get clean Markdown.",
-        steps: [
-            "Paste rich text into the left box.",
-            "Check the Markdown on the right.",
-            "Copy it."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The pasted HTML is converted to Markdown headings, lists, links, bold, italics and tables in the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/code-formatter","/virtual-piano"],
-    },
-    "/virtual-piano": {
-        toolName: "Virtual Piano",
-        pagePath: "/virtual-piano",
-        what: "Play the piano with your mouse, touch screen or computer keyboard.",
-        steps: [
-            "Click or tap the keys, or use your keyboard.",
-            "Change the octave and sound.",
-            "Play."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each key starts Web Audio oscillators at the equal-tempered frequency with a short attack and release." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-to-speech","/sound-level-meter"],
-    },
-    "/text-to-speech": {
-        toolName: "Text To Speech",
-        pagePath: "/text-to-speech",
-        what: "Read text aloud with your device's voices, with speed and pitch control.",
-        steps: [
-            "Type or paste text.",
-            "Choose a voice, speed and pitch.",
-            "Press Speak."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser's Speech Synthesis API reads the text sentence by sentence with the voices installed on your device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sound-level-meter","/hearing-test"],
-    },
-    "/sound-level-meter": {
-        toolName: "Sound Level Meter",
-        pagePath: "/sound-level-meter",
-        what: "Measure noise with your microphone and see the level in decibels.",
-        steps: [
-            "Press Start and allow the microphone.",
-            "Watch the level, minimum, average and maximum.",
-            "Adjust the calibration if you have a reference meter."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The microphone signal's RMS level in dBFS is shifted by a calibration offset to estimate sound pressure level." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/hearing-test","/guitar-tuner"],
+        relatedHrefs: ["/word-counter", "/time", "/editor"],
     },
     "/hearing-test": {
         toolName: "Hearing Test",
@@ -1418,3892 +319,167 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "Pure tones from 250 Hz to 15 kHz are played to one ear at a time, getting louder until you hear them." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/guitar-tuner","/drum-machine"],
-    },
-    "/guitar-tuner": {
-        toolName: "Guitar Tuner",
-        pagePath: "/guitar-tuner",
-        what: "Tune guitar, bass or ukulele with your microphone.",
-        steps: [
-            "Pick the tuning.",
-            "Press Start and play one string.",
-            "Tighten or loosen until the needle is centred."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Autocorrelation finds the pitch of the microphone signal and the nearest string's target note is shown in cents." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/drum-machine","/image-viewer"],
-    },
-    "/drum-machine": {
-        toolName: "Drum Machine",
-        pagePath: "/drum-machine",
-        what: "Program beats on a 16-step sequencer with synthesized drums.",
-        steps: [
-            "Click steps to turn drums on or off.",
-            "Set the tempo and swing.",
-            "Press Play."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Kick, snare, claps, hats and toms are synthesized with Web Audio oscillators and filtered noise, scheduled ahead for tight timing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-viewer","/image-compare"],
-    },
-    "/image-viewer": {
-        toolName: "Image Viewer",
-        pagePath: "/image-viewer",
-        what: "View images with zoom, pan, rotate and flip, and browse several at once.",
-        steps: [
-            "Drop one or more images.",
-            "Zoom with the wheel, drag to pan.",
-            "Use the arrow keys to browse."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Images are shown from local object URLs; zoom, rotation and flipping are CSS transforms, so nothing is re-encoded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-compare","/base64-to-image"],
-    },
-    "/image-compare": {
-        toolName: "Image Compare",
-        pagePath: "/image-compare",
-        what: "Compare two images with a slider, side by side, blinking or a difference map.",
-        steps: [
-            "Drop the before and after images.",
-            "Pick a comparison mode.",
-            "Drag the slider or read the difference score."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The difference map compares every pixel's colour and highlights changes in red, with the share of changed pixels." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/base64-to-image", "/pdf-editor"],
-    },
-    "/base64-to-image": {
-        toolName: "BASE64 To Image",
-        pagePath: "/base64-to-image",
-        what: "Paste a Base64 string or data URL to preview and download the image.",
-        steps: [
-            "Paste Base64 or a data: URL.",
-            "Check the preview and type.",
-            "Download the image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The Base64 is decoded in the browser and the file type is detected from its first bytes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pdf-editor", "/social-image-maker"],
-    },
-    "/link-in-bio-builder": {
-        toolName: "Link In Bio Builder",
-        pagePath: "/link-in-bio-builder",
-        what: "Build a simple link-in-bio page as a single HTML file you can host anywhere.",
-        steps: [
-            "Enter your name, bio and links.",
-            "Pick the theme and accent.",
-            "Press Run and save the HTML as index.html."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A self-contained HTML page with your links is generated; host it on GitHub Pages, Netlify or any static host." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/exif-editor": {
-        toolName: "EXIF Editor",
-        pagePath: "/exif-editor",
-        what: "Edit the description, artist, copyright and dates stored in a JPG photo.",
-        steps: [
-            "Choose a JPG photo.",
-            "Fill in the fields to change; type - to clear one.",
-            "Download the edited photo."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A new EXIF block is written into the JPG without re-encoding the image. GPS and other camera data are dropped; camera make, model and orientation are kept unless you remove them." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/heic-to-jpg": {
-        toolName: "HEIC To JPG",
-        pagePath: "/heic-to-jpg",
-        what: "Convert iPhone HEIC photos to JPG.",
-        steps: [
-            "Choose HEIC photos.",
-            "Set the quality.",
-            "Download the JPGs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser's built-in HEIC decoder reads the photo and the canvas encodes JPG. Works in Safari, and in Chrome or Edge with HEVC support." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/heic-to-png","/heic-to-webp"],
-    },
-    "/heic-to-png": {
-        toolName: "HEIC To PNG",
-        pagePath: "/heic-to-png",
-        what: "Convert HEIC photos to lossless PNG.",
-        steps: [
-            "Choose HEIC photos.",
-            "Press Run.",
-            "Download the PNGs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the HEIC image and saves it as PNG. Works in Safari, and in Chrome or Edge with HEVC support." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/heic-to-webp","/heic-to-jpg"],
-    },
-    "/heic-to-webp": {
-        toolName: "HEIC To WEBP",
-        pagePath: "/heic-to-webp",
-        what: "Convert HEIC photos to WebP.",
-        steps: [
-            "Choose HEIC photos.",
-            "Set the quality.",
-            "Download the WebP files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the HEIC image and encodes WebP. Works in Safari, and in Chrome or Edge with HEVC support." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/heic-to-jpg","/heic-to-png"],
-    },
-    "/stitch-screenshots-vertical": {
-        toolName: "Stitch Screenshots Vertical",
-        pagePath: "/stitch-screenshots-vertical",
-        what: "Join screenshots top to bottom into one tall image.",
-        steps: [
-            "Choose screenshots in order.",
-            "Set the gap and background.",
-            "Download the stitched image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Images are scaled to the widest width and drawn one below another on a single canvas." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/stitch-images-horizontal","/photo-collage-maker"],
-    },
-    "/stitch-images-horizontal": {
-        toolName: "Stitch Images Horizontal",
-        pagePath: "/stitch-images-horizontal",
-        what: "Join images side by side into one wide image.",
-        steps: [
-            "Choose images in order.",
-            "Set the gap and background.",
-            "Download the stitched image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Images are scaled to the tallest height and placed left to right on one canvas." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/photo-collage-maker","/contact-sheet"],
-    },
-    "/photo-collage-maker": {
-        toolName: "Photo Collage Maker",
-        pagePath: "/photo-collage-maker",
-        what: "Arrange photos in a grid collage.",
-        steps: [
-            "Choose 2 to 36 photos.",
-            "Pick the size, gap and corners.",
-            "Download the collage."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Photos are placed in an even grid, each cropped to fill its cell, on a canvas of the chosen size." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/contact-sheet","/image-splitter"],
-    },
-    "/contact-sheet": {
-        toolName: "Contact Sheet",
-        pagePath: "/contact-sheet",
-        what: "Make a contact sheet of many images with their file names.",
-        steps: [
-            "Choose the images.",
-            "Set the columns and thumbnail size.",
-            "Download the sheet."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each image is fitted into a square thumbnail with its file name underneath, in a grid." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-splitter","/poster-splitter"],
-    },
-    "/image-splitter": {
-        toolName: "Image Splitter",
-        pagePath: "/image-splitter",
-        what: "Split an image into a grid of tiles, for example for Instagram grids.",
-        steps: [
-            "Choose an image.",
-            "Set the rows and columns.",
-            "Download the tiles."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is divided into equal rectangles, each saved as its own file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/poster-splitter","/batch-image-resizer"],
-    },
-    "/poster-splitter": {
-        toolName: "Poster Splitter",
-        pagePath: "/poster-splitter",
-        what: "Split a large image into printable pages with an overlap for gluing.",
-        steps: [
-            "Choose a large image.",
-            "Set the number of pages and overlap.",
-            "Print each tile and glue them together."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cut into a grid; each tile extends into its neighbours by the overlap so the pages can be aligned." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-resizer","/batch-image-converter"],
-    },
-    "/batch-image-resizer": {
-        toolName: "Batch Image Resizer",
-        pagePath: "/batch-image-resizer",
-        what: "Resize many images at once by size or percentage.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every image is resampled with the browser's high-quality scaler and re-encoded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-converter","/batch-image-compressor"],
-    },
-    "/batch-image-converter": {
-        toolName: "Batch Image Converter",
-        pagePath: "/batch-image-converter",
-        what: "Convert many images to PNG, JPG or WebP at once.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each image is decoded and re-encoded in the chosen format by the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-compressor","/batch-image-rotate"],
-    },
-    "/batch-image-compressor": {
-        toolName: "Batch Image Compressor",
-        pagePath: "/batch-image-compressor",
-        what: "Compress many images at once.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Images are re-encoded at the chosen quality, and shrunk if larger than the maximum side; metadata is dropped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-rotate","/batch-crop-to-ratio"],
-    },
-    "/batch-image-rotate": {
-        toolName: "Batch Image Rotate",
-        pagePath: "/batch-image-rotate",
-        what: "Rotate or flip many images at once.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each image is turned in quarter steps on a canvas, so there is no quality loss from interpolation." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-crop-to-ratio","/batch-image-transform"],
-    },
-    "/batch-crop-to-ratio": {
-        toolName: "Batch Crop To Ratio",
-        pagePath: "/batch-crop-to-ratio",
-        what: "Crop many images to the same aspect ratio.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The largest area with the ratio is cut from each image at the chosen anchor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/batch-image-transform","/compress-image-to-size"],
-    },
-    "/batch-image-transform": {
-        toolName: "Batch Image Transform",
-        pagePath: "/batch-image-transform",
-        what: "Apply a chain of filters to many images, like grayscale then resize.",
-        steps: [
-            "Choose the images.",
-            "Set the options.",
-            "Download the results (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each step names one of the site's pixel filters (grayscale, sepia, blur radius=3, crop-ratio ratio=16:9, resize maxSide=800 and more) and they run in order on every image." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/compress-image-to-size","/image-overlay"],
-    },
-    "/compress-image-to-size": {
-        toolName: "Compress Image To Size",
-        pagePath: "/compress-image-to-size",
-        what: "Compress an image to a target size such as 100 KB.",
-        steps: [
-            "Choose an image.",
-            "Enter the target size in KB.",
-            "Download the compressed image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A binary search finds the highest quality that fits; if even low quality is too big, the image is scaled down step by step." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-overlay","/add-logo-to-image"],
-    },
-    "/image-overlay": {
-        toolName: "Image Overlay",
-        pagePath: "/image-overlay",
-        what: "Layer one image over another with opacity and blend modes.",
-        steps: [
-            "Choose the base image, then the overlay.",
-            "Set size, opacity and blend.",
-            "Download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The overlay is scaled, positioned and drawn with the chosen alpha and canvas blend mode." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-logo-to-image","/image-watermark"],
-    },
-    "/add-logo-to-image": {
-        toolName: "Add Logo To Image",
-        pagePath: "/add-logo-to-image",
-        what: "Put your logo on a photo in any corner.",
-        steps: [
-            "Choose the photo, then the logo (PNG with transparency works best).",
-            "Set size, position and opacity.",
-            "Download the branded image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The logo is scaled relative to the photo width and drawn at the chosen corner with a margin." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-watermark","/add-text-to-image"],
-    },
-    "/image-watermark": {
-        toolName: "Image Watermark",
-        pagePath: "/image-watermark",
-        what: "Watermark images with text or a logo, single or tiled.",
-        steps: [
-            "Choose a photo (and optionally a logo as the second file).",
-            "Type the text and pick the style.",
-            "Download the watermarked image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text (or the logo) is drawn semi-transparently at a corner, or repeated diagonally across the whole image." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-text-to-image","/add-caption-to-image"],
-    },
-    "/add-text-to-image": {
-        toolName: "Add Text To Image",
-        pagePath: "/add-text-to-image",
-        what: "Write text on an image with outline, colour and position.",
-        steps: [
-            "Choose an image.",
-            "Type the text and style it.",
-            "Download the image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is wrapped to the image width and drawn on a canvas with an optional outline and box." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-caption-to-image","/meme-generator"],
-    },
-    "/add-caption-to-image": {
-        toolName: "Add Caption To Image",
-        pagePath: "/add-caption-to-image",
-        what: "Add a caption bar above or below a photo.",
-        steps: [
-            "Choose a photo.",
-            "Type the caption.",
-            "Download the captioned image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A solid bar is added above or below the photo and the caption is wrapped and centred inside it." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/meme-generator","/image-dpi-changer"],
-    },
-    "/meme-generator": {
-        toolName: "Meme Generator",
-        pagePath: "/meme-generator",
-        what: "Make classic memes with top and bottom text.",
-        steps: [
-            "Choose an image.",
-            "Type the top and bottom text.",
-            "Download the meme."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is drawn in a bold Impact-style font with a black outline, wrapped to fit the width." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-dpi-changer","/image-steganography"],
-    },
-    "/image-dpi-changer": {
-        toolName: "Image DPI Changer",
-        pagePath: "/image-dpi-changer",
-        what: "Change the DPI stored in PNG and JPG files without resampling.",
-        steps: [
-            "Choose PNG or JPG images.",
-            "Pick the DPI.",
-            "Download the updated files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the resolution field changes: the PNG pHYs chunk or the JPEG JFIF density. The pixels and quality stay the same." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-steganography","/app-icon-generator"],
-    },
-    "/image-steganography": {
-        toolName: "Image Steganography",
-        pagePath: "/image-steganography",
-        what: "Hide a secret text message inside an image, or reveal one.",
-        steps: [
-            "Choose an image.",
-            "Type a message (or switch to reveal).",
-            "Download the PNG that carries the message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The message is stored in the lowest bit of each red, green and blue value after a short header, which is invisible to the eye. Saving as JPG destroys it." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/app-icon-generator","/passport-photo-maker"],
-    },
-    "/app-icon-generator": {
-        toolName: "App Icon Generator",
-        pagePath: "/app-icon-generator",
-        what: "Generate iOS, Android and web app icons from one image.",
-        steps: [
-            "Choose a square image of at least 1024 px.",
-            "Set the background and padding.",
-            "Download the ZIP of icons."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is drawn at every size iOS, Android and browsers ask for, plus a multi-size favicon.ico and a manifest snippet." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/passport-photo-maker","/image-to-svg-tracer"],
+        relatedHrefs: ["/audio-analyzer"],
     },
     "/passport-photo-maker": {
         toolName: "Passport Photo Maker",
         pagePath: "/passport-photo-maker",
-        what: "Make passport and visa photos at the right size, with a 6×4 print sheet.",
+        what: "Crop a portrait to a passport or visa size and get two files: a single photo and a 6 × 4 inch sheet filled with copies. A photo shop or home printer can print the sheet as an ordinary photo, and you cut the copies out.",
         steps: [
-            "Choose a front-facing photo on a plain background.",
-            "Pick the size and adjust zoom and position.",
-            "Download the photo and the print sheet."
+            "Choose a portrait taken straight on, with some space around the head.",
+            "Select the size your application asks for.",
+            "Show the face guide, then use zoom and the move settings to center the face.",
+            "Turn the face guide off, run it again and download the photo and the print sheet.",
+            "Print the sheet at 100% size, with \"fit to page\" switched off.",
+        ],
+        examples: [
+            { title: "35 × 45 mm", body: "The single photo is 827 × 1063 pixels at 600 DPI, which prints at exactly 35 × 45 mm. This size is used in the EU, the UK, India and many other countries." },
+            { title: "2 × 2 inches", body: "Used for US passports and visas. Choose US and leave more space above the head than you would for the taller 35 × 45 mm format." },
+        ],
+        limits: [
+            "It does not check your photo against official rules on head size, expression, glasses or lighting. Read your government's current instructions.",
+            "It does not remove the background. The background color only fills empty space, for example when you zoom out, so take the photo against a plain wall.",
+            "Some online applications need a certain pixel or file size. Resize or compress the single photo for those.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "A dashed red box appears in the photo", description: "The face guide is saved into the image. Set Face guide to No and run the tool again before you download." },
+            { title: "The printed photo is the wrong size", description: "The printer scaled the page. Print the 6 × 4 sheet at 100% on 6 × 4 inch paper and measure one photo with a ruler." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The photo is cropped to the official size at 600 DPI and tiled onto a 6×4 inch sheet for printing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-to-svg-tracer","/stitch-screenshots-vertical"],
-    },
-    "/image-to-svg-tracer": {
-        toolName: "Image To SVG Tracer",
-        pagePath: "/image-to-svg-tracer",
-        what: "Convert logos, icons and pixel art into SVG vector files.",
-        steps: [
-            "Choose a logo, icon or pixel-art image.",
-            "Set colours and detail.",
-            "Download the SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Colours are reduced and runs of same-coloured pixels are merged into filled rectangles, grouped into one path per colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/stitch-screenshots-vertical","/stitch-images-horizontal"],
-    },
-    "/signature-extractor": {
-        toolName: "Signature Extractor",
-        pagePath: "/signature-extractor",
-        what: "Turn a photo of a signature into a clean transparent PNG.",
-        steps: [
-            "Photograph or scan the signature on white paper.",
-            "Adjust the threshold until the paper disappears.",
-            "Download the transparent PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels lighter than the threshold become transparent with a soft edge, the ink can be recoloured and the result is cropped to the signature." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/screenshot-studio"],
-    },
-    "/screenshot-studio": {
-        toolName: "Screenshot Studio",
-        pagePath: "/screenshot-studio",
-        what: "Make screenshots look polished with a gradient background, padding, rounded corners and shadow.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The screenshot gets rounded corners and a soft shadow and is placed on a diagonal gradient with padding." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/signature-extractor"],
-    },
-    "/images-to-gif": {
-        toolName: "Images To GIF",
-        pagePath: "/images-to-gif",
-        what: "Turn a set of images into an animated GIF.",
-        steps: [
-            "Choose images in playback order.",
-            "Set the delay, size and colours.",
-            "Download the animated GIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each image is drawn to the same frame size, a shared 256-colour palette is built from all frames and the GIF is LZW-encoded in the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-maker","/jpg-to-gif"],
-    },
-    "/gif-maker": {
-        toolName: "GIF Maker",
-        pagePath: "/gif-maker",
-        what: "Make animated GIFs from photos or screenshots.",
-        steps: [
-            "Choose the frames in order.",
-            "Pick the speed and size.",
-            "Download the GIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Frames are scaled to one size, quantised to a common palette and encoded as a looping GIF, all on this device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jpg-to-gif","/png-to-gif"],
-    },
-    "/jpg-to-gif": {
-        toolName: "JPG To GIF",
-        pagePath: "/jpg-to-gif",
-        what: "Convert JPG photos to GIF images.",
-        steps: [
-            "Choose JPG files.",
-            "Pick the colour count.",
-            "Download the GIFs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each photo is reduced to a palette of up to 256 colours and saved as a GIF." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/png-to-gif","/gif-frame-extractor"],
-    },
-    "/png-to-gif": {
-        toolName: "PNG To GIF",
-        pagePath: "/png-to-gif",
-        what: "Convert PNG images to GIF.",
-        steps: [
-            "Choose PNG files.",
-            "Pick the background and colours.",
-            "Download the GIFs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Transparent areas are flattened onto the background colour and the image is saved with a palette of up to 256 colours." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-frame-extractor","/gif-speed-changer"],
-    },
-    "/gif-frame-extractor": {
-        toolName: "GIF Frame Extractor",
-        pagePath: "/gif-frame-extractor",
-        what: "Split an animated GIF into PNG frames.",
-        steps: [
-            "Choose an animated GIF.",
-            "Press Run.",
-            "Download the frames (a ZIP for more than 12)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The GIF is decoded in the browser, applying each frame's disposal and transparency, and every full frame is saved as PNG." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-speed-changer","/gif-resizer-optimizer"],
-    },
-    "/gif-speed-changer": {
-        toolName: "GIF Speed Changer",
-        pagePath: "/gif-speed-changer",
-        what: "Speed up or slow down an animated GIF without losing quality.",
-        steps: [
-            "Choose a GIF.",
-            "Enter a speed such as 50% or 200%.",
-            "Download the new GIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the frame delays in the GIF's control blocks are rewritten, so the pictures are untouched." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-resizer-optimizer","/add-text-to-gif"],
-    },
-    "/gif-resizer-optimizer": {
-        toolName: "GIF Resizer Optimizer",
-        pagePath: "/gif-resizer-optimizer",
-        what: "Resize animated GIFs and shrink them by reducing colours or frames.",
-        steps: [
-            "Choose a GIF.",
-            "Set the width, colours and frames to keep.",
-            "Download the smaller GIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Frames are decoded, box-downscaled, optionally thinned (merging their delays) and re-encoded with a smaller palette." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-text-to-gif","/images-to-gif"],
-    },
-    "/add-text-to-gif": {
-        toolName: "Add Text To GIF",
-        pagePath: "/add-text-to-gif",
-        what: "Add a meme-style caption to every frame of a GIF.",
-        steps: [
-            "Choose a GIF.",
-            "Type the caption and pick the style.",
-            "Download the captioned GIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each decoded frame is drawn to a canvas, the outlined caption is painted on top and the frames are re-encoded with their original timing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/images-to-gif","/gif-maker"],
-    },
-    "/extract-audio-from-video": {
-        toolName: "Extract Audio From Video",
-        pagePath: "/extract-audio-from-video",
-        what: "Pull the soundtrack out of a video as an MP3 file.",
-        steps: [
-            "Choose a video.",
-            "Pick the MP3 quality.",
-            "Download the MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the video's audio track and an MP3 encoder (LAME) compresses it, all on this device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/trim-video": {
-        toolName: "Trim Video",
-        pagePath: "/trim-video",
-        what: "Cut a video to a start and end time.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the chosen range is played and recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/crop-video","/rotate-flip-video"],
-    },
-    "/crop-video": {
-        toolName: "Crop Video",
-        pagePath: "/crop-video",
-        what: "Crop a video to 16:9, 9:16, 1:1, 4:5 or custom edges.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The chosen area of each frame is drawn to a canvas of that size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/rotate-flip-video","/resize-video"],
-    },
-    "/rotate-flip-video": {
-        toolName: "Rotate Flip Video",
-        pagePath: "/rotate-flip-video",
-        what: "Rotate a video 90°, 180° or 270°, or mirror it.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each frame is rotated and flipped on a canvas, swapping width and height for quarter turns. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/resize-video","/mute-video"],
-    },
-    "/resize-video": {
-        toolName: "Resize Video",
-        pagePath: "/resize-video",
-        what: "Scale videos down to 1080p, 720p, 480p or 360p.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Frames are scaled so the longest side fits the chosen size, keeping the aspect ratio. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mute-video","/video-volume-booster"],
-    },
-    "/mute-video": {
-        toolName: "Mute Video",
-        pagePath: "/mute-video",
-        what: "Remove the sound from a video.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the picture is recorded, so the output has no audio track. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-volume-booster","/video-speed-changer"],
-    },
-    "/video-volume-booster": {
-        toolName: "Video Volume Booster",
-        pagePath: "/video-volume-booster",
-        what: "Make a quiet video louder, or turn it down.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio runs through a Web Audio gain node; boosts pass a limiter at -1 dB so they do not clip. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-speed-changer","/video-looper"],
-    },
-    "/video-speed-changer": {
-        toolName: "Video Speed Changer",
-        pagePath: "/video-speed-changer",
-        what: "Speed up or slow down a video from 0.25× to 4×.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The video plays at the chosen rate while it is recorded; the browser keeps the voice pitch unless you turn that off." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-looper","/add-text-to-video"],
-    },
-    "/video-looper": {
-        toolName: "Video Looper",
-        pagePath: "/video-looper",
-        what: "Repeat a video or a section of it several times.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The section is played from the start again for each repeat and recorded as one continuous file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-text-to-video","/compress-video"],
-    },
-    "/add-text-to-video": {
-        toolName: "Add Text To Video",
-        pagePath: "/add-text-to-video",
-        what: "Burn a caption or title into a video.",
-        steps: [
-            "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The text is drawn with an outline (and an optional box) on every frame before it is recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/compress-video","/video-merger"],
+            { question: "Can I use a phone photo?", answer: "Yes, if it is sharp and evenly lit. Ask someone else to take it from about 1.5 meters away; close selfies distort the face." },
+            { question: "Is acceptance guaranteed?", answer: "No tool can promise that. The office that handles your application decides." },
+            { question: "Is my photo uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
+        ],
+        relatedHrefs: ["/image-converter", "/image-editor"],
     },
     "/compress-video": {
         toolName: "Compress Video",
         pagePath: "/compress-video",
-        what: "Make video files smaller by lowering the resolution and bitrate.",
+        what: "Shrink a video so it fits an email, chat app or upload form. Choose a resolution and quality, or type the size you need in megabytes and let the tool work out the bitrate from the length of the video.",
         steps: [
             "Choose a video.",
-            "Adjust the settings.",
-            "Press Render video, then download the result."
+            "Pick a resolution. 720p suits most phones and messages.",
+            "Choose a quality, or enter a target size in MB, which replaces the quality setting.",
+            "Press Render video and keep this tab visible until it finishes.",
+            "Play the result, then download it.",
         ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The video is re-encoded at the chosen size with a bitrate from the quality, or calculated from the target size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-merger","/images-to-video"],
-    },
-    "/video-merger": {
-        toolName: "Video Merger",
-        pagePath: "/video-merger",
-        what: "Join several videos into one file.",
-        steps: [
-            "Choose the videos in order.",
-            "Pick the output resolution.",
-            "Press Render video and download the merged file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The videos play one after another onto one canvas the size of the first, with letterboxing for other shapes, and the sound is recorded too." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/images-to-video","/audiogram-video-maker"],
-    },
-    "/images-to-video": {
-        toolName: "Images To Video",
-        pagePath: "/images-to-video",
-        what: "Turn photos into a slideshow video with fades and music.",
-        steps: [
-            "Choose images in order, and optionally a music file.",
-            "Set the timing and size.",
-            "Press Render video and download it."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each image is drawn for the chosen time with a crossfade into the next, and an optional audio file plays underneath." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audiogram-video-maker","/trim-video"],
-    },
-    "/audiogram-video-maker": {
-        toolName: "Audiogram Video Maker",
-        pagePath: "/audiogram-video-maker",
-        what: "Turn audio into a video with animated level bars for social media.",
-        steps: [
-            "Choose an audio file, and optionally a background image.",
-            "Set the size, title and colours.",
-            "Press Render video and download it."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "An analyser node measures the frequency levels while the audio plays and they are drawn as bars, over an optional background image, then recorded with the sound." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/trim-video","/crop-video"],
-    },
-    "/video-frame-extractor": {
-        toolName: "Video Frame Extractor",
-        pagePath: "/video-frame-extractor",
-        what: "Save frames from a video as PNG or JPG images.",
-        steps: [
-            "Choose a video.",
-            "Pick which frames to save.",
-            "Download the images (or a ZIP for many)."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser seeks to each time, draws the frame at full resolution on a canvas and encodes it." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-metadata","/video-thumbnail-grid"],
-    },
-    "/video-thumbnail-grid": {
-        toolName: "Video Thumbnail Grid",
-        pagePath: "/video-thumbnail-grid",
-        what: "Make a contact-sheet image of evenly spaced video frames.",
-        steps: [
-            "Choose a video.",
-            "Set the grid size.",
-            "Download the image."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Frames are sampled evenly across the duration and drawn into a grid with their timestamps." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-frame-extractor","/video-metadata"],
-    },
-    "/video-metadata": {
-        toolName: "Video Metadata",
-        pagePath: "/video-metadata",
-        what: "Show duration, resolution, bitrate, container and codecs of a video file.",
-        steps: [
-            "Choose a video.",
-            "Press Run.",
-            "Read the report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "MP4 boxes or the WebM header are read from the file bytes for the container, codecs and creation date, and the browser reports duration and resolution." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/video-thumbnail-grid","/video-frame-extractor"],
-    },
-    "/audio-tempo-changer": {
-        toolName: "Audio Tempo Changer",
-        pagePath: "/audio-tempo-changer",
-        what: "Speed up or slow down audio without changing its pitch.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "WSOLA time-stretching cuts the audio into overlapping 40 ms windows and re-spaces them, choosing each splice point where the waveforms line up, so pitch is kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-pitch-shifter"],
-    },
-    "/audio-pitch-shifter": {
-        toolName: "Audio Pitch Shifter",
-        pagePath: "/audio-pitch-shifter",
-        what: "Raise or lower the pitch of audio while keeping its length.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is time-stretched by the pitch ratio with WSOLA and then resampled back to the original length, which moves the pitch without changing the tempo." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-tempo-changer"],
-    },
-    "/audio-joiner": {
-        toolName: "Audio Joiner",
-        pagePath: "/audio-joiner",
-        what: "Join several audio files into one track, with an optional gap or crossfade.",
-        steps: [
-            "Choose the files in the order to join them.",
-            "Set a gap or crossfade.",
-            "Download the joined WAV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each file is decoded by the browser at one sample rate and the samples are placed end to end, with a linear crossfade where the clips overlap." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-spectrogram","/audio-to-opus"],
-    },
-    "/audio-mixer": {
-        toolName: "Audio Mixer",
-        pagePath: "/audio-mixer",
-        what: "Mix several audio tracks into one, with a volume for each.",
-        steps: [
-            "Choose two or more tracks.",
-            "Set a volume for each track.",
-            "Download the mixed WAV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Tracks are decoded, scaled by their gain and summed sample by sample; the result is normalised to a -1 dBFS peak so it never clips." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-to-opus","/audio-tag-editor"],
-    },
-    "/audio-waveform-image": {
-        toolName: "Audio Waveform Image",
-        pagePath: "/audio-waveform-image",
-        what: "Turn an audio file into a waveform PNG image.",
-        steps: [
-            "Choose an audio file.",
-            "Pick the size and colours.",
-            "Download the PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The peak level of each column of samples is measured and drawn as a bar, scaled to the loudest point." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-tag-editor","/audio-joiner"],
-    },
-    "/audio-spectrogram": {
-        toolName: "Audio Spectrogram",
-        pagePath: "/audio-spectrogram",
-        what: "Render a spectrogram image showing frequencies over time.",
-        steps: [
-            "Choose an audio file.",
-            "Pick the size and FFT settings.",
-            "Download the PNG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A Hann-windowed FFT is taken at each column and the magnitude in decibels is mapped to a perceptual colour ramp." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-joiner","/audio-mixer"],
-    },
-    "/audio-to-opus": {
-        toolName: "Audio To OPUS",
-        pagePath: "/audio-to-opus",
-        what: "Convert audio to small, high-quality Opus files.",
-        steps: [
-            "Choose an audio file.",
-            "Pick a bitrate.",
-            "Download the .opus file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser's WebCodecs Opus encoder compresses 48 kHz audio and the packets are wrapped in a standard Ogg container." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-mixer","/audio-waveform-image"],
-    },
-    "/audio-tag-editor": {
-        toolName: "Audio Tag Editor",
-        pagePath: "/audio-tag-editor",
-        what: "Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art.",
-        steps: [
-            "Choose an MP3 (and optionally a JPG or PNG cover).",
-            "Fill in the tags.",
-            "Download the tagged MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The old ID3v2 tag is removed and a new ID3v2.3 tag with UTF-16 text frames and an optional APIC cover is written in front of the unchanged audio." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-waveform-image","/audio-spectrogram"],
-    },
-    "/ssh-key-generator": {
-        toolName: "SSH Key Generator",
-        pagePath: "/ssh-key-generator",
-        what: "Generate Ed25519 or RSA SSH key pairs in your browser.",
-        steps: [
-            "Pick a key type and comment.",
-            "Press Run.",
-            "Copy the public key to the server and save the private key."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Keys come from the browser's WebCrypto API. The Ed25519 private key is written in OpenSSH format; RSA keys use PKCS#8, which OpenSSH 7.8+ reads." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csr-generator","/certificate-decoder"],
-    },
-    "/csr-generator": {
-        toolName: "Csr Generator",
-        pagePath: "/csr-generator",
-        what: "Create a certificate signing request and private key for TLS certificates.",
-        steps: [
-            "Enter the domain and organisation details.",
-            "Press Run.",
-            "Send the CSR to your certificate authority and keep the private key."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A key pair is generated with WebCrypto, the PKCS#10 request (with subjectAltName) is built in DER and signed with the new private key." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/certificate-decoder","/ssh-key-generator"],
-    },
-    "/certificate-decoder": {
-        toolName: "Certificate Decoder",
-        pagePath: "/certificate-decoder",
-        what: "Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints.",
-        steps: [
-            "Paste one or more PEM blocks.",
-            "Press Run.",
-            "Read the subject, validity, extensions and fingerprints."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The DER structure is parsed in the browser and SHA-1 and SHA-256 fingerprints come from WebCrypto. Whole chains decode block by block." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ssh-key-generator","/csr-generator"],
-    },
-    "/crypto-recipe-workbench": {
-        toolName: "Crypto Recipe Workbench",
-        pagePath: "/crypto-recipe-workbench",
-        what: "Chain encode, decode, hash and XOR steps, one per line, like a recipe.",
-        steps: [
-            "Enter the input.",
-            "Write steps such as from-base64, xor key, sha256.",
-            "Press Run to see the output and each step's size."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each line runs one operation on the bytes from the previous line: Base64, hex, binary, URL, HTML, ROT13, Caesar, XOR, SHA digests, HMAC, JWT decode and JSON." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
-    },
-    "/ascii-art-banner": {
-        toolName: "ASCII Art Banner",
-        pagePath: "/ascii-art-banner",
-        what: "Turn text into large ASCII art banners.",
-        steps: [
-            "Type the text.",
-            "Pick a style.",
-            "Press Run and copy the banner."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each letter is drawn from a built-in 5-row block font and the rows are joined side by side." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/rss-feed-viewer","/crypto-recipe-workbench"],
-    },
-    "/color-gamut-checker": {
-        toolName: "Color Gamut Checker",
-        pagePath: "/color-gamut-checker",
-        what: "Check whether colours fit in sRGB, Display P3 and Rec. 2020.",
-        steps: [
-            "Enter colours as hex, rgb(), oklch() or color(display-p3).",
-            "Press Run.",
-            "See which gamuts contain each colour."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each colour is converted to CIE XYZ (D65) and then to linear sRGB, P3 and Rec. 2020; values outside 0 to 1 are out of gamut." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/crypto-recipe-workbench","/ascii-art-banner"],
-    },
-    "/rss-feed-viewer": {
-        toolName: "RSS Feed Viewer",
-        pagePath: "/rss-feed-viewer",
-        what: "Read RSS and Atom feeds as a clean list of titles, dates and links.",
-        steps: [
-            "Open the feed URL and copy its XML.",
-            "Paste it and press Run.",
-            "Read the items."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "RSS 2.0, RSS 1.0 and Atom are parsed in the browser. Browsers block reading other sites directly, so paste the XML." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
-    },
-    "/svg-optimizer": {
-        toolName: "SVG Optimizer",
-        pagePath: "/svg-optimizer",
-        what: "Shrink SVG files by removing editor metadata, comments and extra precision.",
-        steps: [
-            "Paste the SVG.",
-            "Choose the options.",
-            "Press Run and copy the smaller SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Comments, metadata, editor namespaces and empty groups are removed, numbers are rounded and whitespace is collapsed. Referenced IDs are always kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-to-webp","/svg-inspector"],
-    },
-    "/svg-inspector": {
-        toolName: "SVG Inspector",
-        pagePath: "/svg-inspector",
-        what: "Inspect SVG size, viewBox, elements, colours and security risks.",
-        steps: [
-            "Paste the SVG.",
-            "Press Run.",
-            "Review the report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The markup is scanned for its root attributes, element counts, fill and stroke colours, IDs, text, images and risky content such as scripts." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-optimizer","/svg-path-editor"],
-    },
-    "/svg-path-editor": {
-        toolName: "SVG Path Editor",
-        pagePath: "/svg-path-editor",
-        what: "Scale, move and round SVG path data and get its bounds.",
-        steps: [
-            "Paste path data or a <path> tag.",
-            "Set scale, offset and precision.",
-            "Press Run and copy the new path."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Commands are parsed, converted to absolute coordinates, transformed and rounded. Bounds use the control points." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-inspector","/svg-sprite-builder"],
-    },
-    "/svg-sprite-builder": {
-        toolName: "SVG Sprite Builder",
-        pagePath: "/svg-sprite-builder",
-        what: "Combine SVG icons into one sprite with <symbol> elements.",
-        steps: [
-            "Choose several SVG icons.",
-            "Set an ID prefix.",
-            "Download sprite.svg and use <use href>."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each file becomes a <symbol> with its viewBox and an ID from the file name." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-path-editor","/svg-to-png"],
-    },
-    "/svg-to-react-component": {
-        toolName: "SVG To React Component",
-        pagePath: "/svg-to-react-component",
-        what: "Convert an SVG file into a React function component in TypeScript or JavaScript.",
-        steps: [
-            "Choose an SVG file.",
-            "Set the component name and language.",
-            "Copy the generated component into your project."
-        ],
-        errors: [
-            { title: "The SVG is not well formed", description: "Every tag must be closed and the file must have a single <svg> root element. Re-export the file from your design tool and try again." },
-            { title: "Invalid component name", description: "Use a name that starts with an uppercase letter and has only letters and digits, such as ArrowIcon." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Attributes become JSX props (class to className, stroke-width to strokeWidth), inline styles become style objects, and the props you pass are spread onto the root <svg>." },
-            { question: "Are scripts kept?", answer: "No. <script> elements, inline event handlers and javascript: links are removed from the output." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-optimizer","/svg-sprite-builder"],
-    },
-    "/svg-to-png": {
-        toolName: "SVG To PNG",
-        pagePath: "/svg-to-png",
-        what: "Convert SVG to PNG at any scale.",
-        steps: [
-            "Choose SVG files.",
-            "Set the scale or width.",
-            "Download the PNGs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser renders the SVG into a canvas at the chosen size and saves it as PNG with transparency." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-sprite-builder","/svg-to-jpg"],
-    },
-    "/svg-to-jpg": {
-        toolName: "SVG To JPG",
-        pagePath: "/svg-to-jpg",
-        what: "Convert SVG to JPG with a background colour.",
-        steps: [
-            "Choose SVG files.",
-            "Set the size and background.",
-            "Download the JPGs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The SVG is drawn over the background colour on a canvas and encoded as JPG." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-to-png","/svg-to-webp"],
-    },
-    "/svg-to-webp": {
-        toolName: "SVG To WEBP",
-        pagePath: "/svg-to-webp",
-        what: "Convert SVG to WebP images.",
-        steps: [
-            "Choose SVG files.",
-            "Set the size.",
-            "Download the WebP files."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The SVG is rendered to a canvas and encoded as WebP by the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-to-jpg","/svg-optimizer"],
-    },
-    "/file-checksum": {
-        toolName: "File Checksum",
-        pagePath: "/file-checksum",
-        what: "Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files.",
-        steps: [
-            "Choose one or more files.",
-            "Optionally paste the published checksum.",
-            "Press Run to compare."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Hashes come from the browser's WebCrypto API and a table-driven CRC32; files are read locally and never uploaded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gpx-kml-geojson-converter","/geojson-viewer"],
-    },
-    "/epub-to-text": {
-        toolName: "EPUB To Text",
-        pagePath: "/epub-to-text",
-        what: "Extract the text of an EPUB e-book in reading order.",
-        steps: [
-            "Choose an EPUB file.",
-            "Press Run.",
-            "Read or download the text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The EPUB is unzipped in the browser, the package spine gives the chapter order and the XHTML is converted to plain text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/geojson-viewer","/file-checksum"],
-    },
-    "/office-metadata-remover": {
-        toolName: "Office Metadata Remover",
-        pagePath: "/office-metadata-remover",
-        what: "Remove author, company and revision metadata from DOCX, XLSX and PPTX files.",
-        steps: [
-            "Choose Office documents.",
-            "Press Run.",
-            "Download the cleaned copies."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The document ZIP is rewritten with blank author, last-modified-by, company, dates and custom properties, and tracked-change authors renamed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/file-checksum","/epub-to-text"],
-    },
-    "/gpx-kml-geojson-converter": {
-        toolName: "GPX KML GEOJSON Converter",
-        pagePath: "/gpx-kml-geojson-converter",
-        what: "Convert GPS tracks between GPX, KML and GeoJSON.",
-        steps: [
-            "Choose a GPX, KML or GeoJSON file.",
-            "Pick the output format.",
-            "Download the converted file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Waypoints, tracks, routes and polygons are read into GeoJSON features and written out in the chosen format, with track length and bounds." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/epub-to-text","/office-metadata-remover"],
-    },
-    "/geojson-viewer": {
-        toolName: "GEOJSON Viewer",
-        pagePath: "/geojson-viewer",
-        what: "Summarise GeoJSON, GPX or KML files and preview them as an SVG map.",
-        steps: [
-            "Choose a GeoJSON, GPX or KML file.",
-            "Press Run.",
-            "Read the summary and download the SVG preview."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Features are counted, bounds and line lengths computed, and shapes drawn on an equirectangular SVG preview." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/office-metadata-remover","/gpx-kml-geojson-converter"],
-    },
-    "/image-cropper": {
-        toolName: "Image Cropper",
-        pagePath: "/image-cropper",
-        what: "Crop images to an exact aspect ratio such as 1:1, 16:9 or 4:5.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The largest area with the chosen ratio is cut from the image, anchored at the start, centre or end." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-background-to-image","/mac-window-frame"],
-    },
-    "/add-background-to-image": {
-        toolName: "Add Background To Image",
-        pagePath: "/add-background-to-image",
-        what: "Fill transparent areas of a PNG with a solid colour.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel is alpha-composited over the background colour, so semi-transparent edges blend smoothly." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mac-window-frame","/windows-window-frame"],
-    },
-    "/mac-window-frame": {
-        toolName: "Mac Window Frame",
-        pagePath: "/mac-window-frame",
-        what: "Wrap screenshots in a macOS-style window with traffic-light buttons.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with red, yellow and green buttons, rounded corners and a soft shadow." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/windows-window-frame","/browser-mockup"],
-    },
-    "/windows-window-frame": {
-        toolName: "Windows Window Frame",
-        pagePath: "/windows-window-frame",
-        what: "Wrap screenshots in a Windows-style window with minimise, maximise and close buttons.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with the three window buttons on the right." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/browser-mockup","/phone-mockup"],
-    },
-    "/browser-mockup": {
-        toolName: "Browser Mockup",
-        pagePath: "/browser-mockup",
-        what: "Put a screenshot inside a browser window with an address bar.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A browser frame with window buttons and an address bar is drawn around the screenshot." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/phone-mockup","/laptop-mockup"],
-    },
-    "/phone-mockup": {
-        toolName: "Phone Mockup",
-        pagePath: "/phone-mockup",
-        what: "Place a screenshot inside a phone or tablet frame.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The screenshot becomes the screen of a drawn device with a bezel, rounded corners and, on phones, a camera notch." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/laptop-mockup","/split-image-in-half"],
-    },
-    "/laptop-mockup": {
-        toolName: "Laptop Mockup",
-        pagePath: "/laptop-mockup",
-        what: "Place a screenshot on a laptop screen.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The screenshot is set into a laptop lid with a bezel and camera dot, above a lighter base." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/split-image-in-half","/social-image-resizer"],
-    },
-    "/split-image-in-half": {
-        toolName: "Split Image In Half",
-        pagePath: "/split-image-in-half",
-        what: "Cut an image into left and right or top and bottom halves.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cut at its middle; pick each half in turn and download it." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/social-image-resizer","/profile-picture-maker"],
-    },
-    "/social-image-resizer": {
-        toolName: "Social Image Resizer",
-        pagePath: "/social-image-resizer",
-        what: "Resize images to exact Instagram, Facebook, X, LinkedIn, YouTube and Pinterest sizes.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is cropped (or padded) to the slot's aspect ratio and resampled to its exact pixel size." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/profile-picture-maker","/color-blindness-simulator"],
-    },
-    "/profile-picture-maker": {
-        toolName: "Profile Picture Maker",
-        pagePath: "/profile-picture-maker",
-        what: "Make round or square profile pictures with an optional coloured ring.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is centre-cropped to a square, resized, masked to the shape and drawn inside the ring." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/color-blindness-simulator","/png-to-ico"],
-    },
-    "/color-blindness-simulator": {
-        toolName: "Color Blindness Simulator",
-        pagePath: "/color-blindness-simulator",
-        what: "See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels are converted to linear RGB and multiplied by the Machado (2009) simulation matrix for the chosen type, blended by severity." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/png-to-ico","/image-to-ico"],
-    },
-    "/png-to-ico": {
-        toolName: "PNG To ICO",
-        pagePath: "/png-to-ico",
-        what: "Convert PNG images to Windows ICO icons with several sizes.",
-        steps: [
-            "Choose an image.",
-            "Check the preview.",
-            "Download the .ico file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32, 48 and 256 pixels; each size is stored as a PNG inside one ICO file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-to-ico","/favicon-generator"],
-    },
-    "/image-to-ico": {
-        toolName: "Image To ICO",
-        pagePath: "/image-to-ico",
-        what: "Convert JPG, PNG or WebP images to ICO icon files.",
-        steps: [
-            "Choose an image.",
-            "Check the preview.",
-            "Download the .ico file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is padded to a square and stored at seven sizes from 16 to 256 pixels, as PNG entries in one ICO file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/favicon-generator","/image-cropper"],
-    },
-    "/favicon-generator": {
-        toolName: "Favicon Generator",
-        pagePath: "/favicon-generator",
-        what: "Make a favicon.ico with 16, 32 and 48 pixel sizes from any image.",
-        steps: [
-            "Choose a square logo or image.",
-            "Check the preview.",
-            "Download favicon.ico and place it at your site root."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32 and 48 pixels, which browsers pick from for tabs, bookmarks and shortcuts." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-cropper","/add-background-to-image"],
-    },
-    "/bcrypt-generator": {
-        toolName: "BCRYPT Generator",
-        pagePath: "/bcrypt-generator",
-        what: "Hash passwords with bcrypt or check a password against a bcrypt hash.",
-        steps: [
-            "Enter a password and pick a cost.",
-            "Press Run.",
-            "Copy the $2b$ hash, or switch to verify mode to check one."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Hashing runs in a Rust bcrypt implementation compiled to WebAssembly, with a random 16-byte salt from crypto.getRandomValues. Each cost step doubles the work." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/argon2-hash"],
-    },
-    "/argon2-hash": {
-        toolName: "ARGON2 Hash",
-        pagePath: "/argon2-hash",
-        what: "Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash.",
-        steps: [
-            "Enter a password and the cost settings.",
-            "Press Run.",
-            "Copy the PHC-format hash, or verify one."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The RustCrypto Argon2 implementation runs as WebAssembly. Defaults follow the OWASP minimum of 19 MiB memory and 2 iterations." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/bcrypt-generator"],
-    },
-    "/auto-white-balance": {
-        toolName: "Auto White Balance",
-        pagePath: "/auto-white-balance",
-        what: "Remove colour casts from photos automatically.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The grey-world method averages the mid-tone pixels and scales red, green and blue so the average becomes neutral grey." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/levels-curves-editor","/lut-color-grading"],
-    },
-    "/levels-curves-editor": {
-        toolName: "Levels And Curves Editor",
-        pagePath: "/levels-curves-editor",
-        what: "Set black point, white point, gamma and output range.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each channel value is remapped through a 256-entry lookup table built from the input range, the gamma curve and the output range." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/lut-color-grading","/image-denoise"],
-    },
-    "/lut-color-grading": {
-        toolName: "LUT Color Grading",
-        pagePath: "/lut-color-grading",
-        what: "Apply film-style colour grades to photos.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each grade changes saturation and then applies per-channel tone curves, blended with the original by the amount." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-denoise","/chroma-key-remover"],
-    },
-    "/image-denoise": {
-        toolName: "Image Denoise",
-        pagePath: "/image-denoise",
-        what: "Reduce noise and speckles with a median filter.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel takes the median of its neighbourhood per channel, which removes speckle noise while keeping edges sharper than a blur." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/chroma-key-remover","/image-effects"],
-    },
-    "/chroma-key-remover": {
-        toolName: "Chroma Key Remover",
-        pagePath: "/chroma-key-remover",
-        what: "Remove green-screen or blue-screen backgrounds.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels close to the key colour become transparent, with a soft ramp at the edge. Spill removal limits the key channel on the remaining pixels." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-effects","/circle-crop"],
-    },
-    "/image-effects": {
-        toolName: "Image Effects",
-        pagePath: "/image-effects",
-        what: "Apply one-click effects like sketch, pixel art and vintage.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each effect runs one of the site's pixel filters with tuned settings." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/circle-crop","/image-border-frame"],
-    },
-    "/circle-crop": {
-        toolName: "Circle Crop",
-        pagePath: "/circle-crop",
-        what: "Crop an image into a circle with a transparent background.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is centre-cropped to a square and pixels outside the inscribed circle become transparent, with an anti-aliased edge." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-border-frame","/polaroid-frame-maker"],
-    },
-    "/image-border-frame": {
-        toolName: "Image Border Frame",
-        pagePath: "/image-border-frame",
-        what: "Add a coloured border or frame around an image.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The canvas grows by the border thickness on each side, filled with the colour, and the corners can be rounded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/polaroid-frame-maker","/image-resizer"],
-    },
-    "/polaroid-frame-maker": {
-        toolName: "Polaroid Frame Maker",
-        pagePath: "/polaroid-frame-maker",
-        what: "Put a photo in an instant-film style frame.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The photo gets equal narrow borders on three sides and a deeper border at the bottom, like instant film." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-resizer","/image-compressor"],
-    },
-    "/image-resizer": {
-        toolName: "Image Resizer",
-        pagePath: "/image-resizer",
-        what: "Resize images by percentage, maximum side or exact size.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Downscaling first halves the image with box filtering, then bilinear interpolation reaches the exact size, which avoids aliasing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-compressor","/web-image-optimizer"],
-    },
-    "/image-compressor": {
-        toolName: "Image Compressor",
-        pagePath: "/image-compressor",
-        what: "Compress JPG, PNG and WebP images by re-encoding them with a lower quality.",
-        steps: [
-            "Choose an image.",
-            "Pick WebP or JPG and lower the quality.",
-            "Download the smaller file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is re-encoded with the Canvas API. WebP and JPG use the quality slider; metadata such as EXIF is dropped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/web-image-optimizer","/strip-image-metadata"],
-    },
-    "/web-image-optimizer": {
-        toolName: "Web Image Optimizer",
-        pagePath: "/web-image-optimizer",
-        what: "Resize and compress images for the web in one step.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is downscaled to the maximum side and re-encoded as WebP or JPG at the chosen quality, without metadata." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/strip-image-metadata","/exif-remover"],
-    },
-    "/strip-image-metadata": {
-        toolName: "Strip Image Metadata",
-        pagePath: "/strip-image-metadata",
-        what: "Remove EXIF, GPS and other metadata from photos.",
-        steps: [
-            "Choose an image.",
-            "Pick the output format.",
-            "Download the clean copy."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only the decoded pixels are re-encoded, so EXIF, GPS, camera and text metadata are not carried into the new file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/exif-remover","/dominant-color-extractor"],
-    },
-    "/exif-remover": {
-        toolName: "EXIF Remover",
-        pagePath: "/exif-remover",
-        what: "Delete EXIF data, including GPS location, from photos.",
-        steps: [
-            "Choose a photo.",
-            "Pick the output format and quality.",
-            "Download the photo without EXIF."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser re-encodes just the pixels, which leaves out every EXIF block. Rotate the photo first if it relies on the EXIF orientation tag." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dominant-color-extractor","/palette-from-image"],
-    },
-    "/dominant-color-extractor": {
-        toolName: "Dominant Color Extractor",
-        pagePath: "/dominant-color-extractor",
-        what: "Find the main colours in an image with their share of pixels.",
-        steps: [
-            "Choose an image.",
-            "Adjust the options if there are any.",
-            "Copy or download the text report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Box quantisation splits the visible pixels into boxes of similar colour; each box's average colour is reported with its share." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/palette-from-image","/image-metadata-viewer"],
-    },
-    "/palette-from-image": {
-        toolName: "Palette From Image",
-        pagePath: "/palette-from-image",
-        what: "Generate a colour palette from a photo as CSS, JSON or Tailwind.",
-        steps: [
-            "Choose an image.",
-            "Adjust the options if there are any.",
-            "Copy or download the text report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Box quantisation groups similar pixels and returns the average colour of each group, sorted by how much of the image it covers." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-metadata-viewer","/exif-viewer"],
-    },
-    "/image-metadata-viewer": {
-        toolName: "Image Metadata Viewer",
-        pagePath: "/image-metadata-viewer",
-        what: "View EXIF, GPS and text metadata inside JPG, PNG and WebP files.",
-        steps: [
-            "Choose an image.",
-            "Adjust the options if there are any.",
-            "Copy or download the text report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The file's bytes are parsed in the browser: JPEG APP1 EXIF blocks, PNG text and eXIf chunks, and WebP EXIF chunks." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/exif-viewer","/auto-white-balance"],
-    },
-    "/exif-viewer": {
-        toolName: "EXIF Viewer",
-        pagePath: "/exif-viewer",
-        what: "Read camera, lens, exposure and GPS EXIF data from photos.",
-        steps: [
-            "Choose an image.",
-            "Adjust the options if there are any.",
-            "Copy or download the text report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The EXIF TIFF structure is read from the file, including the Exif and GPS sub-directories, and GPS positions are converted to decimal degrees." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/auto-white-balance","/levels-curves-editor"],
-    },
-    "/reverse-audio": {
-        toolName: "Reverse Audio",
-        pagePath: "/reverse-audio",
-        what: "Play any audio file backwards.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every channel's samples are reversed, so the file plays from end to start." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/normalize-audio","/audio-volume"],
-    },
-    "/normalize-audio": {
-        toolName: "Normalize Audio",
-        pagePath: "/normalize-audio",
-        what: "Raise or lower audio so its loudest peak hits a target level.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every sample is scaled by the same amount so the highest peak reaches the target; the dynamics stay the same." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-volume","/volume-booster"],
-    },
-    "/audio-volume": {
-        toolName: "Audio Volume",
-        pagePath: "/audio-volume",
-        what: "Make audio louder or quieter by a set number of decibels.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Samples are multiplied by the gain; with limiting on, peaks above 90% are rounded off smoothly instead of clipping." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/volume-booster","/audio-fade"],
-    },
-    "/volume-booster": {
-        toolName: "Volume Booster",
-        pagePath: "/volume-booster",
-        what: "Boost quiet audio without harsh clipping.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is amplified and peaks are soft-limited so loud parts don't distort." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        examples: [
+            { title: "A one-minute clip under 10 MB", body: "Enter 10 as the target. The tool sets aside room for sound and uses about 1.16 Mbps for the picture, which is reasonable at 720p with little movement. Choose 480p for sport or games." },
+            { title: "When the target is too small", body: "Twenty minutes in 10 MB leaves too little data for each second. The tool stops at a minimum bitrate, so the file ends up larger than you asked for. Trim the video or split it." },
         ],
-        relatedHrefs: ["/audio-fade","/audio-trimmer"],
-    },
-    "/audio-fade": {
-        toolName: "Audio Fade",
-        pagePath: "/audio-fade",
-        what: "Add fade-in and fade-out to the start and end of audio.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
+        limits: [
+            "Rendering happens in real time: a five-minute video takes about five minutes.",
+            "The output can be at most 4K.",
+            "A target size is an aim, not a promise. Ask for slightly less than the real limit.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "The result stutters or stops", description: "Browsers slow down hidden tabs. Keep the tab in front, close heavy programs and render again." },
+            { title: "I chose MP4 but got WebM", description: "This browser cannot record MP4, so the tool saved WebM instead. Try a current version of Chrome, Edge or Safari if you need MP4." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The level ramps from silence over the fade-in and back to silence over the fade-out." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Which setting saves the most?", answer: "Resolution. Going from 1080p to 720p removes more than half of the pixels, and the difference is hard to see on a phone." },
+            { question: "Why is my file larger than before?", answer: "The original was already compressed well. Choose Small or Tiny, a lower resolution or a target size." },
+            { question: "Is my video uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/audio-trimmer","/ringtone-maker"],
+        relatedHrefs: ["/video-to-gif", "/video-editor", "/screen-recorder", "/audio-trimmer"],
     },
     "/audio-trimmer": {
         toolName: "Audio Trimmer",
         pagePath: "/audio-trimmer",
-        what: "Cut audio to a start and end time.",
+        what: "Keep one part of a recording and drop the rest. Type a start and end time in seconds, listen to the cut and save it as WAV or MP3. It is handy for removing silence before a voice note, taking a quote from an interview or shortening a song intro.",
         steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
+            "Choose an audio file. The sound from a video file works too if your browser can read it.",
+            "Play it and note the times you want.",
+            "Enter Start and End in seconds. Leave End at 0 to keep everything to the finish.",
+            "Listen to the result and adjust by a tenth of a second if a word is clipped.",
+            "Choose WAV or MP3 and download.",
+        ],
+        examples: [
+            { title: "Cutting from 1:15 to 2:05", body: "Enter 75 for Start and 125 for End. Multiply the minutes by 60 and add the seconds. The result is 50 seconds long." },
+            { title: "Removing only the beginning", body: "Set Start to 4.5 and leave End at 0. The first four and a half seconds go and the rest stays." },
+        ],
+        limits: [
+            "Files can be up to 300 MB, and a long recording needs a lot of memory on a phone.",
+            "It keeps one section at a time. To remove a middle part, export both sides and join them.",
+            "The cut is exact, with no fade.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "The end must be after the start", description: "The message also shows how long the audio is. Check that you typed seconds, not minutes: 1:30 is 90." },
+            { title: "This browser cannot decode the file", description: "Protected music and rare formats cannot be opened. Convert the file to MP3, WAV, M4A, OGG or FLAC first." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Only the samples between the start and end times are kept; nothing is re-encoded until you download." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ringtone-maker","/remove-silence"],
-    },
-    "/ringtone-maker": {
-        toolName: "Ringtone Maker",
-        pagePath: "/ringtone-maker",
-        what: "Cut a 30-second ringtone from any song with a fade-out.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The chosen section is cut out with a short fade-in and a fade-out at the end; download MP3 for phones." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/remove-silence","/audio-speed-changer"],
-    },
-    "/remove-silence": {
-        toolName: "Remove Silence",
-        pagePath: "/remove-silence",
-        what: "Cut silent gaps out of recordings, podcasts and voice notes.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is measured in 10 ms windows; gaps quieter than the threshold and longer than the minimum are removed, leaving a little silence for natural pacing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-speed-changer","/slowed-reverb-maker"],
-    },
-    "/audio-speed-changer": {
-        toolName: "Audio Speed Changer",
-        pagePath: "/audio-speed-changer",
-        what: "Speed up or slow down audio (pitch changes with speed).",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Audio is resampled, so playing it faster also raises the pitch, like a record player." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/slowed-reverb-maker","/nightcore-maker"],
-    },
-    "/slowed-reverb-maker": {
-        toolName: "Slowed Reverb Maker",
-        pagePath: "/slowed-reverb-maker",
-        what: "Make slowed + reverb versions of songs.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The song is slowed by resampling, then a Freeverb-style reverb (comb and all-pass filters) adds the dreamy space." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/nightcore-maker","/8d-audio-converter"],
-    },
-    "/nightcore-maker": {
-        toolName: "Nightcore Maker",
-        pagePath: "/nightcore-maker",
-        what: "Make nightcore versions: faster and higher-pitched.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Resampling speeds the song up and raises its pitch together, the classic nightcore sound." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/8d-audio-converter","/audio-equalizer"],
-    },
-    "/8d-audio-converter": {
-        toolName: "8D Audio Converter",
-        pagePath: "/8d-audio-converter",
-        what: "Turn songs into 8D audio that circles around your head.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is mixed to mono and panned left-right with a slow sine wave using constant-power panning. Use headphones." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-equalizer","/vocal-remover"],
-    },
-    "/audio-equalizer": {
-        toolName: "Audio Equalizer",
-        pagePath: "/audio-equalizer",
-        what: "Boost or cut bass, mids and treble.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Three biquad filters from the RBJ cookbook (low shelf, peaking, high shelf) shape the tone." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/vocal-remover","/voice-changer"],
-    },
-    "/vocal-remover": {
-        toolName: "Vocal Remover",
-        pagePath: "/vocal-remover",
-        what: "Remove centre-panned vocals to make a karaoke track.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Vocals are usually mixed in the centre, so subtracting the right channel from the left cancels them. Low frequencies are added back so the bass survives. Needs a stereo file." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/voice-changer","/audio-to-wav"],
-    },
-    "/voice-changer": {
-        toolName: "Voice Changer",
-        pagePath: "/voice-changer",
-        what: "Change your voice: chipmunk, deep, robot, telephone, echo or cave.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each preset is a classic effect: resampling for pitch, ring modulation for robot, band-pass filtering for telephone, and delay or reverb for echo and cave." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-to-wav","/audio-to-mp3"],
-    },
-    "/audio-to-wav": {
-        toolName: "Audio To WAV",
-        pagePath: "/audio-to-wav",
-        what: "Convert MP3, M4A, OGG, FLAC and other audio to WAV.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the file and writes it as uncompressed 16-bit PCM WAV." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-to-mp3","/flac-to-mp3"],
-    },
-    "/audio-to-mp3": {
-        toolName: "Audio To MP3",
-        pagePath: "/audio-to-mp3",
-        what: "Convert WAV, M4A, OGG, FLAC and other audio to MP3.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the file and a JavaScript LAME encoder (in a worker) creates the MP3." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/flac-to-mp3","/audio-inspector"],
-    },
-    "/flac-to-mp3": {
-        toolName: "FLAC To MP3",
-        pagePath: "/flac-to-mp3",
-        what: "Convert lossless FLAC files to MP3.",
-        steps: [
-            "Choose an audio file.",
-            "Adjust the settings and press Apply.",
-            "Preview the result and download WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the FLAC file and a JavaScript LAME encoder creates the MP3 at the bitrate you choose." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/audio-inspector","/loudness-meter"],
-    },
-    "/audio-inspector": {
-        toolName: "Audio Inspector",
-        pagePath: "/audio-inspector",
-        what: "See an audio file's duration, sample rate, channels, peak, RMS and loudness.",
-        steps: [
-            "Choose an audio file.",
-            "Read the report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The file is decoded locally and every sample is scanned for peak, RMS, clipping and integrated loudness." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/loudness-meter","/bpm-detector"],
-    },
-    "/loudness-meter": {
-        toolName: "Loudness Meter",
-        pagePath: "/loudness-meter",
-        what: "Measure integrated loudness (LUFS) and the gain needed for Spotify, Apple Music and broadcast.",
-        steps: [
-            "Choose an audio file.",
-            "Read the report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Loudness follows ITU-R BS.1770: K-weighting filters, 400 ms blocks and absolute and relative gating." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/bpm-detector","/tone-generator"],
-    },
-    "/bpm-detector": {
-        toolName: "BPM Detector",
-        pagePath: "/bpm-detector",
-        what: "Detect the tempo (BPM) of a song.",
-        steps: [
-            "Choose an audio file.",
-            "Read the report."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Low-frequency onsets are found from the energy envelope and autocorrelated to find the most regular beat between 70 and 180 BPM." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/tone-generator","/noise-generator"],
-    },
-    "/tone-generator": {
-        toolName: "Tone Generator",
-        pagePath: "/tone-generator",
-        what: "Generate sine, square, sawtooth and triangle tones at any frequency.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Samples are calculated directly from the waveform formula at 44.1 kHz, with 10 ms fades to avoid clicks." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/noise-generator","/binaural-beats"],
-    },
-    "/noise-generator": {
-        toolName: "Noise Generator",
-        pagePath: "/noise-generator",
-        what: "Generate white, pink or brown noise for focus, sleep or testing.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "White noise is random samples; pink noise filters it to fall 3 dB per octave and brown noise integrates it for a deeper rumble." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/binaural-beats","/frequency-sweep"],
-    },
-    "/binaural-beats": {
-        toolName: "Binaural Beats",
-        pagePath: "/binaural-beats",
-        what: "Generate binaural beats for focus, relaxation or sleep.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The left ear gets the carrier frequency and the right ear the carrier plus the beat; the brain hears the difference as a pulse. Use headphones." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/frequency-sweep","/dtmf-tone-generator"],
-    },
-    "/frequency-sweep": {
-        toolName: "Frequency Sweep",
-        pagePath: "/frequency-sweep",
-        what: "Generate a sine sweep (chirp) to test speakers and hearing.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The frequency rises continuously from start to end; a logarithmic sweep spends equal time in each octave." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dtmf-tone-generator","/metronome"],
-    },
-    "/dtmf-tone-generator": {
-        toolName: "DTMF Tone Generator",
-        pagePath: "/dtmf-tone-generator",
-        what: "Generate telephone touch-tone (DTMF) sounds for any number.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each key is the sum of a low (697-941 Hz) and a high (1209-1633 Hz) tone, as defined by the DTMF standard." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/metronome","/speaker-test"],
-    },
-    "/metronome": {
-        toolName: "Metronome",
-        pagePath: "/metronome",
-        what: "Generate a metronome click track at any tempo and time signature.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Short decaying clicks are placed exactly on each beat; the first beat of each bar is higher-pitched. Loop playback keeps it going." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/speaker-test","/reverse-audio"],
-    },
-    "/speaker-test": {
-        toolName: "Speaker Test",
-        pagePath: "/speaker-test",
-        what: "Test your left and right speakers or headphones.",
-        steps: [
-            "Set the options.",
-            "Press Generate and listen.",
-            "Download as WAV or MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A 440 Hz tone plays on the left channel only, then the right, then both, so you can check each speaker." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/reverse-audio","/normalize-audio"],
-    },
-    "/webp-to-png": {
-        toolName: "WebP To PNG",
-        pagePath: "/webp-to-png",
-        what: "Convert WebP images to PNG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a WebP image.",
-            "Check the preview.",
-            "Download the PNG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the WebP image and re-encodes it as PNG with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/webp-to-jpg","/png-to-webp"],
-    },
-    "/webp-to-jpg": {
-        toolName: "WebP To JPG",
-        pagePath: "/webp-to-jpg",
-        what: "Convert WebP images to JPG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a WebP image.",
-            "Check the preview.",
-            "Download the JPG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the WebP image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/png-to-webp","/png-to-jpg"],
-    },
-    "/png-to-webp": {
-        toolName: "PNG To WebP",
-        pagePath: "/png-to-webp",
-        what: "Convert PNG images to WebP in your browser. Files stay on this device.",
-        steps: [
-            "Choose a PNG image.",
-            "Check the preview.",
-            "Download the WebP file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the PNG image and re-encodes it as WebP with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/png-to-jpg","/jpg-to-webp"],
-    },
-    "/png-to-jpg": {
-        toolName: "PNG To JPG",
-        pagePath: "/png-to-jpg",
-        what: "Convert PNG images to JPG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a PNG image.",
-            "Check the preview.",
-            "Download the JPG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the PNG image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jpg-to-webp","/jpg-to-png"],
-    },
-    "/jpg-to-webp": {
-        toolName: "JPG To WebP",
-        pagePath: "/jpg-to-webp",
-        what: "Convert JPG images to WebP in your browser. Files stay on this device.",
-        steps: [
-            "Choose a JPG image.",
-            "Check the preview.",
-            "Download the WebP file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the JPG image and re-encodes it as WebP with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jpg-to-png","/bmp-to-png"],
-    },
-    "/jpg-to-png": {
-        toolName: "JPG To PNG",
-        pagePath: "/jpg-to-png",
-        what: "Convert JPG images to PNG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a JPG image.",
-            "Check the preview.",
-            "Download the PNG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the JPG image and re-encodes it as PNG with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/bmp-to-png","/gif-to-png"],
-    },
-    "/bmp-to-png": {
-        toolName: "BMP To PNG",
-        pagePath: "/bmp-to-png",
-        what: "Convert BMP images to PNG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a BMP image.",
-            "Check the preview.",
-            "Download the PNG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the BMP image and re-encodes it as PNG with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-to-png","/gif-to-jpg"],
-    },
-    "/gif-to-png": {
-        toolName: "GIF To PNG",
-        pagePath: "/gif-to-png",
-        what: "Convert GIF images to PNG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a GIF image.",
-            "Check the preview.",
-            "Download the PNG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the GIF image and re-encodes it as PNG with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gif-to-jpg","/avif-to-png"],
-    },
-    "/gif-to-jpg": {
-        toolName: "GIF To JPG",
-        pagePath: "/gif-to-jpg",
-        what: "Convert GIF images to JPG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a GIF image.",
-            "Check the preview.",
-            "Download the JPG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the GIF image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/avif-to-png","/avif-to-jpg"],
-    },
-    "/avif-to-png": {
-        toolName: "AVIF To PNG",
-        pagePath: "/avif-to-png",
-        what: "Convert AVIF images to PNG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a AVIF image.",
-            "Check the preview.",
-            "Download the PNG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the AVIF image and re-encodes it as PNG with the Canvas API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/avif-to-jpg","/image-converter"],
-    },
-    "/avif-to-jpg": {
-        toolName: "AVIF To JPG",
-        pagePath: "/avif-to-jpg",
-        what: "Convert AVIF images to JPG in your browser. Files stay on this device.",
-        steps: [
-            "Choose a AVIF image.",
-            "Check the preview.",
-            "Download the JPG file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the AVIF image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-converter","/grayscale-image"],
+            { question: "WAV or MP3?", answer: "WAV keeps the decoded sound as it is and suits further editing. MP3 is much smaller for sharing; 192 kbps is a good choice for most uses." },
+            { question: "Does trimming reduce the quality?", answer: "Not when you save as WAV. Saving an MP3 as MP3 again loses a little, which is rarely heard at 192 kbps or more." },
+            { question: "Is my recording uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
+        ],
+        relatedHrefs: ["/voice-recorder", "/subtitle-converter", "/compress-video", "/video-editor"],
     },
     "/image-converter": {
-        toolName: "Image Converter",
+        toolName: "Image Converter, Compressor & Resizer",
         pagePath: "/image-converter",
-        what: "Convert images between PNG, JPG and WebP in your browser.",
+        what: "Change an image's format, file size or dimensions without switching between websites. Convert between PNG, JPG and WebP, lower the quality to save space, resize to exact pixels, crop and rotate, or process many pictures in one go.",
         steps: [
-            "Choose an image (PNG, JPG, WebP, GIF, BMP or AVIF).",
-            "Pick the output format and quality.",
-            "Download the converted image."
+            "Pick a tool from the list: Image Converter for the format, Image Compressor for the file size, Image Resizer for the width and height.",
+            "Drop an image onto the page.",
+            "Choose the format, quality or size. For JPG, also pick the color that replaces transparent areas.",
+            "Download the result. For many pictures, use one of the batch tools.",
+        ],
+        examples: [
+            { title: "Which format to choose", body: "JPG for photos that must open anywhere, PNG for screenshots, logos and anything with sharp edges or transparency, and WebP for images on your own website." },
+            { title: "Fitting a phone photo in an email", body: "A 4032 × 3024 photo with a maximum side of 1600 becomes 1600 × 1200. It still fills a laptop screen but has about one sixth of the pixels." },
+            { title: "A photo for a web page", body: "Save it as WebP at about 0.8. Look at skies, skin and other smooth areas first, because blocky patches show there before anywhere else." },
+            { title: "A photo that is still too big", body: "A 4000-pixel-wide phone photo has far more detail than most pages show. Resize it to 1600 pixels first, then compress it; that usually saves more than quality alone." },
+        ],
+        limits: [
+            "Choosing PNG does not shrink a photo, because PNG keeps every pixel. Pick WebP or JPG instead.",
+            "An animated GIF is saved as a still picture of its first frame.",
+            "Enlarging cannot add detail: 200% makes a small photo bigger and softer.",
+            "Most tools here refuse images over 40 megapixels.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "This browser cannot read the file", description: "The file may be damaged, have the wrong extension or be a type the browser does not know. Try opening it in a new tab; if that fails too, export it again from the original program." },
+            { title: "The compressed file is larger", description: "The original was already compressed harder. Lower the quality, or keep the original. Saving the same photo again and again also makes it look worse." },
+            { title: "This browser cannot encode WebP", description: "Some browsers can open WebP but not create it. Choose JPG, or try a current version of Chrome, Edge or Firefox." },
+            { title: "My height is ignored", description: "With Keep aspect ratio on, the width decides the height. Turn it off to set both sides yourself." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The browser decodes the image and re-encodes it with the Canvas API; animated GIFs export their first frame." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/grayscale-image","/sepia-filter"],
-    },
-    "/grayscale-image": {
-        toolName: "Grayscale Image",
-        pagePath: "/grayscale-image",
-        what: "Turn photos black and white with adjustable intensity.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel becomes its perceived brightness (0.299 R + 0.587 G + 0.114 B), blended with the original by the intensity." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sepia-filter","/invert-colors"],
-    },
-    "/sepia-filter": {
-        toolName: "Sepia Filter",
-        pagePath: "/sepia-filter",
-        what: "Give photos a warm, antique sepia tone.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The classic sepia matrix is applied to red, green and blue, blended with the original by the intensity." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/invert-colors","/solarize-image"],
-    },
-    "/invert-colors": {
-        toolName: "Invert Colors",
-        pagePath: "/invert-colors",
-        what: "Invert the colours of an image to make a negative.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every red, green and blue value becomes 255 minus its value; transparency is kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/solarize-image","/posterize-image"],
-    },
-    "/solarize-image": {
-        toolName: "Solarize Image",
-        pagePath: "/solarize-image",
-        what: "Apply a solarize effect that inverts bright tones.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Channel values above the threshold are inverted, the darkroom solarisation effect." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/posterize-image","/threshold-image"],
-    },
-    "/posterize-image": {
-        toolName: "Posterize Image",
-        pagePath: "/posterize-image",
-        what: "Reduce an image to a few colour levels for a poster look.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each channel is rounded to the nearest of the chosen number of evenly spaced levels." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/threshold-image","/gamma-correction"],
-    },
-    "/threshold-image": {
-        toolName: "Threshold Image",
-        pagePath: "/threshold-image",
-        what: "Convert an image to pure black and white at a brightness threshold.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels brighter than the threshold become white and the rest black." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gamma-correction","/hue-shift"],
-    },
-    "/gamma-correction": {
-        toolName: "Gamma Correction",
-        pagePath: "/gamma-correction",
-        what: "Brighten or darken midtones with gamma correction.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each channel is mapped through v^(1/γ); values above 1 lift the midtones and below 1 darken them, leaving pure black and white unchanged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/hue-shift","/colorize-image"],
-    },
-    "/hue-shift": {
-        toolName: "Hue Shift",
-        pagePath: "/hue-shift",
-        what: "Rotate the colours of an image around the colour wheel.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel is converted to HSL, its hue rotated and saturation scaled, then converted back." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/colorize-image","/duotone-effect"],
-    },
-    "/colorize-image": {
-        toolName: "Colorize Image",
-        pagePath: "/colorize-image",
-        what: "Tint an image with any colour.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel moves towards the tint colour scaled by its brightness, so shadows stay dark." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/duotone-effect","/vignette-effect"],
-    },
-    "/duotone-effect": {
-        toolName: "Duotone Effect",
-        pagePath: "/duotone-effect",
-        what: "Map an image to two colours for a bold duotone look.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Brightness is mapped onto a gradient from the shadow colour to the highlight colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/vignette-effect","/film-grain"],
-    },
-    "/vignette-effect": {
-        toolName: "Vignette Effect",
-        pagePath: "/vignette-effect",
-        what: "Darken the edges of a photo with a vignette.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels are darkened with a smooth falloff the further they are from the centre." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/film-grain","/blur-image"],
-    },
-    "/film-grain": {
-        toolName: "Film Grain",
-        pagePath: "/film-grain",
-        what: "Add natural film grain noise to a photo.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Random noise from a seeded generator is added to each pixel, so the same seed gives the same grain." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/blur-image","/sharpen-image"],
-    },
-    "/blur-image": {
-        toolName: "Blur Image",
-        pagePath: "/blur-image",
-        what: "Blur an image with an adjustable radius.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Three passes of a separable box blur approximate a Gaussian blur, and they run in a background worker." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sharpen-image","/emboss-effect"],
-    },
-    "/sharpen-image": {
-        toolName: "Sharpen Image",
-        pagePath: "/sharpen-image",
-        what: "Sharpen blurry photos with an unsharp mask.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "An unsharp mask adds back the difference between the image and a blurred copy, boosting edges." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/emboss-effect","/edge-detection"],
-    },
-    "/emboss-effect": {
-        toolName: "Emboss Effect",
-        pagePath: "/emboss-effect",
-        what: "Give an image a raised, embossed look.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A directional 3×3 kernel highlights edges as if lit from one side." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/edge-detection","/pixel-art-effect"],
-    },
-    "/edge-detection": {
-        toolName: "Edge Detection",
-        pagePath: "/edge-detection",
-        what: "Find edges in an image with the Sobel operator.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The Sobel operator measures horizontal and vertical brightness changes; strong changes become bright edges." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pixel-art-effect","/photo-to-sketch"],
-    },
-    "/pixel-art-effect": {
-        toolName: "Pixel Art Effect",
-        pagePath: "/pixel-art-effect",
-        what: "Turn a photo into retro pixel art.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is split into blocks averaged to one colour; optional posterising limits the palette." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/photo-to-sketch","/image-dithering"],
-    },
-    "/photo-to-sketch": {
-        toolName: "Photo To Sketch",
-        pagePath: "/photo-to-sketch",
-        what: "Turn a photo into a pencil sketch.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The classic colour-dodge method: greyscale, invert, blur, then divide the greyscale by the inverted blur." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-dithering","/image-filters"],
-    },
-    "/image-dithering": {
-        toolName: "Image Dithering",
-        pagePath: "/image-dithering",
-        what: "Dither images to a few colours with Floyd-Steinberg error diffusion.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pixel is rounded to the nearest level and the rounding error is spread to neighbouring pixels." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-filters","/make-image-square"],
-    },
-    "/image-filters": {
-        toolName: "Image Filters",
-        pagePath: "/image-filters",
-        what: "Apply photo filter presets like vintage, warm, cool, noir and vivid.",
-        steps: [
-            "Choose an image.",
-            "Pick a filter and strength.",
-            "Download the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each preset is a per-pixel colour transform, blended with the original by the strength." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/make-image-square","/rounded-corners"],
-    },
-    "/make-image-square": {
-        toolName: "Make Image Square",
-        pagePath: "/make-image-square",
-        what: "Make any image square by padding or cropping.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Padding centres the image on a square canvas the size of its longer side; cropping keeps the centre square of its shorter side." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/rounded-corners","/image-rotator"],
-    },
-    "/rounded-corners": {
-        toolName: "Rounded Corners",
-        pagePath: "/rounded-corners",
-        what: "Round the corners of an image with a transparent background.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels outside the rounded rectangle become transparent, with one-pixel anti-aliasing on the curve." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-rotator","/image-flipper"],
-    },
-    "/image-rotator": {
-        toolName: "Image Rotator",
-        pagePath: "/image-rotator",
-        what: "Rotate images by 90, 180 or 270 degrees.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels are remapped exactly, so rotating by right angles never loses quality." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-flipper","/remove-white-background"],
-    },
-    "/image-flipper": {
-        toolName: "Image Flipper",
-        pagePath: "/image-flipper",
-        what: "Flip images horizontally or vertically.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels are mirrored exactly along the chosen axis." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/remove-white-background","/remove-solid-background"],
-    },
-    "/remove-white-background": {
-        toolName: "Remove White Background",
-        pagePath: "/remove-white-background",
-        what: "Make the white background of an image transparent.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Near-white pixels become transparent, fading in over the softness range for smooth edges. Download as PNG or WebP to keep transparency." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/remove-solid-background","/replace-color"],
-    },
-    "/remove-solid-background": {
-        toolName: "Remove Solid Background",
-        pagePath: "/remove-solid-background",
-        what: "Remove a solid-colour background from an image.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels within the tolerance of the background colour become transparent, with a soft edge." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/replace-color","/image-to-base64"],
-    },
-    "/replace-color": {
-        toolName: "Replace Color",
-        pagePath: "/replace-color",
-        what: "Replace one colour in an image with another.",
-        steps: [
-            "Choose an image.",
-            "Adjust the settings and check the preview.",
-            "Download as PNG, JPG or WebP."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pixels near the chosen colour are shifted to the new colour while keeping their shading." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-to-base64","/image-dimensions"],
-    },
-    "/image-to-base64": {
-        toolName: "Image To Base64",
-        pagePath: "/image-to-base64",
-        what: "Convert an image to a Base64 data URL, CSS, HTML or Markdown snippet.",
-        steps: [
-            "Choose an image.",
-            "Pick the output format.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The original file bytes are Base64-encoded exactly, without re-compressing the image." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-dimensions","/image-histogram"],
-    },
-    "/image-dimensions": {
-        toolName: "Image Dimensions",
-        pagePath: "/image-dimensions",
-        what: "Check an image's width, height, aspect ratio, megapixels and file size.",
-        steps: [
-            "Choose an image.",
-            "Read its dimensions and details."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is decoded locally to read its pixel size and check for transparency." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-histogram","/image-to-ascii"],
-    },
-    "/image-histogram": {
-        toolName: "Image Histogram",
-        pagePath: "/image-histogram",
-        what: "See the brightness and RGB histograms of an image and check its exposure.",
-        steps: [
-            "Choose an image.",
-            "Read the histograms and exposure summary."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every visible pixel is counted into 256 bins per channel; the bars show the distribution and the summary flags clipping." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/image-to-ascii","/webp-to-png"],
-    },
-    "/image-to-ascii": {
-        toolName: "Image To ASCII",
-        pagePath: "/image-to-ascii",
-        what: "Convert a picture into ASCII art text.",
-        steps: [
-            "Choose an image.",
-            "Set the width and character set.",
-            "Copy the ASCII art."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The image is split into cells (twice as tall as wide, to match text) and each cell's brightness picks a character." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/webp-to-png","/webp-to-jpg"],
-    },
-    "/text-diff": {
-        toolName: "Text Diff",
-        pagePath: "/text-diff",
-        what: "Compare two texts line by line and see what was added or removed.",
-        steps: [
-            "Paste the original text on the left.",
-            "Paste the changed text on the right.",
-            "Read the added (+) and removed (−) lines."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A longest-common-subsequence diff matches unchanged lines and marks the rest as added or removed, with line numbers from both sides." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/diff-checker","/json-diff"],
+            { question: "What is the difference between resizing and compressing?", answer: "Resizing changes how many pixels there are. Compressing keeps the pixels and stores them with less detail. For the smallest file, resize first and then compress." },
+            { question: "Does converting lower the quality?", answer: "Saving as PNG does not. JPG and WebP discard some detail, less at higher quality settings." },
+            { question: "Why did my file get bigger?", answer: "A photo saved as PNG is often several times larger than the same photo as JPG. That is normal; use JPG or WebP for photos." },
+            { question: "What happens to a transparent background?", answer: "WebP keeps it. JPG cannot, so transparent areas are filled with the background color you choose." },
+            { question: "Are my images uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
+        ],
+        relatedHrefs: ["/image-combiner", "/image-to-text", "/passport-photo-maker", "/image-editor"],
     },
     "/diff-checker": {
         toolName: "Diff Checker",
         pagePath: "/diff-checker",
-        what: "Find the differences between two pieces of text or code.",
+        what: "Paste two versions of a text to see which lines were added and removed. It answers questions such as what changed in this config file, contract or script, without setting up version control.",
         steps: [
-            "Paste the original on the left.",
-            "Paste the modified version on the right.",
-            "Review the highlighted differences."
+            "Paste the older version under Original and the newer one under Modified.",
+            "Read the summary, then the lines: - was removed and + was added.",
+            "Turn on Ignore case or Ignore whitespace if formatting hides the real changes.",
+            "Turn on Show word changes for long sentences, and set how many unchanged lines appear around each change.",
+        ],
+        examples: [
+            { title: "One changed setting", body: "If port=8080 becomes port=9090 in a three-line file, the result says 1 line added, 1 removed. It shows - port=8080 and + port=9090, with both line numbers and the unchanged lines around them." },
+            { title: "Word changes", body: "Below the lines, removed words appear as [-old-] and added words as {+new+}. This makes a small edit in a long paragraph easy to spot." },
+        ],
+        limits: [
+            "A line that moved shows as removed in one place and added in another.",
+            "It compares text only. Save a Word or PDF document as text first.",
+            "Very long files take longer, because every line is compared in this tab.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "Every line is marked as changed", description: "The indentation probably differs, for example tabs in one version and spaces in the other. Turn on Ignore whitespace." },
+            { title: "Two lines look the same but are marked", description: "There may be a space at the end, or curly quotes in place of straight ones. Turn on Show word changes to find it." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Lines are compared with an LCS diff; optional word-level changes are shown as {+added+} and [-removed-]." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Why is an edited line shown twice?", answer: "A line diff treats an edit as the old line removed and the new one added. Git shows changes the same way." },
+            { question: "Can I compare JSON files?", answer: "Yes. Format both with the same indentation and sort their keys first, so that order and spacing do not show as changes." },
+            { question: "Is my text uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/json-diff","/csv-diff"],
-    },
-    "/json-diff": {
-        toolName: "JSON Diff",
-        pagePath: "/json-diff",
-        what: "Compare two JSON documents and list added, removed and changed values by path.",
-        steps: [
-            "Paste the first JSON.",
-            "Paste the second JSON.",
-            "Read the changes by JSON path."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Both documents are parsed and walked together; key order does not matter, and each difference is shown with its $.path." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-diff","/markdown-diff"],
-    },
-    "/csv-diff": {
-        toolName: "CSV Diff",
-        pagePath: "/csv-diff",
-        what: "Compare two CSV files row by row or by a key column.",
-        steps: [
-            "Paste the first CSV.",
-            "Paste the second CSV.",
-            "Optionally set a key column to match rows."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "With a key column, rows are matched by key and each changed cell is listed; without one, rows are compared in order." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-diff","/csv-join"],
-    },
-    "/markdown-diff": {
-        toolName: "Markdown Diff",
-        pagePath: "/markdown-diff",
-        what: "Compare two Markdown documents and see the changed lines and words.",
-        steps: [
-            "Paste the original Markdown.",
-            "Paste the changed Markdown.",
-            "Review the differences."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The Markdown source is compared line by line, with optional word-level changes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-join","/mail-merge"],
-    },
-    "/csv-join": {
-        toolName: "CSV Join",
-        pagePath: "/csv-join",
-        what: "Join two CSV files on a shared column (inner, left, right or full join).",
-        steps: [
-            "Paste the left and right CSV.",
-            "Choose the join column and type.",
-            "Copy the joined CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows with matching key values are combined like a SQL join; duplicate column names from the right get a _2 suffix." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mail-merge","/text-diff"],
-    },
-    "/mail-merge": {
-        toolName: "Mail Merge",
-        pagePath: "/mail-merge",
-        what: "Fill a text template with each row of CSV data.",
-        steps: [
-            "Write a template with {{column}} placeholders.",
-            "Paste CSV data with matching column names.",
-            "Copy the merged documents."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each row produces one copy of the template with {{column}} replaced; {{column | fallback}} supplies a default for empty values." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-diff","/diff-checker"],
-    },
-    "/pst-time-now": {
-        toolName: "PST Time Now",
-        pagePath: "/pst-time-now",
-        what: "See the current time in Pacific Time (PST/PDT), live.",
-        steps: [
-            "Open the page to see the live time.",
-            "Compare with other zones below.",
-            "Switch between 12- and 24-hour format."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/Los_Angeles time zone, which switches between PST and PDT automatically." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/network-tools","/keyboard-event-inspector"],
-    },
-    "/est-time-now": {
-        toolName: "EST Time Now",
-        pagePath: "/est-time-now",
-        what: "See the current time in Eastern Time (EST/EDT), live.",
-        steps: [
-            "Open the page to see the live time.",
-            "Compare with other zones below.",
-            "Switch between 12- and 24-hour format."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/New_York time zone, which switches between EST and EDT automatically." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/keyboard-event-inspector","/pst-time-now"],
-    },
-    "/cst-time-now": {
-        toolName: "CST Time Now",
-        pagePath: "/cst-time-now",
-        what: "See the current time in Central Time (CST/CDT), live.",
-        steps: [
-            "Open the page to see the live time.",
-            "Compare with other zones below.",
-            "Switch between 12- and 24-hour format."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/Chicago time zone, which switches between CST and CDT automatically." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pst-time-now","/est-time-now"],
-    },
-    "/world-clock": {
-        toolName: "World Clock",
-        pagePath: "/world-clock",
-        what: "Live clocks for cities around the world; add any time zone.",
-        steps: [
-            "See the live times.",
-            "Add a city or any IANA time zone.",
-            "Remove the ones you don't need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each clock formats your device time in its IANA time zone, so daylight saving is applied automatically." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/est-time-now","/cst-time-now"],
-    },
-    "/countdown-timer": {
-        toolName: "Countdown Timer",
-        pagePath: "/countdown-timer",
-        what: "A simple countdown timer with pause, resume and an alarm beep.",
-        steps: [
-            "Enter a duration like 5m or 1h30m.",
-            "Press Start.",
-            "Pause or reset at any time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The timer counts down against the clock, so it stays accurate even if the tab is in the background." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/cst-time-now","/world-clock"],
-    },
-    "/event-countdown": {
-        toolName: "Event Countdown",
-        pagePath: "/event-countdown",
-        what: "Count down the days, hours, minutes and seconds to any event.",
-        steps: [
-            "Name your event.",
-            "Pick the date and time.",
-            "Watch the live countdown."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The remaining time is the event time minus the current time in your local time zone." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/world-clock","/countdown-timer"],
-    },
-    "/pomodoro-timer": {
-        toolName: "Pomodoro Timer",
-        pagePath: "/pomodoro-timer",
-        what: "A pomodoro focus timer with short and long breaks.",
-        steps: [
-            "Set focus and break lengths.",
-            "Press Start.",
-            "Work until the beep, then take the break."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Focus sessions alternate with short breaks; after the chosen number of rounds a long break follows." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/countdown-timer","/event-countdown"],
-    },
-    "/encrypt-text": {
-        toolName: "Encrypt Text",
-        pagePath: "/encrypt-text",
-        what: "Encrypt text with a passphrase using AES-256-GCM, entirely in your browser.",
-        steps: [
-            "Enter the text and a strong passphrase.",
-            "Press Run.",
-            "Share the encrypted text; send the passphrase separately."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A 256-bit key is derived from your passphrase with PBKDF2-SHA-256 (600,000 iterations) and a random salt, then AES-GCM encrypts and authenticates the text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pem-der-converter","/jwk-pem-converter"],
-    },
-    "/decrypt-text": {
-        toolName: "Decrypt Text",
-        pagePath: "/decrypt-text",
-        what: "Decrypt text that was encrypted with the Encrypt Text tool.",
-        steps: [
-            "Paste the encrypted text.",
-            "Enter the passphrase.",
-            "Press Run to read the message."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The salt and IV stored in the text are used to re-derive the key; AES-GCM refuses to decrypt if the passphrase is wrong or the text was altered." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jwk-pem-converter","/encrypted-share-link"],
-    },
-    "/jwt-generator": {
-        toolName: "JWT Generator",
-        pagePath: "/jwt-generator",
-        what: "Create and sign HS256, HS384 or HS512 JSON Web Tokens.",
-        steps: [
-            "Write the payload as JSON.",
-            "Enter a secret and choose the algorithm.",
-            "Press Run and copy the token."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The header and payload are Base64URL-encoded and signed with HMAC using the Web Crypto API." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/encrypted-share-link","/csp-generator"],
-    },
-    "/key-pair-generator": {
-        toolName: "Key Pair Generator",
-        pagePath: "/key-pair-generator",
-        what: "Generate RSA, ECDSA or Ed25519 key pairs as PEM or JWK.",
-        steps: [
-            "Choose an algorithm and format.",
-            "Press Run.",
-            "Save the private key somewhere safe."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Keys are generated by the browser's Web Crypto API with a cryptographic random source and exported as SPKI/PKCS#8 PEM or JWK." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csp-generator","/encrypt-text"],
-    },
-    "/rsa-key-generator": {
-        toolName: "RSA Key Generator",
-        pagePath: "/rsa-key-generator",
-        what: "Generate RSA public/private key pairs (2048, 3072 or 4096-bit) in PEM.",
-        steps: [
-            "Choose a key size.",
-            "Press Run (4096-bit can take a few seconds).",
-            "Save the private key securely."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser's Web Crypto API generates the RSA key pair with public exponent 65537." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/encrypt-text","/decrypt-text"],
-    },
-    "/ssh-key-fingerprint": {
-        toolName: "SSH Key Fingerprint",
-        pagePath: "/ssh-key-fingerprint",
-        what: "Get the SHA256 fingerprint of SSH public keys.",
-        steps: [
-            "Paste one or more SSH public keys (for example from id_ed25519.pub).",
-            "Press Run.",
-            "Compare with ssh-keygen -lf output."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The Base64 key blob is hashed with SHA-256 and shown as SHA256:… exactly like ssh-keygen -l; RSA keys also show their size." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/decrypt-text","/jwt-generator"],
-    },
-    "/pem-der-converter": {
-        toolName: "PEM DER Converter",
-        pagePath: "/pem-der-converter",
-        what: "Convert between PEM and DER (Base64 or hex) for certificates and keys.",
-        steps: [
-            "Choose the direction.",
-            "Paste the PEM block or the Base64/hex DER.",
-            "Press Run and copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "PEM is Base64 DER between BEGIN/END lines; the converter adds or removes that wrapper and shows DER as Base64 and hex." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jwt-generator","/key-pair-generator"],
-    },
-    "/jwk-pem-converter": {
-        toolName: "JWK PEM Converter",
-        pagePath: "/jwk-pem-converter",
-        what: "Convert keys between JWK and PEM (RSA, EC and Ed25519).",
-        steps: [
-            "Paste a JWK or a PEM key.",
-            "Press Run.",
-            "Copy the converted key."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The key is imported with the Web Crypto API and exported in the other format; private keys become PKCS#8 and public keys SPKI." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/key-pair-generator","/rsa-key-generator"],
+        relatedHrefs: ["/json-formatter", "/code-formatter", "/word-counter", "/editor"],
     },
     "/encrypted-share-link": {
         toolName: "Encrypted Share Link",
@@ -5321,5957 +497,187 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does it work?", answer: "The message is encrypted with AES-256-GCM and placed after # in the URL, which browsers never send to a server." },
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
-        relatedHrefs: ["/rsa-key-generator","/ssh-key-fingerprint"],
-    },
-    "/csp-generator": {
-        toolName: "CSP Generator",
-        pagePath: "/csp-generator",
-        what: "Build a Content-Security-Policy header with safe defaults.",
-        steps: [
-            "Fill in the sources for each directive.",
-            "Press Run.",
-            "Copy the header, meta tag or Nginx line."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each directive lists allowed sources; keywords like self and none are quoted for you and risky choices are flagged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ssh-key-fingerprint","/pem-der-converter"],
-    },
-    "/json5-to-json": {
-        toolName: "JSON5 To JSON",
-        pagePath: "/json5-to-json",
-        what: "Convert JSON5 (comments, trailing commas, single quotes) to strict JSON.",
-        steps: [
-            "Paste JSON5.",
-            "Choose an indent.",
-            "Copy the strict JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A JSON5 parser accepts comments, unquoted keys, single quotes, trailing commas, hex numbers and Infinity, then writes standard JSON." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/xml-validator","/xpath-tester"],
-    },
-    "/yaml-json-converter": {
-        toolName: "YAML JSON Converter",
-        pagePath: "/yaml-json-converter",
-        what: "Convert YAML to JSON and JSON to YAML.",
-        steps: [
-            "Choose the direction.",
-            "Paste YAML or JSON.",
-            "Press Run and copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "YAML is parsed with js-yaml using the JSON-compatible schema (loaded only when you convert); multiple YAML documents become a JSON array." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/matrix-calculator","/printable-calendar"],
-    },
-    "/toml-json-converter": {
-        toolName: "TOML JSON Converter",
-        pagePath: "/toml-json-converter",
-        what: "Convert TOML to JSON and JSON to TOML.",
-        steps: [
-            "Choose the direction.",
-            "Paste TOML or JSON.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Tables, arrays of tables, inline tables, strings, numbers, booleans and dates are supported; errors show the line number." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-to-html","/markdown-formatter"],
-    },
-    "/jsonpath-tester": {
-        toolName: "JSONPath Tester",
-        pagePath: "/jsonpath-tester",
-        what: "Test JSONPath expressions against your JSON.",
-        steps: [
-            "Paste JSON.",
-            "Type a JSONPath expression.",
-            "Read the matching values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Supports $, .key, ['key'], [n], [*], [start:end], recursive .. and filters like [?(@.price < 10)]." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-formatter","/json5-to-json"],
-    },
-    "/xml-to-json": {
-        toolName: "XML To JSON",
-        pagePath: "/xml-to-json",
-        what: "Convert XML to JSON with attributes and repeated elements handled.",
-        steps: [
-            "Paste XML.",
-            "Choose the attribute prefix.",
-            "Copy the JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Elements become keys, repeated elements become arrays, attributes get the prefix and mixed text goes in #text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json5-to-json","/toml-json-converter"],
-    },
-    "/xml-validator": {
-        toolName: "XML Validator",
-        pagePath: "/xml-validator",
-        what: "Check that XML is well-formed and find the line and column of errors.",
-        steps: [
-            "Paste XML.",
-            "Read 'Well-formed' or the error location."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The parser checks tag nesting, matching close tags, quoted attributes, entities and a single root element." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/toml-json-converter","/jsonpath-tester"],
-    },
-    "/xpath-tester": {
-        toolName: "XPath Tester",
-        pagePath: "/xpath-tester",
-        what: "Test XPath expressions against XML.",
-        steps: [
-            "Paste XML.",
-            "Type an XPath expression.",
-            "Read the matching nodes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Supports absolute and // paths, *, @attributes, text(), [n], last() and [@attr='value'] or [child='value'] predicates." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jsonpath-tester","/xml-to-json"],
-    },
-    "/markdown-to-html": {
-        toolName: "Markdown To HTML",
-        pagePath: "/markdown-to-html",
-        what: "Convert Markdown to clean HTML.",
-        steps: [
-            "Paste Markdown.",
-            "Choose the options.",
-            "Copy the HTML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headings, emphasis, links, images, lists, task lists, tables, blockquotes and code blocks are converted; raw HTML is escaped so the output is safe." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/xml-to-json","/xml-validator"],
-    },
-    "/markdown-formatter": {
-        toolName: "Markdown Formatter",
-        pagePath: "/markdown-formatter",
-        what: "Tidy Markdown: consistent list markers, heading spacing and numbering.",
-        steps: [
-            "Paste Markdown.",
-            "Pick the bullet style.",
-            "Copy the formatted Markdown."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headings get a space after # and blank lines around them, bullets are unified, numbered lists are renumbered and trailing spaces removed; code blocks are left untouched." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/xml-validator","/xpath-tester"],
-    },
-    "/markdown-editor": {
-        toolName: "Markdown Editor",
-        pagePath: "/markdown-editor",
-        what: "Write Markdown with a live preview. Your draft is saved in this browser only.",
-        steps: [
-            "Type Markdown on the left.",
-            "See the preview on the right.",
-            "Download as .md or HTML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The preview uses a safe Markdown renderer that escapes raw HTML; drafts are kept in your browser's local storage." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pomodoro-timer","/network-tools"],
-    },
-    "/timestamp-converter": {
-        toolName: "Timestamp Converter",
-        pagePath: "/timestamp-converter",
-        what: "Convert Unix timestamps to readable dates and dates to timestamps.",
-        steps: [
-            "Enter a timestamp or a date.",
-            "Read it in UTC, ISO 8601 and your local time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Numbers with 11 or more digits are treated as milliseconds; dates are parsed by the browser." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: [],
-    },
-    "/resolution-calculator": {
-        toolName: "Resolution Calculator",
-        pagePath: "/resolution-calculator",
-        what: "Calculate aspect ratio, megapixels and pixel density for a screen resolution.",
-        steps: [
-            "Enter the width and height.",
-            "Optionally enter the screen's diagonal size.",
-            "Read the ratio, megapixels and PPI."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "PPI is the diagonal in pixels (√(w² + h²)) divided by the diagonal in inches." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/scientific-calculator-pro","/cash-flow-forecast"],
-    },
-    "/matrix-calculator": {
-        toolName: "Matrix Calculator",
-        pagePath: "/matrix-calculator",
-        what: "Add, subtract, multiply, transpose and invert matrices and find determinants.",
-        steps: [
-            "Enter matrix A, one row per line.",
-            "Enter matrix B if the operation needs it.",
-            "Choose an operation and read the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Determinants and inverses use Gaussian elimination with partial pivoting." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/cash-flow-forecast","/business-model-canvas"],
-    },
-    "/printable-calendar": {
-        toolName: "Printable Calendar",
-        pagePath: "/printable-calendar",
-        what: "Generate a printable monthly or yearly calendar.",
-        steps: [
-            "Choose the year and month.",
-            "Pick the first day of the week.",
-            "Press Run, then print or copy."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each month is laid out in weeks starting on your chosen day, using the Gregorian calendar." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/business-model-canvas","/email-signature-generator"],
-    },
-    "/scientific-calculator-pro": {
-        toolName: "Scientific Calculator Pro",
-        pagePath: "/scientific-calculator-pro",
-        what: "A scientific calculator with variables, constants and multi-line worksheets.",
-        steps: [
-            "Type expressions, one per line.",
-            "Assign variables with x = 5 and reuse them.",
-            "Read each result; ans is the previous one."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each line is evaluated by a safe expression parser (no eval) with trig, logs, powers, factorials, constants and your own variables." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/email-signature-generator","/csv-splitter"],
-    },
-    "/cash-flow-forecast": {
-        toolName: "Cash Flow Forecast",
-        pagePath: "/cash-flow-forecast",
-        what: "Forecast monthly cash flow and runway from income, expenses and growth.",
-        steps: [
-            "Enter starting cash, income and expenses.",
-            "Add monthly growth rates.",
-            "Press Run to see the forecast and runway."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each month's income and expenses grow by their monthly rate and the net is added to the running balance." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-splitter","/yaml-json-converter"],
-    },
-    "/business-model-canvas": {
-        toolName: "Business Model Canvas",
-        pagePath: "/business-model-canvas",
-        what: "Fill in the nine blocks of a Business Model Canvas and export it as Markdown.",
-        steps: [
-            "Fill in each block (separate items with ;).",
-            "Press Run.",
-            "Copy the Markdown canvas."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The nine standard blocks are listed in order, and any empty blocks are flagged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/yaml-json-converter","/resolution-calculator"],
-    },
-    "/email-signature-generator": {
-        toolName: "Email Signature Generator",
-        pagePath: "/email-signature-generator",
-        what: "Create a clean HTML email signature for Gmail, Outlook and Apple Mail.",
-        steps: [
-            "Fill in your details.",
-            "Press Run.",
-            "Paste the HTML into your email signature settings."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The signature is a small table with inline styles, which email clients render consistently." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/resolution-calculator","/matrix-calculator"],
-    },
-    "/keyboard-event-inspector": {
-        toolName: "Keyboard Event Inspector",
-        pagePath: "/keyboard-event-inspector",
-        what: "Press any key to see its key, code, keyCode, location and modifiers.",
-        steps: [
-            "Focus the capture area.",
-            "Press keys or shortcuts.",
-            "Read the event properties."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Shows the KeyboardEvent properties your code receives: key, code, the legacy keyCode, location and modifier keys." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-editor","/network-tools"],
-    },
-    "/csv-splitter": {
-        toolName: "CSV Splitter",
-        pagePath: "/csv-splitter",
-        what: "Split a large CSV into smaller files by rows or number of parts.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Choose rows per file or number of files.",
-            "Copy each part."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows are divided into consecutive chunks, each optionally starting with the header row." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/scientific-calculator-pro","/cash-flow-forecast"],
-    },
-    "/box-shadow-generator": {
-        toolName: "Box Shadow Generator",
-        pagePath: "/box-shadow-generator",
-        what: "Design CSS box shadows with a live preview.",
-        steps: [
-            "Adjust the shadow controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "box-shadow takes x and y offsets, blur, spread and a colour; the opacity is applied to the colour as rgb() with alpha." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-shadow-generator","/border-radius-generator"],
-    },
-    "/text-shadow-generator": {
-        toolName: "Text Shadow Generator",
-        pagePath: "/text-shadow-generator",
-        what: "Create CSS text shadows with a live preview.",
-        steps: [
-            "Adjust the shadow controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "text-shadow takes x and y offsets, a blur radius and a colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/border-radius-generator","/dashed-border-generator"],
-    },
-    "/border-radius-generator": {
-        toolName: "Border Radius Generator",
-        pagePath: "/border-radius-generator",
-        what: "Set each corner's radius and copy the CSS border-radius.",
-        steps: [
-            "Adjust the corner controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Four equal corners collapse to one value; otherwise the order is top-left, top-right, bottom-right, bottom-left." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dashed-border-generator","/css-triangle-generator"],
-    },
-    "/dashed-border-generator": {
-        toolName: "Dashed Border Generator",
-        pagePath: "/dashed-border-generator",
-        what: "Create dashed borders with custom dash length, gap and corner radius.",
-        steps: [
-            "Adjust the border controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The border is drawn by an inline SVG background with stroke-dasharray, which gives exact control over dashes and gaps." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-triangle-generator","/css-gradient-generator"],
-    },
-    "/css-triangle-generator": {
-        toolName: "CSS Triangle Generator",
-        pagePath: "/css-triangle-generator",
-        what: "Make pure-CSS triangles pointing in any direction.",
-        steps: [
-            "Adjust the triangle controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A zero-size element with three transparent borders and one coloured border draws a triangle." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-gradient-generator","/gradient-text-generator"],
+        relatedHrefs: ["/security-tools"],
     },
     "/css-gradient-generator": {
         toolName: "CSS Gradient Generator",
         pagePath: "/css-gradient-generator",
-        what: "Build linear, radial and conic CSS gradients with up to four colours.",
+        what: "Design a CSS background gradient by eye and copy the finished code. It makes linear, radial and conic gradients with two to four colors, each at the position you choose.",
         steps: [
-            "Adjust the gradient controls.",
-            "Check the live preview.",
-            "Copy or download the code."
+            "Choose linear, radial or conic.",
+            "Pick at least two colors. The third and fourth are optional.",
+            "Set each stop from 0 to 100%, which is where that color is at full strength.",
+            "For linear and conic gradients, set the angle and check the preview.",
+            "Copy the CSS into your stylesheet.",
+        ],
+        examples: [
+            { title: "A diagonal button background", body: "Linear, 135 degrees, #6366f1 at 0% and #ec4899 at 100% gives: background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%); It runs from the top left to the bottom right." },
+            { title: "A hard edge", body: "Give two colors the same stop, for example both at 50%, and the blend becomes a sharp line. This is how stripes and two-tone panels are made." },
+        ],
+        limits: [
+            "Radial and conic gradients start from the center.",
+            "It writes one gradient. For layers, add more in your CSS, separated by commas.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "Use at least two colors", description: "One color cannot blend into anything. Fill in Color 2, or use a plain background-color." },
+            { title: "The middle looks grey or muddy", description: "Opposite colors pass through grey when they mix. Add a third color between them, such as purple between blue and orange." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Colour stops are listed with their positions; linear uses the angle, conic starts from it and radial spreads from the centre." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gradient-text-generator","/mesh-gradient-generator"],
-    },
-    "/gradient-text-generator": {
-        toolName: "Gradient Text Generator",
-        pagePath: "/gradient-text-generator",
-        what: "Fill text with a CSS gradient using background-clip.",
-        steps: [
-            "Adjust the gradient controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The gradient is painted as the background and clipped to the text with background-clip: text and a transparent text fill." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mesh-gradient-generator","/css-pattern-generator"],
-    },
-    "/mesh-gradient-generator": {
-        toolName: "Mesh Gradient Generator",
-        pagePath: "/mesh-gradient-generator",
-        what: "Create soft mesh gradients from layered radial gradients.",
-        steps: [
-            "Adjust the mesh controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Four radial gradients anchored at the corners fade into each other over the base colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-pattern-generator","/css-noise-generator"],
-    },
-    "/css-pattern-generator": {
-        toolName: "CSS Pattern Generator",
-        pagePath: "/css-pattern-generator",
-        what: "Generate dot, grid, stripe, checkerboard and zigzag CSS background patterns.",
-        steps: [
-            "Adjust the pattern controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each pattern is built from repeating CSS gradients, so it needs no image files." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-noise-generator","/noise-texture-generator"],
-    },
-    "/css-noise-generator": {
-        toolName: "CSS Noise Generator",
-        pagePath: "/css-noise-generator",
-        what: "Add a film-grain noise texture to any background with CSS.",
-        steps: [
-            "Adjust the noise controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "An inline SVG feTurbulence filter is layered over the base colour as a background image." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/noise-texture-generator","/background-generator"],
-    },
-    "/noise-texture-generator": {
-        toolName: "Noise Texture Generator",
-        pagePath: "/noise-texture-generator",
-        what: "Generate tileable SVG noise textures for backgrounds.",
-        steps: [
-            "Adjust the noise controls.",
-            "Check the preview.",
-            "Download the SVG tile."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The texture is an SVG feTurbulence filter with stitchTiles, so the tile repeats seamlessly." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/background-generator","/glassmorphism-generator"],
-    },
-    "/background-generator": {
-        toolName: "Background Generator",
-        pagePath: "/background-generator",
-        what: "Generate aurora, sunset, spotlight and wave CSS backgrounds.",
-        steps: [
-            "Adjust the background controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each style layers CSS gradients; no images are used." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/glassmorphism-generator","/neumorphism-generator"],
-    },
-    "/glassmorphism-generator": {
-        toolName: "Glassmorphism Generator",
-        pagePath: "/glassmorphism-generator",
-        what: "Create frosted-glass CSS cards with backdrop blur.",
-        steps: [
-            "Adjust the glass controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "backdrop-filter blurs what is behind the element, and a translucent background and light border give the glass edge." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/neumorphism-generator","/neo-brutalism-generator"],
-    },
-    "/neumorphism-generator": {
-        toolName: "Neumorphism Generator",
-        pagePath: "/neumorphism-generator",
-        what: "Generate soft-UI neumorphic shadows for flat, concave, convex and pressed shapes.",
-        steps: [
-            "Adjust the shadow controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A darker and a lighter shadow are cast in opposite directions from the surface colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/neo-brutalism-generator","/css-button-generator"],
-    },
-    "/neo-brutalism-generator": {
-        toolName: "Neo Brutalism Generator",
-        pagePath: "/neo-brutalism-generator",
-        what: "Create bold neo-brutalist boxes and buttons with hard shadows.",
-        steps: [
-            "Adjust the style controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A solid border plus an unblurred offset box-shadow gives the flat, high-contrast look." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-button-generator","/scrollbar-styler"],
-    },
-    "/css-button-generator": {
-        toolName: "CSS Button Generator",
-        pagePath: "/css-button-generator",
-        what: "Design CSS buttons with hover and focus styles.",
-        steps: [
-            "Adjust the button controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The CSS includes the button, a hover lift and a visible focus outline for keyboard users." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/scrollbar-styler","/clip-path-maker"],
-    },
-    "/scrollbar-styler": {
-        toolName: "Scrollbar Styler",
-        pagePath: "/scrollbar-styler",
-        what: "Style scrollbars with CSS for Chrome, Edge, Safari and Firefox.",
-        steps: [
-            "Adjust the scrollbar controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It outputs both the standard scrollbar-color and scrollbar-width properties and the ::-webkit-scrollbar rules." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/clip-path-maker","/css-loader-generator"],
-    },
-    "/clip-path-maker": {
-        toolName: "Clip Path Maker",
-        pagePath: "/clip-path-maker",
-        what: "Clip elements into triangles, stars, hexagons and custom polygons.",
-        steps: [
-            "Adjust the shape controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "clip-path hides everything outside the shape; polygons use percentage points relative to the element." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-loader-generator","/css-keyframes-generator"],
-    },
-    "/css-loader-generator": {
-        toolName: "CSS Loader Generator",
-        pagePath: "/css-loader-generator",
-        what: "Create pure-CSS loading spinners, dots, bars and pulses.",
-        steps: [
-            "Adjust the loader controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each loader is a few elements animated with CSS @keyframes; no JavaScript or images." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-keyframes-generator","/cubic-bezier-editor"],
-    },
-    "/css-keyframes-generator": {
-        toolName: "CSS Keyframes Generator",
-        pagePath: "/css-keyframes-generator",
-        what: "Generate CSS @keyframes animations like fade, slide, bounce and shake.",
-        steps: [
-            "Adjust the animation controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The @keyframes rule and an animation shorthand are generated together." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/cubic-bezier-editor","/css-grid-generator"],
-    },
-    "/cubic-bezier-editor": {
-        toolName: "Cubic Bezier Editor",
-        pagePath: "/cubic-bezier-editor",
-        what: "Design custom CSS easing curves with cubic-bezier().",
-        steps: [
-            "Adjust the curve controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The two control points shape how progress changes over time; y values outside 0-1 create overshoot." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-grid-generator","/flexbox-playground"],
-    },
-    "/css-grid-generator": {
-        toolName: "CSS Grid Generator",
-        pagePath: "/css-grid-generator",
-        what: "Generate CSS grid layouts with columns, rows and gaps.",
-        steps: [
-            "Adjust the grid controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "grid-template-columns uses repeat() with equal fractions, or auto-fill with minmax() for a responsive grid." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/flexbox-playground","/svg-blob-generator"],
-    },
-    "/flexbox-playground": {
-        toolName: "Flexbox Playground",
-        pagePath: "/flexbox-playground",
-        what: "Experiment with flexbox direction, wrap, justify, align and gap.",
-        steps: [
-            "Adjust the flexbox controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each control maps to one flex container property, and the preview shows how the items respond." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-blob-generator","/css-blob-generator"],
-    },
-    "/svg-blob-generator": {
-        toolName: "SVG Blob Generator",
-        pagePath: "/svg-blob-generator",
-        what: "Generate random organic SVG blob shapes.",
-        steps: [
-            "Adjust the blob controls.",
-            "Change the seed for new shapes.",
-            "Download the SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Points are placed around a circle at random distances, then joined with smooth quadratic curves." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-blob-generator","/svg-wave-generator"],
-    },
-    "/css-blob-generator": {
-        toolName: "CSS Blob Generator",
-        pagePath: "/css-blob-generator",
-        what: "Make organic blob shapes with pure CSS border-radius.",
-        steps: [
-            "Adjust the blob controls.",
-            "Check the live preview.",
-            "Copy or download the code."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The eight-value border-radius syntax gives each corner its own horizontal and vertical radius." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/svg-wave-generator","/pattern-generator"],
-    },
-    "/svg-wave-generator": {
-        toolName: "SVG Wave Generator",
-        pagePath: "/svg-wave-generator",
-        what: "Generate layered SVG wave dividers for page sections.",
-        steps: [
-            "Adjust the wave controls.",
-            "Check the preview.",
-            "Download the SVG."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each layer is a path of quadratic curves alternating above and below a baseline, with increasing opacity." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pattern-generator","/css-filter-from-color"],
-    },
-    "/pattern-generator": {
-        toolName: "Pattern Generator",
-        pagePath: "/pattern-generator",
-        what: "Create seamless SVG patterns of circles, squares, lines and waves.",
-        steps: [
-            "Choose a shape and tile size.",
-            "Pick colours.",
-            "Download the SVG pattern."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "An SVG <pattern> tile is repeated across the canvas; use the SVG as a repeating background." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-filter-from-color","/dark-mode-palette-generator"],
-    },
-    "/css-filter-from-color": {
-        toolName: "CSS Filter From Color",
-        pagePath: "/css-filter-from-color",
-        what: "Find the CSS filter that turns a black icon into any colour.",
-        steps: [
-            "Pick the target colour.",
-            "Check the preview against the target.",
-            "Copy the filter."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A search tries combinations of invert, sepia, saturate, hue-rotate, brightness and contrast until black matches the target colour." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dark-mode-palette-generator","/box-shadow-generator"],
-    },
-    "/dark-mode-palette-generator": {
-        toolName: "Dark Mode Palette Generator",
-        pagePath: "/dark-mode-palette-generator",
-        what: "Generate light and dark theme CSS variables from a brand colour.",
-        steps: [
-            "Pick your brand colour.",
-            "Choose a neutral tone.",
-            "Copy the CSS variables."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Light and dark sets of background, surface, text, muted, border and primary variables are output for prefers-color-scheme and a data-theme toggle." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/box-shadow-generator","/text-shadow-generator"],
-    },
-    "/wav-to-mp3": {
-        toolName: "WAV To MP3",
-        pagePath: "/wav-to-mp3",
-        what: "Convert WAV audio to MP3 in your browser. Files stay on this device.",
-        steps: [
-            "Choose a WAV file.",
-            "Pick a bitrate.",
-            "Download the MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/m4a-to-mp3","/ogg-to-mp3"],
-    },
-    "/ogg-to-mp3": {
-        toolName: "OGG To MP3",
-        pagePath: "/ogg-to-mp3",
-        what: "Convert OGG and Opus audio to MP3 in your browser. Files stay on this device.",
-        steps: [
-            "Choose an OGG file.",
-            "Pick a bitrate.",
-            "Download the MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/wav-to-mp3","/m4a-to-mp3"],
-    },
-    "/m4a-to-mp3": {
-        toolName: "M4A To MP3",
-        pagePath: "/m4a-to-mp3",
-        what: "Convert M4A and AAC audio to MP3 in your browser. Files stay on this device.",
-        steps: [
-            "Choose an M4A file.",
-            "Pick a bitrate.",
-            "Download the MP3."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ogg-to-mp3","/wav-to-mp3"],
-    },
-    "/mp3-to-wav": {
-        toolName: "MP3 To WAV",
-        pagePath: "/mp3-to-wav",
-        what: "Convert MP3 audio to uncompressed WAV in your browser. Files stay on this device.",
-        steps: [
-            "Choose an MP3 file.",
-            "Keep WAV selected.",
-            "Convert and download."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The browser decodes the MP3 and writes the samples as 16-bit PCM WAV on your device." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/webm-to-mp4","/mp4-to-webm"],
-    },
-    "/mp4-to-webm": {
-        toolName: "MP4 To WebM",
-        pagePath: "/mp4-to-webm",
-        what: "Convert MP4 video to WebM in your browser. Files stay on this device.",
-        steps: [
-            "Choose an MP4 file.",
-            "Pick resolution and quality.",
-            "Convert and download the WebM."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The video is played into a canvas and re-recorded with the browser's MediaRecorder as VP9 or VP8 WebM." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mp3-to-wav","/mov-to-mp4"],
-    },
-    "/mov-to-mp4": {
-        toolName: "MOV To MP4",
-        pagePath: "/mov-to-mp4",
-        what: "Convert MOV video to MP4 in your browser. Files stay on this device.",
-        steps: [
-            "Choose a MOV file.",
-            "Pick resolution and quality.",
-            "Convert and download the MP4."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mp4-to-webm","/webm-to-mp4"],
-    },
-    "/webm-to-mp4": {
-        toolName: "WebM To MP4",
-        pagePath: "/webm-to-mp4",
-        what: "Convert WebM video to MP4 in your browser. Files stay on this device.",
-        steps: [
-            "Choose a WebM file.",
-            "Pick resolution and quality.",
-            "Convert and download the MP4."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mov-to-mp4","/mp3-to-wav"],
-    },
-    "/ratio-calculator": {
-        toolName: "Ratio Calculator",
-        pagePath: "/ratio-calculator",
-        what: "Simplify ratios, scale them and split an amount in a given ratio.",
-        steps: [
-            "Enter a ratio such as 4:6.",
-            "Optionally enter an amount to split or a value to scale to.",
-            "Read the simplified and scaled ratios."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Parts are scaled to whole numbers and divided by their greatest common divisor. Splitting divides the amount by each part's share of the total." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/proportion-calculator","/prime-checker"],
-    },
-    "/proportion-calculator": {
-        toolName: "Proportion Calculator",
-        pagePath: "/proportion-calculator",
-        what: "Solve A/B = C/D for the missing value.",
-        steps: [
-            "Fill in three of A, B, C and D.",
-            "Leave the unknown empty.",
-            "Read the missing value."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Cross-multiplication: A × D = B × C, so the missing value is the product of two known values divided by the third." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/prime-checker","/linear-equation-solver"],
-    },
-    "/prime-checker": {
-        toolName: "Prime Checker",
-        pagePath: "/prime-checker",
-        what: "Check whether a number is prime and see its prime factors.",
-        steps: [
-            "Enter a whole number (up to 40 digits).",
-            "Read whether it is prime, its factors and the nearest primes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A deterministic Miller-Rabin test decides primality; trial division finds small factors." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/linear-equation-solver","/ratio-calculator"],
-    },
-    "/linear-equation-solver": {
-        toolName: "Linear Equation Solver",
-        pagePath: "/linear-equation-solver",
-        what: "Solve linear equations in one variable, like 3x + 5 = 20.",
-        steps: [
-            "Type an equation with one variable.",
-            "Read the solution and a check."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Variable terms are collected on the left and constants on the right, then both sides are divided by the coefficient." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ratio-calculator","/proportion-calculator"],
-    },
-    "/swot-analysis": {
-        toolName: "SWOT Analysis",
-        pagePath: "/swot-analysis",
-        what: "Build a SWOT analysis with TOWS strategy prompts, ready to copy as Markdown.",
-        steps: [
-            "Enter items for each quadrant, separated by semicolons.",
-            "Press Run.",
-            "Copy the Markdown."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each quadrant becomes a list, and TOWS prompts pair strengths and weaknesses with opportunities and threats." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/nda-generator","/short-video-safe-zones"],
-    },
-    "/privacy-policy-generator": {
-        toolName: "Privacy Policy Generator",
-        pagePath: "/privacy-policy-generator",
-        what: "Generate a starter privacy policy for a website or app.",
-        steps: [
-            "Fill in your company and contact details.",
-            "List the data and providers you use.",
-            "Press Run and review the draft."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sections are filled from your answers. It is a starting template, not legal advice." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/short-video-safe-zones","/swot-analysis"],
-    },
-    "/nda-generator": {
-        toolName: "NDA Generator",
-        pagePath: "/nda-generator",
-        what: "Generate a mutual or one-way non-disclosure agreement draft.",
-        steps: [
-            "Enter both parties and the purpose.",
-            "Choose mutual or one-way and the term.",
-            "Press Run and review the draft."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Standard NDA clauses are filled in with your parties, purpose, term and governing law. It is a starting template, not legal advice." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/swot-analysis","/privacy-policy-generator"],
-    },
-    "/short-video-safe-zones": {
-        toolName: "Short Video Safe Zones",
-        pagePath: "/short-video-safe-zones",
-        what: "Find the safe area for text and faces in TikTok, Reels and Shorts videos.",
-        steps: [
-            "Choose a platform.",
-            "Enter your frame size.",
-            "Keep key text inside the safe area."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Typical overlay margins for each app (status bar, captions and action buttons) are scaled from a 1080 × 1920 frame to your size." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/privacy-policy-generator","/nda-generator"],
-    },
-    "/uuid-generator": {
-        toolName: "UUID Generator",
-        pagePath: "/uuid-generator",
-        what: "Generate random v4 or time-ordered v7 UUIDs.",
-        steps: [
-            "Choose how many and which version.",
-            "Press Run.",
-            "Copy the UUIDs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "v4 UUIDs use 122 random bits from the browser's cryptographic generator. v7 UUIDs start with the current Unix time in milliseconds so they sort by creation time." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/nanoid-generator","/random-string-generator"],
-    },
-    "/nanoid-generator": {
-        toolName: "NanoID Generator",
-        pagePath: "/nanoid-generator",
-        what: "Generate compact, URL-safe NanoIDs with a custom length and alphabet.",
-        steps: [
-            "Pick a length and alphabet.",
-            "Press Run.",
-            "Copy the IDs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each character is chosen uniformly from the alphabet using the browser's cryptographic random generator, with no modulo bias." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-string-generator","/random-hex-generator"],
-    },
-    "/random-string-generator": {
-        toolName: "Random String Generator",
-        pagePath: "/random-string-generator",
-        what: "Generate secure random strings from letters, digits and symbols.",
-        steps: [
-            "Choose the length and character set.",
-            "Press Run.",
-            "Copy the strings."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Characters are drawn uniformly with crypto.getRandomValues and rejection sampling." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-hex-generator","/random-bytes-generator"],
-    },
-    "/random-hex-generator": {
-        toolName: "Random Hex Generator",
-        pagePath: "/random-hex-generator",
-        what: "Generate random hexadecimal strings for keys, tokens and test data.",
-        steps: [
-            "Choose the number of hex digits.",
-            "Press Run.",
-            "Copy the values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Random bytes from the browser's cryptographic generator are written as hex, two digits per byte." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-bytes-generator","/random-number-generator"],
-    },
-    "/random-bytes-generator": {
-        toolName: "Random Bytes Generator",
-        pagePath: "/random-bytes-generator",
-        what: "Generate cryptographically secure random bytes as hex, Base64 or arrays.",
-        steps: [
-            "Choose the number of bytes and output format.",
-            "Press Run.",
-            "Copy the bytes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Bytes come from crypto.getRandomValues, the same source used for keys and nonces." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-number-generator","/dice-roller"],
-    },
-    "/random-number-generator": {
-        toolName: "Random Number Generator",
-        pagePath: "/random-number-generator",
-        what: "Generate random numbers in a range, with decimals, sorting and no repeats.",
-        steps: [
-            "Set the minimum and maximum.",
-            "Choose how many and any options.",
-            "Press Run."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each number is uniform over the range, including both ends, using the browser's cryptographic generator." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dice-roller","/backup-codes-generator"],
-    },
-    "/dice-roller": {
-        toolName: "Dice Roller",
-        pagePath: "/dice-roller",
-        what: "Roll dice using notation like 2d6+3, d20 or 4d6kh3.",
-        steps: [
-            "Enter dice notation.",
-            "Choose how many rolls.",
-            "Press Run to roll."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "NdS rolls N dice with S sides. kh/kl keeps the highest or lowest dice; + and − add modifiers. Every face is equally likely." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/backup-codes-generator","/network-tools"],
-    },
-    "/backup-codes-generator": {
-        toolName: "Backup Codes Generator",
-        pagePath: "/backup-codes-generator",
-        what: "Generate unique one-time backup codes for account recovery.",
-        steps: [
-            "Choose how many codes and how long.",
-            "Press Run.",
-            "Store the codes somewhere safe."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Codes are unique and drawn from an alphabet without look-alike characters using the browser's cryptographic generator." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/network-tools","/random-color-generator"],
-    },
-    "/random-color-generator": {
-        toolName: "Random Color Generator",
-        pagePath: "/random-color-generator",
-        what: "Generate random colours as HEX, RGB or HSL.",
-        steps: [
-            "Choose how many colours and a format.",
-            "Press Run.",
-            "Copy the colours."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each colour uses three random bytes for red, green and blue." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-name-generator","/lorem-ipsum-generator"],
-    },
-    "/random-name-generator": {
-        toolName: "Random Name Generator",
-        pagePath: "/random-name-generator",
-        what: "Generate random first and last names for test data and placeholders.",
-        steps: [
-            "Choose how many names.",
-            "Press Run.",
-            "Copy the names."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Names are picked at random from built-in lists of common first and last names from many cultures." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/lorem-ipsum-generator","/random-picker"],
-    },
-    "/lorem-ipsum-generator": {
-        toolName: "Lorem Ipsum Generator",
-        pagePath: "/lorem-ipsum-generator",
-        what: "Generate lorem ipsum placeholder paragraphs, sentences or words.",
-        steps: [
-            "Choose an amount and unit.",
-            "Press Run.",
-            "Copy the text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sentences are built from the classic lorem ipsum vocabulary with varied lengths and commas." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-picker","/random-team-generator"],
-    },
-    "/random-picker": {
-        toolName: "Random Picker",
-        pagePath: "/random-picker",
-        what: "Pick one or more random items from a list.",
-        steps: [
-            "Enter one item per line.",
-            "Choose how many to pick.",
-            "Press Pick again for a new draw."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Items are shuffled with a Fisher-Yates shuffle driven by the browser's cryptographic generator, so every item has the same chance." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/random-team-generator","/uuid-generator"],
-    },
-    "/random-team-generator": {
-        toolName: "Random Team Generator",
-        pagePath: "/random-team-generator",
-        what: "Split a list of names into random, balanced teams.",
-        steps: [
-            "Enter one name per line.",
-            "Choose the number of teams or the team size.",
-            "Press Shuffle again for new teams."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Names are shuffled fairly and dealt out in turn, so team sizes differ by at most one." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/uuid-generator","/nanoid-generator"],
+            { question: "Which way does the angle point?", answer: "0deg goes up, 90deg goes right and 180deg goes down. In a conic gradient the angle sets where the first color starts." },
+            { question: "Do all browsers support this?", answer: "Every current browser supports all three types. Add a plain background-color first as a fallback for very old ones." },
+            { question: "How do I keep text on a gradient readable?", answer: "Check the text color against both the lightest and the darkest part with the Contrast Checker, and aim for at least 4.5:1." },
+        ],
+        relatedHrefs: ["/contrast-checker", "/html-preview", "/svg-viewer"],
     },
     "/jwt-decoder": {
         toolName: "JWT Decoder",
         pagePath: "/jwt-decoder",
-        what: "Decode a JSON Web Token's header and payload without sending it anywhere.",
+        what: "See what is inside a JSON Web Token: its algorithm, its claims and when it was issued and expires. Developers use it to find out why an API answers 401, or to check which user, role or audience a token was made for.",
         steps: [
-            "Paste a JWT.",
-            "Read the decoded header, payload and timestamps."
+            "Paste the token. A leading \"Bearer \" is removed for you.",
+            "Read the header for the algorithm and key ID.",
+            "Read the payload for claims such as sub, aud, iss and roles.",
+            "Check the readable times for iat, nbf and exp. They are in UTC.",
+        ],
+        examples: [
+            { title: "Reading a time claim", body: "\"iat\": 1516239022 is a count of seconds since 1970. The tool shows it as 2018-01-18T01:30:22.000Z, so you can compare it with the clock." },
+            { title: "Tracking down a 401", body: "Look at exp first. If it is still in the future, compare aud and iss with what the API expects; a token made for another environment is a common cause." },
+        ],
+        limits: [
+            "The signature is not checked. Decoding shows what a token says, not that it is genuine. Your server must verify it with the right key.",
+            "Encrypted tokens (JWE) cannot be read without their key.",
         ],
         errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+            { title: "A JWT has three parts separated by dots", description: "Part of the token is missing, often because a terminal or log cut it short. Copy it again, including everything after the second dot." },
+            { title: "The header is not valid Base64URL", description: "The text has extra characters such as quotes or line breaks, or it is another kind of token. Some services use random strings that hold nothing to decode." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "The header and payload are Base64URL-decoded and parsed as JSON. The signature is not verified, since that needs the secret or public key." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+            { question: "Is a JWT encrypted?", answer: "Usually not. Anyone who has the token can read its claims, so never put passwords or private data in one." },
+            { question: "Is it safe to paste a real token?", answer: "It is decoded in this tab and not sent anywhere. A live token still works like a password, so use an expired or test token when you can." },
+            { question: "What do iat, nbf and exp mean?", answer: "Issued at, not valid before and expires at. All three are in seconds; a value in milliseconds is a common bug." },
         ],
-        relatedHrefs: ["/security-headers-analyzer","/suspicious-url-analyzer"],
-    },
-    "/jwt-expiry-inspector": {
-        toolName: "JWT Expiry Inspector",
-        pagePath: "/jwt-expiry-inspector",
-        what: "Check whether a JWT has expired and when it was issued and becomes valid.",
-        steps: [
-            "Paste a JWT.",
-            "Read its status and the exp, nbf and iat times."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The exp, nbf and iat claims are Unix timestamps; they are compared with your device clock." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/suspicious-url-analyzer","/email-header-analyzer"],
-    },
-    "/luhn-card-validator": {
-        toolName: "Luhn Card Validator",
-        pagePath: "/luhn-card-validator",
-        what: "Check card and ID numbers with the Luhn checksum and detect the card brand.",
-        steps: [
-            "Enter one number per line (spaces and dashes are ignored).",
-            "Read pass or fail for each."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The Luhn algorithm doubles every second digit from the right and checks that the total is divisible by 10. Passing it means the number is well-formed, not that the card exists." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/email-header-analyzer","/iban-validator"],
-    },
-    "/hash-identifier": {
-        toolName: "Hash Identifier",
-        pagePath: "/hash-identifier",
-        what: "Guess which algorithm produced a hash from its length and format.",
-        steps: [
-            "Paste one hash per line.",
-            "Read the likely algorithms."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Hashes are matched by prefix (such as $2b$ for bcrypt), length and character set. Many algorithms share a length, so several candidates may be listed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/iban-validator","/jwt-decoder"],
-    },
-    "/homoglyph-detector": {
-        toolName: "Homoglyph Detector",
-        pagePath: "/homoglyph-detector",
-        what: "Find look-alike Unicode characters and mixed scripts used in spoofing.",
-        steps: [
-            "Paste a domain, username or text.",
-            "Review flagged characters and the plain-Latin reading."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Characters such as Cyrillic а or Greek ο that look like Latin letters are flagged, along with invisible and direction-control characters and words that mix scripts." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jwt-decoder","/jwt-expiry-inspector"],
-    },
-    "/text-redactor": {
-        toolName: "Text Redactor",
-        pagePath: "/text-redactor",
-        what: "Redact emails, phone numbers, card numbers, IPs, URLs and custom words.",
-        steps: [
-            "Paste text.",
-            "Choose what to redact.",
-            "Copy the redacted text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each enabled pattern is replaced locally. Card numbers are only redacted when they pass the Luhn check, to avoid hiding other long numbers." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/jwt-expiry-inspector","/luhn-card-validator"],
-    },
-    "/security-headers-analyzer": {
-        toolName: "Security Headers Analyzer",
-        pagePath: "/security-headers-analyzer",
-        what: "Check pasted HTTP response headers for missing or weak security headers.",
-        steps: [
-            "Copy response headers (for example from DevTools or curl -I).",
-            "Paste them here.",
-            "Fix the headers marked ✗ or ⚠."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It checks HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, cookie flags and version-leaking headers." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/luhn-card-validator","/hash-identifier"],
-    },
-    "/suspicious-url-analyzer": {
-        toolName: "Suspicious URL Analyzer",
-        pagePath: "/suspicious-url-analyzer",
-        what: "Spot phishing warning signs in a URL without opening it.",
-        steps: [
-            "Paste one or more URLs.",
-            "Review the warning signs for each."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The URL is only parsed, never visited. It checks for raw IPs, Punycode, @ tricks, shorteners, risky domains, brand names outside the real domain and executable downloads." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/hash-identifier","/homoglyph-detector"],
-    },
-    "/email-header-analyzer": {
-        toolName: "Email Header Analyzer",
-        pagePath: "/email-header-analyzer",
-        what: "Read raw email headers: SPF, DKIM, DMARC results and the delivery path.",
-        steps: [
-            "Open the message's raw source or 'show original'.",
-            "Paste the headers.",
-            "Read the authentication results and hops."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Authentication-Results are parsed for SPF, DKIM and DMARC, Received headers are listed oldest first with delays, and mismatched Reply-To or Return-Path domains are flagged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/homoglyph-detector","/text-redactor"],
-    },
-    "/iban-validator": {
-        toolName: "IBAN Validator",
-        pagePath: "/iban-validator",
-        what: "Validate IBANs with the country length and mod-97 check digits.",
-        steps: [
-            "Enter one IBAN per line.",
-            "Read valid or the reason it fails."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The country code sets the expected length, then the ISO 7064 mod-97 check confirms the two check digits." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-redactor","/security-headers-analyzer"],
-    },
-    "/currency-formatter": {
-        toolName: "Currency Formatter",
-        pagePath: "/currency-formatter",
-        what: "Format an amount in any currency across locales.",
-        steps: [
-            "Enter an amount.",
-            "Choose a currency.",
-            "Copy the format you need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Formatting uses the browser's Intl.NumberFormat, so symbols, separators and decimals follow each locale's rules." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/resistor-color-code","/relative-time-calculator"],
-    },
-    "/amount-in-words": {
-        toolName: "Amount In Words",
-        pagePath: "/amount-in-words",
-        what: "Write a money amount in words for cheques and invoices.",
-        steps: [
-            "Enter the amount.",
-            "Choose the currency and number system.",
-            "Copy the wording."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The whole amount and the cents are spelled out separately with the currency's unit names." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/relative-time-calculator","/calorie-calculator"],
-    },
-    "/ai-token-counter": {
-        toolName: "AI Token Counter",
-        pagePath: "/ai-token-counter",
-        what: "Estimate how many LLM tokens a text uses.",
-        steps: [
-            "Paste your prompt or document.",
-            "Read the estimated token count."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Tokens are estimated from characters (about 4 per token in English) and words (about 1.33 tokens each). Exact counts depend on each model's tokenizer." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/code-formatter"],
-    },
-    "/px-rem-em-converter": {
-        toolName: "PX REM EM Converter",
-        pagePath: "/px-rem-em-converter",
-        what: "Convert between px, rem, em, pt and percent.",
-        steps: [
-            "Enter a value and its unit.",
-            "Set the root font size.",
-            "Read the other units."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "rem and em are multiples of the base font size; 1pt = 1/72 inch = 4/3 px at 96 DPI." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/grid-snap-calculator","/viewport-unit-calculator"],
-    },
-    "/golden-ratio-calculator": {
-        toolName: "Golden Ratio Calculator",
-        pagePath: "/golden-ratio-calculator",
-        what: "Split a length by the golden ratio (φ ≈ 1.618).",
-        steps: [
-            "Enter a length.",
-            "Read the golden sections."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "φ = (1 + √5) / 2. The larger section is the length ÷ φ and the smaller is the length ÷ φ²; together they add up to the original." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/viewport-unit-calculator","/responsive-font-calculator"],
-    },
-    "/grid-snap-calculator": {
-        toolName: "Grid Snap Calculator",
-        pagePath: "/grid-snap-calculator",
-        what: "Snap a value to the nearest grid step, up or down.",
-        steps: [
-            "Enter a value and grid size.",
-            "Read the snapped values."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The value is divided by the grid size, rounded, and multiplied back, with an optional offset." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/responsive-font-calculator","/css-clamp-generator"],
-    },
-    "/viewport-unit-calculator": {
-        toolName: "Viewport Unit Calculator",
-        pagePath: "/viewport-unit-calculator",
-        what: "Convert pixels to vw, vh, vmin and vmax for a viewport size.",
-        steps: [
-            "Enter a pixel size.",
-            "Enter the viewport width and height.",
-            "Read the viewport units."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "1vw is 1% of the viewport width and 1vh is 1% of its height; vmin and vmax use the smaller or larger side." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/css-clamp-generator","/type-scale-generator"],
-    },
-    "/responsive-font-calculator": {
-        toolName: "Responsive Font Calculator",
-        pagePath: "/responsive-font-calculator",
-        what: "Create a fluid font size with CSS clamp() between two viewports.",
-        steps: [
-            "Enter the smallest and largest font size.",
-            "Enter the viewport widths where they apply.",
-            "Copy the clamp() value."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The size grows linearly between the two viewports: preferred = intercept + slope × 100vw, clamped to the minimum and maximum." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/type-scale-generator","/spacing-scale-generator"],
-    },
-    "/css-clamp-generator": {
-        toolName: "CSS Clamp Generator",
-        pagePath: "/css-clamp-generator",
-        what: "Generate a CSS clamp() for fluid spacing or sizes between two viewports.",
-        steps: [
-            "Enter the minimum and maximum size.",
-            "Enter the viewport widths.",
-            "Copy the clamp() expression."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "clamp(min, preferred, max) with a preferred value of the form a rem + b vw that hits the minimum and maximum exactly at the two viewports." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/spacing-scale-generator","/contrast-checker"],
-    },
-    "/type-scale-generator": {
-        toolName: "Type Scale Generator",
-        pagePath: "/type-scale-generator",
-        what: "Generate a modular type scale from a base size and ratio.",
-        steps: [
-            "Enter a base size.",
-            "Choose a ratio and number of steps.",
-            "Copy the sizes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each step multiplies the previous size by the ratio: size = base × ratio^step." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/contrast-checker","/color-converter"],
-    },
-    "/spacing-scale-generator": {
-        toolName: "Spacing Scale Generator",
-        pagePath: "/spacing-scale-generator",
-        what: "Generate a consistent spacing scale (linear, doubling or Fibonacci).",
-        steps: [
-            "Enter a base unit.",
-            "Choose the progression and steps.",
-            "Copy the scale."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each step is the base unit times the step's multiplier, shown in px and rem." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/color-converter","/color-mixer"],
+        relatedHrefs: ["/json-formatter", "/encoder-decoder", "/api-client", "/time"],
     },
     "/contrast-checker": {
         toolName: "Contrast Checker",
         pagePath: "/contrast-checker",
-        what: "Check WCAG colour contrast between text and background colours.",
+        what: "Check whether text is easy to read on its background. Enter two colors to get their contrast ratio and a pass or fail for each WCAG level, the accessibility standard that many laws and company policies refer to.",
         steps: [
-            "Enter a text colour and background colour.",
-            "Read the ratio and WCAG results."
+            "Enter the text color as hex, rgb(), hsl() or a CSS name.",
+            "Enter the background color the same way.",
+            "Read the ratio. It runs from 1:1, which is invisible, to 21:1, which is black on white.",
+            "Compare it with the level you need. AA is the usual target.",
+        ],
+        examples: [
+            { title: "The lightest safe grey on white", body: "#767676 on white gives 4.54:1, which just passes AA for normal text. The slightly lighter #999999 gives 2.85:1 and fails every level, even for large text." },
+            { title: "A comfortable dark grey", body: "#1f2937 on white gives 14.68:1. It passes AAA and looks softer than pure black." },
+        ],
+        limits: [
+            "Transparency is ignored, so enter the color as it finally appears on the page.",
+            "For gradients and photos, test the text against the lightest and the darkest area behind it.",
+            "A pass covers contrast only, not font size, spacing or color blindness.",
         ],
         errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+            { title: "A color is not understood", description: "Check for a missing digit in the hex code. Use forms such as #1e90ff, rgb(30 144 255) or hsl(210 100% 56%)." },
+            { title: "My brand color fails", description: "Darken it for text and keep the original for large areas or decoration. A small drop in lightness is often enough." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Contrast is (L1 + 0.05) ÷ (L2 + 0.05) using WCAG relative luminance. AA needs 4.5:1 for normal text and 3:1 for large text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/color-mixer","/color-temperature-converter"],
-    },
-    "/color-converter": {
-        toolName: "Color Converter",
-        pagePath: "/color-converter",
-        what: "Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH.",
-        steps: [
-            "Enter a colour in any format.",
-            "Copy the format you need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The colour is parsed to sRGB and converted with the standard formulas; OKLCH uses the Oklab colour space." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/color-temperature-converter","/palette-generator"],
-    },
-    "/color-mixer": {
-        toolName: "Color Mixer",
-        pagePath: "/color-mixer",
-        what: "Mix two colours in any proportion.",
-        steps: [
-            "Enter two colours.",
-            "Choose the mix amount.",
-            "Copy the mixed colour."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Channels are interpolated in sRGB or in linear light, matching CSS color-mix()." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/palette-generator","/px-rem-em-converter"],
-    },
-    "/color-temperature-converter": {
-        toolName: "Color Temperature Converter",
-        pagePath: "/color-temperature-converter",
-        what: "Convert a colour temperature in kelvin to an RGB and HEX colour.",
-        steps: [
-            "Enter a temperature from 1000 K to 40000 K.",
-            "Read the matching colour."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It uses Tanner Helland's approximation of the black-body colour curve." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/px-rem-em-converter","/golden-ratio-calculator"],
-    },
-    "/palette-generator": {
-        toolName: "Palette Generator",
-        pagePath: "/palette-generator",
-        what: "Generate complementary, analogous, triadic and tonal palettes from one colour.",
-        steps: [
-            "Enter a base colour.",
-            "Copy the palette you like."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Harmonies rotate the hue on the HSL colour wheel; tints and shades keep the hue and saturation and change lightness." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/golden-ratio-calculator","/grid-snap-calculator"],
-    },
-    "/statistics-calculator": {
-        toolName: "Statistics Calculator",
-        pagePath: "/statistics-calculator",
-        what: "Calculate mean, median, mode, standard deviation, quartiles and more.",
-        steps: [
-            "Enter numbers separated by spaces, commas or new lines.",
-            "Read the statistics."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sample statistics use n − 1; quartiles use linear interpolation between ranks." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/normal-distribution-calculator","/gpa-calculator"],
-    },
-    "/percentile-calculator": {
-        toolName: "Percentile Calculator",
-        pagePath: "/percentile-calculator",
-        what: "Find percentiles of a data set or the percentile rank of a value.",
-        steps: [
-            "Enter numbers.",
-            "Choose percentiles or a value to rank.",
-            "Read the results."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Percentiles use linear interpolation (the same method as Excel's PERCENTILE.INC). Percentile rank counts values below plus half of equal values." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/gpa-calculator","/csv-validator"],
-    },
-    "/linear-regression-calculator": {
-        toolName: "Linear Regression Calculator",
-        pagePath: "/linear-regression-calculator",
-        what: "Fit a least-squares line to x, y data and get the equation and R².",
-        steps: [
-            "Enter one 'x, y' pair per line.",
-            "Read the equation, correlation and R²."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Ordinary least squares: slope = Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)², intercept = ȳ − slope × x̄." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-validator","/csv-pivot-table"],
-    },
-    "/normal-distribution-calculator": {
-        toolName: "Normal Distribution Calculator",
-        pagePath: "/normal-distribution-calculator",
-        what: "Find z-scores and probabilities for a normal distribution.",
-        steps: [
-            "Enter the mean and standard deviation.",
-            "Enter x (and an optional upper bound).",
-            "Read the probabilities."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "z = (x − μ) ÷ σ. Probabilities use the normal CDF computed with a high-precision error-function approximation." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-pivot-table","/mock-json-generator"],
-    },
-    "/gpa-calculator": {
-        toolName: "GPA Calculator",
-        pagePath: "/gpa-calculator",
-        what: "Calculate your GPA from letter grades and credit hours.",
-        steps: [
-            "Enter one course per line: name, grade, credits (e.g. Biology B+ 3).",
-            "Read your GPA."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each grade's points are multiplied by its credits; GPA is the total divided by total credits." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mock-json-generator","/mock-csv-generator"],
-    },
-    "/csv-validator": {
-        toolName: "CSV Validator",
-        pagePath: "/csv-validator",
-        what: "Check CSV for broken quotes, ragged rows and bad headers.",
-        steps: [
-            "Paste CSV.",
-            "Read the problems found, if any."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It follows RFC 4180: quotes must open at the start of a field and close before a delimiter, and every row should have as many fields as the header." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mock-csv-generator","/mock-data-generator"],
-    },
-    "/csv-pivot-table": {
-        toolName: "CSV Pivot Table",
-        pagePath: "/csv-pivot-table",
-        what: "Summarise CSV data with a pivot table (sum, count, average, min, max).",
-        steps: [
-            "Paste CSV with a header row.",
-            "Choose the row, column and value fields.",
-            "Copy the pivoted CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows are grouped by the row and column fields and the value field is aggregated in each cell; non-numeric values are skipped except when counting." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/mock-data-generator","/sql-insert-generator"],
-    },
-    "/mock-json-generator": {
-        toolName: "Mock JSON Generator",
-        pagePath: "/mock-json-generator",
-        what: "Generate realistic fake JSON records from a simple schema.",
-        steps: [
-            "List fields as name:type.",
-            "Choose how many records.",
-            "Press Run and copy the JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Types include id, uuid, name, email, phone, city, country, company, int, float, price, bool, date, datetime, word, sentence, url, ip, color, age, zip and enum(a|b|c)." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sql-insert-generator","/table-format-converter"],
-    },
-    "/mock-csv-generator": {
-        toolName: "Mock CSV Generator",
-        pagePath: "/mock-csv-generator",
-        what: "Generate realistic fake CSV rows from a simple schema.",
-        steps: [
-            "List columns as name:type.",
-            "Choose how many rows.",
-            "Press Run and copy the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each column is filled with fake values of its type; values are CSV-quoted when needed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/table-format-converter","/html-table-to-csv"],
-    },
-    "/mock-data-generator": {
-        toolName: "Mock Data Generator",
-        pagePath: "/mock-data-generator",
-        what: "Generate fake test data as JSON, CSV, NDJSON or SQL.",
-        steps: [
-            "List fields as name:type.",
-            "Choose the format and number of rows.",
-            "Press Run and copy the data."
-        ],
-        errors: [
-            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values are generated locally from built-in lists and random numbers; nothing is real personal data." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/html-table-to-csv","/statistics-calculator"],
-    },
-    "/sql-insert-generator": {
-        toolName: "SQL Insert Generator",
-        pagePath: "/sql-insert-generator",
-        what: "Generate SQL INSERT statements from CSV, TSV, JSON or a Markdown table.",
-        steps: [
-            "Paste table data with a header row.",
-            "Set the table name and dialect.",
-            "Copy the INSERT statements."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The input format is detected automatically. Numbers and booleans stay unquoted, empty cells become NULL and quotes are escaped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/statistics-calculator","/percentile-calculator"],
-    },
-    "/table-format-converter": {
-        toolName: "Table Format Converter",
-        pagePath: "/table-format-converter",
-        what: "Convert tables between CSV, TSV, JSON, Markdown, HTML and ASCII.",
-        steps: [
-            "Paste a table.",
-            "Choose the output format.",
-            "Copy the converted table."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The table is read into rows and cells, padded to the same width, then written in the chosen format." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/percentile-calculator","/linear-regression-calculator"],
-    },
-    "/html-table-to-csv": {
-        toolName: "HTML Table To CSV",
-        pagePath: "/html-table-to-csv",
-        what: "Extract tables from HTML and convert them to CSV.",
-        steps: [
-            "Paste HTML that contains a table.",
-            "Choose which table.",
-            "Copy the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows and cells are read from <tr>, <th> and <td> tags; tags inside cells are removed, entities decoded and colspan respected." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/linear-regression-calculator","/normal-distribution-calculator"],
-    },
-    "/weeks-in-a-year": {
-        toolName: "Weeks In A Year",
-        pagePath: "/weeks-in-a-year",
-        what: "Find how many ISO weeks, days and weekdays a year has.",
-        steps: [
-            "Enter a year or leave it empty.",
-            "Read the number of weeks."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "A year has 53 ISO weeks when it starts on a Thursday, or on a Wednesday in a leap year; otherwise 52." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/working-days-calculator","/due-date-calculator"],
-    },
-    "/todays-date": {
-        toolName: "Todays Date",
-        pagePath: "/todays-date",
-        what: "See today's date in several formats, with day of year and week number.",
-        steps: [
-            "Open the page to see today's date.",
-            "Optionally enter a time zone."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The date comes from your device clock and the browser's time zone database." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/due-date-calculator","/shoe-size-converter"],
-    },
-    "/working-days-calculator": {
-        toolName: "Working Days Calculator",
-        pagePath: "/working-days-calculator",
-        what: "Count working days between two dates, excluding weekends and holidays.",
-        steps: [
-            "Enter start and end dates.",
-            "Add any holidays.",
-            "Read the working days."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Both dates are included. Holidays that fall on a weekend are not counted twice." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/shoe-size-converter","/resistor-color-code"],
-    },
-    "/due-date-calculator": {
-        toolName: "Due Date Calculator",
-        pagePath: "/due-date-calculator",
-        what: "Estimate a pregnancy due date from the last period and cycle length.",
-        steps: [
-            "Enter the first day of the last period.",
-            "Enter the usual cycle length.",
-            "Read the estimated due date."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Naegele's rule adds 280 days to the last period, adjusted by the difference between your cycle and 28 days." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/resistor-color-code","/relative-time-calculator"],
-    },
-    "/shoe-size-converter": {
-        toolName: "Shoe Size Converter",
-        pagePath: "/shoe-size-converter",
-        what: "Convert shoe sizes between US, UK, EU and centimetres.",
-        steps: [
-            "Enter a size.",
-            "Choose its sizing system.",
-            "Read the other sizes."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sizes convert through foot length using the Brannock (US/UK) and Paris point (EU) formulas, rounded to half sizes." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/relative-time-calculator","/calorie-calculator"],
+            { question: "What ratio do I need?", answer: "AA asks for 4.5:1 for normal text and 3:1 for large text, icons and form borders. AAA asks for 7:1 and 4.5:1." },
+            { question: "What counts as large text?", answer: "24 pixels and up, or 18.66 pixels and up in bold." },
+            { question: "Do disabled buttons and logos have to pass?", answer: "No. WCAG makes an exception for inactive controls, logos and pure decoration." },
+        ],
+        relatedHrefs: ["/css-gradient-generator", "/html-preview", "/image-editor"],
     },
     "/resistor-color-code": {
         toolName: "Resistor Color Code",
         pagePath: "/resistor-color-code",
-        what: "Find a resistor's value and tolerance from its colour bands.",
+        what: "Work out a resistor's value from its colored bands. Choose the colors of a 4-band or 5-band resistor to get the resistance, the tolerance and the lowest and highest value it may really have.",
         steps: [
-            "Choose the number of bands.",
-            "Pick each band's colour.",
-            "Read the resistance."
+            "Count the bands and choose 4 or 5.",
+            "Turn the resistor so the tolerance band, often gold or silver, is on the right.",
+            "Choose the digit colors from left to right, then the multiplier.",
+            "Choose the tolerance and read the value and range.",
+        ],
+        examples: [
+            { title: "Yellow, violet, red, gold", body: "Yellow is 4, violet is 7 and red multiplies by 100, so 47 × 100 = 4,700 Ω, or 4.7 kΩ. Gold means ±5%, so a good part measures between 4.465 and 4.935 kΩ." },
+            { title: "Brown, black, black, brown, brown", body: "This is a 5-band part. The digits 1, 0, 0 times 10 make 1,000 Ω. The last brown band means ±1%, or 990 Ω to 1.01 kΩ." },
+        ],
+        limits: [
+            "Six-band resistors add a temperature band. Read the first five here and ignore the sixth.",
+            "Small surface-mount parts use printed numbers instead: 472 means 47 × 100 = 4.7 kΩ.",
+            "Colors do not show the power rating. Judge that from the size or the datasheet.",
         ],
         errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+            { title: "The value is not one you can buy", description: "You may be reading it backwards. Turn the resistor around: the gap before the tolerance band is often slightly wider." },
+            { title: "Red, orange and brown look alike", description: "Use bright white light, and check with a multimeter with the resistor out of the circuit." },
         ],
         faqs: [
-            { question: "How does it work?", answer: "Digit bands form the significant figures, the multiplier band is a power of ten and the last band is the tolerance." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/calorie-calculator","/body-fat-calculator"],
-    },
-    "/relative-time-calculator": {
-        toolName: "Relative Time Calculator",
-        pagePath: "/relative-time-calculator",
-        what: "Show how long ago or how far away a date is, like '3 days ago'.",
-        steps: [
-            "Enter a date.",
-            "Optionally enter a date to compare with.",
-            "Read the relative time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The difference is shown in the largest sensible unit with Intl.RelativeTimeFormat, plus a day/hour/minute breakdown." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/body-fat-calculator","/shape-area-volume"],
-    },
-    "/calorie-calculator": {
-        toolName: "Calorie Calculator",
-        pagePath: "/calorie-calculator",
-        what: "Estimate daily calorie needs (BMR and TDEE) for maintenance, loss or gain.",
-        steps: [
-            "Enter sex, age, height and weight.",
-            "Choose an activity level.",
-            "Read your daily calories."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "BMR uses the Mifflin-St Jeor equation; TDEE multiplies it by the activity factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/shape-area-volume","/date-format-converter"],
-    },
-    "/body-fat-calculator": {
-        toolName: "Body Fat Calculator",
-        pagePath: "/body-fat-calculator",
-        what: "Estimate body fat percentage with the U.S. Navy tape method.",
-        steps: [
-            "Choose sex and enter height.",
-            "Enter neck, waist (and hip) measurements.",
-            "Read your estimated body fat."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The U.S. Navy formula uses log10 of the waist (plus hip) minus neck, and height. It is usually within 3-4% of lab methods." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/date-format-converter","/time-zone-converter"],
-    },
-    "/shape-area-volume": {
-        toolName: "Shape Area Volume",
-        pagePath: "/shape-area-volume",
-        what: "Calculate area, perimeter, volume and surface area of common shapes.",
-        steps: [
-            "Choose a shape.",
-            "Enter the dimensions it asks for.",
-            "Read the results."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Standard geometry formulas are used, such as πr² for a circle and (4/3)πr³ for a sphere." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/time-zone-converter","/pst-to-cst"],
-    },
-    "/date-format-converter": {
-        toolName: "Date Format Converter",
-        pagePath: "/date-format-converter",
-        what: "Convert a date into ISO 8601, US, European, Unix, Excel and other formats.",
-        steps: [
-            "Enter a date in any common format.",
-            "Choose day/month order for dates like 03/04/2025.",
-            "Copy the format you need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The input is parsed once, then written in each format. Unix and Excel values are calculated from UTC." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/pst-to-cst","/est-to-utc"],
-    },
-    "/time-zone-converter": {
-        toolName: "Time Zone Converter",
-        pagePath: "/time-zone-converter",
-        what: "Convert a time between any two time zones, with daylight saving handled.",
-        steps: [
-            "Enter a time and optional date.",
-            "Choose the two time zones.",
-            "Read the converted time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Conversions use the browser's IANA time zone database, so daylight saving rules for the chosen date apply." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/est-to-utc","/scientific-calculator"],
-    },
-    "/pst-to-cst": {
-        toolName: "PST To CST",
-        pagePath: "/pst-to-cst",
-        what: "Convert Pacific Time (PST/PDT) to Central Time (CST/CDT).",
-        steps: [
-            "Enter a Pacific time.",
-            "Read the Central time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Central time is two hours ahead of Pacific time all year, because both observe daylight saving on the same dates." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/scientific-calculator","/basic-calculator"],
-    },
-    "/est-to-utc": {
-        toolName: "EST To UTC",
-        pagePath: "/est-to-utc",
-        what: "Convert Eastern Time (EST/EDT) to UTC.",
-        steps: [
-            "Enter an Eastern time.",
-            "Read the UTC time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "UTC is 5 hours ahead of EST in winter and 4 hours ahead of EDT in summer; the date decides which applies." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/basic-calculator","/transliterator"],
-    },
-    "/scientific-calculator": {
-        toolName: "Scientific Calculator",
-        pagePath: "/scientific-calculator",
-        what: "Evaluate expressions with trig, logs, powers, roots, factorials and constants.",
-        steps: [
-            "Type an expression, one per line (e.g. sin(30) + 2^10).",
-            "Use ans for the previous result.",
-            "Read each result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Expressions are parsed safely (no eval). Operators: + − × ÷ ^ % !; functions include sin, cos, tan, asin, log, ln, sqrt, abs and more; constants pi, e, tau and phi." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/transliterator","/currency-formatter"],
-    },
-    "/basic-calculator": {
-        toolName: "Basic Calculator",
-        pagePath: "/basic-calculator",
-        what: "A simple calculator for everyday arithmetic, one expression per line.",
-        steps: [
-            "Type a calculation such as 12.5 * 4 + 7.",
-            "Add more lines; ans is the previous result.",
-            "Read each result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Expressions are parsed safely (no eval) with the usual order of operations; % after a number means percent." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/currency-formatter","/amount-in-words"],
-    },
-    "/transliterator": {
-        toolName: "Transliterator",
-        pagePath: "/transliterator",
-        what: "Transliterate Cyrillic and Greek text to Latin letters.",
-        steps: [
-            "Paste Cyrillic or Greek text.",
-            "Copy the Latin transliteration."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Letters are mapped with common romanization rules (for example ж → zh, щ → shch, θ → th); other characters are kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/amount-in-words","/weeks-in-a-year"],
-    },
-    "/word-wrap": {
-        toolName: "Word Wrap",
-        pagePath: "/word-wrap",
-        what: "Wrap long lines at a chosen width without splitting words.",
-        steps: [
-            "Paste your text.",
-            "Set the line width.",
-            "Copy the wrapped text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Words move to a new line when the next word would pass the width. Existing line breaks are kept." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unicode-normalizer","/text-repeater"],
-    },
-    "/whitespace-visualizer": {
-        toolName: "Whitespace Visualizer",
-        pagePath: "/whitespace-visualizer",
-        what: "Show spaces, tabs, line breaks and invisible characters in text.",
-        steps: [
-            "Paste your text.",
-            "Read the marked-up output: · for spaces, → for tabs, ¶ for line ends.",
-            "Look for [U+...] markers that flag zero-width characters."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Spaces become ·, tabs →, non-breaking spaces ⍽, carriage returns ␍ and line ends ¶. Zero-width characters are shown by their code point." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-repeater","/text-cleaner"],
-    },
-    "/unicode-normalizer": {
-        toolName: "Unicode Normalizer",
-        pagePath: "/unicode-normalizer",
-        what: "Convert text to NFC, NFD, NFKC or NFKD Unicode normalization form.",
-        steps: [
-            "Paste your text.",
-            "Choose a normalization form.",
-            "Copy the normalized text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It uses the browser's built-in String.normalize. NFC joins accents with letters, NFD splits them, and the K forms also replace compatibility characters such as ligatures and full-width letters." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-cleaner","/text-analyzer"],
-    },
-    "/text-repeater": {
-        toolName: "Text Repeater",
-        pagePath: "/text-repeater",
-        what: "Repeat text any number of times with a separator.",
-        steps: [
-            "Type the text to repeat.",
-            "Set the count and separator.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The input is joined to itself the chosen number of times with the separator between copies. Output is capped at 5 million characters." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/text-analyzer","/strip-html-tags"],
-    },
-    "/text-cleaner": {
-        toolName: "Text Cleaner",
-        pagePath: "/text-cleaner",
-        what: "Trim lines, collapse spaces, drop empty lines and remove invisible characters.",
-        steps: [
-            "Paste messy text.",
-            "Choose the clean-up steps.",
-            "Copy the cleaned text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each enabled step runs in order: invisible characters, repeated spaces and tabs, line trimming, then empty lines." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/strip-html-tags","/smart-quotes-to-straight"],
-    },
-    "/text-analyzer": {
-        toolName: "Text Analyzer",
-        pagePath: "/text-analyzer",
-        what: "Count words, sentences, paragraphs and unique words, with reading time.",
-        steps: [
-            "Paste your text.",
-            "Read the counts and averages."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Words are runs of letters or digits (apostrophes allowed). Reading time assumes 238 words per minute." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/smart-quotes-to-straight","/slug-generator"],
-    },
-    "/strip-html-tags": {
-        toolName: "Strip HTML Tags",
-        pagePath: "/strip-html-tags",
-        what: "Remove HTML tags, scripts and comments and decode entities to plain text.",
-        steps: [
-            "Paste HTML.",
-            "Choose whether to keep line breaks.",
-            "Copy the plain text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Comments, script, style and template blocks are removed first, then every tag. Common named and numeric entities are decoded." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/slug-generator","/rot13"],
-    },
-    "/smart-quotes-to-straight": {
-        toolName: "Smart Quotes To Straight",
-        pagePath: "/smart-quotes-to-straight",
-        what: "Replace curly quotes and primes with straight ASCII quotes.",
-        steps: [
-            "Paste text with curly quotes.",
-            "Optionally convert dashes too.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Curly single quotes and primes become ' and curly double quotes and guillemets become \". With dashes on, – and — become - and … becomes three dots." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/rot13","/reverse-text"],
-    },
-    "/slug-generator": {
-        toolName: "Slug Generator",
-        pagePath: "/slug-generator",
-        what: "Turn titles into URL-friendly slugs, one per line.",
-        steps: [
-            "Type one title per line.",
-            "Pick a separator and case.",
-            "Copy the slugs."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Accents are removed, & becomes 'and', and any run of characters that are not letters or digits becomes one separator." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/reverse-text","/repeated-phrase-finder"],
-    },
-    "/rot13": {
-        toolName: "ROT13",
-        pagePath: "/rot13",
-        what: "Encode or decode text with the ROT13 letter-rotation cipher.",
-        steps: [
-            "Type or paste text.",
-            "Copy the rotated output. Running it again restores the original."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each Latin letter is replaced by the letter 13 places later in the alphabet. Digits, punctuation and other scripts are unchanged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/repeated-phrase-finder","/remove-diacritics"],
-    },
-    "/reverse-text": {
-        toolName: "Reverse Text",
-        pagePath: "/reverse-text",
-        what: "Reverse text by characters, words or lines.",
-        steps: [
-            "Paste your text.",
-            "Choose what to reverse.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Character mode reverses whole grapheme clusters, so emoji and accented letters stay intact." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/remove-diacritics","/palindrome-checker"],
-    },
-    "/repeated-phrase-finder": {
-        toolName: "Repeated Phrase Finder",
-        pagePath: "/repeated-phrase-finder",
-        what: "Find word sequences that repeat in your text.",
-        steps: [
-            "Paste your text.",
-            "Set the phrase length and minimum count.",
-            "Review the phrases, most repeated first."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every run of N consecutive words (case-insensitive) is counted, and phrases seen at least the minimum number of times are listed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/palindrome-checker","/nato-phonetic-alphabet"],
-    },
-    "/remove-diacritics": {
-        toolName: "Remove Diacritics",
-        pagePath: "/remove-diacritics",
-        what: "Strip accents and diacritics from letters (é to e, ñ to n, ß to ss).",
-        steps: [
-            "Paste your text.",
-            "Copy the accent-free text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Text is decomposed (NFD), combining marks are removed, and letters without a decomposition such as ø, ł, ß, æ and œ are mapped by hand." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/nato-phonetic-alphabet","/morse-code-translator"],
-    },
-    "/palindrome-checker": {
-        toolName: "Palindrome Checker",
-        pagePath: "/palindrome-checker",
-        what: "Check whether words or phrases read the same backwards.",
-        steps: [
-            "Enter one word or phrase per line.",
-            "Read the result for each line."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "By default case, accents, spaces and punctuation are ignored, so 'A man, a plan, a canal: Panama' counts as a palindrome." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/morse-code-translator","/markdown-toc-generator"],
-    },
-    "/nato-phonetic-alphabet": {
-        toolName: "NATO Phonetic Alphabet",
-        pagePath: "/nato-phonetic-alphabet",
-        what: "Spell text with the NATO phonetic alphabet (Alfa, Bravo, Charlie).",
-        steps: [
-            "Type a word, code or reference.",
-            "Read or copy the spelled-out words."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each letter and digit is replaced by its ICAO/NATO code word. Spaces between words are shown as /." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-toc-generator","/markdown-link-extractor"],
-    },
-    "/morse-code-translator": {
-        toolName: "Morse Code Translator",
-        pagePath: "/morse-code-translator",
-        what: "Translate text to Morse code and Morse code back to text.",
-        steps: [
-            "Type text or Morse code.",
-            "Choose a direction or let it detect.",
-            "Copy the translation."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Letters are separated by spaces and words by /. Decoding accepts / or | (or three spaces) between words." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-link-extractor","/markdown-table-generator"],
-    },
-    "/markdown-toc-generator": {
-        toolName: "Markdown TOC Generator",
-        pagePath: "/markdown-toc-generator",
-        what: "Build a linked table of contents from Markdown headings.",
-        steps: [
-            "Paste a Markdown document.",
-            "Set the deepest heading level to include.",
-            "Copy the nested list into your README."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headings inside code fences are skipped. Anchors follow GitHub's rules, with -1, -2 suffixes for repeated headings." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/markdown-table-generator","/letter-frequency"],
-    },
-    "/markdown-link-extractor": {
-        toolName: "Markdown Link Extractor",
-        pagePath: "/markdown-link-extractor",
-        what: "List every link in a Markdown document.",
-        steps: [
-            "Paste Markdown.",
-            "Choose the output format.",
-            "Copy the list."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "It finds inline links [text](url), autolinks <https://...> and reference definitions [id]: url." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/letter-frequency","/duplicate-word-finder"],
-    },
-    "/markdown-table-generator": {
-        toolName: "Markdown Table Generator",
-        pagePath: "/markdown-table-generator",
-        what: "Turn CSV, TSV or pipe-separated rows into a Markdown table.",
-        steps: [
-            "Paste rows (first row is the header).",
-            "Choose an alignment.",
-            "Copy the table."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The delimiter is detected from the first row (tab, pipe or comma). Pipes inside cells are escaped and columns are padded to line up." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/duplicate-word-finder","/encoder-decoder"],
-    },
-    "/letter-frequency": {
-        toolName: "Letter Frequency",
-        pagePath: "/letter-frequency",
-        what: "Count how often each letter and digit appears.",
-        steps: [
-            "Paste your text.",
-            "Choose the sort order.",
-            "Read the counts and percentages."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Only letters and digits are counted. Percentages are of all counted characters." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/encoder-decoder","/word-wrap"],
-    },
-    "/duplicate-word-finder": {
-        toolName: "Duplicate Word Finder",
-        pagePath: "/duplicate-word-finder",
-        what: "Find repeated words and accidental doubles like 'the the'.",
-        steps: [
-            "Paste your text.",
-            "Review back-to-back repeats first, then all repeated words."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Back-to-back repeats are flagged separately, then every word that appears more than once is listed with its count." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/word-wrap","/whitespace-visualizer"],
-    },
-    "/tsv-to-csv": {
-        toolName: "TSV To CSV",
-        pagePath: "/tsv-to-csv",
-        what: "Convert tab-separated values to CSV.",
-        steps: [
-            "Paste TSV (for example copied from a spreadsheet).",
-            "Copy the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows are split on tabs and written as RFC 4180 CSV, quoting cells that contain commas, quotes or line breaks." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-minifier","/json-sort-keys"],
-    },
-    "/csv-to-tsv": {
-        toolName: "CSV To TSV",
-        pagePath: "/csv-to-tsv",
-        what: "Convert CSV to tab-separated values.",
-        steps: [
-            "Paste CSV.",
-            "Copy the TSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Quoted CSV is parsed properly, then cells are joined with tabs. Tabs and line breaks inside cells become spaces." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-sort-keys","/json-validator"],
-    },
-    "/csv-delimiter-converter": {
-        toolName: "CSV Delimiter Converter",
-        pagePath: "/csv-delimiter-converter",
-        what: "Change a CSV's delimiter between comma, semicolon, tab and pipe.",
-        steps: [
-            "Paste delimited data.",
-            "Choose the target delimiter.",
-            "Copy the converted data."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The input is parsed with proper quote handling and re-written with the new delimiter, quoting only where needed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-validator","/json-to-xml"],
-    },
-    "/csv-transpose": {
-        toolName: "CSV Transpose",
-        pagePath: "/csv-transpose",
-        what: "Swap the rows and columns of a CSV.",
-        steps: [
-            "Paste CSV.",
-            "Copy the transposed CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The cell at row r, column c moves to row c, column r. Short rows are padded with empty cells." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-to-xml","/ndjson-converter"],
-    },
-    "/csv-duplicate-rows": {
-        toolName: "CSV Duplicate Rows",
-        pagePath: "/csv-duplicate-rows",
-        what: "Remove or list duplicate rows in a CSV.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Choose remove or show, and which columns to compare.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows are compared after trimming cells. The first copy of each row is kept when removing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/ndjson-converter","/json-schema-generator"],
-    },
-    "/csv-random-sample": {
-        toolName: "CSV Random Sample",
-        pagePath: "/csv-random-sample",
-        what: "Pick a random sample of rows from a CSV.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Set the sample size and an optional seed.",
-            "Copy the sample."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Rows are shuffled with a Fisher-Yates shuffle. With a seed the sample is repeatable." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-schema-generator","/frequency-counter"],
-    },
-    "/csv-missing-values": {
-        toolName: "CSV Missing Values",
-        pagePath: "/csv-missing-values",
-        what: "Count empty and missing values in each CSV column.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Read the totals and per-column counts."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Empty cells and placeholders like NULL, N/A, NaN, none and - are counted as missing." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/frequency-counter","/dotenv-ini-converter"],
-    },
-    "/csv-cleaner": {
-        toolName: "CSV Cleaner",
-        pagePath: "/csv-cleaner",
-        what: "Trim cells, drop empty rows and columns and remove duplicate rows.",
-        steps: [
-            "Paste CSV.",
-            "Choose the clean-up steps.",
-            "Copy the clean CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each enabled step runs on the parsed table, so quoted cells with commas or line breaks stay intact." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dotenv-ini-converter","/tsv-to-csv"],
-    },
-    "/csv-formatter": {
-        toolName: "CSV Formatter",
-        pagePath: "/csv-formatter",
-        what: "Re-format CSV with consistent quoting or as an aligned text table.",
-        steps: [
-            "Paste CSV.",
-            "Choose a style.",
-            "Copy the formatted output."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The CSV is parsed and written back in the chosen style. Aligned mode pads columns and separates them with |." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/tsv-to-csv","/csv-to-tsv"],
-    },
-    "/csv-analyzer": {
-        toolName: "CSV Analyzer",
-        pagePath: "/csv-analyzer",
-        what: "Profile a CSV: row and column counts, types, unique and missing values.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Read the summary and per-column profile."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each column's type (integer, decimal, boolean, date or text) is inferred from its filled values. Numeric columns also show min, max and mean." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-to-tsv","/csv-delimiter-converter"],
-    },
-    "/csv-sort-filter": {
-        toolName: "CSV Sort Filter",
-        pagePath: "/csv-sort-filter",
-        what: "Sort CSV rows by a column and filter rows containing text.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Choose a sort column and an optional filter.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Numbers sort numerically and text sorts naturally (file2 before file10). The filter is case-insensitive." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-delimiter-converter","/csv-transpose"],
-    },
-    "/csv-split-column": {
-        toolName: "CSV Split Column",
-        pagePath: "/csv-split-column",
-        what: "Split one CSV column into several by a separator.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Choose the column and separator.",
-            "Copy the CSV with new columns."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each value is split on the separator. New columns are named column_1, column_2 and so on; with a limit the rest stays in the last part." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-transpose","/csv-duplicate-rows"],
-    },
-    "/csv-merge-columns": {
-        toolName: "CSV Merge Columns",
-        pagePath: "/csv-merge-columns",
-        what: "Combine two or more CSV columns into one.",
-        steps: [
-            "Paste CSV with a header row.",
-            "List the columns and a separator.",
-            "Copy the CSV with the merged column."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values from the listed columns are joined in the order given and added as a new last column." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-duplicate-rows","/csv-random-sample"],
-    },
-    "/csv-to-sql": {
-        toolName: "CSV To SQL",
-        pagePath: "/csv-to-sql",
-        what: "Generate SQL INSERT statements (and CREATE TABLE) from CSV.",
-        steps: [
-            "Paste CSV with a header row.",
-            "Set the table name and dialect.",
-            "Copy the SQL."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Headers become quoted column names. Values are escaped by doubling single quotes; numbers and empty cells become numbers and NULL when detection is on." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-random-sample","/csv-missing-values"],
-    },
-    "/json-to-sql": {
-        toolName: "JSON To SQL",
-        pagePath: "/json-to-sql",
-        what: "Generate SQL INSERT statements from a JSON array of objects.",
-        steps: [
-            "Paste a JSON array of objects.",
-            "Set the table name and dialect.",
-            "Copy the SQL."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every key seen in any object becomes a column. Missing keys and null become NULL; nested values are stored as JSON text." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-missing-values","/csv-cleaner"],
-    },
-    "/sql-in-clause-generator": {
-        toolName: "SQL IN Clause Generator",
-        pagePath: "/sql-in-clause-generator",
-        what: "Turn a list of values into a SQL IN (...) clause.",
-        steps: [
-            "Paste values, one per line.",
-            "Choose quoting.",
-            "Copy the IN clause."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values are trimmed, quotes inside values are doubled, and numbers are left unquoted in auto mode." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-cleaner","/csv-formatter"],
-    },
-    "/json-to-csv": {
-        toolName: "JSON To CSV",
-        pagePath: "/json-to-csv",
-        what: "Convert a JSON array of objects to CSV.",
-        steps: [
-            "Paste a JSON array of objects.",
-            "Choose flattening and delimiter.",
-            "Copy the CSV."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every key becomes a column in first-seen order. With flattening on, nested objects become dotted column names; otherwise they are written as JSON." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-formatter","/csv-analyzer"],
+            { question: "What do the colors stand for?", answer: "Black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8 and white 9. As a multiplier, each number is how many zeros to add." },
+            { question: "What do gold and silver mean?", answer: "As the last band they are tolerances of ±5% and ±10%. As a multiplier, gold means × 0.1 and silver × 0.01, for values below 10 Ω." },
+            { question: "Does the direction matter in a circuit?", answer: "No. A resistor works the same either way round. Direction matters only when you read the bands." },
+        ],
+        relatedHrefs: ["/circuit", "/unit-converter", "/percentage-calculator"],
     },
     "/csv-json-converter": {
         toolName: "CSV JSON Converter",
         pagePath: "/csv-json-converter",
-        what: "Convert CSV to JSON objects or arrays, or JSON back to CSV.",
+        what: "Move table data between spreadsheets and code. CSV rows become JSON objects named after the header row, or plain arrays, and a list of JSON objects becomes a CSV file you can open in Excel or Google Sheets.",
         steps: [
-            "Choose a direction.",
-            "Paste CSV or JSON.",
-            "Copy the converted output."
+            "Choose a direction: CSV to JSON objects, CSV to JSON arrays, or JSON to CSV.",
+            "Paste your data. For CSV, the first row must hold the column names.",
+            "Leave the delimiter on Detect, or choose comma, tab, semicolon or pipe.",
+            "Turn on type detection if you want real numbers and true or false instead of text.",
+            "Copy or download the result.",
         ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "CSV is parsed with quote handling and the header row gives the object keys. JSON to CSV uses every key as a column." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-analyzer","/csv-sort-filter"],
-    },
-    "/json-flatten": {
-        toolName: "JSON Flatten",
-        pagePath: "/json-flatten",
-        what: "Flatten nested JSON into a single level with dotted keys.",
-        steps: [
-            "Paste nested JSON.",
-            "Choose a key separator.",
-            "Copy the flat JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Every leaf value gets a key that is its path, such as user.address.city or items.0.id." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-sort-filter","/csv-split-column"],
-    },
-    "/json-unflatten": {
-        toolName: "JSON Unflatten",
-        pagePath: "/json-unflatten",
-        what: "Rebuild nested JSON from dotted keys like a.b.c.",
-        steps: [
-            "Paste a flat JSON object.",
-            "Set the separator used in its keys.",
-            "Copy the nested JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each key is split on the separator into a path. Numeric path parts create arrays, others create objects." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-split-column","/csv-merge-columns"],
-    },
-    "/json-string-escape": {
-        toolName: "JSON String Escape",
-        pagePath: "/json-string-escape",
-        what: "Escape text so it can be placed inside a JSON string.",
-        steps: [
-            "Paste text.",
-            "Copy the escaped string."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Quotes, backslashes, line breaks, tabs and control characters are escaped exactly as JSON.stringify does." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-merge-columns","/csv-to-sql"],
-    },
-    "/json-string-unescape": {
-        toolName: "JSON String Unescape",
-        pagePath: "/json-string-unescape",
-        what: "Turn an escaped JSON string back into plain text.",
-        steps: [
-            "Paste an escaped JSON string (with or without the surrounding quotes).",
-            "Copy the plain text."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The string is parsed with JSON.parse, so \\n, \\t, \\\" and \\uXXXX escapes are decoded; invalid escapes are reported." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-to-sql","/json-to-sql"],
-    },
-    "/json-minifier": {
-        toolName: "JSON Minifier",
-        pagePath: "/json-minifier",
-        what: "Minify JSON by removing all whitespace.",
-        steps: [
-            "Paste JSON.",
-            "Copy the minified JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The JSON is parsed and written back with no spaces or line breaks, so invalid JSON is reported with its line and column." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-to-sql","/sql-in-clause-generator"],
-    },
-    "/json-sort-keys": {
-        toolName: "JSON Sort Keys",
-        pagePath: "/json-sort-keys",
-        what: "Sort the keys of JSON objects alphabetically, at every level.",
-        steps: [
-            "Paste JSON.",
-            "Choose the order and indent.",
-            "Copy the sorted JSON."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Object keys are sorted recursively with a natural sort; arrays keep their order unless you choose to sort them." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sql-in-clause-generator","/json-to-csv"],
-    },
-    "/json-validator": {
-        toolName: "JSON Validator",
-        pagePath: "/json-validator",
-        what: "Check whether JSON is valid and find the line and column of errors.",
-        steps: [
-            "Paste JSON.",
-            "Read 'Valid JSON' or the error with its line and column."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The text is parsed with the browser's strict JSON parser. Valid input also shows its type, key count, depth and minified size." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-to-csv","/csv-json-converter"],
-    },
-    "/json-to-xml": {
-        toolName: "JSON To XML",
-        pagePath: "/json-to-xml",
-        what: "Convert JSON to XML.",
-        steps: [
-            "Paste JSON.",
-            "Set the root and item element names.",
-            "Copy the XML."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Object keys become elements (invalid characters become _), arrays repeat their element, and text is XML-escaped." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/csv-json-converter","/json-flatten"],
-    },
-    "/ndjson-converter": {
-        toolName: "NDJSON Converter",
-        pagePath: "/ndjson-converter",
-        what: "Convert between a JSON array and newline-delimited JSON (NDJSON, JSON Lines).",
-        steps: [
-            "Choose a direction.",
-            "Paste a JSON array or NDJSON lines.",
-            "Copy the result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Each array item becomes one compact JSON line, and each NDJSON line is parsed back into an array item. Bad lines are reported by number." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-flatten","/json-unflatten"],
-    },
-    "/json-schema-generator": {
-        toolName: "JSON Schema Generator",
-        pagePath: "/json-schema-generator",
-        what: "Generate a JSON Schema (draft 2020-12) from sample JSON.",
-        steps: [
-            "Paste a JSON sample.",
-            "Set the title.",
-            "Copy the schema."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Types are inferred from the sample, common string formats (date, date-time, email, uri, uuid) are detected and array items are merged." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-unflatten","/json-string-escape"],
-    },
-    "/frequency-counter": {
-        toolName: "Frequency Counter",
-        pagePath: "/frequency-counter",
-        what: "Count how often each line, word or character appears.",
-        steps: [
-            "Paste a list or text.",
-            "Choose what to count.",
-            "Read the counts and percentages."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Items are tallied and listed with their count and share of the total." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-string-escape","/json-string-unescape"],
-    },
-    "/dotenv-ini-converter": {
-        toolName: "Dotenv INI Converter",
-        pagePath: "/dotenv-ini-converter",
-        what: "Convert .env files to INI and INI files to .env.",
-        steps: [
-            "Choose a direction.",
-            "Paste the file.",
-            "Copy the converted file."
-        ],
-        errors: [
-            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "KEY=value lines (with optional export and quotes) map to key = value. INI sections become SECTION__KEY prefixes in .env." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/json-string-unescape","/json-minifier"],
-    },
-    "/length-converter": {
-        toolName: "Length Converter",
-        pagePath: "/length-converter",
-        what: "Convert between metres, feet, inches, miles, kilometres and more.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/volume-converter","/area-converter"],
-    },
-    "/weight-converter": {
-        toolName: "Weight Converter",
-        pagePath: "/weight-converter",
-        what: "Convert between kilograms, pounds, ounces, grams, stone and more.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/area-converter","/speed-converter"],
-    },
-    "/temperature-converter": {
-        toolName: "Temperature Converter",
-        pagePath: "/temperature-converter",
-        what: "Convert between Celsius, Fahrenheit and Kelvin.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/speed-converter","/data-size-converter"],
-    },
-    "/volume-converter": {
-        toolName: "Volume Converter",
-        pagePath: "/volume-converter",
-        what: "Convert between litres, gallons, cups, millilitres and more.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/data-size-converter","/length-converter"],
-    },
-    "/area-converter": {
-        toolName: "Area Converter",
-        pagePath: "/area-converter",
-        what: "Convert between square metres, square feet, acres, hectares and more.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/length-converter","/weight-converter"],
-    },
-    "/speed-converter": {
-        toolName: "Speed Converter",
-        pagePath: "/speed-converter",
-        what: "Convert between km/h, mph, m/s, knots and more.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/weight-converter","/temperature-converter"],
-    },
-    "/data-size-converter": {
-        toolName: "Data Size Converter",
-        pagePath: "/data-size-converter",
-        what: "Convert between bytes, KB, MB, GB, TB and binary KiB, MiB and GiB.",
-        steps: [
-            "Enter a value.",
-            "Choose the unit it is in.",
-            "Read the value in every other unit."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/temperature-converter","/volume-converter"],
-    },
-    "/cooking-converter": {
-        toolName: "Cooking Converter",
-        pagePath: "/cooking-converter",
-        what: "Convert cups, tablespoons, teaspoons, millilitres and grams for recipes.",
-        steps: [
-            "Enter the amount and unit.",
-            "Choose the ingredient for gram weights.",
-            "Read every other measure."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Volumes convert through millilitres using US measures. Grams use a typical density for the chosen ingredient." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/bitwise-calculator","/fraction-calculator"],
-    },
-    "/number-base-converter": {
-        toolName: "Number Base Converter",
-        pagePath: "/number-base-converter",
-        what: "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36.",
-        steps: [
-            "Enter a number.",
-            "Choose its base.",
-            "Read it in every other base."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The value is parsed as an arbitrary-size integer (BigInt), so very large numbers convert exactly." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/fraction-calculator","/exponent-root-calculator"],
-    },
-    "/number-to-words": {
-        toolName: "Number To Words",
-        pagePath: "/number-to-words",
-        what: "Spell out numbers in English words, cheque style and as ordinals.",
-        steps: [
-            "Enter a number.",
-            "Read it in words, cheque style and as an ordinal."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The whole part is grouped in thousands (thousand, million, billion and beyond). Decimals are read digit by digit." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/exponent-root-calculator","/probability-calculator"],
-    },
-    "/big-number-calculator": {
-        toolName: "Big Number Calculator",
-        pagePath: "/big-number-calculator",
-        what: "Add, subtract, multiply, divide and raise huge integers exactly.",
-        steps: [
-            "Enter two integers of any length.",
-            "Choose an operation.",
-            "Read the exact result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Arithmetic uses JavaScript BigInt, so integers of any size are exact. Division returns the integer quotient and remainder." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/probability-calculator","/aspect-ratio-calculator"],
-    },
-    "/bitwise-calculator": {
-        toolName: "Bitwise Calculator",
-        pagePath: "/bitwise-calculator",
-        what: "Compute AND, OR, XOR, NOT and bit shifts in decimal, hex and binary.",
-        steps: [
-            "Enter A and B.",
-            "Choose the input base and bit width.",
-            "Read each operation's result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Results are masked to the chosen width and shown as unsigned decimal, hex and grouped binary." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/aspect-ratio-calculator","/dpi-print-size-calculator"],
-    },
-    "/fraction-calculator": {
-        toolName: "Fraction Calculator",
-        pagePath: "/fraction-calculator",
-        what: "Add, subtract, multiply and divide fractions and mixed numbers.",
-        steps: [
-            "Enter fractions like 3/4 or mixed numbers like 1 1/2.",
-            "Choose an operation.",
-            "Read the simplified result."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The result is reduced by the greatest common divisor and shown as a fraction, a mixed number and a decimal." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/dpi-print-size-calculator","/running-pace-calculator"],
-    },
-    "/exponent-root-calculator": {
-        toolName: "Exponent Root Calculator",
-        pagePath: "/exponent-root-calculator",
-        what: "Calculate powers, nth roots, square and cube roots.",
-        steps: [
-            "Enter x and n.",
-            "Read x^n, the nth root and more."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Powers use floating-point arithmetic. Odd roots of negative numbers return a negative real root." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/running-pace-calculator","/speed-distance-time"],
-    },
-    "/probability-calculator": {
-        toolName: "Probability Calculator",
-        pagePath: "/probability-calculator",
-        what: "Calculate and, or, not and either-or probabilities of two independent events.",
-        steps: [
-            "Enter the probability of A and of B.",
-            "Read the combined probabilities."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "For independent events P(A and B) = P(A)·P(B) and P(A or B) = P(A) + P(B) − P(A)·P(B)." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/speed-distance-time","/duration-calculator"],
-    },
-    "/aspect-ratio-calculator": {
-        toolName: "Aspect Ratio Calculator",
-        pagePath: "/aspect-ratio-calculator",
-        what: "Find an aspect ratio and resize while keeping proportions.",
-        steps: [
-            "Enter the original width and height.",
-            "Optionally enter a new width or height.",
-            "Read the ratio and the matching dimension."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "The ratio is width and height divided by their greatest common divisor. New sizes keep the same proportion." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/duration-calculator","/sleep-calculator"],
-    },
-    "/dpi-print-size-calculator": {
-        toolName: "DPI Print Size Calculator",
-        pagePath: "/dpi-print-size-calculator",
-        what: "Work out the print size of an image from its pixels and DPI.",
-        steps: [
-            "Enter the image's pixel size.",
-            "Enter the print DPI.",
-            "Read the print size in inches and centimetres."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Print size is pixels divided by dots per inch; 1 inch is 2.54 cm." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/sleep-calculator","/day-of-week-finder"],
-    },
-    "/running-pace-calculator": {
-        toolName: "Running Pace Calculator",
-        pagePath: "/running-pace-calculator",
-        what: "Calculate running pace per km and mile, speed and race finish times.",
-        steps: [
-            "Enter the distance and unit.",
-            "Enter your time.",
-            "Read your pace and projected race times."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Pace is time divided by distance. Projections assume you hold the same pace." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/day-of-week-finder","/week-number"],
-    },
-    "/speed-distance-time": {
-        toolName: "Speed Distance Time",
-        pagePath: "/speed-distance-time",
-        what: "Solve for speed, distance or time from the other two.",
-        steps: [
-            "Choose what to solve for.",
-            "Enter the other two values.",
-            "Read the answer."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Speed = distance ÷ time, distance = speed × time, and time = distance ÷ speed." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/week-number","/add-subtract-days"],
-    },
-    "/duration-calculator": {
-        toolName: "Duration Calculator",
-        pagePath: "/duration-calculator",
-        what: "Find the time between two clock times, minus breaks.",
-        steps: [
-            "Enter a start and end time.",
-            "Optionally enter break minutes.",
-            "Read the duration."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "An end time earlier than the start counts as the next day, so overnight shifts work." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/add-subtract-days","/date-difference-calculator"],
-    },
-    "/sleep-calculator": {
-        toolName: "Sleep Calculator",
-        pagePath: "/sleep-calculator",
-        what: "Find bedtimes or wake-up times that line up with 90-minute sleep cycles.",
-        steps: [
-            "Choose wake-up or bedtime.",
-            "Enter the time.",
-            "Pick one of the suggested times."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Sleep runs in cycles of about 90 minutes. Times are counted in whole cycles plus the time it takes to fall asleep." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/date-difference-calculator","/age-calculator"],
-    },
-    "/day-of-week-finder": {
-        toolName: "Day Of Week Finder",
-        pagePath: "/day-of-week-finder",
-        what: "Find which day of the week any date falls on.",
-        steps: [
-            "Enter a date.",
-            "Read the weekday, day of year and ISO week."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Dates use the Gregorian calendar in UTC, so time zones don't shift the answer." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/age-calculator","/unix-timestamp-converter"],
-    },
-    "/week-number": {
-        toolName: "Week Number",
-        pagePath: "/week-number",
-        what: "Find the ISO 8601 week number of any date.",
-        steps: [
-            "Enter a date or leave it empty for today.",
-            "Read the ISO and US week numbers."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "ISO weeks start on Monday and week 1 contains the year's first Thursday. US weeks start on Sunday with week 1 containing 1 January." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unix-timestamp-converter","/final-grade-calculator"],
-    },
-    "/add-subtract-days": {
-        toolName: "Add Subtract Days",
-        pagePath: "/add-subtract-days",
-        what: "Add or subtract days, weeks, months, years or business days from a date.",
-        steps: [
-            "Enter a start date.",
-            "Choose add or subtract, an amount and unit.",
-            "Read the resulting date."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Months and years keep the day of month, clamped to the month's last day. Business days skip weekends." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/final-grade-calculator","/unit-price-comparison"],
-    },
-    "/date-difference-calculator": {
-        toolName: "Date Difference Calculator",
-        pagePath: "/date-difference-calculator",
-        what: "Count the days, weeks, months and weekdays between two dates.",
-        steps: [
-            "Enter two dates.",
-            "Choose whether to count the end date.",
-            "Read the difference."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Days are counted between UTC midnights. Weekdays exclude Saturdays and Sundays." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/unit-price-comparison","/cooking-converter"],
-    },
-    "/age-calculator": {
-        toolName: "Age Calculator",
-        pagePath: "/age-calculator",
-        what: "Calculate exact age in years, months and days, and days to the next birthday.",
-        steps: [
-            "Enter a date of birth.",
-            "Optionally enter another date.",
-            "Read the exact age."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Age counts whole years, then months, then days. People born on 29 February have birthdays on 1 March in non-leap years." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/cooking-converter","/number-base-converter"],
-    },
-    "/unix-timestamp-converter": {
-        toolName: "Unix Timestamp Converter",
-        pagePath: "/unix-timestamp-converter",
-        what: "Convert Unix timestamps to dates and dates to Unix time.",
-        steps: [
-            "Enter a timestamp or a date.",
-            "Read it as Unix seconds, milliseconds, ISO 8601 and local time."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Numbers of 11 or more digits are treated as milliseconds when detecting. A date without a time means midnight UTC." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/number-base-converter","/number-to-words"],
-    },
-    "/final-grade-calculator": {
-        toolName: "Final Grade Calculator",
-        pagePath: "/final-grade-calculator",
-        what: "Find the score you need on a final exam to reach a target grade.",
-        steps: [
-            "Enter your current grade.",
-            "Enter the final's weight and your target.",
-            "Read the score you need."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Needed = (target − current × (1 − weight)) ÷ weight." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/number-to-words","/big-number-calculator"],
-    },
-    "/unit-price-comparison": {
-        toolName: "Unit Price Comparison",
-        pagePath: "/unit-price-comparison",
-        what: "Compare price per unit to find the best value.",
-        steps: [
-            "Enter price and quantity for each item.",
-            "Use the same unit for every quantity.",
-            "Read the best value."
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
-        ],
-        faqs: [
-            { question: "How does it work?", answer: "Unit price is price divided by quantity; the lowest wins." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/big-number-calculator","/bitwise-calculator"],
-    },
-    "/percentage-change-calculator": {
-        toolName: "Percentage Change Calculator",
-        pagePath: "/percentage-change-calculator",
-        what: "Find the percentage increase or decrease between two values, plus the percentage difference. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Percentage Change Calculator calculate?", answer: "Find the percentage increase or decrease between two values, plus the percentage difference." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/circle-calculator", "/gcd-lcm-calculator"],
-    },
-    "/circle-calculator": {
-        toolName: "Circle Calculator",
-        pagePath: "/circle-calculator",
-        what: "Calculate a circle's radius, diameter, circumference and area from any one of them. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Circle Calculator calculate?", answer: "Calculate a circle's radius, diameter, circumference and area from any one of them." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/gcd-lcm-calculator", "/factorial-calculator"],
-    },
-    "/gcd-lcm-calculator": {
-        toolName: "GCD and LCM Calculator",
-        pagePath: "/gcd-lcm-calculator",
-        what: "Find the greatest common divisor and least common multiple of two or more whole numbers. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the GCD and LCM Calculator calculate?", answer: "Find the greatest common divisor and least common multiple of two or more whole numbers." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/factorial-calculator", "/modulo-calculator"],
-    },
-    "/factorial-calculator": {
-        toolName: "Factorial Calculator",
-        pagePath: "/factorial-calculator",
-        what: "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Factorial Calculator calculate?", answer: "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/modulo-calculator", "/logarithm-calculator"],
-    },
-    "/modulo-calculator": {
-        toolName: "Modulo Calculator",
-        pagePath: "/modulo-calculator",
-        what: "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Modulo Calculator calculate?", answer: "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/logarithm-calculator", "/quadratic-equation-solver"],
-    },
-    "/logarithm-calculator": {
-        toolName: "Logarithm Calculator",
-        pagePath: "/logarithm-calculator",
-        what: "Calculate the logarithm of a number in any base, plus natural log, log10 and log2. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Logarithm Calculator calculate?", answer: "Calculate the logarithm of a number in any base, plus natural log, log10 and log2." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/quadratic-equation-solver", "/permutation-combination"],
-    },
-    "/quadratic-equation-solver": {
-        toolName: "Quadratic Equation Solver",
-        pagePath: "/quadratic-equation-solver",
-        what: "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Quadratic Equation Solver calculate?", answer: "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/permutation-combination", "/percentage-change-calculator"],
-    },
-    "/permutation-combination": {
-        toolName: "Permutation and Combination Calculator",
-        pagePath: "/permutation-combination",
-        what: "Calculate nPr, nCr and arrangements with repetition exactly, even for large n. Results update as you type.",
-        steps: [
-            "Enter the values.",
-            "Read the result cards.",
-            "Change any input to recalculate.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form says which value to fix." },
-        ],
-        faqs: [
-            { question: "What does the Permutation and Combination Calculator calculate?", answer: "Calculate nPr, nCr and arrangements with repetition exactly, even for large n." },
-            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
-        ],
-        relatedHrefs: ["/percentage-change-calculator", "/circle-calculator"],
-    },
-    "/fancy-text-generator": {
-        toolName: "Fancy Text Generator",
-        pagePath: "/fancy-text-generator",
-        what: "Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Fancy Text Generator do?", answer: "Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/caption-formatter", "/hashtag-suggester"],
-    },
-    "/caption-formatter": {
-        toolName: "Caption Formatter",
-        pagePath: "/caption-formatter",
-        what: "Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Caption Formatter do?", answer: "Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/social-character-counter", "/fancy-text-generator", "/hashtag-suggester"],
-    },
-    "/hashtag-suggester": {
-        toolName: "Hashtag Suggester",
-        pagePath: "/hashtag-suggester",
-        what: "Suggest hashtags from your post text by ranking its keywords and phrases. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Hashtag Suggester do?", answer: "Suggest hashtags from your post text by ranking its keywords and phrases." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/hashtag-formatter", "/fancy-text-generator", "/caption-formatter"],
-    },
-    "/email-subject-tester": {
-        toolName: "Email Subject Tester",
-        pagePath: "/email-subject-tester",
-        what: "Score an email subject line for length, truncation, spam words, caps, punctuation and emoji. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Email Subject Tester do?", answer: "Score an email subject line for length, truncation, spam words, caps, punctuation and emoji." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/headline-analyzer", "/fancy-text-generator", "/caption-formatter"],
-    },
-    "/emoji-picker": {
-        toolName: "Emoji Picker",
-        pagePath: "/emoji-picker",
-        what: "Search and copy emoji by name or keyword, with skin tones, code points and HTML entities. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Emoji Picker do?", answer: "Search and copy emoji by name or keyword, with skin tones, code points and HTML entities." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/fancy-text-generator", "/caption-formatter"],
-    },
-    "/extract-urls": {
-        toolName: "Extract URLs",
-        pagePath: "/extract-urls",
-        what: "Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
+        examples: [
+            { title: "IDs with leading zeros", body: "With type detection on, the row 007,\"Lee, Ana\",true becomes {\"id\": \"007\", \"name\": \"Lee, Ana\", \"active\": true}. The ID stays text so its zeros survive, the quoted comma stays in the name, and true becomes a real boolean." },
+            { title: "Objects with different fields", body: "[{\"a\":1},{\"a\":3,\"d\":4}] becomes a table with the columns a and d. The first row has an empty cell under d." },
         ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Extract URLs do?", answer: "Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/extract-emails", "/fancy-text-generator", "/caption-formatter"],
-    },
-    "/extract-phone-numbers": {
-        toolName: "Extract Phone Numbers",
-        pagePath: "/extract-phone-numbers",
-        what: "Find phone numbers in text, skipping dates and decimals, and export them as a clean list. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Extract Phone Numbers do?", answer: "Find phone numbers in text, skipping dates and decimals, and export them as a clean list." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/extract-emails", "/caption-formatter", "/hashtag-suggester"],
-    },
-    "/extract-numbers": {
-        toolName: "Extract Numbers",
-        pagePath: "/extract-numbers",
-        what: "Extract every number from text, including decimals, negatives and scientific notation, with sum and average. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Extract Numbers do?", answer: "Extract every number from text, including decimals, negatives and scientific notation, with sum and average." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/extract-urls", "/hashtag-suggester", "/email-subject-tester"],
-    },
-    "/extract-mentions": {
-        toolName: "Extract Mentions",
-        pagePath: "/extract-mentions",
-        what: "List every @mention in text while skipping email addresses and URLs. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Extract Mentions do?", answer: "List every @mention in text while skipping email addresses and URLs." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/extract-hashtags", "/email-subject-tester", "/emoji-picker"],
-    },
-    "/extract-hashtags": {
-        toolName: "Extract Hashtags",
-        pagePath: "/extract-hashtags",
-        what: "List every #hashtag in text in any script, skipping URL fragments and HTML entities. It updates as you type.",
-        steps: [
-            "Paste or type your text.",
-            "Adjust the options.",
-            "Review the result.",
-            "Copy or download it.",
-        ],
-        errors: [
-            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
-        ],
-        faqs: [
-            { question: "What does Extract Hashtags do?", answer: "List every #hashtag in text in any script, skipping URL fragments and HTML entities." },
-            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/extract-mentions", "/emoji-picker", "/extract-urls"],
-    },
-    "/serp-snippet-preview": {
-        toolName: "SERP Snippet Preview",
-        pagePath: "/serp-snippet-preview",
-        what: "Preview how a page title, URL and meta description appear in search results on desktop and mobile, with pixel-width truncation. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does SERP Snippet Preview do?", answer: "Preview how a page title, URL and meta description appear in search results on desktop and mobile, with pixel-width truncation." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/open-graph-preview", "/meta-tag-generator"],
-    },
-    "/open-graph-preview": {
-        toolName: "Open Graph Preview",
-        pagePath: "/open-graph-preview",
-        what: "Paste page HTML to preview Facebook, X, LinkedIn and Slack link cards and list missing Open Graph tags. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Open Graph Preview do?", answer: "Paste page HTML to preview Facebook, X, LinkedIn and Slack link cards and list missing Open Graph tags." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/serp-snippet-preview", "/meta-tag-generator"],
-    },
-    "/schema-markup-generator": {
-        toolName: "Schema Markup Generator",
-        pagePath: "/schema-markup-generator",
-        what: "Generate validated JSON-LD for articles, products, FAQs, organizations, breadcrumbs and events. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Schema Markup Generator do?", answer: "Generate validated JSON-LD for articles, products, FAQs, organizations, breadcrumbs and events." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/serp-snippet-preview", "/open-graph-preview"],
-    },
-    "/vat-number-validator": {
-        toolName: "VAT Number Validator",
-        pagePath: "/vat-number-validator",
-        what: "Check VAT numbers for 31 European countries by format and check digit, offline, one at a time or in bulk. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
+        limits: [
+            "Nested objects are written as JSON text inside one cell. They are not spread over several columns.",
+            "Dates stay text, because CSV does not say which format they use.",
+            "Without type detection, every CSV value becomes a string.",
         ],
         errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
+            { title: "Unterminated quoted field", description: "A value opens with a double quote that never closes. To include a quote inside a value, double it: \"5\"\" pipe\"." },
+            { title: "Enter a JSON object or an array of objects", description: "JSON to CSV needs a list such as [{...}, {...}]. If your list sits inside another object, copy only the part between the square brackets." },
         ],
         faqs: [
-            { question: "What does VAT Number Validator do?", answer: "Check VAT numbers for 31 European countries by format and check digit, offline, one at a time or in bulk." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+            { question: "Objects or arrays?", answer: "Objects are easier to read and use in code, since each value has a name. Arrays are shorter, which helps with large tables." },
+            { question: "Why does everything land in one column in Excel?", answer: "In many regions Excel expects semicolons. Use Data, From Text/CSV and choose comma when you import the file." },
+            { question: "Is my data uploaded?", answer: "No. The work happens in this browser tab, and nothing is uploaded." },
         ],
-        relatedHrefs: ["/vat-sales-tax-calculator", "/iban-validator"],
+        relatedHrefs: ["/csv-viewer", "/excel-viewer", "/json-formatter", "/sql-visualization"],
     },
     "/percentage-calculator": {
         toolName: "Percentage Calculator",
         pagePath: "/percentage-calculator",
-        what: "Work out X% of Y, what percent X is of Y, and percentage increase or decrease. Results update as you type.",
+        what: "Answer the six everyday percentage questions: X% of a number, what percent one number is of another, the change between two values, adding or taking off a percentage, and the difference between two values. Each answer comes with the formula, so you can check it.",
         steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
+            "Choose the question that matches yours.",
+            "Fill in the two numbers.",
+            "Read the answer and the working below it.",
         ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Percentage Calculator do?", answer: "Work out X% of Y, what percent X is of Y, and percentage increase or decrease." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/percentage-change-calculator", "/discount-calculator"],
-    },
-    "/bmi-calculator": {
-        toolName: "BMI Calculator",
-        pagePath: "/bmi-calculator",
-        what: "Calculate body mass index in metric or imperial units and see the weight category. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does BMI Calculator do?", answer: "Calculate body mass index in metric or imperial units and see the weight category." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/body-fat-calculator", "/calorie-calculator"],
-    },
-    "/fuel-cost-calculator": {
-        toolName: "Fuel Cost Calculator",
-        pagePath: "/fuel-cost-calculator",
-        what: "Estimate the fuel used and cost of a trip, one way or return, split between passengers. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Fuel Cost Calculator do?", answer: "Estimate the fuel used and cost of a trip, one way or return, split between passengers." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/electricity-cost-calculator", "/speed-distance-time"],
-    },
-    "/electricity-cost-calculator": {
-        toolName: "Electricity Cost Calculator",
-        pagePath: "/electricity-cost-calculator",
-        what: "Estimate the energy use and running cost of an appliance per day, month and year. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Electricity Cost Calculator do?", answer: "Estimate the energy use and running cost of an appliance per day, month and year." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/fuel-cost-calculator", "/ohms-law"],
-    },
-    "/ohms-law": {
-        toolName: "Ohm's Law Calculator",
-        pagePath: "/ohms-law",
-        what: "Solve voltage, current, resistance and power from any two known values. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Ohm's Law Calculator do?", answer: "Solve voltage, current, resistance and power from any two known values." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/resistor-color-code", "/electricity-cost-calculator"],
-    },
-    "/average-calculator": {
-        toolName: "Average Calculator",
-        pagePath: "/average-calculator",
-        what: "Find the mean, median, mode, range, sum and count of a list of numbers. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Average Calculator do?", answer: "Find the mean, median, mode, range, sum and count of a list of numbers." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/weighted-average-calculator", "/standard-deviation-calculator"],
-    },
-    "/weighted-average-calculator": {
-        toolName: "Weighted Average Calculator",
-        pagePath: "/weighted-average-calculator",
-        what: "Calculate a weighted average from value and weight pairs, such as grades and credits. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Weighted Average Calculator do?", answer: "Calculate a weighted average from value and weight pairs, such as grades and credits." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/average-calculator", "/gpa-calculator"],
-    },
-    "/standard-deviation-calculator": {
-        toolName: "Standard Deviation Calculator",
-        pagePath: "/standard-deviation-calculator",
-        what: "Calculate sample and population standard deviation and variance for a list of numbers. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Standard Deviation Calculator do?", answer: "Calculate sample and population standard deviation and variance for a list of numbers." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/average-calculator", "/statistics-calculator"],
-    },
-    "/rounding-calculator": {
-        toolName: "Rounding Calculator",
-        pagePath: "/rounding-calculator",
-        what: "Round numbers to decimal places, significant figures or a multiple, with several rounding modes. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Rounding Calculator do?", answer: "Round numbers to decimal places, significant figures or a multiple, with several rounding modes." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/significant-figures", "/scientific-notation"],
-    },
-    "/scientific-notation": {
-        toolName: "Scientific Notation Converter",
-        pagePath: "/scientific-notation",
-        what: "Convert numbers to and from scientific and engineering notation exactly. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Scientific Notation Converter do?", answer: "Convert numbers to and from scientific and engineering notation exactly." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/significant-figures", "/rounding-calculator"],
-    },
-    "/significant-figures": {
-        toolName: "Significant Figures Calculator",
-        pagePath: "/significant-figures",
-        what: "Count the significant figures in a number and round it to a chosen number of them. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does Significant Figures Calculator do?", answer: "Count the significant figures in a number and round it to a chosen number of them." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/rounding-calculator", "/scientific-notation"],
-    },
-    "/ean-13-barcode": {
-        toolName: "EAN-13 Barcode Generator",
-        pagePath: "/ean-13-barcode",
-        what: "Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does EAN-13 Barcode Generator do?", answer: "Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/upc-a-barcode", "/barcode-generator"],
-    },
-    "/upc-a-barcode": {
-        toolName: "UPC-A Barcode Generator",
-        pagePath: "/upc-a-barcode",
-        what: "Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does UPC-A Barcode Generator do?", answer: "Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/ean-13-barcode", "/barcode-generator"],
-    },
-    "/vcard-qr-code": {
-        toolName: "vCard QR Code Generator",
-        pagePath: "/vcard-qr-code",
-        what: "Turn contact details into a vCard QR code that phones can save as a contact. Results update as you type.",
-        steps: [
-            "Enter your values or paste your input.",
-            "Adjust the options.",
-            "Read the result.",
-            "Copy or download it if needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does vCard QR Code Generator do?", answer: "Turn contact details into a vCard QR code that phones can save as a contact." },
-            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/wifi-qr-code", "/qr-code-generator"],
-    },
-    "/simple-bill-generator": {
-        toolName: "Simple Bill Generator",
-        pagePath: "/simple-bill-generator",
-        what: "Simple Bill Generator builds a clean itemized bill from your line items. It totals quantities and prices, applies an optional discount and tax rate, and shows the amount due.",
-        steps: [
-            "Enter the document number, dates and who the bill is from and to.",
-            "Add each item with quantity and price.",
-            "Optionally set a discount and tax rate.",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
-        ],
-        faqs: [
-            { question: "How is tax calculated?", answer: "Tax is applied to the subtotal after the discount, and every amount is rounded to the cent." },
-            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/receipt-generator", "/quote-generator", "/invoice-generator", "/split-bill-calculator"],
-    },
-    "/receipt-generator": {
-        toolName: "Receipt Generator",
-        pagePath: "/receipt-generator",
-        what: "Receipt Generator records a payment against a list of items. Enter what was paid and how, and it shows the total, any change given and any balance still due.",
-        steps: [
-            "Enter the document number, dates and who paid and who received the payment.",
-            "Add the items paid for.",
-            "Enter the amount paid and payment method (leave amount blank for paid in full).",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
-        ],
-        faqs: [
-            { question: "What if the customer paid more than the total?", answer: "The receipt shows the difference as change given and a balance due of zero." },
-            { question: "What if they paid only part?", answer: "The remaining amount appears as balance due on the receipt." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/simple-bill-generator", "/invoice-generator", "/credit-note-generator", "/expense-report"],
-    },
-    "/quote-generator": {
-        toolName: "Quote Generator",
-        pagePath: "/quote-generator",
-        what: "Quote Generator prepares a priced estimate for a customer. It totals line items with discount, tax and shipping, states how long the prices are valid, and adds a line for the customer to accept.",
-        steps: [
-            "Enter the document number, dates and who the quote is for.",
-            "Add the quoted items with quantity and unit price.",
-            "Set the valid-until date, discount, tax and shipping.",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
-        ],
-        faqs: [
-            { question: "Is a quote a request for payment?", answer: "No. The quote states it is an estimate; send an invoice once the customer accepts." },
-            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/proforma-invoice", "/invoice-generator", "/purchase-order-generator", "/markup-calculator"],
-    },
-    "/purchase-order-generator": {
-        toolName: "Purchase Order Generator",
-        pagePath: "/purchase-order-generator",
-        what: "Purchase Order Generator creates the order a buyer sends to a vendor. It lists the items, quantities and agreed prices, the delivery date and address, and totals the order with tax and shipping.",
-        steps: [
-            "Enter the document number, dates and the buyer, vendor and ship-to address.",
-            "Add the items ordered with quantity and unit price.",
-            "Add the vendor quote reference, tax and shipping.",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
-        ],
-        faqs: [
-            { question: "Why include a PO number?", answer: "Vendors quote it on invoices and delivery notes so you can match them to the order." },
-            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/quote-generator", "/packing-slip-generator", "/invoice-generator", "/proforma-invoice"],
-    },
-    "/proforma-invoice": {
-        toolName: "Proforma Invoice",
-        pagePath: "/proforma-invoice",
-        what: "Proforma Invoice prepares a preliminary invoice that shows the buyer what they will be charged, for prepayment, customs or approval. It is clearly marked as not a tax invoice.",
-        steps: [
-            "Enter the document number, dates and the seller, buyer and optional ship-to.",
-            "Add the goods or services with quantity and unit price.",
-            "Set tax, discount, shipping and the valid-until date.",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
-        ],
-        faqs: [
-            { question: "How is a proforma different from an invoice?", answer: "A proforma is an estimate sent before delivery; it is not a demand for payment or a tax invoice. Issue a final invoice afterwards." },
-            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/invoice-generator", "/quote-generator", "/purchase-order-generator", "/packing-slip-generator"],
-    },
-    "/packing-slip-generator": {
-        toolName: "Packing Slip Generator",
-        pagePath: "/packing-slip-generator",
-        what: "Packing Slip Generator lists what is in a shipment. Each line has an SKU, the quantity ordered and the quantity shipped, and it totals shipped and backordered items without showing any prices.",
-        steps: [
-            "Enter the slip number, ship date and order number.",
-            "Fill in the shipped-from and ship-to addresses.",
-            "Add each item with SKU, ordered and shipped quantity (blank shipped means all).",
-            "Check the shipped and backordered totals in the preview.",
-            "Print it for the box, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Shipped is more than ordered", description: "A line cannot ship more than was ordered. Lower the shipped quantity or raise the ordered one." },
-            { title: "Quantity must be a whole number", description: "Packing slips count units, so use whole numbers such as 1, 2 or 10." },
-            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
-        ],
-        faqs: [
-            { question: "Why are there no prices?", answer: "Packing slips go inside the parcel, often to someone other than the buyer, so they list contents only." },
-            { question: "How are backorders shown?", answer: "Any ordered quantity not shipped is listed as backordered per line and in total." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/purchase-order-generator", "/proforma-invoice", "/invoice-generator", "/receipt-generator"],
-    },
-    "/credit-note-generator": {
-        toolName: "Credit Note Generator",
-        pagePath: "/credit-note-generator",
-        what: "Credit Note Generator issues a credit that reduces what a customer owes on an earlier invoice. It references the original invoice, lists the credited items with tax, records the reason and states the total credit.",
-        steps: [
-            "Enter the document number, dates and who issues the credit and who receives it.",
-            "Add the original invoice number and the credited items.",
-            "Enter the reason for the credit and any tax rate.",
-            "Check the totals and the live preview.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Original invoice number is required", description: "A credit note must reference the invoice it adjusts. Enter that invoice's number." },
-            { title: "Reason for credit is required", description: "Describe why the credit is issued, for example returned goods or an overcharge." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-        ],
-        faqs: [
-            { question: "Should amounts be negative?", answer: "No. Enter positive amounts; the document is labelled as a credit and states the total credited against the original invoice." },
-            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/invoice-generator", "/receipt-generator", "/simple-bill-generator", "/proforma-invoice"],
-    },
-    "/timesheet-to-invoice": {
-        toolName: "Timesheet To Invoice",
-        pagePath: "/timesheet-to-invoice",
-        what: "Timesheet To Invoice turns logged hours into a billable invoice. Paste rows from a spreadsheet or type them in, set a default hourly rate, and it totals hours and the amount due with optional tax and discount.",
-        steps: [
-            "Paste timesheet rows (date, task, hours, optional rate) and click Import rows, or type them in.",
-            "Set a default hourly rate for rows without one.",
-            "Enter the invoice number, dates and who it is from and to.",
-            "Add tax or a discount if needed and check the totals.",
-            "Print / save as PDF, or download HTML or CSV.",
-        ],
-        errors: [
-            { title: "Rate is empty", description: "A row has no rate and no default rate is set. Enter a default hourly rate or a rate on that row." },
-            { title: "Timesheet line needs 3 columns", description: "Each pasted line needs date, task and hours separated by commas or tabs." },
-            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
-        ],
-        faqs: [
-            { question: "Can I enter hours as 1:30?", answer: "Yes. Hours accept decimals (1.5) or clock time (1:30), which both mean an hour and a half." },
-            { question: "Can I paste from Excel or Google Sheets?", answer: "Yes. Copied cells are tab-separated and are read directly; a header row is skipped." },
-            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/time-card-calculator", "/invoice-generator", "/simple-bill-generator", "/expense-report"],
-    },
-    "/uppercase": {
-        toolName: "Uppercase",
-        pagePath: "/uppercase",
-        what: "Uppercase converts the text you paste (hello world → HELLO WORLD) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
-        steps: [
-            "Type or paste your text.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/lowercase", "/title-case", "/sentence-case"],
-    },
-    "/lowercase": {
-        toolName: "Lowercase",
-        pagePath: "/lowercase",
-        what: "Lowercase converts the text you paste (HELLO World → hello world) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
-        steps: [
-            "Type or paste your text.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/uppercase", "/title-case", "/sentence-case"],
-    },
-    "/title-case": {
-        toolName: "Title Case",
-        pagePath: "/title-case",
-        what: "Title Case converts the text you paste (the lord of the rings → The Lord of the Rings) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
-        steps: [
-            "Type or paste your text.",
-            "Leave Keep acronyms ticked to preserve words like NASA or iPhone, or untick it to normalise them.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
-            { question: "Which words stay lowercase?", answer: "Short articles, conjunctions and prepositions such as a, an, the, and, of, on and to stay lowercase unless they are the first or last word or follow a colon." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/uppercase", "/lowercase", "/sentence-case"],
-    },
-    "/sentence-case": {
-        toolName: "Sentence Case",
-        pagePath: "/sentence-case",
-        what: "Sentence Case converts the text you paste (HELLO THERE. HOW ARE YOU? → Hello there. How are you?) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
-        steps: [
-            "Type or paste your text.",
-            "Leave Keep acronyms ticked to preserve words like NASA or iPhone, or untick it to normalise them.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
-            { question: "How are sentences detected?", answer: "A new sentence starts at the beginning of the text, at each new line and after ., ! or ? followed by a space. The pronoun I is always capitalised." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/uppercase", "/lowercase", "/title-case"],
-    },
-    "/camel-case": {
-        toolName: "Camel Case",
-        pagePath: "/camel-case",
-        what: "Camel Case turns phrases or existing identifiers into camel case (user first name → userFirstName). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/pascal-case", "/snake-case", "/kebab-case"],
-    },
-    "/pascal-case": {
-        toolName: "Pascal Case",
-        pagePath: "/pascal-case",
-        what: "Pascal Case turns phrases or existing identifiers into pascal case (user first name → UserFirstName). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/snake-case", "/kebab-case"],
-    },
-    "/snake-case": {
-        toolName: "Snake Case",
-        pagePath: "/snake-case",
-        what: "Snake Case turns phrases or existing identifiers into snake case (userFirstName → user_first_name). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/kebab-case"],
-    },
-    "/kebab-case": {
-        toolName: "Kebab Case",
-        pagePath: "/kebab-case",
-        what: "Kebab Case turns phrases or existing identifiers into kebab case (User First Name → user-first-name). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
-    },
-    "/constant-case": {
-        toolName: "Constant Case",
-        pagePath: "/constant-case",
-        what: "Constant Case turns phrases or existing identifiers into constant case (maxRetryCount → MAX_RETRY_COUNT). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
-    },
-    "/dot-case": {
-        toolName: "Dot Case",
-        pagePath: "/dot-case",
-        what: "Dot Case turns phrases or existing identifiers into dot case (appSettingsTheme → app.settings.theme). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
-    },
-    "/path-case": {
-        toolName: "Path Case",
-        pagePath: "/path-case",
-        what: "Path Case turns phrases or existing identifiers into path case (User Profile Settings → user/profile/settings). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
-        steps: [
-            "Type or paste phrases or identifiers, one per line.",
-            "Optionally tick Remove accents to get plain ASCII names.",
-            "Read the converted result as you type.",
-            "Copy the result or download it as a .txt file.",
-        ],
-        errors: [
-            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
-            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
-        ],
-        faqs: [
-            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
-            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
-            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
-        ],
-        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
-    },
-    "/sort-lines": {
-        toolName: "Sort Lines",
-        pagePath: "/sort-lines",
-        what: "Sort Lines reorders every line of your text. Choose alphabetical, natural (item2 before item10), numeric or length order, flip the direction, and decide whether case matters.",
-        steps: [
-            "Paste your list into the input box.",
-            "Pick how to sort: alphabetical, natural, numeric or length.",
-            "Tick Reverse order or Case sensitive if needed.",
-            "Copy or download the sorted lines.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-            { title: "Numbers sort as text", description: "Use Natural or Numeric mode so 10 sorts after 2." },
-        ],
-        faqs: [
-            { question: "Where do lines without a number go in numeric mode?", answer: "They are placed after all numbered lines, in alphabetical order." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace", "/find-and-replace"],
-    },
-    "/shuffle-lines": {
-        toolName: "Shuffle Lines",
-        pagePath: "/shuffle-lines",
-        what: "Shuffle Lines puts your lines in a random order using a Fisher-Yates shuffle, so every order is equally likely. Click Shuffle again for a new order.",
-        steps: [
-            "Paste your lines into the input box.",
-            "Choose whether to drop empty lines.",
-            "Click Shuffle again until you like the order.",
-            "Copy or download the result.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "Is the shuffle fair?", answer: "Yes. It uses the Fisher-Yates algorithm, which gives every ordering the same chance." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace"],
-    },
-    "/reverse-lines": {
-        toolName: "Reverse Lines",
-        pagePath: "/reverse-lines",
-        what: "Reverse Lines turns your text upside down line by line. You can also mirror the characters inside each line; emoji stay intact.",
-        steps: [
-            "Paste your text.",
-            "Optionally tick Also reverse characters in each line.",
-            "Copy or download the reversed text.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "Does it break emoji when reversing characters?", answer: "No. Characters are reversed by code point, so emoji are kept whole." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace"],
-    },
-    "/remove-duplicate-lines": {
-        toolName: "Remove Duplicate Lines",
-        pagePath: "/remove-duplicate-lines",
-        what: "Remove Duplicate Lines keeps one copy of each line and tells you how many were removed. Matching can ignore case and surrounding spaces, and you can keep the first or last occurrence.",
-        steps: [
-            "Paste your list.",
-            "Choose whether to keep the first or last occurrence.",
-            "Set Case sensitive and whitespace options.",
-            "Copy or download the unique lines.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-            { title: "Near-duplicates still shown", description: "Turn off Case sensitive or turn on Ignore leading and trailing spaces." },
-        ],
-        faqs: [
-            { question: "Does it keep the original order?", answer: "Yes. Unique lines stay in the order they first (or last) appeared." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/sort-lines", "/remove-empty-lines", "/trim-whitespace", "/find-and-replace"],
-    },
-    "/remove-empty-lines": {
-        toolName: "Remove Empty Lines",
-        pagePath: "/remove-empty-lines",
-        what: "Remove Empty Lines deletes blank lines, including lines that contain only spaces or tabs. You can instead keep single blank lines between paragraphs.",
-        steps: [
-            "Paste your text.",
-            "Choose whether whitespace-only lines count as empty.",
-            "Optionally keep single blank lines between paragraphs.",
-            "Copy or download the result.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "Can I keep paragraph breaks?", answer: "Yes. Tick Keep single blank lines between paragraphs to collapse runs of blank lines into one." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/trim-whitespace", "/find-and-replace"],
-    },
-    "/trim-whitespace": {
-        toolName: "Trim Whitespace",
-        pagePath: "/trim-whitespace",
-        what: "Trim Whitespace strips spaces and tabs from the start, the end or both ends of every line, and can drop blank lines at the top and bottom of the text.",
-        steps: [
-            "Paste your text.",
-            "Choose to trim both ends, the start or the end.",
-            "Copy or download the trimmed text.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-            { title: "Spaces inside lines remain", description: "Trimming only touches line ends; use Remove Extra Spaces to collapse inner spaces." },
-        ],
-        faqs: [
-            { question: "Does it remove spaces between words?", answer: "No, only at line starts and ends. Use Remove Extra Spaces for double spaces." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/remove-extra-spaces", "/remove-empty-lines", "/sort-lines", "/find-and-replace"],
-    },
-    "/remove-extra-spaces": {
-        toolName: "Remove Extra Spaces",
-        pagePath: "/remove-extra-spaces",
-        what: "Remove Extra Spaces replaces runs of spaces with a single space line by line, so paragraphs and line breaks stay. It can also convert tabs and non-breaking spaces and fix spaces before punctuation.",
-        steps: [
-            "Paste your text.",
-            "Choose whether to convert tabs and trim each line.",
-            "Optionally remove spaces before punctuation.",
-            "Copy or download the cleaned text.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "Are line breaks kept?", answer: "Yes. Only spaces within each line are collapsed." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/trim-whitespace", "/remove-empty-lines", "/find-and-replace", "/word-counter"],
-    },
-    "/line-numbers": {
-        toolName: "Line Numbers",
-        pagePath: "/line-numbers",
-        what: "Line Numbers prefixes each line with a number. Set the starting number and step, pick a separator, pad numbers to equal width and optionally skip empty lines.",
-        steps: [
-            "Paste your text.",
-            "Set Start at and Step.",
-            "Choose a separator and padding.",
-            "Copy or download the numbered text.",
-        ],
-        errors: [
-            { title: "Start must be a whole number", description: "Enter an integer such as 1 or 0 in Start at." },
-            { title: "Step must be a non-zero whole number", description: "Enter an integer such as 1, 2 or -1 in Step." },
-        ],
-        faqs: [
-            { question: "Can I count down?", answer: "Yes. Use a negative step such as -1." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/add-prefix-suffix", "/line-counter", "/sort-lines", "/remove-empty-lines"],
-    },
-    "/add-prefix-suffix": {
-        toolName: "Add Prefix Suffix",
-        pagePath: "/add-prefix-suffix",
-        what: "Add Prefix Suffix wraps every line with the text you choose, for example to quote list items, add trailing commas for code, or turn lines into bullets.",
-        steps: [
-            "Paste your lines.",
-            "Type a prefix, a suffix or both.",
-            "Choose whether to skip empty lines.",
-            "Copy or download the result.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "How do I make a quoted, comma-separated list?", answer: "Use ' as the prefix and ', as the suffix." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/line-numbers", "/sort-lines", "/remove-duplicate-lines", "/find-and-replace"],
-    },
-    "/character-counter": {
-        toolName: "Character Counter",
-        pagePath: "/character-counter",
-        what: "Character Counter counts characters as you type, with and without spaces, and breaks down letters, digits, spaces and punctuation. Set a limit to see how many characters are left.",
-        steps: [
-            "Paste or type your text.",
-            "Optionally enter a character limit.",
-            "Read the counts, then copy or download them.",
-        ],
-        errors: [
-            { title: "Character limit must be a positive whole number", description: "Enter a value such as 280, or leave the field empty." },
-        ],
-        faqs: [
-            { question: "Do emoji count as one character?", answer: "Yes. Each visible character, including emoji, counts once; the UTF-8 byte size is shown separately." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/word-counter", "/sentence-counter", "/paragraph-counter", "/line-counter"],
-    },
-    "/sentence-counter": {
-        toolName: "Sentence Counter",
-        pagePath: "/sentence-counter",
-        what: "Sentence Counter splits text into sentences while ignoring common abbreviations and decimals, then reports average, longest and shortest sentence length plus question and exclamation counts.",
-        steps: [
-            "Paste your text.",
-            "Read the sentence count and length stats.",
-            "Copy or download the results.",
-        ],
-        errors: [
-            { title: "Count looks too high", description: "Unusual abbreviations followed by a period may be treated as sentence ends." },
-        ],
-        faqs: [
-            { question: "Does Dr. or 3.5 end a sentence?", answer: "No. Common abbreviations and decimal numbers are ignored." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/word-counter", "/character-counter", "/paragraph-counter", "/line-counter"],
-    },
-    "/paragraph-counter": {
-        toolName: "Paragraph Counter",
-        pagePath: "/paragraph-counter",
-        what: "Paragraph Counter counts paragraphs separated by blank lines, or by every line break if you choose, and shows words per paragraph.",
-        steps: [
-            "Paste your text.",
-            "Choose whether each line break starts a new paragraph.",
-            "Read the stats, then copy or download them.",
-        ],
-        errors: [
-            { title: "Everything counts as one paragraph", description: "Separate paragraphs with a blank line, or tick Count every line break as a new paragraph." },
-        ],
-        faqs: [
-            { question: "What separates paragraphs?", answer: "By default a blank line; optionally every line break." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/line-counter"],
-    },
-    "/line-counter": {
-        toolName: "Line Counter",
-        pagePath: "/line-counter",
-        what: "Line Counter counts every line in your text, splits them into empty and non-empty, counts unique lines and reports the longest and average line length.",
-        steps: [
-            "Paste your text.",
-            "Read the line counts.",
-            "Copy or download the results.",
-        ],
-        errors: [
-            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
-        ],
-        faqs: [
-            { question: "Does it handle Windows line endings?", answer: "Yes. CRLF, LF and CR endings are all counted correctly." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/paragraph-counter"],
-    },
-    "/reading-time-calculator": {
-        toolName: "Reading Time Calculator",
-        pagePath: "/reading-time-calculator",
-        what: "Reading Time Calculator estimates silent reading time and speaking time from the word count. Adjust both speeds to match your audience.",
-        steps: [
-            "Paste your text.",
-            "Adjust reading and speaking speeds if needed.",
-            "Read the estimates, then copy or download them.",
-        ],
-        errors: [
-            { title: "Reading speed must be a positive number", description: "Enter a words-per-minute value above zero, such as 238." },
-        ],
-        faqs: [
-            { question: "What speed is used by default?", answer: "238 words per minute for silent reading and 150 for speaking, typical adult averages." },
-            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
-        ],
-        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/paragraph-counter"],
-    },
-    "/discount-calculator": {
-        toolName: "Discount Calculator",
-        pagePath: "/discount-calculator",
-        what: "Work out the sale price, how much you save and the final price after tax.",
-        steps: [
-          "Enter the original price.",
-          "Enter the discount percentage.",
-          "Optionally add a sales tax rate.",
-          "Read the savings, sale price and final price."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "The saving is the price times the discount percentage. Tax, if given, is applied to the discounted price." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/vat-sales-tax-calculator","/profit-margin-calculator"],
-    },
-    "/cagr-calculator": {
-        toolName: "CAGR Calculator",
-        pagePath: "/cagr-calculator",
-        what: "Calculate the compound annual growth rate between a beginning and ending value.",
-        steps: [
-          "Enter the beginning value.",
-          "Enter the ending value.",
-          "Enter the number of years.",
-          "Read the CAGR and total growth."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "CAGR is (ending value ÷ beginning value)^(1 ÷ years) − 1, the steady yearly rate that turns the start value into the end value." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/compound-interest-calculator","/roi-calculator"],
-    },
-    "/ctr-calculator": {
-        toolName: "CTR Calculator",
-        pagePath: "/ctr-calculator",
-        what: "Calculate click-through rate from clicks and impressions.",
-        steps: [
-          "Enter the number of clicks.",
-          "Enter the number of impressions.",
-          "Read the click-through rate."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "CTR is clicks divided by impressions, shown as a percentage." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/cpc-calculator","/cpm-calculator"],
-    },
-    "/cpm-calculator": {
-        toolName: "CPM Calculator",
-        pagePath: "/cpm-calculator",
-        what: "Calculate the cost per thousand impressions of an ad campaign.",
-        steps: [
-          "Enter the campaign cost.",
-          "Enter the number of impressions.",
-          "Read the CPM."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "CPM is the cost divided by impressions, multiplied by 1,000." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/cpc-calculator","/ctr-calculator"],
-    },
-    "/cpc-calculator": {
-        toolName: "CPC Calculator",
-        pagePath: "/cpc-calculator",
-        what: "Calculate the cost per click of an ad campaign.",
-        steps: [
-          "Enter the campaign cost.",
-          "Enter the number of clicks.",
-          "Read the cost per click."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "CPC is the total cost divided by the number of clicks." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/cpm-calculator","/ctr-calculator"],
-    },
-    "/conversion-rate-calculator": {
-        toolName: "Conversion Rate Calculator",
-        pagePath: "/conversion-rate-calculator",
-        what: "Calculate the conversion rate, and revenue per visitor and per conversion.",
-        steps: [
-          "Enter the number of visitors.",
-          "Enter the number of conversions.",
-          "Optionally enter the revenue.",
-          "Read the conversion rate."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "The conversion rate is conversions divided by visitors, shown as a percentage." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/ctr-calculator","/roas-calculator"],
-    },
-    "/compound-interest-calculator": {
-        toolName: "Compound Interest Calculator",
-        pagePath: "/compound-interest-calculator",
-        what: "Project the future value of savings with compound interest and monthly contributions.",
-        steps: [
-          "Enter the initial deposit.",
-          "Enter the annual interest rate and number of years.",
-          "Choose how often interest compounds.",
-          "Optionally add a monthly contribution.",
-          "Read the future value and interest earned."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Each period the balance grows by the annual rate divided by the number of compounding periods, then the contribution for that period is added." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/simple-interest-calculator","/cagr-calculator"],
-    },
-    "/commission-calculator": {
-        toolName: "Commission Calculator",
-        pagePath: "/commission-calculator",
-        what: "Calculate sales commission and total pay with an optional base salary.",
-        steps: [
-          "Enter the sales amount.",
-          "Enter the commission rate.",
-          "Optionally add base pay.",
-          "Read the commission and total pay."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Commission is the sales amount times the commission rate. Total pay adds any base pay." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/salary-converter","/profit-margin-calculator"],
-    },
-    "/break-even-calculator": {
-        toolName: "Break-Even Calculator",
-        pagePath: "/break-even-calculator",
-        what: "Find how many units you must sell to cover fixed costs.",
-        steps: [
-          "Enter fixed costs.",
-          "Enter the price per unit.",
-          "Enter the variable cost per unit.",
-          "Read the break-even units and revenue."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Break-even units are fixed costs divided by the contribution margin (price minus variable cost), rounded up to a whole unit." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/profit-margin-calculator","/payback-period-calculator"],
-    },
-    "/loan-calculator": {
-        toolName: "Loan Calculator",
-        pagePath: "/loan-calculator",
-        what: "Calculate the monthly payment, total paid and total interest of a loan.",
-        steps: [
-          "Enter the loan amount.",
-          "Enter the annual interest rate.",
-          "Enter the loan term in years.",
-          "Read the monthly payment and total interest."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "The monthly payment uses the standard amortization formula with the annual rate divided by 12." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/mortgage-calculator","/emi-calculator"],
-    },
-    "/inflation-calculator": {
-        toolName: "Inflation Calculator",
-        pagePath: "/inflation-calculator",
-        what: "See how inflation changes prices and purchasing power over time.",
-        steps: [
-          "Enter an amount.",
-          "Enter the expected annual inflation rate.",
-          "Enter the number of years.",
-          "Read the future cost and purchasing power."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Prices grow by (1 + rate)^years. Purchasing power is the amount divided by that same factor." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/compound-interest-calculator","/savings-goal-calculator"],
-    },
-    "/meeting-cost-calculator": {
-        toolName: "Meeting Cost Calculator",
-        pagePath: "/meeting-cost-calculator",
-        what: "Estimate what a meeting costs from attendees, hourly cost and duration.",
-        steps: [
-          "Enter the number of attendees.",
-          "Enter the average hourly cost per person.",
-          "Enter the meeting length in minutes.",
-          "Optionally enter how often it repeats each week."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Cost is attendees × hourly cost × hours. A weekly repeat count gives a 52-week yearly cost." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/salary-converter","/freelance-rate-calculator"],
-    },
-    "/freelance-rate-calculator": {
-        toolName: "Freelance Rate Calculator",
-        pagePath: "/freelance-rate-calculator",
-        what: "Work out the hourly and day rate you need to reach a target income.",
-        steps: [
-          "Enter your target take-home income.",
-          "Add yearly business expenses and your tax rate.",
-          "Enter billable hours per week and working weeks per year.",
-          "Read the hourly and day rate."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Revenue needed is income ÷ (1 − tax rate) plus expenses. Divide that by billable hours per year for the hourly rate." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/salary-converter","/meeting-cost-calculator"],
-    },
-    "/eoq-calculator": {
-        toolName: "EOQ Calculator",
-        pagePath: "/eoq-calculator",
-        what: "Calculate the economic order quantity that minimises ordering and holding costs.",
-        steps: [
-          "Enter annual demand in units.",
-          "Enter the cost of placing one order.",
-          "Enter the yearly holding cost per unit.",
-          "Read the EOQ and orders per year."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "EOQ is the square root of (2 × annual demand × cost per order ÷ holding cost per unit)." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/break-even-calculator","/profit-margin-calculator"],
-    },
-    "/depreciation-calculator": {
-        toolName: "Depreciation Calculator",
-        pagePath: "/depreciation-calculator",
-        what: "Build a straight-line or double-declining balance depreciation schedule.",
-        steps: [
-          "Enter the asset cost and salvage value.",
-          "Enter the useful life in years.",
-          "Choose a method.",
-          "Read the yearly depreciation and book value."
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is it calculated?", answer: "Straight line spreads (cost − salvage) evenly. Double-declining applies twice the straight-line rate to the remaining book value, never going below salvage." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/payback-period-calculator","/npv-irr-calculator"],
-    },
-    "/tip-calculator": {
-        toolName: "Tip Calculator",
-        pagePath: "/tip-calculator",
-        what: "Enter a bill amount, a tip percentage and how many people are paying to see the tip, the total and what each person owes.",
-        steps: [
-            "Enter the bill amount.",
-            "Set the tip percentage.",
-            "Enter how many people are splitting the bill.",
-            "Read the tip, total and per-person amounts.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is the tip calculated?", answer: "The tip is the bill multiplied by the tip percentage. The total is the bill plus the tip, and both are divided evenly by the number of people." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/split-bill-calculator", "/markup-calculator"],
-    },
-    "/simple-interest-calculator": {
-        toolName: "Simple Interest Calculator",
-        pagePath: "/simple-interest-calculator",
-        what: "Calculate simple interest on a principal at an annual rate over a number of years, along with the total amount due and the interest per year.",
-        steps: [
-            "Enter the principal.",
-            "Enter the annual interest rate.",
-            "Enter the time in years (decimals allowed).",
-            "Read the interest and total amount.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is the simple interest formula?", answer: "Interest = Principal × Rate × Time ÷ 100. Unlike compound interest, interest is never added back to the principal." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/emi-calculator", "/rule-of-72"],
-    },
-    "/savings-goal-calculator": {
-        toolName: "Savings Goal Calculator",
-        pagePath: "/savings-goal-calculator",
-        what: "Enter a savings goal, what you have saved already, an expected annual return and how many months you have, and see the monthly deposit that reaches the goal.",
-        steps: [
-            "Enter your goal amount.",
-            "Enter your current savings.",
-            "Enter an expected annual return (0 for none).",
-            "Enter how many months until you need the money.",
-            "Read the monthly deposit needed.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How is interest handled?", answer: "Returns compound monthly and deposits are made at the end of each month. With a 0% return the goal is simply divided across the months." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/sip-calculator", "/net-worth-calculator"],
-    },
-    "/salary-converter": {
-        toolName: "Salary Converter",
-        pagePath: "/salary-converter",
-        what: "Enter a pay amount and its period to see the equivalent hourly, daily, weekly, bi-weekly, monthly and annual pay, based on your hours, days and weeks worked.",
-        steps: [
-            "Enter your pay amount.",
-            "Choose the period it is paid in.",
-            "Adjust hours per week, days per week and weeks per year.",
-            "Read the pay for every period.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "Is this before or after tax?", answer: "The converter works with whatever amount you enter, so it gives gross pay for gross input and net pay for net input. It does not apply taxes." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/tip-calculator", "/savings-goal-calculator"],
-    },
-    "/rule-of-72": {
-        toolName: "Rule of 72 Calculator",
-        pagePath: "/rule-of-72",
-        what: "Enter an annual rate of return to see how long money takes to double using the Rule of 72, compared with the exact compound-interest answer.",
-        steps: [
-            "Enter the annual rate of return.",
-            "Read the Rule of 72 estimate.",
-            "Compare it with the exact years and the Rule of 114 for tripling.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "How accurate is the Rule of 72?", answer: "It is a mental shortcut. It is closest to the exact answer for rates around 6% to 10%; the exact value uses ln(2) ÷ ln(1 + rate)." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/simple-interest-calculator", "/sip-calculator"],
-    },
-    "/roi-calculator": {
-        toolName: "ROI Calculator",
-        pagePath: "/roi-calculator",
-        what: "Compare what you put into an investment with what you got back to see the net gain, the ROI percentage and, with a time period, the annualized ROI.",
-        steps: [
-            "Enter the amount invested.",
-            "Enter the final value or amount returned.",
-            "Optionally enter how many years it was held.",
-            "Read the ROI and annualized ROI.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is annualized ROI?", answer: "It is the yearly compound rate that turns the amount invested into the amount returned over the period: (returned ÷ invested)^(1 ÷ years) − 1." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/roas-calculator", "/payback-period-calculator"],
-    },
-    "/roas-calculator": {
-        toolName: "ROAS Calculator",
-        pagePath: "/roas-calculator",
-        what: "Enter ad spend and the revenue it generated to get ROAS as a ratio and percentage. Add your profit margin to see break-even ROAS and profit after ad spend.",
-        steps: [
-            "Enter what you spent on ads.",
-            "Enter the revenue those ads brought in.",
-            "Optionally enter your profit margin.",
-            "Read the ROAS and break-even ROAS.",
+        examples: [
+            { title: "Up and back down are not the same", body: "From 80 to 100 is an increase of 25%. From 100 back to 80 is a decrease of only 20%, because the starting number is now larger." },
+            { title: "A discount and tax", body: "Take 20% off 250 to get 200. Then increase 200 by 10% tax to get 220. You cannot simply take 10% off 250, which would give 225." },
+            { title: "Comparing two prices", body: "For 40 and 60, the percentage difference is 40%. It compares the gap of 20 with the average of 50 and gives the same answer whichever number comes first." },
         ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is a good ROAS?", answer: "Any ROAS above your break-even ROAS (100 ÷ profit margin %) makes money after ad costs. At a 40% margin, break-even is 2.5x." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/roi-calculator", "/profit-margin-calculator"],
-    },
-    "/profit-margin-calculator": {
-        toolName: "Profit Margin Calculator",
-        pagePath: "/profit-margin-calculator",
-        what: "Enter cost and revenue to see the profit, the profit margin as a share of revenue, and the markup as a share of cost.",
-        steps: [
-            "Enter the cost.",
-            "Enter the revenue or selling price.",
-            "Read the profit, margin and markup.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is the difference between margin and markup?", answer: "Margin is profit divided by revenue; markup is profit divided by cost. A 25% markup equals a 20% margin." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/markup-calculator", "/revenue-calculator"],
-    },
-    "/payback-period-calculator": {
-        toolName: "Payback Period Calculator",
-        pagePath: "/payback-period-calculator",
-        what: "Enter an initial investment and the cash it returns each year to see how many years it takes to recover the cost, plus the discounted payback period when you add a discount rate.",
-        steps: [
-            "Enter the initial investment.",
-            "Enter the expected annual cash inflow.",
-            "Optionally enter a discount rate.",
-            "Read the payback and discounted payback periods.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What does 'Never' mean for discounted payback?", answer: "At that discount rate the present value of the inflows never adds up to the investment, so the project does not pay back in present-value terms." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/npv-irr-calculator", "/roi-calculator"],
-    },
-    "/npv-irr-calculator": {
-        toolName: "NPV and IRR Calculator",
-        pagePath: "/npv-irr-calculator",
-        what: "List cash flows starting with the initial investment at period 0 and enter a discount rate to get the net present value and the internal rate of return.",
-        steps: [
-            "Enter the discount rate.",
-            "List cash flows, starting with the initial investment as a negative number.",
-            "Read the NPV and IRR.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "When is IRR not defined?", answer: "IRR needs at least one negative and one positive cash flow. Without a sign change there is no rate where NPV is zero." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/payback-period-calculator", "/roi-calculator"],
-    },
-    "/net-worth-calculator": {
-        toolName: "Net Worth Calculator",
-        pagePath: "/net-worth-calculator",
-        what: "List what you own and what you owe, one item per line, to see total assets, total liabilities, net worth and your debt-to-asset ratio.",
-        steps: [
-            "List your assets with their values.",
-            "List your liabilities with their balances.",
-            "Read your net worth and debt-to-asset ratio.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "Is my financial data saved or sent anywhere?", answer: "No. The lists stay in this tab and are not stored or uploaded." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/savings-goal-calculator", "/mortgage-calculator"],
-    },
-    "/mortgage-calculator": {
-        toolName: "Mortgage Calculator",
-        pagePath: "/mortgage-calculator",
-        what: "Enter the home price, down payment, interest rate and term to estimate the monthly principal and interest, the full monthly payment with tax and insurance, and total interest.",
-        steps: [
-            "Enter the home price and down payment.",
-            "Enter the interest rate and loan term.",
-            "Optionally add annual property tax and insurance.",
-            "Read the monthly payment and total interest.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "Does this include PMI or HOA fees?", answer: "No. It covers principal, interest, property tax and home insurance. Add other monthly costs separately." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/emi-calculator", "/net-worth-calculator"],
-    },
-    "/emi-calculator": {
-        toolName: "EMI Calculator",
-        pagePath: "/emi-calculator",
-        what: "Enter a loan amount, annual interest rate and tenure in months to calculate the equated monthly instalment, the total interest and the total amount repaid.",
-        steps: [
-            "Enter the loan amount.",
-            "Enter the annual interest rate.",
-            "Enter the tenure in months.",
-            "Read the EMI and totals.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is an EMI?", answer: "An equated monthly instalment is the fixed monthly payment that repays a loan and its interest over the tenure." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/mortgage-calculator", "/simple-interest-calculator"],
-    },
-    "/sip-calculator": {
-        toolName: "SIP Calculator",
-        pagePath: "/sip-calculator",
-        what: "Enter a monthly investment, an expected annual return and a time period to estimate the amount invested, the returns and the future value of a SIP.",
-        steps: [
-            "Enter the monthly investment.",
-            "Enter the expected annual return.",
-            "Enter how many years you will invest.",
-            "Read the future value.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "Are SIP returns guaranteed?", answer: "No. The calculator assumes a constant return; real market returns vary from year to year." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/savings-goal-calculator", "/rule-of-72"],
-    },
-    "/vat-sales-tax-calculator": {
-        toolName: "VAT and Sales Tax Calculator",
-        pagePath: "/vat-sales-tax-calculator",
-        what: "Add VAT or sales tax to a price before tax, or extract the tax from a price that already includes it, and see the net, tax and gross amounts.",
-        steps: [
-            "Choose whether to add or remove tax.",
-            "Enter the amount.",
-            "Enter the tax rate.",
-            "Read the net, tax and gross amounts.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "Why can't I just subtract the rate to remove tax?", answer: "Tax is charged on the net price, so the net amount is gross ÷ (1 + rate). Subtracting 20% from a gross of 120 gives 96, not the correct 100." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/markup-calculator", "/profit-margin-calculator"],
-    },
-    "/saas-metrics-calculator": {
-        toolName: "SaaS Metrics Calculator",
-        pagePath: "/saas-metrics-calculator",
-        what: "Enter monthly recurring revenue, customer counts, churn, acquisition cost and gross margin to get the core SaaS unit economics in one place.",
-        steps: [
-            "Enter MRR and customers at the start of the month.",
-            "Enter how many customers churned.",
-            "Enter CAC and gross margin.",
-            "Read ARR, churn, LTV, LTV:CAC and CAC payback.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        limits: [
+            "Results are rounded for display, so add up money from the original amounts, not from rounded percentages.",
+            "Percentage change needs a starting value other than 0.",
         ],
-        faqs: [
-            { question: "How is LTV calculated?", answer: "LTV = ARPU × gross margin ÷ monthly churn rate. It is undefined when churn is zero." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/revenue-calculator", "/roi-calculator"],
-    },
-    "/revenue-calculator": {
-        toolName: "Revenue Calculator",
-        pagePath: "/revenue-calculator",
-        what: "Enter a unit price and units sold to see gross revenue, and add a discount and unit cost to see net revenue, gross profit and gross margin.",
-        steps: [
-            "Enter the price per unit.",
-            "Enter the number of units sold.",
-            "Optionally add an average discount and cost per unit.",
-            "Read revenue, profit and margin.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
-        ],
-        faqs: [
-            { question: "What is the difference between gross and net revenue here?", answer: "Gross revenue is price × units. Net revenue subtracts discounts. Gross profit then subtracts the cost of the units sold." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/profit-margin-calculator", "/saas-metrics-calculator"],
-    },
-    "/social-image-size-guide": {
-        toolName: "Social Image Size Guide",
-        pagePath: "/social-image-size-guide",
-        what: "Social Image Size Guide lists the recommended image sizes and aspect ratios for posts, stories, covers, banners, thumbnails and profile pictures on Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads. Enter your image's width and height, or drop an image, to see which placements it already fits, which need a larger image, and the exact crop for the rest. Only the image's size is read, in your browser.",
-        steps: [
-            "Pick a platform or search for a placement such as story, banner or 1080x1920.",
-            "Read the recommended size and aspect ratio in the table.",
-            "Type your image size, for example 1080x1350, or drop an image to read its size.",
-            "Check each placement: Ready, Too small, or Crop needed with the crop size.",
-        ],
-        errors: [
-            { title: "That is not a size", description: "Enter width and height in whole pixels, separated by x, ×, a comma or a space, for example 1080x1350." },
-            { title: "Could not read the image", description: "The file is not an image the browser can open. Use a PNG, JPEG, WebP, GIF or AVIF file." },
-            { title: "Too small", description: "The aspect ratio matches but the image has fewer pixels than recommended, so the platform will scale it up and it may look soft." },
-        ],
-        faqs: [
-            { question: "What does Crop needed mean?", answer: "Your image has a different aspect ratio. The tool shows the largest centred crop with the right ratio; after cropping, resize it to the recommended size." },
-            { question: "How close does the aspect ratio have to be?", answer: "Within 2%, so sizes such as 1200 × 630 and 1200 × 627 count as the same shape." },
-            { question: "Is my image uploaded?", answer: "No. Only its width and height are read, in this tab." },
-            { question: "Do these sizes change?", answer: "Platforms update them from time to time. These are the commonly recommended sizes; check the platform's help pages for anything critical." },
-        ],
-        relatedHrefs: ["/social-image-resizer", "/image-resizer", "/aspect-ratio-calculator"],
-    },
-
-    "/headline-analyzer": {
-        toolName: "Headline Analyzer",
-        pagePath: "/headline-analyzer",
-        what: "Score a headline from 0 to 100 based on word count, character length, value words, and reader engagement signals.",
-        steps: [
-            "Type or paste your headline.",
-            "Check the score, grade, word count, and character count.",
-            "Apply the suggestions to tighten length or clarity.",
-        ],
-        errors: [
-            { title: "No headline entered", description: "Enter a headline to generate a score and suggestions." },
-        ],
-        faqs: [
-            { question: "What is an ideal headline length?", answer: "Generally 6–12 words and 40–65 characters so it reads quickly without truncating in search results." },
-            { question: "Does my data leave my device?", answer: "No. Scoring runs locally in your browser." },
-        ],
-        relatedHrefs: ["/keyword-density-checker", "/meta-tag-generator"],
-    },
-
-    "/blank-character-copier": {
-        toolName: "Blank Character Copier",
-        pagePath: "/blank-character-copier",
-        what: "Copy invisible Unicode characters such as Hangul Filler (U+3164), Braille Pattern Blank (U+2800), and Zero Width Space (U+200B).",
-        steps: [
-            "Choose an invisible Unicode character and repeat count.",
-            "Click Copy Blank Text (or Copy 1 on any character row).",
-            "Paste where needed.",
-        ],
-        errors: [
-            { title: "Clipboard blocked", description: "If clipboard access is restricted, check browser permissions and try again." },
-        ],
-        faqs: [
-            { question: "Which blank character works best for bios or captions?", answer: "Hangul Filler (U+3164) and Braille Pattern Blank (U+2800) are widely preserved on social platforms." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
-    },
-
-    "/sitemap-xml-generator": {
-        toolName: "Sitemap XML Generator",
-        pagePath: "/sitemap-xml-generator",
-        what: "Build a valid sitemap.xml file from a list of HTTP or HTTPS URLs with optional lastmod, changefreq, and priority tags.",
-        steps: [
-            "Paste one URL per line into the input box.",
-            "Optionally set lastmod (YYYY-MM-DD), changefreq, and priority (0.0 to 1.0).",
-            "Copy or download the generated sitemap.xml file.",
-        ],
-        errors: [
-            { title: "Invalid URLs skipped", description: "Only valid http:// and https:// URLs without embedded credentials are included." },
-        ],
-        faqs: [
-            { question: "Are duplicate URLs removed?", answer: "Yes. Duplicate URLs are automatically deduplicated while preserving order." },
-            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
-        ],
-        relatedHrefs: ["/robots-txt-generator", "/meta-tag-generator"],
-    },
-    "/markup-calculator": {
-        toolName: "Markup Calculator",
-        pagePath: "/markup-calculator",
-        what: "Compute selling price, profit, markup percentage, and gross margin percentage from cost and either markup % or selling price.",
-        steps: [
-            "Choose whether to enter Cost + Markup % or Cost + Selling Price.",
-            "Enter your values.",
-            "Review Selling Price, Profit, Markup %, and Gross Margin %.",
-        ],
-        errors: [
-            { title: "Check your input", description: "Enter valid non-negative numbers for cost and selling price." },
-        ],
-        faqs: [
-            { question: "What is the difference between markup and gross margin?", answer: "Markup is profit divided by cost; gross margin is profit divided by selling price." },
-            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
-        ],
-        relatedHrefs: ["/split-bill-calculator", "/triangle-calculator"],
-    },
-
-    "/keyword-density-checker": {
-        toolName: "Keyword Density Checker",
-        pagePath: "/keyword-density-checker",
-        what: "Measure word counts, top single words, 2-word phrases, and target keyword density percentages for any draft.",
-        steps: [
-            "Paste your article or page copy into the text box.",
-            "Optionally enter a target keyword or phrase to measure.",
-            "Review word frequency and density percentages.",
-        ],
-        errors: [
-            { title: "Empty text", description: "Paste at least one word to calculate keyword counts and density." },
-        ],
-        faqs: [
-            { question: "Can I include common stopwords?", answer: "Yes. Uncheck 'Ignore common stopwords' to include words like 'the' and 'and' in the top list." },
-            { question: "Does my data leave my device?", answer: "No. Analysis happens locally in your browser." },
-        ],
-        relatedHrefs: ["/word-counter", "/headline-analyzer"],
-    },
-    "/triangle-calculator": {
-        toolName: "Triangle Calculator",
-        pagePath: "/triangle-calculator",
-        what: "Calculate the area of any valid triangle from its three side lengths using Heron's formula, directly in your browser.",
-        steps: [
-            "Enter the lengths of Side a, Side b, and Side c.",
-            "Ensure all three sides are positive numbers that satisfy the triangle inequality.",
-            "Read the calculated triangle area immediately.",
-        ],
-        errors: [
-            { title: "Check your input", description: "All three sides must be positive numbers, and the sum of any two sides must be greater than the third side." },
-        ],
-        faqs: [
-            { question: "How is the triangle area calculated?", answer: "It uses Heron's formula from the semiperimeter s = (a + b + c) / 2 and area = sqrt(s(s - a)(s - b)(s - c))." },
-            { question: "Does my data leave my device?", answer: "No. Everything is calculated locally in your browser." },
-        ],
-        relatedHrefs: ["/split-bill-calculator", "/time-card-calculator"],
-    },
-    "/roman-numeral-converter": {
-        toolName: "Roman Numeral Converter",
-        pagePath: "/roman-numeral-converter",
-        what: "Roman Numeral Converter turns numbers from 1 to 3999 into Roman numerals and Roman numerals back into numbers. Type either one and it works out the direction. It only accepts correctly formed numerals, so a non-standard spelling such as IIII is rejected with the correct form (IV) instead of being guessed at. Everything runs in your browser.",
-        steps: [
-            "Type a whole number from 1 to 3999, such as 2024, or a Roman numeral, such as MCMXCIV. Upper or lower case both work.",
-            "Read the result as you type. The label shows which way it converted.",
-            "Click Copy result, or Convert back to check the conversion in the other direction.",
-        ],
         errors: [
-            { title: "Outside 1 to 3999", description: "Standard Roman numerals have no zero, no negatives and nothing above MMMCMXCIX (3999). Enter a number in that range." },
-            { title: "Not a valid Roman numeral", description: "The letters are right but the form is not standard, such as IIII, VV or IC. The message shows the correct spelling when there is one." },
-            { title: "Not a Roman numeral letter", description: "Only I, V, X, L, C, D and M are Roman numerals. Remove any other letters or symbols." },
-            { title: "Enter a whole number", description: "Roman numerals have no fractions. Use a whole number, such as 12 instead of 12.5." },
+            { title: "The original value can't be 0", description: "Growth from zero has no percentage, because you would divide by zero. Give the plain change instead, such as from 0 to 15 sales." },
+            { title: "The answer looks 100 times too small", description: "Type 15 for 15%, not 0.15." },
         ],
         faqs: [
-            { question: "What is the largest Roman numeral?", answer: "In the standard form it is MMMCMXCIX, which is 3999. Larger numbers used special overline marks that are not part of the standard letters." },
-            { question: "Why is IIII rejected when some clocks use it?", answer: "Clock faces often use IIII for decoration, but the standard form of 4 is IV. This tool checks numerals strictly, so it tells you the standard spelling." },
-            { question: "How do I write a year in Roman numerals?", answer: "Type the year, for example 2024, and read MMXXIV. Type a numeral from a film or building, such as MCMXCIV, to get the year back (1994)." },
-            { question: "Is anything uploaded?", answer: "No. The conversion runs in your browser." },
+            { question: "What is the difference between percent and percentage points?", answer: "If a rate goes from 4% to 5%, it rose by 1 percentage point but by 25 percent. News reports often mix up the two." },
+            { question: "How do I find the price before a discount?", answer: "Divide by what is left. If 200 is the price after 20% off, the original was 200 ÷ 0.8 = 250." },
+            { question: "When should I use difference instead of change?", answer: "Use change when one value came first, such as last year and this year. Use difference when neither is the starting point, such as prices in two shops." },
         ],
-        relatedHrefs: ["/unit-converter", "/case-converter", "/time-calculator"],
-    },
-    "/split-bill-calculator": {
-        toolName: "Split Bill Calculator",
-        pagePath: "/split-bill-calculator",
-        what: "Split a bill and optional tip evenly between a group. Any remainder is distributed in whole cents so the individual amounts add up to the total.",
-        steps: ["Enter the bill amount.","Enter a tip percentage, or leave it at zero.","Enter the number of people.","Review the total and each share."],
-        errors: [{ title: "Check your input", description: "Use a non-negative amount with up to two decimal places and a whole number of people from 1 to 1000." }],
-        faqs: [{ question: "How are fractional cents handled?", answer: "The tip is rounded to cents and any remaining cents are assigned to individual shares." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
-        relatedHrefs: ["/word-counter", "/case-converter"],
-    },
-    "/meta-tag-generator": {
-        toolName: "Meta Tag Generator",
-        pagePath: "/meta-tag-generator",
-        what: "Create HTML title and description tags along with Open Graph metadata for a page. Optional absolute URLs add canonical and social image tags.",
-        steps: ["Enter a title and description.","Optionally enter your page and image URLs.","Review the generated HTML tags.","Copy the tags into the head of your page."],
-        errors: [{ title: "Check your input", description: "Enter a title and description, and use absolute HTTP or HTTPS URLs without credentials." }],
-        faqs: [{ question: "Are special characters escaped?", answer: "Yes. The generator escapes HTML special characters in titles, descriptions and URLs." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
-        relatedHrefs: ["/word-counter", "/case-converter"],
-    },
-    "/fancy-to-plain-text": {
-        toolName: "Fancy to Plain Text",
-        pagePath: "/fancy-to-plain-text",
-        what: "Normalize compatible Unicode styles into ordinary characters using Unicode compatibility normalization. Optional overlay removal strips common strike and underline marks.",
-        steps: ["Paste styled text into the input.","Optionally remove common overlays.","Review the normalized result.","Copy the result or clear the input."],
-        errors: [{ title: "Check your input", description: "Some decorative characters have no compatibility equivalent and remain unchanged." }],
-        faqs: [{ question: "Does normalization change anything else?", answer: "It can change ligatures and full-width characters as well as supported styled text." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
-        relatedHrefs: ["/word-counter", "/case-converter"],
-    },
-    "/hashtag-formatter": {
-        toolName: "Hashtag Formatter",
-        pagePath: "/hashtag-formatter",
-        what: "Format lists of words and hashtags for posts. Choose spaces or new lines and optionally remove duplicates without sending text to a server.",
-        steps: ["Enter words or hashtags separated by spaces, commas or new lines.","Choose how to separate the output.","Choose whether to remove duplicates.","Copy the formatted hashtags."],
-        errors: [{ title: "Check your input", description: "Use only letters, digits and underscores, with at least one letter or underscore per tag." }],
-        faqs: [{ question: "Does this add hashtags automatically?", answer: "Yes. Each accepted word or tag is prefixed with a single hash sign." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
-        relatedHrefs: ["/word-counter", "/case-converter"],
+        relatedHrefs: ["/unit-converter", "/time", "/word-counter"],
     },
-
-
 
     "/html-preview": {
         toolName: "HTML Live Preview",
@@ -11297,7 +703,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/xml-formatter", "/svg-viewer", "/editor"],
     },
 
-
     "/csv-viewer": {
         toolName: "CSV Viewer",
         pagePath: "/csv-viewer",
@@ -11321,7 +726,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/json-formatter", "/dummy", "/editor"],
     },
-
 
     "/android-xml-viewer": {
         toolName: "Android XML Viewer",
@@ -11416,7 +820,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
     "/password": {
         toolName: "Password Tool",
         pagePath: "/password",
-        what: "The Password Tool has two parts: a generator that creates strong random passwords with configurable length and character sets, and a hash cracker that checks a password against a database of the top 1 million leaked passwords — entirely offline, using WebAssembly.",
+        what: "The Password Tool has two parts: a generator that creates strong random passwords with configurable length and character sets, and a hash cracker that checks a password against a list of 10,000 common leaked passwords — entirely offline, using WebAssembly.",
         steps: [
             "Open the Generator tab to create a new password, adjusting length and character options as needed.",
             "Review the strength assessment shown alongside the generated password.",
@@ -11425,13 +829,13 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             "Copy the result you need.",
         ],
         errors: [
-            { title: "\"Initializing engine and loading databases...\" never finishes", description: "This step downloads a WebAssembly module and a roughly 1M-entry password list; a slow connection or blocked request can leave it stuck. Try refreshing the page." },
-            { title: "Password not found in database", description: "This means the password wasn't in the top 1 million most common leaked passwords, not that it's necessarily strong — always check the strength meter as well." },
+            { title: "\"Initializing engine and loading databases...\" never finishes", description: "This step downloads a WebAssembly module and a list of 10,000 passwords; a slow connection or blocked request can leave it stuck. Try refreshing the page." },
+            { title: "Password not found in database", description: "This means the password wasn't among the 10,000 common leaked passwords in the list, not that it's necessarily strong — always check the strength meter as well." },
         ],
         faqs: [
             { question: "Does the hash cracker send my password to a server?", answer: "No, the comparison runs locally in your browser via WebAssembly against a downloaded password list — nothing you type is transmitted." },
             { question: "How is password strength calculated?", answer: "It's based on length and character variety (uppercase, lowercase, numbers, symbols), shown alongside each generated password." },
-            { question: "What does it mean if my password isn't found in the cracker?", answer: "It means it isn't one of the million most commonly leaked passwords, which is a good sign, but strength still depends on length and randomness." },
+            { question: "What does it mean if my password isn't found in the cracker?", answer: "It means it isn't one of the 10,000 common leaked passwords in the list, which is a good sign, but strength still depends on length and randomness." },
             { question: "Can I generate a password without symbols?", answer: "Yes, character set options (letters, numbers, symbols) are configurable in the Generator tab." },
         ],
         relatedHrefs: ["/crypto", "/time"],
@@ -11661,7 +1065,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
     "/qr": {
         toolName: "QR Code Generator",
         pagePath: "/qr",
-        what: "The QR Code Generator turns a link, plain text, an email address, a phone number or Wi-Fi login details into a QR code you can print or share. You pick the colors, see a live preview as you type, and download the code as a PNG (256 to 1024 pixels) or as a scalable SVG for print. The code is drawn in your browser, so the Wi-Fi password or link you enter is never sent anywhere.",
+        what: "The QR Code Generator turns a link, plain text, an email address, a phone number or Wi-Fi login details into a QR code you can print or share. You pick the colors, see a live preview as you type, and download the code as a PNG (up to 4096 pixels) or as a scalable SVG for print. The code is drawn in your browser, so the Wi-Fi password or link you enter is never sent anywhere.",
         steps: [
             "Choose what the code should hold: Text or URL, Email, Phone, or Wi-Fi.",
             "For a list, choose One per line to get a code for every line. For very long text, choose Split long text.",
@@ -11679,7 +1083,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Do these QR codes expire?", answer: "No. The data is stored in the code itself, not on a server, so the code works for as long as the link or text inside it is valid." },
             { question: "PNG or SVG: which should I download?", answer: "PNG is easiest for documents, chats and websites. SVG is a vector file that stays sharp at any size, so use it for posters and print." },
         ],
-        relatedHrefs: ["/crypto","/password","/encoder-decoder","/image-editor"],
+        relatedHrefs: ["/crypto", "/password", "/encoder-decoder", "/image-editor"],
     },
 
     "/api-client": {
@@ -11704,7 +1108,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I export a request to use elsewhere?", answer: "Yes. Copy it as a cURL command and paste it into a terminal, a script or another API tool." },
             { question: "Is it safe to use API keys here?", answer: "Keys are sent only to the API you call and kept only in this browser's history. Avoid production secrets on a shared computer, and clear the history when you are done." },
         ],
-        relatedHrefs: ["/json-formatter","/encoder-decoder","/signature"],
+        relatedHrefs: ["/json-formatter", "/encoder-decoder", "/signature"],
     },
 
     "/signature": {
@@ -11728,7 +1132,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Which algorithm should I pick?", answer: "Ed25519 gives short keys and fast signatures. ECDSA P-256 is the most widely supported. RSA-PSS suits systems that require RSA." },
             { question: "What does a valid result prove?", answer: "That this exact data was signed by whoever holds the private key matching the public key. It does not prove who that person is; that needs a certificate or another trusted way to share the public key." },
         ],
-        relatedHrefs: ["/hash-generator","/crypto","/password","/encoder-decoder"],
+        relatedHrefs: ["/hash-generator", "/crypto", "/password", "/encoder-decoder"],
     },
 
     "/ai-image-checker": {
@@ -11817,7 +1221,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How is reading time calculated?", answer: "Word count divided by 238, a common average adult reading speed, rounded to whole minutes." },
             { question: "Is my text stored or uploaded?", answer: "No. Counting happens in your browser and nothing is saved." },
         ],
-        relatedHrefs: ["/case-converter", "/markdown-preview", "/extract-emails"],
+        relatedHrefs: ["/case-converter", "/markdown-preview", "/text-tools"],
     },
 
     "/case-converter": {
@@ -11837,9 +1241,8 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "When should I use snake_case or kebab-case?", answer: "snake_case is common for Python variables and database columns; kebab-case for URLs, CSS classes and file names. CONSTANT_CASE is used for constants and environment variables." },
             { question: "Is my text uploaded?", answer: "No. It is converted in your browser tab." },
         ],
-        relatedHrefs: ["/word-counter","/encoder-decoder"],
+        relatedHrefs: ["/word-counter", "/encoder-decoder"],
     },
-
 
     "/hash-generator": {
         toolName: "Hash Generator",
@@ -11860,9 +1263,8 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I hash passwords with SHA-256?", answer: "Not for storage. Passwords need a slow, salted algorithm such as bcrypt, scrypt or Argon2. Plain SHA hashes are too fast to resist guessing." },
             { question: "Is MD5 supported?", answer: "No. MD5 is not in the browser's Web Crypto API and is unsafe for security. Use SHA-256." },
         ],
-        relatedHrefs: ["/encoder-decoder","/signature","/password","/crypto"],
+        relatedHrefs: ["/encoder-decoder", "/signature", "/password", "/crypto"],
     },
-
 
     "/zip-extractor": {
         toolName: "ZIP Extractor",
@@ -11883,104 +1285,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/zip-maker", "/pdf-editor"],
     },
-
-    "/bold-text-generator": {
-        toolName: "Bold Text Generator",
-        pagePath: "/bold-text-generator",
-        what: "The Bold Text Generator turns ordinary letters and numbers into Unicode Mathematical Bold characters, in a serif (𝐀𝐛𝐜) or sans-serif (𝗔𝗯𝗰) style. Because the result is made of real Unicode characters rather than formatting, it stays bold when you paste it into places that don't support styling, such as social media bios, posts, comments and usernames. Letters A–Z, a–z and digits 0–9 are converted; punctuation, spaces, emoji and accented letters are kept exactly as typed.",
-        steps: [
-            "Type or paste your text into the Text box.",
-            "Choose Bold serif or Bold sans serif in the Style menu.",
-            "Read the converted result in the Bold text box as you type.",
-            "Press Copy and paste the bold text wherever you need it.",
-            "Press Clear to start again with new text.",
-        ],
-        errors: [
-            { title: "Some characters are not bold", description: "Only the 26 basic Latin letters and the digits 0–9 have bold Unicode equivalents. Accented letters (é, ñ), other alphabets, punctuation and emoji are left unchanged on purpose." },
-            { title: "Could not copy", description: "Some browsers block clipboard access in private windows or on insecure pages. Select the text in the Bold text box and copy it with Ctrl+C or Cmd+C instead." },
-        ],
-        faqs: [
-            { question: "Will the bold text work on Instagram, X or LinkedIn?", answer: "Usually, yes. The characters are standard Unicode, so any app that displays Unicode shows them. A few fonts lack these symbols and show empty boxes instead." },
-            { question: "Is Unicode bold text accessible?", answer: "Not always. Screen readers may read each character by its Unicode name or skip it, so avoid using it for important information or whole paragraphs." },
-            { question: "Can search engines read the bold text?", answer: "Search engines treat these as different characters from normal letters, so a word written in Unicode bold may not match searches for that word. Keep key words in plain text." },
-            { question: "Is my text sent anywhere?", answer: "No. The conversion is a simple character mapping that runs in your browser; nothing is uploaded." },
-        ],
-        relatedHrefs: ["/cursive-text-generator", "/bubble-text-generator", "/case-converter", "/word-counter"],
-    },
-
-    "/cursive-text-generator": {
-        toolName: "Cursive Text Generator",
-        pagePath: "/cursive-text-generator",
-        what: "The Cursive Text Generator converts plain text into Unicode script and calligraphy-style characters: Mathematical Script (𝒜𝒷𝒸), Bold Script (𝓐𝓫𝓬), Italic Serif, Bold Italic and Gothic Fraktur. Each style is a set of real Unicode characters, so the result keeps its look when pasted into bios, captions, messages and usernames that don't allow formatting. You can compare every style at once, change the letter case and turn digits bold.",
-        steps: [
-            "Type or paste your text into the input box.",
-            "Pick a style, or scan the live comparison to see your text in every style at once.",
-            "Optionally change the case (keep as typed, Title Case, lower case or UPPER CASE) and choose whether digits turn bold.",
-            "Copy the style you like with one click.",
-            "Download the result as a .txt file if you want to keep it.",
-        ],
-        errors: [
-            { title: "Some letters look plain", description: "Not every character has a script version. Punctuation, emoji, accented letters and other alphabets are kept unchanged." },
-            { title: "Boxes or question marks after pasting", description: "The app or font you pasted into doesn't include these Unicode symbols. Try a different style; Bold Script and Bold Italic are the most widely supported." },
-        ],
-        faqs: [
-            { question: "Is this a real cursive font?", answer: "No. It swaps each letter for a look-alike Unicode character, which is why it works in places where you can't choose a font." },
-            { question: "Can screen readers read cursive Unicode text?", answer: "Often not well. Some read the characters one by one by their Unicode names, so keep important text in plain letters." },
-            { question: "Which style works on the most platforms?", answer: "Bold Script and Bold Italic display on most modern phones and browsers. Gothic Fraktur is the most likely to show as boxes on older devices." },
-            { question: "Does my text leave my device?", answer: "No. All conversion happens in your browser tab." },
-        ],
-        relatedHrefs: ["/bold-text-generator", "/bubble-text-generator", "/case-converter"],
-    },
-
-    "/robots-txt-generator": {
-        toolName: "Robots.txt Generator",
-        pagePath: "/robots-txt-generator",
-        what: "The Robots.txt Generator builds a valid robots.txt file that tells search engine crawlers which parts of your site they may visit. You set a user agent (* for all crawlers, or a name such as Googlebot), list the paths to allow and disallow, and optionally add your sitemap URL. The tool checks every line as you type, so the file you copy or download follows the robots.txt standard (RFC 9309).",
-        steps: [
-            "Enter the crawler in User agent: * for every crawler, or a name like Googlebot.",
-            "Add the paths to allow and to disallow, one per line, each starting with /.",
-            "Optionally enter the full URL of your XML sitemap.",
-            "Check the generated file in the robots.txt box.",
-            "Copy it, or download robots.txt and upload it to the root of your site (https://example.com/robots.txt).",
-        ],
-        errors: [
-            { title: "Paths must start with / and contain no spaces or #", description: "Each Allow or Disallow line must be a path on your site, such as /private or /*.pdf$. Remove the domain, spaces and anything after #." },
-            { title: "Enter an absolute HTTP or HTTPS sitemap URL", description: "The sitemap line needs a complete address such as https://example.com/sitemap.xml, without a username, password or #fragment." },
-            { title: "Enter * or a crawler name", description: "The user agent may only contain letters, numbers, hyphens and underscores, or be a single *." },
-        ],
-        faqs: [
-            { question: "What happens if I leave every path empty?", answer: "The file contains an empty Disallow: line, which allows crawlers to visit the whole site." },
-            { question: "Does robots.txt keep a page out of Google?", answer: "No. It stops crawling, not indexing; a blocked page can still be listed if other sites link to it. Use a noindex meta tag on a crawlable page to keep it out of search results." },
-            { question: "Can I use wildcards?", answer: "Yes. * matches any sequence of characters and $ marks the end of a URL, for example Disallow: /*.pdf$. Major search engines support both." },
-            { question: "Where do I put the file?", answer: "At the root of your domain, so it loads at https://your-site.com/robots.txt. Crawlers don't look for it in subfolders." },
-        ],
-        relatedHrefs: ["/git-devops-tools","/code-formatter","/encoder-decoder"],
-    },
-
-    "/ascii-table": {
-        toolName: "ASCII Table",
-        pagePath: "/ascii-table",
-        what: "The ASCII Table lists all 128 standard 7-bit ASCII characters (codes 0–127) with their decimal, hexadecimal, octal and binary values, C and JavaScript escape sequences and HTML entities. You can filter by category (control characters, digits, letters, punctuation) and look up any entry by the character itself, by its code in any base (65, 0x41, 0b01000001, 0o101) or by a control mnemonic such as LF, NUL or ESC.",
-        steps: [
-            "Browse the full table, or pick a category to narrow it down.",
-            "Type a character, a code (65, 0x41, 0b01000001 or 0o101) or a mnemonic (LF, ESC) to look it up.",
-            "Read every representation of the character in its row.",
-            "Copy the table as TSV for a spreadsheet, or download it as CSV.",
-        ],
-        errors: [
-            { title: "Code out of range", description: "ASCII only covers codes 0–127. Values above 127 belong to extended or Unicode character sets, which this table doesn't include." },
-            { title: "Nothing matches", description: "Check the prefix of the number: 0x for hexadecimal, 0b for binary and 0o for octal. A plain number is read as decimal." },
-        ],
-        faqs: [
-            { question: "What is the difference between ASCII and Unicode?", answer: "ASCII defines 128 characters. Unicode includes all of them with the same codes and adds over a hundred thousand more, so every ASCII character is also a Unicode character." },
-            { question: "What are control characters?", answer: "Codes 0–31 and 127 are non-printing control codes, such as LF (line feed, 10), CR (carriage return, 13) and ESC (escape, 27). They are shown with their mnemonics." },
-            { question: "Is extended ASCII (128–255) included?", answer: "No. Codes 128–255 differ between code pages, so the table sticks to the 7-bit standard." },
-            { question: "Does the lookup work offline?", answer: "Yes. The table is built into the page, so nothing is fetched or uploaded." },
-        ],
-        relatedHrefs: ["/encoder-decoder","/hash-generator"],
-    },
-
-
 
     "/code-to-image": {
         toolName: "Code To Image",
@@ -12003,147 +1307,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I make the background transparent?", answer: "Yes. Choose the transparent backdrop and export as PNG, SVG or WebP. JPEG doesn't support transparency." },
             { question: "Is my code uploaded?", answer: "No. Highlighting and rendering happen in your browser." },
         ],
-        relatedHrefs: ["/code-formatter","/json-formatter","/editor"],
-    },
-
-    "/social-character-counter": {
-        toolName: "Social Character Counter",
-        pagePath: "/social-character-counter",
-        what: "Social Character Counter checks your draft against real character and grapheme limits for X/Twitter (280 weighted chars with 23-char t.co URLs), Bluesky (300 Unicode graphemes), Meta Threads (500), Mastodon (500), Instagram (2,200), LinkedIn (3,000), TikTok (4,000), and YouTube Titles/Descriptions right in your browser. It also tracks hashtags, mentions, links, UTF-8 bytes, and preview truncation folds.",
-        steps: [
-            "Paste or type your social post or caption into the text box, or load a sample draft.",
-            "Inspect top-level totals (characters, no-space characters, graphemes, words, hashtags, mentions, URLs, and UTF-8 bytes).",
-            "Check each platform card for remaining space, over-limit alerts, or \"See more\" fold warnings.",
-            "Copy your edited post, copy the multi-platform count summary, or download social-character-report.txt.",
-        ],
-        errors: [
-            { title: "Over platform character limit", description: "Highlighted in red whenever your draft exceeds a network's cap so you can trim copy for that target before publishing." },
-            { title: "Instagram hashtag limit warning", description: "Shown when a caption contains more than 30 hashtags, which Instagram rejects when posting." },
-        ],
-        faqs: [
-            { question: "Why is my X/Twitter count smaller than the raw character count?", answer: "X/Twitter shortens every http/https link to 23 characters via t.co, so long URLs only count as 23 weighted characters toward your 280-character post budget." },
-            { question: "Why does Bluesky use graphemes instead of UTF-16 code units?", answer: "Bluesky measures post length in Unicode grapheme clusters (300 max), meaning multi-code-point emoji like family or flag sequences count as 1 character rather than 4–11 code units." },
-            { question: "Does my draft text leave the browser?", answer: "No. Every metric and platform check runs 100% locally in JavaScript." },
-        ],
-        relatedHrefs: ["/youtube-chapters-formatter", "/word-counter", "/bold-text-generator"],
-    },
-
-    "/thread-splitter": {
-        toolName: "Thread Splitter",
-        pagePath: "/thread-splitter",
-        what: "Thread Splitter turns long essays, release notes, or scripts into numbered posts formatted for X/Twitter (280 chars), Bluesky (300 chars), Meta Threads (500 chars), Mastodon (500 chars), or any custom character limit directly in your browser. It reserves exact space for 1/N thread counters before splitting on sentence boundaries, supports manual `---` breakpoints, and accounts for X/Twitter's 23-character t.co URL shortening.",
-        steps: [
-            "Paste your long-form draft into the editor, or load one of the built-in samples.",
-            "Choose a target platform preset (X/Twitter, Bluesky, Threads, Mastodon) or set a custom character limit.",
-            "Select post numbering placement (end, start, or none) and split mode (Smart, per-paragraph, or manual `---` dividers).",
-            "Copy individual posts one by one as you publish, copy the full thread, or download thread-posts.txt.",
-        ],
-        errors: [
-            { title: "Manual post exceeds character limit", description: "Shown in Manual split mode when a section between `---` markers is longer than the selected platform cap. Split the section with another `---` line or switch back to Smart mode." },
-            { title: "Custom character limit must be between 40 and 10,000", description: "Raised when Custom limit is below 40 characters or above 10,000 characters." },
-        ],
-        faqs: [
-            { question: "Does post numbering push a chunk over the 280-character limit?", answer: "No. In Smart and Paragraph modes, Thread Splitter reserves room for the longest index marker (for example `12/12`) before packing sentences so every generated post fits inside the chosen limit." },
-            { question: "Can I choose exact split points myself?", answer: "Yes. Put `---` on its own line wherever you want a forced break — Smart mode respects manual dividers first, and Manual mode splits exclusively on `---`." },
-            { question: "How does X/Twitter handle links in a thread?", answer: "X wraps every http/https link to 23 characters via t.co regardless of actual URL length. Keep 'Count URLs as 23 chars' enabled for X threads." },
-        ],
-        relatedHrefs: ["/youtube-chapters-formatter", "/word-counter", "/find-and-replace"],
-    },
-
-    "/youtube-chapters-formatter": {
-        toolName: "Youtube Chapters Formatter",
-        pagePath: "/youtube-chapters-formatter",
-        what: "Youtube Chapters Formatter cleans messy editing timestamps into properly formatted YouTube video chapters right in your browser. It parses bracketed or dashed timestamps, trailing timestamps, and hour-long timestamps, lets you shift all markers forward or backward by a fixed offset, sorts chapters chronologically, and checks YouTube's requirements (starting at 0:00, at least 3 chapters, and at least 10 seconds per chapter).",
-        steps: [
-            "Paste your raw timestamps and chapter titles into the input editor, or load one of the built-in samples.",
-            "Choose your preferred separator (space, dash, pipe, or em dash) and timestamp format (auto, zero-padded MM:SS, or H:MM:SS).",
-            "Optionally enter a positive or negative second offset after trimming an intro, or supply total video duration to check the final chapter length.",
-            "Review the validation checklist and chapter timeline table, then copy the formatted chapters or download youtube-chapters.txt.",
-        ],
-        errors: [
-            { title: "YouTube requires the first chapter to start at 0:00", description: "YouTube ignores video chapters unless the very first timestamp is 0:00. Enable 'Auto-insert 0:00 Intro if missing' or adjust your first row to 0:00." },
-            { title: "Chapter shorter than 10 seconds", description: "YouTube requires every chapter interval to last at least 10 seconds. Merge short intervals or adjust adjacent timestamps." },
-            { title: "Applying offset puts timestamp before 0:00", description: "Raised when a negative second shift pushes a timestamp below 0:00. Reduce the negative shift or remove pre-roll entries before formatting." },
-        ],
-        faqs: [
-            { question: "What rules does YouTube require for video chapters to appear?", answer: "Your description must include a timestamp starting at 0:00, contain at least three timestamps in ascending chronological order, and each chapter must be at least 10 seconds long." },
-            { question: "Can I shift all timestamps if I trimmed the start of my video?", answer: "Yes. Enter a negative or positive integer in 'Shift offset (seconds)' to adjust every timestamp in one step." },
-            { question: "Are my video notes or timestamps uploaded anywhere?", answer: "No. Everything is parsed, formatted, and validated locally inside your browser." },
-        ],
-        relatedHrefs: ["/word-counter", "/find-and-replace", "/time-calculator"],
-    },
-
-
-    "/extract-emails": {
-        toolName: "Extract Emails",
-        pagePath: "/extract-emails",
-        what: "Extract Emails pulls every email address out of a block of text, such as a pasted document, an email thread, a web page or a spreadsheet export. It removes duplicates, can lowercase and sort the addresses, and lets you choose how they are separated, so you get a clean list ready to copy or download.",
-        steps: [
-            "Paste the text that contains email addresses into the Text box.",
-            "Keep Remove duplicates on, and turn on Lowercase addresses if case doesn't matter to you.",
-            "Choose the order and the separator for the list.",
-            "Review the extracted email addresses.",
-            "Copy the list or download it as a file.",
-        ],
-        errors: [
-            { title: "No email addresses found in that text", description: "The text contains nothing shaped like name@domain.tld. Obfuscated addresses such as name [at] domain [dot] com aren't detected." },
-            { title: "An address is cut short", description: "Addresses split across lines or with spaces inside can't be matched. Rejoin them in the input and extract again." },
-        ],
-        faqs: [
-            { question: "Does it check that the addresses exist?", answer: "No. It only finds text in email format; it never contacts a mail server." },
-            { question: "Can I use the list for marketing emails?", answer: "Only with the recipients' consent. Laws such as GDPR and CAN-SPAM restrict emailing people who haven't opted in." },
-            { question: "Are duplicates detected regardless of case?", answer: "Turn on Lowercase addresses so Name@Example.com and name@example.com count as the same address." },
-            { question: "Is the pasted text uploaded?", answer: "No. Extraction happens in your browser tab." },
-        ],
-        relatedHrefs: ["/email-list-cleaner", "/find-and-replace", "/word-counter"],
-    },
-
-    "/facebook-cover-image": {
-        toolName: "Facebook Cover Image",
-        pagePath: "/facebook-cover-image",
-        what: "The Facebook Cover Image maker crops, zooms and pans a photo, or designs a banner from scratch, at the exact sizes Facebook uses: Profile and Page (851 × 315), Page HD (1640 × 624), Group (1640 × 856) and Event (1920 × 1005). Preview-only guides show the mobile safe zone and where the profile picture covers the banner, and you can add solid or gradient themes and text overlays before exporting PNG, JPEG or WebP at 1× or 2×.",
-        steps: [
-            "Choose the cover type: Profile/Page, Page HD, Group or Event.",
-            "Upload a photo and zoom and drag it into place, or start from a solid or gradient theme.",
-            "Add text and keep it inside the mobile safe-zone guide.",
-            "Check that the profile picture area doesn't hide anything important.",
-            "Export as PNG, JPEG or WebP at 1× or 2× and upload it to Facebook.",
-        ],
-        errors: [
-            { title: "The file is empty or not an image", description: "Choose a JPEG, PNG or WebP photo. An empty or damaged file can't be opened." },
-            { title: "Text is cut off on phones", description: "Facebook crops the sides of covers on mobile. Keep text and faces inside the safe-zone guide." },
-        ],
-        faqs: [
-            { question: "What size is a Facebook cover photo?", answer: "Profile and Page covers display at 851 × 315 on desktop. Page HD at 1640 × 624 stays sharper on high-resolution screens." },
-            { question: "Do the guides appear in the exported image?", answer: "No. The safe-zone and profile-picture guides are only shown in the preview." },
-            { question: "PNG or JPEG?", answer: "PNG keeps text and logos crisp; JPEG gives smaller files for photos." },
-            { question: "Are my photos uploaded?", answer: "No. Cropping and rendering happen in your browser." },
-        ],
-        relatedHrefs: ["/image-editor", "/image-color-picker", "/pdf-editor"],
-    },
-
-    "/time-card-calculator": {
-        toolName: "Time Card Calculator",
-        pagePath: "/time-card-calculator",
-        what: "The Time Card Calculator adds up shifts from a simple list, one per line with the date, clock-in, clock-out and optional unpaid break minutes. It totals net hours per day, splits daily overtime (after 8 hours by default) and weekly overtime (after 40 regular hours by default), can round each shift, and prices the card at your hourly rate with an overtime multiplier. Overnight shifts that end after midnight are handled automatically.",
-        steps: [
-            "Enter one shift per line: date, clock-in time, clock-out time and optional break minutes.",
-            "Set the daily and weekly overtime thresholds if they differ from 8 and 40 hours.",
-            "Choose a rounding rule if your employer rounds punches.",
-            "Enter the hourly rate and overtime multiplier.",
-            "Read the hours per day, regular and overtime totals and the pay, then copy the result.",
-        ],
-        errors: [
-            { title: "A line can't be read", description: "Each line needs a date followed by two times. Use 24-hour times like 17:30 or include am/pm, and separate the parts with spaces or commas." },
-            { title: "Negative or very long hours", description: "Check for a typo in a time. A clock-out earlier than the clock-in is treated as an overnight shift ending the next day." },
-        ],
-        faqs: [
-            { question: "How is weekly overtime calculated?", answer: "Hours already counted as daily overtime don't count toward the weekly limit, so the same hour is never paid as overtime twice." },
-            { question: "Are breaks paid?", answer: "Break minutes you enter are treated as unpaid and subtracted from that shift." },
-            { question: "Does it follow my state's overtime law?", answer: "The thresholds are adjustable, but labour rules vary. Check local law or your employment contract for the exact rules." },
-            { question: "Is my time data stored?", answer: "No. Everything is calculated in your browser tab." },
-        ],
-        relatedHrefs: ["/time-calculator", "/epoch-converter", "/word-counter"],
+        relatedHrefs: ["/code-formatter", "/json-formatter", "/editor"],
     },
 
     "/csv-to-xlsx": {
@@ -12235,52 +1399,6 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/zip-extractor", "/pdf-editor"],
     },
 
-    "/video-to-mp3": {
-        toolName: "Video To MP3",
-        pagePath: "/video-to-mp3",
-        what: "Video To MP3 extracts audio from video or audio files and encodes a real MP3 track directly in your browser. Choose a constant bitrate from 64 to 320 kbps, keep stereo or downmix to mono, trim a start and end range, optionally peak-normalize quiet audio to -1 dBFS, and preview the encoded MP3 player before downloading.",
-        steps: [
-            "Drop a video or audio file (MP4, WebM, MOV, MKV, WAV, M4A, OGG, FLAC, MP3) onto the page or click to choose one.",
-            "Pick an MP3 bitrate (192 kbps default) and audio channel mode (Auto, Stereo, or Mono).",
-            "Optionally enter start and end trim times in seconds or turn on peak normalization.",
-            "Click Convert to MP3 to decode and encode the audio track inside a Web Worker with live progress.",
-            "Listen to the encoded MP3 preview player and click Download to save the .mp3 file.",
-        ],
-        errors: [
-            { title: "Could not extract an audio track from this file", description: "Either the video has no audio stream, or the file uses an audio codec your browser cannot decode. Try converting to WebM or MP4 (H.264/AAC) first." },
-            { title: "End time must be strictly after the start time", description: "Check the Start time and End time inputs in seconds so the start timestamp comes before the end timestamp and stays within the media duration." },
-        ],
-        faqs: [
-            { question: "Does Video To MP3 upload my video to a server?", answer: "No. Decoding runs via the Web Audio API and MP3 frame encoding runs in a local Web Worker inside your browser tab." },
-            { question: "Which MP3 bitrates are supported?", answer: "You can choose 64, 96, 128, 192, 256, or 320 kbps constant bitrate MP3 output." },
-            { question: "Can I extract just part of a video as MP3?", answer: "Yes. Enter Start time and End time in seconds before clicking Convert to MP3." },
-            { question: "Why does conversion fail on some MOV or MKV files?", answer: "Browsers only decode codecs they natively support. If your browser cannot decode an exotic codec like AC-3 or DTS, convert the track with a desktop tool first." },
-        ],
-        relatedHrefs: ["/video-converter", "/stereo-mono-converter", "/video-to-gif"],
-    },
-
-    "/image-color-picker": {
-        toolName: "Image Color Picker",
-        pagePath: "/image-color-picker",
-        what: "Image Color Picker shows an image and gives you the hex colour of any pixel you click. It can also give the centre pixel, the average colour or the dominant colour of the whole image, which is useful for matching a brand colour or building a palette from a photo. The image is read in your browser and never uploaded.",
-        steps: [
-            "Drop a PNG, JPEG, WebP or GIF image on the page, or click Choose an image.",
-            "Click any pixel in the preview to pick its colour.",
-            "Or use the buttons for the centre pixel, average colour or dominant colour.",
-            "Click Copy hex to copy the value.",
-        ],
-        errors: [
-            { title: "Could not read this image", description: "The file is not an image the browser can decode. Try a PNG, JPEG or WebP file." },
-            { title: "Could not copy", description: "The browser blocked clipboard access. Select the hex value and copy it manually." },
-        ],
-        faqs: [
-            { question: "How is the dominant colour found?", answer: "Pixels are grouped into buckets of similar colours, the largest bucket wins, and its colours are averaged into one hex value." },
-            { question: "What is the difference between average and dominant?", answer: "Average mixes every pixel, so a photo often averages to a muddy grey or brown. Dominant is the colour that covers the most area." },
-            { question: "Is my image uploaded?", answer: "No. It is decoded in this tab only." },
-        ],
-        relatedHrefs: ["/image-color-blindness-preview", "/image-editor", "/halftone-effect"],
-    },
-
     "/image-combiner": {
         toolName: "Image Combiner",
         pagePath: "/image-combiner",
@@ -12301,51 +1419,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Can I combine more than two images?", answer: "Not here. Use the Sprite Sheet Generator to arrange many images in a grid." },
             { question: "Are my images uploaded?", answer: "No. They are combined in this tab only." },
         ],
-        relatedHrefs: ["/sprite-sheet-generator", "/image-editor", "/pdf-editor"],
-    },
-
-    "/sprite-sheet-generator": {
-        toolName: "Sprite Sheet Generator",
-        pagePath: "/sprite-sheet-generator",
-        what: "Sprite Sheet Generator packs several images into one PNG grid, in the order you add them. Game developers use sprite sheets for animation frames, and web developers use them to load many icons in one request. The sheet is built in your browser and never uploaded.",
-        steps: [
-            "Drop PNG, JPEG or WebP images on the page or click Choose images.",
-            "Set Columns, or leave 0 for an automatic, roughly square grid.",
-            "Set the padding around each sprite and the margin around the whole sheet, in pixels.",
-            "Click Create sprite sheet. The PNG downloads automatically, and a preview appears.",
-        ],
-        errors: [
-            { title: "Could not read an image", description: "One file is not an image the browser can decode. Try PNG, JPEG or WebP files." },
-            { title: "No sprite sheet was created", description: "Add at least one image before creating the sheet." },
-        ],
-        faqs: [
-            { question: "In what order are images placed?", answer: "Left to right, then top to bottom, in the order they were added." },
-            { question: "What if my images are different sizes?", answer: "Each cell is sized to fit the largest image, so the grid stays even." },
-            { question: "Does it export a JSON or CSS map?", answer: "No. It exports the PNG only. With equal cells, each frame's position is its column and row multiplied by the cell size." },
-        ],
-        relatedHrefs: ["/image-combiner", "/video-to-gif", "/image-editor"],
-    },
-
-    "/tiff-to-png": {
-        toolName: "TIFF to PNG",
-        pagePath: "/tiff-to-png",
-        what: "TIFF to PNG converts a .tif or .tiff image to PNG, keeping transparency. Browsers cannot show TIFF files, so converting to PNG lets you preview, share or upload scans and print files anywhere. The file is decoded in your browser and never uploaded.",
-        steps: [
-            "Drop a .tif or .tiff file on the page or click Choose a TIFF file.",
-            "Wait for the preview to appear.",
-            "Download the PNG.",
-        ],
-        errors: [
-            { title: "LZW-compressed TIFFs are not supported", description: "Re-save the file as uncompressed or PackBits TIFF in an image editor, then try again." },
-            { title: "The file is corrupt or truncated", description: "A tag or image data points outside the file. Re-save the TIFF and try again." },
-            { title: "Planar or mixed bit depth TIFFs fail", description: "Only single-plane images with one bit depth for every channel are supported. Re-save with standard settings." },
-        ],
-        faqs: [
-            { question: "Which TIFF files work?", answer: "Uncompressed or PackBits TIFFs with 1, 8 or 16 bits per sample, in grayscale, RGB or palette colour." },
-            { question: "Does it convert every page of a multi-page TIFF?", answer: "No. It converts the first image in the file." },
-            { question: "Is the TIFF uploaded?", answer: "No. It is decoded and re-encoded in this tab only." },
-        ],
-        relatedHrefs: ["/image-editor", "/pdf-editor", "/image-color-picker"],
+        relatedHrefs: ["/image-layouts", "/image-editor", "/pdf-editor"],
     },
 
     "/screen-recorder": {
@@ -12369,50 +1443,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Why WebM and not MP4?", answer: "WebM is the format browsers record natively. Use the Video Converter to turn it into MP4 if your browser supports that." },
             { question: "Does it work on phones?", answer: "Mobile browsers generally do not allow screen capture from a web page, so use a desktop browser." },
         ],
-        relatedHrefs: ["/video-converter", "/video-to-gif", "/video-editor"],
-    },
-
-    "/secret-key-generator": {
-        toolName: "Secret Key Generator",
-        pagePath: "/secret-key-generator",
-        what: "Secret Key Generator creates cryptographically random keys for JWT signing, AES encryption, webhooks, framework sessions, and API tokens using your browser's Web Crypto CSPRNG (crypto.getRandomValues). Choose presets or configure encoding, byte length, prefixes, grouping, and batch count, then copy or export to .env, .txt, or JSON locally without sending secrets over a network.",
-        steps: [
-            "Pick a preset (such as JWT HS256, AES-256, Webhook Secret, or API Key) or choose an encoding format and byte strength directly.",
-            "Optionally set a prefix (for example whsec_ or sk_live_), grouping separator, quantity (1 to 50), or .env variable name.",
-            "Click Generate New Key to draw fresh random bytes via Web Crypto, or toggle Mask to hide values on screen.",
-            "Copy an individual key, inspect the same secret in Hex/Base64/Base64URL/Base32, or export as .txt, .env, or .json.",
-        ],
-        errors: [
-            { title: "Byte length must be a whole number between 8 and 512", description: "Choose an integer byte count from 8 bytes (64 bits) up to 512 bytes (4096 bits), except UUID v4 which is fixed at 16 bytes." },
-            { title: "Prefix may only contain letters, digits, underscores, hyphens, and dots", description: "Spaces, quotes, equals signs, and newlines are rejected so prefixed tokens remain safe in URLs, headers, and .env files." },
-            { title: "Environment variable name is invalid", description: "Use a standard identifier starting with a letter or underscore followed by letters, digits, or underscores." },
-        ],
-        faqs: [
-            { question: "Where do the random bytes come from?", answer: "Every key is generated directly in your browser using crypto.getRandomValues(), with rejection sampling for Base62 and unambiguous alphabets so there is no modulo bias." },
-            { question: "Which format and length should I use for JWTs or AES-256?", answer: "Use 32 bytes (256 bits) in Base64URL for JWT HS256/session secrets, 32 bytes in Hex for raw AES-256 keys, and 64 bytes (512 bits) for HS512." },
-            { question: "Are generated keys uploaded or logged?", answer: "No. Everything is generated in memory inside your browser tab and discarded when you close or refresh the page." },
-        ],
-        relatedHrefs: ["/totp-generator", "/password", "/hash-generator"],
-    },
-
-    "/stereo-mono-converter": {
-        toolName: "Stereo to Mono Converter",
-        pagePath: "/stereo-mono-converter",
-        what: "Stereo to Mono Converter mixes the channels of a WAV file down to a single mono channel and saves a new WAV. Mono files are half the size of stereo and are what many voice, podcast and phone systems expect. The audio is processed in your browser and never uploaded.",
-        steps: [
-            "Drop a .wav file on the page or click Choose file.",
-            "Click Run.",
-            "Save the downloaded file, named after the original with -mono.wav at the end.",
-        ],
-        errors: [
-            { title: "This converter reads uncompressed WAV audio", description: "The file is MP3, AAC, compressed WAV or another format. Convert it to PCM WAV first, for example with the Video Converter's WAV audio output." },
-        ],
-        faqs: [
-            { question: "Which WAV files work?", answer: "Uncompressed PCM WAV with 8, 16, 24 or 32-bit samples, with any number of channels." },
-            { question: "Does it change the sample rate?", answer: "No. The sample rate and bit depth stay the same; only the channel count changes." },
-            { question: "Is my audio uploaded?", answer: "No. The file is read and written in this tab only." },
-        ],
-        relatedHrefs: ["/video-converter", "/video-to-mp3", "/tap-tempo"],
+        relatedHrefs: ["/video-tools", "/video-to-gif", "/video-editor"],
     },
 
     "/subtitle-sync-shifter": {
@@ -12436,54 +1467,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "What if the subtitles drift more over time?", answer: "That is a frame-rate mismatch, not a fixed offset. This tool shifts all cues by the same amount, so it fixes constant delays only." },
             { question: "Is my file uploaded?", answer: "No. The file is read and rewritten in this tab only." },
         ],
-        relatedHrefs: ["/video-converter", "/youtube-chapters-formatter", "/find-and-replace"],
-    },
-
-    "/tap-tempo": {
-        toolName: "Tap Tempo",
-        pagePath: "/tap-tempo",
-        what: "Tap Tempo measures the tempo of a song in beats per minute. Tap the big button or the Space key in time with the beat, clap into the microphone, or tap along to an audio or video file you load. It shows the BPM with the median interval, consistency and the milliseconds per beat, and can play a metronome at the measured tempo.",
-        steps: [
-            "Tap the big button or press Space in time with the beat. Tap at least twice.",
-            "Or load an audio or video file, press play and tap along, or turn on the microphone and clap.",
-            "Read the BPM. More taps give a steadier result.",
-            "Turn on the metronome to check the tempo by ear, or copy the tempo report.",
-        ],
-        errors: [
-            { title: "Microphone permission was denied", description: "Allow microphone access in your browser settings, or use the tap button or Space key instead." },
-            { title: "No microphone was found", description: "Connect a microphone, or use the tap button or Space key." },
-            { title: "Quiet claps are missed, or noise counts as taps", description: "Raise the microphone sensitivity to catch quiet claps, or lower it if room noise registers as taps." },
-        ],
-        faqs: [
-            { question: "How many taps do I need?", answer: "Two give a first reading. Eight or more give a much steadier BPM." },
-            { question: "What happens if I pause?", answer: "After the pause time you set, the next tap starts a new measurement." },
-            { question: "Is the audio file or microphone uploaded?", answer: "No. Files play only in this browser, and the microphone is only used to detect claps." },
-        ],
-        relatedHrefs: ["/stopwatch", "/stereo-mono-converter", "/video-to-mp3"],
-    },
-
-    "/video-converter": {
-        toolName: "Video Converter",
-        pagePath: "/video-converter",
-        what: "Video Converter re-encodes a video to WebM or MP4, or extracts its audio track as WAV. You can scale it down to 1080p, 720p or 480p, pick 30, 24 or 15 frames per second, and trade quality for file size. It uses your browser's own decoder and encoder, so the file never leaves your device.",
-        steps: [
-            "Drop a video or audio file on the page, or click to choose one. Files up to 2 GB work.",
-            "Choose the output format: WebM video, MP4 video or WAV audio.",
-            "For video, choose resolution, frame rate and quality, and whether to keep the audio track.",
-            "Click Convert, wait for it to finish, then preview and download the result.",
-        ],
-        errors: [
-            { title: "MP4 video is not in the format list", description: "This browser cannot record MP4, so only WebM and WAV are offered. Recent Chrome and Edge can record MP4." },
-            { title: "The file will not load", description: "The browser cannot decode this codec. Most browsers do not play AVI, MKV with exotic codecs, or HEVC without hardware support." },
-            { title: "Conversion is slow", description: "Video is re-encoded in real time while it plays, so a 10-minute video takes about 10 minutes. A lower resolution does not shorten that." },
-        ],
-        faqs: [
-            { question: "Which input formats work?", answer: "Any format your browser can play, typically MP4, WebM, MOV and OGV for video and MP3, WAV, M4A, OGG and FLAC for audio." },
-            { question: "Does scaling keep the aspect ratio?", answer: "Yes. Frames are scaled to fit the chosen size without stretching." },
-            { question: "What does WAV output contain?", answer: "The file's audio as uncompressed 16-bit PCM at the original sample rate." },
-            { question: "Is my video uploaded?", answer: "No. It is decoded and encoded in this tab only." },
-        ],
-        relatedHrefs: ["/video-to-gif", "/video-to-mp3", "/screen-recorder"],
+        relatedHrefs: ["/video-tools", "/marketing-tools", "/text-tools"],
     },
 
     "/video-to-gif": {
@@ -12507,211 +1491,505 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "What is the maximum video size?", answer: "512 MB." },
             { question: "Is my video uploaded?", answer: "No. Frames are captured and encoded in this tab only." },
         ],
-        relatedHrefs: ["/video-converter", "/sprite-sheet-generator", "/screen-recorder"],
+        relatedHrefs: ["/video-tools", "/image-layouts", "/screen-recorder"],
     },
 
-
-
-
-
-
-
-
-
-
-
-
-
-    "/braille-translator": {
-        toolName: "Braille Translator",
-        pagePath: "/braille-translator",
-        what: "Braille Translator converts text to uncontracted (Grade 1) Unified English Braille and back. It handles letters, capitals, numbers and punctuation, and outputs Unicode braille characters (⠁⠃⠉) you can paste anywhere. It is useful for learning braille, signage drafts and checking transcriptions. Everything runs in your browser.",
+    "/photo-effects": {
+        toolName: "Photo Effects & Filters",
+        pagePath: "/photo-effects",
+        what: "Change how a photo looks: correct its color and light, soften or sharpen it, or restyle it as a sketch, pixel art or ASCII characters.",
         steps: [
-            "Choose a direction: Text → Braille or Braille → Text.",
-            "Type or paste your text or braille.",
+            "Pick an effect from the list.",
+            "Drop in a photo.",
+            "Adjust the settings, compare with the original, then download the result.",
+        ],
+        errors: [
+            { title: "The background is only partly removed", description: "The background removers here work by color. They suit plain, evenly lit backdrops; shadows or a subject of the same color need a hand-drawn mask." },
+        ],
+        faqs: [
+            { question: "Which order should I edit in?", answer: "Fix white balance and brightness first, then color, then sharpen last. Sharpening early also sharpens noise that later steps make more visible." },
+            { question: "Why does a halftone or dithered image look wrong when it is shrunk?", answer: "Both use tiny dots to imitate shades. Resizing blends the dots into gray, so resize first and apply the effect afterwards." },
+        ],
+        relatedHrefs: ["/image-converter", "/image-layouts", "/image-editor"],
+    },
+    "/image-layouts": {
+        toolName: "Image Collage, Split & Text Tools",
+        pagePath: "/image-layouts",
+        what: "Join several pictures into one, cut one picture into parts, or add text, logos, borders and watermarks. GIF tools are here too.",
+        steps: [
+            "Pick a layout or text tool from the list.",
+            "Add your images in the order you want them.",
+            "Set the spacing, position or text, then download.",
+        ],
+        errors: [
+            { title: "Joined images have uneven edges", description: "The pictures have different sizes. Resize or crop them to a matching height for a row, or a matching width for a column, before joining." },
+        ],
+        faqs: [
+            { question: "Why is my GIF so large?", answer: "A GIF stores every frame with at most 256 colors and has weak compression. Fewer frames and smaller dimensions cut the size most." },
+            { question: "Where should a watermark go?", answer: "A corner mark is easy to crop out. A faint mark across the main subject is harder to remove." },
+        ],
+        relatedHrefs: ["/image-converter", "/image-combiner", "/social-image-maker"],
+    },
+    "/image-inspector": {
+        toolName: "Image Inspector & Metadata Tools",
+        pagePath: "/image-inspector",
+        what: "See what an image file contains: its size, colors and histogram, and the camera details stored inside it. You can also remove those details.",
+        steps: [
+            "Pick a viewer or a remover from the list.",
+            "Drop in the original image file.",
+            "Read the details, or download a copy without them.",
+        ],
+        errors: [
+            { title: "No camera data was found", description: "Many chat apps and social networks strip it when a photo is sent. Use the original file from the camera or phone." },
+        ],
+        faqs: [
+            { question: "What can a photo reveal about me?", answer: "Photos taken on a phone can hold the date, the phone model and the GPS position where the picture was taken." },
+            { question: "Does removing metadata lower the picture quality?", answer: "The metadata sits beside the picture data, so taking it out does not need to change the picture. Quality can drop slightly only if a tool saves the image again as JPG." },
+        ],
+        relatedHrefs: ["/image-converter", "/privacy-checkers", "/image-to-text"],
+    },
+    "/mockup-maker": {
+        toolName: "Mockup & Screenshot Maker",
+        pagePath: "/mockup-maker",
+        what: "Place a screenshot inside a browser, phone, laptop or window frame, or make app icons, favicons and placeholder images.",
+        steps: [
+            "Pick a frame or icon tool from the list.",
+            "Add your screenshot or logo.",
+            "Choose the background and size, then download.",
+        ],
+        errors: [
+            { title: "The screenshot looks blurry in the frame", description: "It was enlarged to fit. Take the screenshot at full size on a high-resolution screen, and avoid zooming it up." },
+        ],
+        faqs: [
+            { question: "What size should an app icon start at?", answer: "Start from a square picture of at least 1024 by 1024 pixels. Smaller sizes can be made from it, but not the other way round." },
+            { question: "What makes a good favicon?", answer: "It is often shown at 16 by 16 pixels, so use one letter or one simple shape with strong contrast." },
+        ],
+        relatedHrefs: ["/image-layouts", "/code-to-image", "/image-converter"],
+    },
+    "/audio-tools": {
+        toolName: "Audio Converter & Editor",
+        pagePath: "/audio-tools",
+        what: "Convert sound files, or change their speed, pitch, volume and length. You can also take the sound out of a video.",
+        steps: [
+            "Pick a tool from the list, such as Audio to MP3.",
+            "Choose your audio or video file.",
+            "Set the options, listen to the result, then download it.",
+        ],
+        errors: [
+            { title: "The file cannot be opened", description: "Your browser has to be able to decode the format. Try the current version of Chrome or Edge, and check that the file plays there. Copy-protected music cannot be decoded." },
+        ],
+        faqs: [
+            { question: "Does converting MP3 to WAV improve the sound?", answer: "No. MP3 has already thrown away some detail, and WAV cannot bring it back. The file only gets larger." },
+            { question: "What is the difference between speed, tempo and pitch?", answer: "Changing speed alters both the length and the pitch, like a record. Changing tempo keeps the pitch, and changing pitch keeps the length." },
+            { question: "Which MP3 bitrate should I pick?", answer: "128 kbps is usually fine for speech. For music, 192 kbps or more keeps more detail." },
+        ],
+        relatedHrefs: ["/audio-trimmer", "/audio-analyzer", "/voice-recorder"],
+    },
+    "/audio-analyzer": {
+        toolName: "Audio Analyzer & Sound Generator",
+        pagePath: "/audio-analyzer",
+        what: "Measure a recording's loudness, tempo and frequencies, or make sounds: test tones, noise, a metronome and a simple piano.",
+        steps: [
+            "Pick a tool from the list.",
+            "Choose a file, allow the microphone, or press play, depending on the tool.",
+            "Turn your volume down before you play a test tone.",
+        ],
+        errors: [
+            { title: "The microphone gives no reading", description: "Allow microphone access for this site in the browser, and check that the right input is selected in your system settings." },
+        ],
+        faqs: [
+            { question: "Is the sound level meter accurate?", answer: "Treat it as a rough guide. Phones and laptops are not calibrated, so use a certified meter for safety or legal measurements." },
+            { question: "Why is the detected BPM double or half?", answer: "A steady beat can be counted at either rate. If 70 feels right and the tool says 140, both describe the same rhythm." },
+        ],
+        relatedHrefs: ["/audio-tools", "/mic-camera-test", "/audio-trimmer"],
+    },
+    "/video-tools": {
+        toolName: "Video Converter & Editor Tools",
+        pagePath: "/video-tools",
+        what: "Convert, trim, crop, join or resize a video, change its speed or sound, and save still frames from it.",
+        steps: [
+            "Pick a tool from the list.",
+            "Choose a video file.",
+            "Set the options and wait for it to finish, keeping the tab open. Then download the result.",
+        ],
+        errors: [
+            { title: "It stops or runs out of memory", description: "The whole job runs on your device. Trim the video first, choose a lower resolution, or close other tabs. Phones manage much less than computers." },
+        ],
+        faqs: [
+            { question: "Should I choose MP4 or WebM?", answer: "MP4 plays almost everywhere, including older phones and TVs. WebM is often smaller and suits websites." },
+            { question: "Does cropping make a video smaller?", answer: "Usually, because fewer pixels are stored. Lowering the bitrate has a more direct effect on file size." },
+        ],
+        relatedHrefs: ["/compress-video", "/video-to-gif", "/screen-recorder"],
+    },
+    "/color-tools": {
+        toolName: "Color Tools",
+        pagePath: "/color-tools",
+        what: "Convert colors between formats, mix them, build palettes, and see how a design looks to people with color blindness.",
+        steps: [
+            "Pick a tool from the list.",
+            "Enter a color, for example #3366cc.",
+            "Copy the value or the palette you need.",
+        ],
+        errors: [
+            { title: "The color is not accepted", description: "Use a hash and 3 or 6 digits, such as #36c or #3366cc. Hex digits go from 0 to 9 and a to f." },
+        ],
+        faqs: [
+            { question: "What is #3366cc in RGB?", answer: "rgb(51, 102, 204). Each pair of hex digits is one channel: 33 is 51, 66 is 102 and cc is 204." },
+            { question: "Why does a color look different in print?", answer: "Screens mix light and printers mix ink. Bright blues and greens on screen often have no matching ink color." },
+        ],
+        relatedHrefs: ["/contrast-checker", "/css-gradient-generator", "/css-generators"],
+    },
+    "/css-generators": {
+        toolName: "CSS Generators",
+        pagePath: "/css-generators",
+        what: "Build shadows, borders, buttons, grids, animations and patterns with sliders, and copy the CSS into your site.",
+        steps: [
+            "Pick a generator from the list.",
+            "Move the controls until the preview looks right.",
+            "Copy the CSS and paste it into your stylesheet.",
+        ],
+        errors: [
+            { title: "The style has no effect on my page", description: "Another rule may be overriding it. Open the browser's inspector and look for the property crossed out." },
+        ],
+        faqs: [
+            { question: "How many pixels is 1.5rem?", answer: "24 pixels at the usual root size of 16, because 1.5 times 16 is 24. It grows if the visitor picks a larger font size." },
+            { question: "Flexbox or grid?", answer: "Use flexbox for one row or one column. Use grid when rows and columns must line up together." },
+        ],
+        relatedHrefs: ["/css-gradient-generator", "/contrast-checker", "/color-tools"],
+    },
+    "/svg-tools": {
+        toolName: "SVG & Pattern Tools",
+        pagePath: "/svg-tools",
+        what: "Make SVG files smaller, check and edit their paths, turn them into React components, or draw blobs, waves and patterns.",
+        steps: [
+            "Pick a tool from the list.",
+            "Paste the SVG code, open a file, or adjust the generator.",
+            "Copy the code or download the file.",
+        ],
+        errors: [
+            { title: "The SVG does not show", description: "It needs the attribute xmlns=\"http://www.w3.org/2000/svg\" when it is used as a file, and a viewBox so that it can scale." },
+        ],
+        faqs: [
+            { question: "Is it safe to open any SVG?", answer: "An SVG is code and may contain scripts. Be careful with files from people you do not know, especially before putting them on your own site." },
+            { question: "When is PNG better than SVG?", answer: "For photos and detailed pictures. SVG suits logos, icons and simple shapes, which stay sharp at any size." },
+        ],
+        relatedHrefs: ["/svg-viewer", "/css-generators", "/code-formatter"],
+    },
+    "/csv-tools": {
+        toolName: "CSV Tools",
+        pagePath: "/csv-tools",
+        what: "Clean, sort, split, join and check CSV files, and turn them into SQL, TSV or tables.",
+        steps: [
+            "Pick a tool from the list.",
+            "Paste your rows or open a CSV file.",
+            "Check the result, then copy or download it.",
+        ],
+        errors: [
+            { title: "Columns do not line up", description: "A value that contains a comma must be in double quotes, as in \"Paris, France\". Also check whether the file uses semicolons instead of commas." },
+        ],
+        faqs: [
+            { question: "Why do leading zeros disappear in a spreadsheet?", answer: "The spreadsheet program reads 00123 as the number 123. The CSV file itself still has the zeros; import that column as text." },
+            { question: "How do I put a quote mark inside a value?", answer: "Double it and quote the whole value: \"She said \"\"hi\"\"\"." },
+        ],
+        relatedHrefs: ["/csv-json-converter", "/csv-viewer", "/excel-viewer"],
+    },
+    "/json-tools": {
+        toolName: "JSON, YAML & Data Converters",
+        pagePath: "/json-tools",
+        what: "Compare, check, flatten and query JSON, and convert between JSON, XML, YAML, TOML and SQL.",
+        steps: [
+            "Pick a tool from the list.",
+            "Paste your data or open a file.",
+            "Copy or download the result.",
+        ],
+        errors: [
+            { title: "The JSON is not valid", description: "The usual causes are a comma after the last item, single quotes instead of double quotes, and comments. JSON allows none of these." },
+        ],
+        faqs: [
+            { question: "What does flattening do?", answer: "It turns nested data into one level. {\"user\":{\"name\":\"Ana\"}} becomes {\"user.name\":\"Ana\"}, which is easier to put in a table." },
+            { question: "Why can converting to YAML and back change my file?", answer: "YAML comments have no place in JSON, so they are lost. The data itself should stay the same." },
+        ],
+        relatedHrefs: ["/json-formatter", "/yaml-formatter", "/csv-json-converter"],
+    },
+    "/text-tools": {
+        toolName: "Text Cleaner & Line Tools",
+        pagePath: "/text-tools",
+        what: "Clean up, sort, search and count text, or pull out email addresses, links and numbers. Your text stays when you switch tools.",
+        steps: [
+            "Pick a tool from the list.",
+            "Type or paste your text.",
+            "Copy the result, or switch to another tool to keep working on the same text.",
+        ],
+        errors: [
+            { title: "Duplicate lines are still there", description: "Lines that look the same can differ by a space at the end or by capital letters. Trim the spaces first." },
+        ],
+        faqs: [
+            { question: "Why does 10 come before 2 when I sort?", answer: "In alphabetical order the text is compared one character at a time, and 1 comes before 2. A numeric sort compares the whole numbers." },
+            { question: "Can I trust extracted email addresses?", answer: "They are only text that is shaped like an address. The tool cannot tell whether the mailbox exists." },
+        ],
+        relatedHrefs: ["/word-counter", "/case-converter", "/diff-checker"],
+    },
+    "/text-converters": {
+        toolName: "Text Encoding & Style Converters",
+        pagePath: "/text-converters",
+        what: "Turn plain text into fancy Unicode letters, Morse code, braille or simple ciphers, and find hidden characters.",
+        steps: [
+            "Pick a converter from the list.",
+            "Type or paste your text.",
             "Copy the result.",
         ],
         errors: [
-            { title: "Some characters have no braille equivalent", description: "Only letters, numbers and common punctuation are translated. Other characters, such as emoji, are left as they are and listed below the result." },
+            { title: "Some letters show as boxes", description: "The font on that device has no such character. Try another style, or use plain letters where everyone must be able to read it." },
         ],
         faqs: [
-            { question: "Is this Grade 1 or Grade 2 braille?", answer: "Grade 1 (uncontracted). Each letter is spelled out. Grade 2 contractions are not used." },
-            { question: "Can I emboss or print the output?", answer: "The output is Unicode braille, which displays on screen. Embossers usually need their own software and a braille-ready file." },
+            { question: "Are fancy letters a font?", answer: "No. They are different Unicode characters that look like bold or cursive letters, which is why they survive pasting into apps without formatting." },
+            { question: "Are they good for accessibility?", answer: "Not for long text. Screen readers may skip them or read each letter's full name." },
+            { question: "Is ROT13 encryption?", answer: "No. It moves each letter 13 places and doing it twice gives the original, so it only hides spoilers." },
         ],
-        relatedHrefs: ["/classical-ciphers", "/case-converter", "/bubble-text-generator"],
+        relatedHrefs: ["/text-tools", "/encoder-decoder", "/letter-case-tools"],
     },
-
-    "/classical-ciphers": {
-        toolName: "Classical Ciphers",
-        pagePath: "/classical-ciphers",
-        what: "Classical Ciphers encrypts and decrypts text with the Caesar cipher, ROT13, Atbash or Vigenère. Only letters change; case, digits, spaces and punctuation are kept. It can also try all 25 Caesar shifts at once when you do not know the key. It is meant for puzzles, teaching and CTFs, not for protecting real secrets. Everything runs in your browser.",
+    "/letter-case-tools": {
+        toolName: "Letter Case Tools",
+        pagePath: "/letter-case-tools",
+        what: "Change text to one letter case: sentence styles for writing, and joined styles for code.",
         steps: [
-            "Choose a cipher: Caesar, ROT13, Atbash or Vigenère.",
-            "Choose Encrypt or Decrypt.",
-            "Enter the shift (Caesar) or keyword (Vigenère).",
-            "Type or paste your text and read the result. For an unknown Caesar shift, use Try all 25.",
-        ],
-        errors: [
-            { title: "Shift must be a whole number", description: "Enter a number such as 3 or -3, with no decimals." },
-            { title: "Enter a keyword with at least one letter", description: "Vigenère needs a keyword with letters A to Z. Digits and spaces in the keyword are ignored." },
-        ],
-        faqs: [
-            { question: "Are these ciphers secure?", answer: "No. They can be broken in seconds. Use proper encryption for anything sensitive." },
-            { question: "What is ROT13?", answer: "A Caesar shift of 13. Applying it twice gives back the original text." },
-            { question: "What does Atbash do?", answer: "It reverses the alphabet: A becomes Z, B becomes Y, and so on." },
-        ],
-        relatedHrefs: ["/braille-translator", "/crypto", "/hash-generator"],
-    },
-
-    "/docx-to-markdown": {
-        toolName: "DOCX to Markdown",
-        pagePath: "/docx-to-markdown",
-        what: "DOCX to Markdown converts a Word .docx document into Markdown, keeping headings, bold, italic, links, lists and tables. Use it to move documents into a wiki, README, static site or notes app. The file is read in your browser and never uploaded.",
-        steps: [
-            "Drop a .docx file on the page or click Choose file.",
-            "Click Run.",
-            "Copy the Markdown or download it.",
-        ],
-        errors: [
-            { title: "Older .doc files are not supported", description: "Open the file in Word or LibreOffice and save it as .docx first." },
-            { title: "Choose a .docx file to convert", description: "No file was selected, or the file is not a Word document." },
-            { title: "Images are missing", description: "Images are not extracted. Save them from Word separately and add them to the Markdown." },
-        ],
-        faqs: [
-            { question: "What formatting is kept?", answer: "Headings, bold, italic, links, bulleted and numbered lists, and tables." },
-            { question: "Does it work with Google Docs?", answer: "Yes. In Google Docs, choose File, Download, Microsoft Word (.docx), then convert that file." },
-            { question: "Is my document uploaded?", answer: "No. It is read in this tab only." },
-        ],
-        relatedHrefs: ["/markdown-preview", "/html-to-markdown", "/word-counter"],
-    },
-
-    "/email-list-cleaner": {
-        toolName: "Email List Cleaner",
-        pagePath: "/email-list-cleaner",
-        what: "Email List Cleaner pulls the valid email addresses out of a messy list and tidies them: it removes duplicates, lowercases addresses, drops shared inboxes such as info@ and noreply@, and sorts the result. Invalid entries are listed separately so you can fix them. Everything runs in your browser.",
-        steps: [
-            "Paste your list into the Email list box. Commas, semicolons, spaces and new lines all work as separators.",
-            "Pick options: Remove duplicates, Lowercase addresses, Remove role addresses, Sort A to Z.",
-            "Read the cleaned list and the entries that were skipped as invalid.",
-            "Copy the cleaned list.",
-        ],
-        errors: [
-            { title: "No valid email addresses", description: "Each address needs a name, an @ and a domain such as example.com." },
-            { title: "An address was skipped as invalid", description: "Check it for spaces, a missing @, or a domain without a dot." },
-        ],
-        faqs: [
-            { question: "Are duplicates matched without case?", answer: "Yes. Ana@Example.com and ana@example.com count as the same address. The first one is kept." },
-            { question: "What are role addresses?", answer: "Shared inboxes such as info@, support@, sales@ and noreply@. Many email tools recommend leaving them out of marketing lists." },
-            { question: "Does it check that mailboxes exist?", answer: "No. It checks the format only. It never contacts mail servers." },
-        ],
-        relatedHrefs: ["/extract-emails", "/find-and-replace", "/join-split-lines"],
-    },
-
-    "/find-and-replace": {
-        toolName: "Find and Replace",
-        pagePath: "/find-and-replace",
-        what: "Find and Replace changes text in bulk, with options for matching case, whole words only and regular expressions, plus a live count of matches. With regular expressions you can reuse captured groups in the replacement. It is useful for cleaning data, renaming things in code or fixing repeated typos. Everything runs in your browser.",
-        steps: [
-            "Paste your text into the Text box.",
-            "Enter what to find and what to replace it with.",
-            "Set options: Match case, Whole words, Regular expression, and Replace all (off replaces the first match only).",
-            "Read the result and the match count, then copy it.",
-        ],
-        errors: [
-            { title: "Enter text to find", description: "The Find box is empty." },
-            { title: "Invalid regular expression", description: "The pattern has an error, such as an unclosed ( or [. Fix it, or turn off Regular expression to search for the text literally." },
-        ],
-        faqs: [
-            { question: "How do I use capture groups?", answer: "Turn on Regular expression, capture with parentheses, and use $1, $2 or a named group $<name> in the replacement. For example, find (\\w+)@(\\w+) and replace with $2 at $1." },
-            { question: "How do I replace line breaks?", answer: "Turn on Regular expression and search for \\n." },
-            { question: "Is my text uploaded?", answer: "No. It is edited in this tab only." },
-        ],
-        relatedHrefs: ["/join-split-lines", "/case-converter", "/word-counter"],
-    },
-
-    "/html-to-markdown": {
-        toolName: "HTML to Markdown",
-        pagePath: "/html-to-markdown",
-        what: "HTML to Markdown converts HTML into clean Markdown. It handles headings, paragraphs, bold and italic, links, images, lists, blockquotes, inline code, code blocks, horizontal rules and line breaks. Use it to move web content into a README, wiki or notes app. Malformed HTML still converts as well as it can. Everything runs in your browser.",
-        steps: [
-            "Paste HTML into the input box.",
-            "Run the conversion.",
-            "Copy the Markdown.",
-        ],
-        errors: [
-            { title: "Some tags disappear", description: "Tags with no Markdown equivalent, such as <span> or <div>, are dropped and their text is kept." },
-            { title: "Tables need a header line", description: "Each table row becomes cells separated by |, but the --- header line a Markdown table needs is not added. Add it under the first row." },
-        ],
-        faqs: [
-            { question: "Does it keep links and images?", answer: "Yes. Links become [text](url) and images become ![alt](src)." },
-            { question: "Can I convert a whole web page?", answer: "Yes, paste its HTML. Scripts, styles and layout markup are left out of the result." },
-            { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
-        ],
-        relatedHrefs: ["/markdown-preview","/docx-to-markdown","/code-formatter"],
-    },
-
-    "/join-split-lines": {
-        toolName: "Join and Split Lines",
-        pagePath: "/join-split-lines",
-        what: "Join and Split Lines turns a list with one item per line into a single line joined by a separator, or splits a separated line back into one item per line. It is handy for building SQL IN lists, comma-separated tags or CSV values from a column you copied. Everything runs in your browser.",
-        steps: [
+            "Pick a case from the list.",
             "Paste your text.",
-            "Set the separator, for example , or ; or a space. The default is a comma and a space.",
-            "If the text has several lines, they are joined with the separator. If it is one line, it is split at each separator.",
             "Copy the result.",
         ],
         errors: [
-            { title: "Nothing was split", description: "The single line does not contain the separator. Check the separator, including any space after the comma." },
-            { title: "Blank lines disappeared", description: "Empty lines are skipped when joining, so the result has no empty items." },
+            { title: "Names lost their capital letters", description: "Sentence case cannot know which words are names. Check people, places and brands by hand." },
         ],
         faqs: [
-            { question: "How do I make a SQL IN list?", answer: "Put each value on its own line with quotes if needed, set the separator to , and join. Then wrap the result in IN ( ... )." },
-            { question: "Is my text uploaded?", answer: "No. It is processed in this tab only." },
+            { question: "What do the code styles look like?", answer: "For \"user first name\": userFirstName is camel case, UserFirstName is Pascal case, user_first_name is snake case and user-first-name is kebab case." },
+            { question: "Which style should I use where?", answer: "Follow the project you are in. JavaScript variables usually use camel case, Python uses snake case, and web addresses and CSS classes use kebab case." },
         ],
-        relatedHrefs: ["/find-and-replace", "/email-list-cleaner", "/case-converter"],
+        relatedHrefs: ["/case-converter", "/text-tools", "/text-converters"],
     },
-
-    "/stopwatch": {
-        toolName: "Stopwatch",
-        pagePath: "/stopwatch",
-        what: "Stopwatch times how long something takes, to the millisecond, right in your browser. Start, stop and reset it, and record laps to see each split and the running total. You can copy all lap times as text. Nothing is uploaded.",
+    "/markdown-tools": {
+        toolName: "Markdown & HTML Text Tools",
+        pagePath: "/markdown-tools",
+        what: "Write, format and compare Markdown, convert it to and from HTML, and turn Word or EPUB files into text.",
         steps: [
-            "Click Start to begin timing.",
-            "Click Lap to record a split without stopping.",
-            "Click Stop to pause. Start again to continue from the same time, or Reset to clear it.",
-            "Click Copy lap times to copy every lap and its total.",
+            "Pick a tool from the list.",
+            "Paste your text or open a file.",
+            "Copy or download the result.",
         ],
         errors: [
-            { title: "Could not copy", description: "The browser blocked clipboard access. Select the lap times and copy them manually." },
+            { title: "A list or table does not render", description: "Leave an empty line before it. A table also needs a row of dashes under its header, such as | --- | --- |." },
         ],
         faqs: [
-            { question: "Does it keep running in another tab?", answer: "Yes. Time is measured from the clock, not by counting ticks, so it stays accurate even when the tab is in the background." },
-            { question: "What is the difference between a lap and the total?", answer: "A lap is the time since the previous lap. The total is the time since you started." },
+            { question: "Why does my line break disappear?", answer: "Markdown joins single line breaks into one paragraph. Leave an empty line for a new paragraph, or end the line with two spaces." },
+            { question: "What is lost when a Word file becomes Markdown?", answer: "Page layout, fonts, colors and columns, because Markdown has no way to describe them." },
         ],
-        relatedHrefs: ["/time-calculator", "/time", "/tap-tempo"],
+        relatedHrefs: ["/markdown-preview", "/text-tools", "/html-preview"],
     },
-
-    "/time-calculator": {
-        toolName: "Time Calculator",
-        pagePath: "/time-calculator",
-        what: "Time Calculator works with hours and minutes. Add up a list of durations, find the time between two clock times (even across midnight), or move a clock time forward or back by a duration. Results come in hours and minutes, decimal hours, total minutes and total seconds. Everything runs in your browser.",
+    "/math-calculators": {
+        toolName: "Math Calculators",
+        pagePath: "/math-calculators",
+        what: "Solve everyday and school maths: fractions, ratios, equations, matrices, statistics, shapes and grades.",
         steps: [
-            "Choose a calculation: Add up durations, Time between, or Clock ± duration.",
-            "Enter durations one per line, like 8h 30m, or clock times like 09:15 or 5:40 pm.",
-            "For Clock ± duration, switch between adding and subtracting.",
-            "Read the result as a duration, decimal hours, total minutes and total seconds.",
+            "Pick a calculator from the list.",
+            "Enter your numbers.",
+            "Read the result, and check the units of what you entered.",
         ],
         errors: [
-            { title: "Could not calculate", description: "A time is not in a format it recognises. Use 9:15, 09:15, 9:15 am, or durations like 1h 20m or 90m." },
-            { title: "The time between looks wrong", description: "If the end is earlier than the start, the end is treated as the next day. Check the Crosses midnight line." },
+            { title: "The result is undefined", description: "Some sums have no answer, such as dividing by zero or the square root of a negative number among real numbers." },
         ],
         faqs: [
-            { question: "How do I turn hours and minutes into decimal hours?", answer: "Add up durations shows decimal hours, so 7h 45m reads as 7.75. Many timesheets and invoices need that format." },
-            { question: "Does it handle overnight shifts?", answer: "Yes. In Time between, an end time earlier than the start time is counted as the next day." },
+            { question: "Why can 0.1 + 0.2 show as 0.30000000000000004?", answer: "Computers store decimals in binary, where 0.1 has no exact form. Round the result to the digits you need." },
+            { question: "Sample or population standard deviation?", answer: "Use population when you have every value, and sample when your values stand for a larger group. For 2, 4, 4, 4, 5, 5, 7, 9 the population value is exactly 2." },
         ],
-        relatedHrefs: ["/time-card-calculator", "/stopwatch", "/time"],
+        relatedHrefs: ["/percentage-calculator", "/number-tools", "/unit-converter"],
     },
-
+    "/number-tools": {
+        toolName: "Number & Random Generators",
+        pagePath: "/number-tools",
+        what: "Convert numbers between bases, Roman numerals and words, or generate random numbers, names, teams and dice rolls.",
+        steps: [
+            "Pick a tool from the list.",
+            "Enter the number or your list.",
+            "Copy the result, or run it again for a new random pick.",
+        ],
+        errors: [
+            { title: "The number is not accepted in this base", description: "Each base has its own digits. Binary uses only 0 and 1, and octal stops at 7, so 128 is not an octal number." },
+        ],
+        faqs: [
+            { question: "What is 255 in other bases?", answer: "11111111 in binary, 377 in octal and FF in hexadecimal." },
+            { question: "What is 2026 in Roman numerals?", answer: "MMXXVI: two thousands, two tens, a five and a one." },
+            { question: "Can I use the picker for an official draw?", answer: "It is fine for games and classrooms. A regulated prize draw may need a certified method and a witness." },
+        ],
+        relatedHrefs: ["/math-calculators", "/percentage-calculator", "/security-tools"],
+    },
+    "/date-time-calculators": {
+        toolName: "Date & Time Calculators",
+        pagePath: "/date-time-calculators",
+        what: "Count days, add working days, convert time zones and timestamps, total a time card, or run a timer.",
+        steps: [
+            "Pick a tool from the list.",
+            "Enter the dates or times.",
+            "Check whether the first and last day should both count, then read the result.",
+        ],
+        errors: [
+            { title: "A time is one hour off", description: "Daylight saving is the usual reason. New York is on EDT, four hours behind UTC, in summer and on EST, five hours behind, in winter." },
+        ],
+        faqs: [
+            { question: "How many days are there from 1 March to 31 March?", answer: "30 days between them, or 31 if you count both the first and the last day." },
+            { question: "What is a Unix timestamp?", answer: "The number of seconds since 1 January 1970 in UTC. Timestamp 1000000000 was 9 September 2001 at 01:46:40 UTC. A 13-digit value is in milliseconds." },
+            { question: "Which years are leap years?", answer: "Years divisible by 4, except century years that are not divisible by 400. So 2000 was one and 2100 will not be." },
+        ],
+        relatedHrefs: ["/time", "/percentage-calculator", "/unit-converter"],
+    },
+    "/health-calculators": {
+        toolName: "Health & Fitness Calculators",
+        pagePath: "/health-calculators",
+        what: "Estimate body mass index, body fat, daily calories, running pace, sleep times and a pregnancy due date. These are general estimates, not medical advice.",
+        steps: [
+            "Pick a calculator from the list.",
+            "Enter your details in the units shown.",
+            "Read the estimate, and ask a doctor or midwife about anything that worries you.",
+        ],
+        errors: [
+            { title: "The result looks far off", description: "Check the units first. Height in metres instead of centimetres, or pounds instead of kilograms, changes the result completely." },
+        ],
+        faqs: [
+            { question: "How is BMI worked out?", answer: "Weight in kilograms divided by height in metres squared. For 70 kg and 1.75 m that is 70 / 3.0625 = 22.9." },
+            { question: "Is BMI right for everyone?", answer: "No. It cannot tell muscle from fat, and it is not meant for children or pregnancy without other guidance." },
+            { question: "Are my entries saved?", answer: "The calculators work on your device, and what you type is not sent to us." },
+        ],
+        relatedHrefs: ["/unit-converter", "/date-time-calculators", "/percentage-calculator"],
+    },
+    "/finance-calculators": {
+        toolName: "Finance Calculators",
+        pagePath: "/finance-calculators",
+        what: "Work out loan payments, savings growth, tax, tips, discounts and salaries before you make a decision.",
+        steps: [
+            "Pick a calculator from the list.",
+            "Enter the amount, the yearly rate and the time.",
+            "Compare the total cost as well as the monthly payment.",
+        ],
+        errors: [
+            { title: "The payment does not match my bank", description: "Banks add fees and insurance, may round differently, and may count interest daily. Use the figure in your contract." },
+        ],
+        faqs: [
+            { question: "How fast do savings grow?", answer: "1,000 at 5% a year becomes 1,628.89 after 10 years with yearly compounding. Simple interest would give 1,500." },
+            { question: "What is the rule of 72?", answer: "Divide 72 by the yearly rate to estimate how long money takes to double. At 6% it is about 12 years." },
+            { question: "Is this financial advice?", answer: "No. The results only follow from the numbers you enter. Rates and rules differ by country and change over time." },
+        ],
+        relatedHrefs: ["/percentage-calculator", "/business-calculators", "/date-time-calculators"],
+    },
+    "/business-calculators": {
+        toolName: "Business & Marketing Calculators",
+        pagePath: "/business-calculators",
+        what: "Check prices, profit, cash flow and advertising costs for a small business or a project.",
+        steps: [
+            "Pick a calculator from the list.",
+            "Enter your costs, prices or traffic for one time period.",
+            "Change one number at a time to see what matters most.",
+        ],
+        errors: [
+            { title: "Margin and markup give different percentages", description: "They use different bases. Margin divides profit by the price, and markup divides it by the cost." },
+        ],
+        faqs: [
+            { question: "What is the margin on a 50 cost sold for 80?", answer: "The profit is 30. Margin is 30 / 80 = 37.5%, and markup is 30 / 50 = 60%." },
+            { question: "How do I find the break-even point?", answer: "Divide fixed costs by the profit per item. With 1,200 in fixed costs and 30 per item, you need 40 sales." },
+            { question: "What does CPM mean?", answer: "The cost of 1,000 ad views. Paying 20 for 8,000 views is a CPM of 2.50." },
+        ],
+        relatedHrefs: ["/finance-calculators", "/invoice-generator", "/percentage-calculator"],
+    },
+    "/code-and-id-validators": {
+        toolName: "Barcode, QR & Number Validators",
+        pagePath: "/code-and-id-validators",
+        what: "Make retail barcodes and QR codes for Wi-Fi or contacts, scan QR codes, and check IBAN, VAT and card numbers for typing mistakes.",
+        steps: [
+            "Pick a tool from the list.",
+            "Enter the number or details, or open a picture to scan.",
+            "Test every printed code with a phone before you print many copies.",
+        ],
+        errors: [
+            { title: "The check digit is wrong", description: "One digit is mistyped or two are swapped. For EAN-13 the 13th digit is calculated from the first 12." },
+        ],
+        faqs: [
+            { question: "Does a valid number mean the account or card exists?", answer: "No. The check only proves that the digits fit the formula. Only the bank or the tax office can confirm a real account." },
+            { question: "Can I sell products with a barcode I make here?", answer: "The picture is fine, but shops need a number that is registered to you. Those come from GS1." },
+            { question: "Is it safe to share a Wi-Fi QR code?", answer: "Anyone who scans it gets the password, so use a guest network for visitors." },
+        ],
+        relatedHrefs: ["/qr", "/barcode-generator", "/barcode-scanner"],
+    },
+    "/security-tools": {
+        toolName: "Password, Key & Encryption Tools",
+        pagePath: "/security-tools",
+        what: "Create passwords, PINs, keys and tokens, encrypt text, and read certificates and login tokens on your own device.",
+        steps: [
+            "Pick a tool from the list.",
+            "Choose the length or paste your text.",
+            "Save the secret in a password manager before you leave the page. We cannot recover it.",
+        ],
+        errors: [
+            { title: "Text will not decrypt", description: "The password must match exactly, including capitals and spaces, and the encrypted text must be complete. There is no way around a lost password." },
+        ],
+        faqs: [
+            { question: "How strong is a random password?", answer: "A random 16-character password from letters and digits has 62 to the power of 16 possibilities, about 95 bits. Length helps more than symbols." },
+            { question: "Should I use bcrypt or Argon2?", answer: "Argon2id is the usual first choice for new systems. bcrypt is still accepted, but it only reads the first 72 bytes of a password." },
+            { question: "Can I share a private key?", answer: "No. Share only the public key. If a private key has been seen by someone else, replace it." },
+        ],
+        relatedHrefs: ["/password", "/encrypt-file", "/jwt-decoder"],
+    },
+    "/privacy-checkers": {
+        toolName: "Security & Privacy Checkers",
+        pagePath: "/privacy-checkers",
+        what: "Look for warning signs in links and email headers, review a site's security headers, and hide private details in text.",
+        steps: [
+            "Pick a checker from the list.",
+            "Paste the link, headers or text.",
+            "Treat the result as one clue, and do not open a link you doubt.",
+        ],
+        errors: [
+            { title: "A dangerous link was not flagged", description: "A checker looks for known patterns and cannot prove that a link is safe. Go to the site by typing its address yourself." },
+        ],
+        faqs: [
+            { question: "How do fake web addresses work?", answer: "Some swap in letters that look alike, such as a Cyrillic letter for the Latin a. Others put the real name first, as in bank.example.evil-site.com, where evil-site.com is the true owner." },
+            { question: "What should an email header show?", answer: "Look for spf, dkim and dmarc results. A fail is a warning sign, but a pass only proves which domain sent it, not that it is honest." },
+        ],
+        relatedHrefs: ["/security-tools", "/jwt-decoder", "/image-inspector"],
+    },
+    "/marketing-tools": {
+        toolName: "SEO & Social Text Tools",
+        pagePath: "/marketing-tools",
+        what: "Preview how a page looks in Google and on social media, write its tags and sitemap, and check headlines, captions and hashtags.",
+        steps: [
+            "Pick a tool from the list.",
+            "Enter your page details or your text.",
+            "Copy the tags or text, then check them on the live page.",
+        ],
+        errors: [
+            { title: "The old preview still shows after a change", description: "Social networks keep a copy of each link. Use the network's own link debugger to fetch the page again." },
+        ],
+        faqs: [
+            { question: "How long should a page title be?", answer: "Google sets no limit but cuts long titles to fit the screen, often near 60 characters. Put the important words first." },
+            { question: "Does robots.txt hide a page from Google?", answer: "No. It only asks crawlers not to read the page, and the address can still appear. Use a noindex tag to keep a page out of results." },
+            { question: "What size should a link preview image be?", answer: "1200 by 630 pixels is a common choice, a ratio of about 1.91 to 1." },
+        ],
+        relatedHrefs: ["/social-image-maker", "/html-preview", "/text-tools"],
+    },
+    "/file-tools": {
+        toolName: "File Viewer & Utility Tools",
+        pagePath: "/file-tools",
+        what: "Open unusual files, find out what a file really is, compare or split files, and check that a download is complete.",
+        steps: [
+            "Pick a tool from the list.",
+            "Choose your file or folder.",
+            "Read the details or download the result.",
+        ],
+        errors: [
+            { title: "The checksum does not match", description: "The download may be incomplete or changed, or you are comparing different methods. A SHA-256 value has 64 hex characters and an MD5 value has 32." },
+        ],
+        faqs: [
+            { question: "Can I trust the file extension?", answer: "Not always. Anyone can rename a file. Many formats start with fixed bytes: a PNG starts with 89 50 4E 47 and a PDF with %PDF." },
+            { question: "Does a clean result here mean a file has no virus?", answer: "No. These tools only read a file's structure. Scan programs with antivirus software before you run them." },
+        ],
+        relatedHrefs: ["/zip-extractor", "/hash-generator", "/excel-viewer"],
+    },
     "/unit-converter": {
         toolName: "Unit Converter",
         pagePath: "/unit-converter",
@@ -12729,114 +2007,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Are data sizes in 1000s or 1024s?", answer: "Both are offered. kB, MB and GB use 1000; KiB, MiB and GiB use 1024." },
             { question: "How is temperature converted?", answer: "With the exact formulas, not a fixed ratio. For example, °F = °C × 9/5 + 32." },
         ],
-        relatedHrefs: ["/time-calculator", "/case-converter", "/word-counter"],
-    },
-
-    "/totp-generator": {
-        toolName: "TOTP Generator",
-        pagePath: "/totp-generator",
-        what: "TOTP Generator produces time-based one-time passwords (the 6- or 8-digit codes from authenticator apps) from a Base32 secret or an otpauth:// link, following RFC 6238. It also builds a provisioning link and QR code. Developers use it to test two-factor login. Codes are computed in your browser with Web Crypto, and the secret is never sent anywhere.",
-        steps: [
-            "Paste a Base32 secret, such as JBSWY3DPEHPK3PXP, or a full otpauth:// link.",
-            "Set the algorithm (SHA-1, SHA-256 or SHA-512), digits (6 or 8) and period in seconds. Most services use SHA-1, 6 digits and 30 seconds.",
-            "Read the current code, plus the previous and next codes.",
-            "Add an issuer and account name to get an otpauth:// link and QR code, then copy the code or link.",
-        ],
-        errors: [
-            { title: "Invalid TOTP configuration", description: "The secret is not valid Base32. Use only letters A to Z and digits 2 to 7, without spaces." },
-            { title: "Invalid otpauth:// URI", description: "The link is incomplete. It should look like otpauth://totp/Issuer:account?secret=...&issuer=..." },
-            { title: "The code does not match the app", description: "Check your device clock is correct, and that the algorithm, digits and period match the service." },
-        ],
-        faqs: [
-            { question: "Is it safe to paste a real 2FA secret?", answer: "The secret stays in this tab. Still, anyone who has the secret can generate your codes, so only use real secrets on a trusted device." },
-            { question: "Why show the previous and next codes?", answer: "Many servers accept codes from one window either side to allow for clock drift." },
-        ],
-        relatedHrefs: ["/password", "/qr", "/hash-generator", "/crypto"],
-    },
-
-    "/expense-report": {
-        toolName: "Expense Report",
-        pagePath: "/expense-report",
-        what: "Expense Report lets you list expenses with a date, category, description and amount, and work out the totals for you: by category, reimbursable and not reimbursable, and what the employee is owed after any cash advance. Export it as CSV for a spreadsheet, or print it. Nothing is uploaded.",
-        steps: [
-            "Enter a report title, the employee's name and the currency.",
-            "Add a row for each expense with its date, category, description and amount, and mark whether it is reimbursable.",
-            "Enter any cash advance received.",
-            "Check the totals, then export CSV or click Print.",
-        ],
-        errors: [
-            { title: "Check the expenses", description: "An amount is empty or not a number. Use digits with a dot for decimals, such as 42.50." },
-            { title: "Owed back by employee", description: "The cash advance was larger than the reimbursable total. The difference is what the employee returns." },
-        ],
-        faqs: [
-            { question: "Does it convert currencies?", answer: "No. All amounts are in the one currency you enter." },
-            { question: "Can I save the report?", answer: "Export CSV to keep the data, or print to PDF from the print dialog." },
-            { question: "Is my data uploaded?", answer: "No. It stays in this tab." },
-        ],
-        relatedHrefs: ["/time-card-calculator", "/csv-viewer", "/csv-to-xlsx"],
-    },
-
-    "/bubble-text-generator": {
-        toolName: "Bubble Text Generator",
-        pagePath: "/bubble-text-generator",
-        what: "Bubble Text Generator turns letters and digits into circled Unicode characters, such as Ⓗⓔⓛⓛⓞ, in an outline, filled or squared style. Because the output is plain Unicode text, it can be pasted into social profiles, chats and documents. Everything runs in your browser.",
-        steps: [
-            "Type or paste your text.",
-            "Choose a style: outline, filled or squared.",
-            "Copy the result and paste it where you need it.",
-        ],
-        errors: [
-            { title: "Some characters stay plain", description: "Only letters and digits have bubble versions. Punctuation and accented letters are kept as they are." },
-            { title: "Boxes or question marks appear", description: "The app or font you pasted into does not support these Unicode characters. Try a different app or font." },
-        ],
-        faqs: [
-            { question: "Is bubble text accessible?", answer: "Not very. Screen readers may read each circled letter separately or skip it, so do not use it for important text." },
-            { question: "Does it work on Instagram and Discord?", answer: "Usually, yes. They display Unicode text, so the bubble letters paste straight in." },
-        ],
-        relatedHrefs: ["/bold-text-generator", "/cursive-text-generator", "/case-converter"],
-    },
-
-    "/halftone-effect": {
-        toolName: "Halftone Effect",
-        pagePath: "/halftone-effect",
-        what: "Halftone Effect turns a photo into a pattern of dots, like an old newspaper or comic print. You choose the dot size and the screen angle, then download the result. It works well for posters, retro graphics and print-style artwork. The image is processed in your browser and never uploaded.",
-        steps: [
-            "Drop an image on the page or click Choose file.",
-            "Set the dot size in pixels. Larger dots give a bolder, more graphic look.",
-            "Set the screen angle in degrees. 45 is the classic print angle.",
-            "Click Run and download the result.",
-        ],
-        errors: [
-            { title: "Add an image first", description: "No image was chosen. Drop a PNG, JPEG or WebP file." },
-            { title: "Could not read the image", description: "The file is not an image the browser can decode. Try PNG, JPEG or WebP." },
-        ],
-        faqs: [
-            { question: "What do the settings change?", answer: "Dot size sets how coarse the pattern is. The screen angle rotates the grid of dots, which changes how the pattern reads." },
-            { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
-        ],
-        relatedHrefs: ["/image-editor", "/image-color-picker", "/image-color-blindness-preview"],
-    },
-
-    "/image-color-blindness-preview": {
-        toolName: "Image Color Blindness Preview",
-        pagePath: "/image-color-blindness-preview",
-        what: "Image Color Blindness Preview shows how an image looks to people with the three main types of colour blindness: deuteranopia and protanopia (red-green) and tritanopia (blue-yellow). Designers use it to check that charts, maps and interfaces do not rely on colour alone. The image is processed in your browser and never uploaded.",
-        steps: [
-            "Drop an image on the page or click Choose file.",
-            "Enter the mode: deuteranopia, protanopia or tritanopia.",
-            "Click Run and compare the preview with the original.",
-            "Download the simulated image if you want to share it.",
-        ],
-        errors: [
-            { title: "Add an image first", description: "No image was chosen. Drop a PNG, JPEG or WebP file." },
-            { title: "The preview looks unchanged", description: "Check the mode is spelled exactly deuteranopia, protanopia or tritanopia. Images with few reds and greens change little in red-green modes." },
-        ],
-        faqs: [
-            { question: "Which type is most common?", answer: "Deuteranopia and other red-green types are the most common, affecting around 1 in 12 men and 1 in 200 women." },
-            { question: "How accurate is the simulation?", answer: "It uses standard colour matrices for complete colour blindness. Real vision varies, and milder forms are more common." },
-            { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
-        ],
-        relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
+        relatedHrefs: ["/date-time-calculators", "/case-converter", "/word-counter"],
     },
 
     "/passphrase-generator": {
@@ -12857,93 +2028,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
             { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
         ],
-        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
-    },
-    "/password-strength-checker": {
-        toolName: "Password Strength Checker",
-        pagePath: "/password-strength-checker",
-        what: "Password Strength Checker evaluates password security in your browser without sending your password over a network. It measures character variety and raw pool entropy, detects predictable weaknesses — common breached passwords, leetspeak mutations, keyboard walks, character sequences, repeated blocks, calendar years, and personal context hints — and computes realistic effective entropy and brute-force crack times across four attacker tiers.",
-        steps: [
-            "Type or paste a password (or click a sample) to inspect its strength in real time.",
-            "Optionally enter username, email, or site hints so targeted reuse can be flagged.",
-            "Select the attack speed tier to highlight (from online rate-limited logins up to 10 GH/s offline GPU rigs).",
-            "Review detected weaknesses, follow recommendations, or copy a redacted audit report.",
-        ],
-        errors: [
-            { title: "Password exceeds 512-character inspection limit", description: "Keep input within 512 characters for instant client-side pattern scanning." },
-            { title: "Copied report hides the password", description: "By design, the audit summary omits the raw password text so findings can be documented safely." },
-        ],
-        faqs: [
-            { question: "Why is effective entropy lower than raw pool entropy?", answer: "Attackers do not search every combination equally; they test common words, leetspeak swaps (@ for a, 0 for o), keyboard walks (qwerty), and years first, drastically lowering real resistance." },
-            { question: "Is my password sent to any server or logged?", answer: "No. Pattern analysis and entropy scoring execute entirely in memory inside your browser tab." },
-        ],
-        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
-    },
-
-    "/password-generator": {
-        toolName: "Password Generator",
-        pagePath: "/password-generator",
-        what: "Password Generator creates cryptographically strong random passwords and memorable Diceware passphrases directly in your browser using Web Crypto (crypto.getRandomValues). Configure length (4 to 128 characters), uppercase/lowercase/number/symbol pools, ambiguous-character exclusion (0/O/1/l/I), custom exclusions, and batch generation (up to 50 passwords) with real-time entropy estimation and local .txt, .csv, or .json downloads.",
-        steps: [
-            "Choose Random Characters mode (4–128 characters) or Memorable Passphrase mode (3–12 words).",
-            "Adjust character sets, ambiguous exclusion, separators, or custom excluded characters.",
-            "Click Generate for fresh Web Crypto output, toggle Reveal/Mask, and review the entropy and crack-time indicator.",
-            "Copy any generated password or export a batch as .txt, .csv, or .json.",
-        ],
-        errors: [
-            { title: "Select at least one character set", description: "Enable Uppercase, Lowercase, Numbers, or Symbols when generating in Random Characters mode." },
-            { title: "No characters remain after applying exclusions", description: "Your excluded characters removed every character from one or more enabled sets. Relax the exclusion filter or increase length." },
-            { title: "Length or quantity is out of range", description: "Use whole numbers from 4–128 characters, 3–12 passphrase words, and 1–50 passwords per batch." },
-        ],
-        faqs: [
-            { question: "Does Password Generator avoid modulo bias?", answer: "Yes. Every random character, word index, and Fisher-Yates shuffle index is sampled with rejection sampling over crypto.getRandomValues() bytes." },
-            { question: "Which characters are treated as ambiguous?", answer: "Look-alike characters 0, O, o, 1, l, and I are excluded when Exclude ambiguous characters is enabled." },
-            { question: "Are generated passwords uploaded or logged?", answer: "No. All generation and exports stay strictly in memory inside your browser tab." },
-        ],
-        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
-    },
-
-    "/pin-generator": {
-        toolName: "Pin Generator",
-        pagePath: "/pin-generator",
-        what: "Pin Generator creates cryptographically random numeric, non-zero, hexadecimal, and alphanumeric PIN codes directly in your browser using Web Crypto (crypto.getRandomValues). Customize PIN length (3 to 32 characters), digit grouping with hyphen or space separators, unique-character enforcement, and sequential/repeated pattern filtering with real-time entropy metrics and .txt, .csv, or .json batch exports.",
-        steps: [
-            "Pick a quick preset (4-Digit ATM, 6-Digit Passcode, 8-Digit Vault, 12-Digit Recovery, or 6-Char Alphanumeric) or choose custom length and mode.",
-            "Optionally enable digit grouping separators, weak-pattern filtering (avoiding 123/1111), unique characters, or ambiguous-character exclusion.",
-            "Click Generate for fresh Web Crypto PINs, toggle Reveal/Mask, and review total combinations and entropy bits.",
-            "Copy a PIN or download the batch as .txt, .csv, or .json.",
-        ],
-        errors: [
-            { title: "Length or batch quantity is out of range", description: "Choose a whole number length from 3 to 32 characters and a batch quantity from 1 to 100." },
-            { title: "Unique characters exceed mode pool size", description: "When No repeating characters is enabled, PIN length cannot exceed the selected pool size (10 digits for Numeric, 9 for Non-zero, 16 for Hex, or 32–36 for Alphanumeric)." },
-        ],
-        faqs: [
-            { question: "Are generated PINs truly unbiased?", answer: "Yes. Each character index is drawn with rejection sampling over crypto.getRandomValues() bytes to eliminate modulo bias." },
-            { question: "How secure is a 4-digit or 6-digit PIN?", answer: "A 4-digit PIN has 10,000 combinations (~13.3 bits) and a 6-digit PIN has 1,000,000 (~19.9 bits), so short numeric PINs rely on device lockout or login rate-limiting." },
-            { question: "Are my PINs ever uploaded or stored?", answer: "No. Generation, masking, and file exports run exclusively in memory inside your browser tab." },
-        ],
-        relatedHrefs: ["/password-generator", "/passphrase-generator", "/secret-key-generator"],
-    },
-
-    "/webcam-photo": {
-        toolName: "Webcam Photo",
-        pagePath: "/webcam-photo",
-        what: "Webcam Photo lets you take pictures using any webcam connected to your device directly in the browser. Choose your camera, target resolution, aspect ratio crop, live filter, mirror toggle, and countdown timer, then copy or download the image as PNG, JPEG, or WebP without uploading anything.",
-        steps: [
-            "Click Start Camera and allow browser camera permission.",
-            "Choose a camera, resolution preset, aspect crop, filter, mirror setting, and optional timer.",
-            "Click Take Photo to capture a frame into your local gallery.",
-            "Download as PNG, JPEG, or WebP, or copy the image to your clipboard.",
-        ],
-        errors: [
-            { title: "Permission denied", description: "Allow camera access in your browser site settings and reload or click Start Camera again." },
-            { title: "Camera is busy", description: "Close other video apps or browser tabs currently holding your webcam." },
-        ],
-        faqs: [
-            { question: "Are photos stored or uploaded to a server?", answer: "No. Frames are rendered onto an in-memory HTML canvas inside your browser tab and stay strictly on your device." },
-            { question: "Can I crop to square or portrait ratios?", answer: "Yes. Pick 1:1 Square, 4:3, 16:9, or 3:4 Portrait under Aspect Crop before capturing." },
-        ],
-        relatedHrefs: ["/mic-camera-test", "/image-editor", "/screen-recorder"],
+        relatedHrefs: ["/security-tools", "/password"],
     },
 
     "/voice-recorder": {
@@ -12964,28 +2049,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Should I export as WAV or Browser Native?", answer: "Choose WAV for universal compatibility in audio editors and phones. Choose Browser Native (WebM/OGG Opus) for much smaller files on long recordings." },
             { question: "Are voice recordings sent to any server?", answer: "No. Recording, waveform rendering, and WAV encoding run completely offline inside your browser tab." },
         ],
-        relatedHrefs: ["/mic-camera-test", "/stereo-mono-converter", "/video-to-mp3"],
-    },
-
-    "/webcam-recorder": {
-        toolName: "Webcam Recorder",
-        pagePath: "/webcam-recorder",
-        what: "Webcam Recorder records video and microphone audio directly from your camera inside your browser. Pick your camera and mic by name, select resolution and bitrate presets, pause and resume while recording, and play back or download finished clips locally without uploading anything.",
-        steps: [
-            "Pick your camera, microphone (or video-only), target resolution, and bitrate.",
-            "Click Preview Camera to check framing, or click Start Recording to start right away.",
-            "Pause and resume as needed, then click Stop & Save.",
-            "Watch your recording inline or click Download to save it to your device.",
-        ],
-        errors: [
-            { title: "Permission denied", description: "Allow camera and microphone permissions in your browser address bar and try again." },
-            { title: "Camera or microphone is busy", description: "Close other video conferencing apps or tabs holding exclusive device access." },
-        ],
-        faqs: [
-            { question: "Are webcam recordings uploaded anywhere?", answer: "No. Video encoding and file downloads happen completely inside your browser tab." },
-            { question: "Can I record video without audio?", answer: "Yes. Select No audio (video only) from the Microphone dropdown before recording." },
-        ],
-        relatedHrefs: ["/mic-camera-test", "/screen-recorder", "/video-converter"],
+        relatedHrefs: ["/mic-camera-test", "/audio-tools"],
     },
 
     "/mic-camera-test": {
@@ -13007,53 +2071,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Are my video feed or mic recordings uploaded?", answer: "No. Everything runs locally via WebRTC getUserMedia, Web Audio API, and MediaRecorder inside your browser tab." },
             { question: "Why does 4K or 1080p fall back to a lower resolution?", answer: "Browsers pick the closest resolution your webcam sensor and USB bandwidth actually support." },
         ],
-        relatedHrefs: ["/screen-recorder", "/video-converter", "/stereo-mono-converter"],
-    },
-
-    "/wifi-qr-code": {
-        toolName: "WIFI QR Code",
-        pagePath: "/wifi-qr-code",
-        what: "WIFI QR Code creates standard scannable WIFI: QR codes that let phones and tablets join a wireless network with a single camera scan. Enter your SSID, security mode (WPA/WPA2/WPA3, WEP, or Open), optional hidden-network flag, and colors, then download SVG, PNG, or a printable guest Wi-Fi sign card — all generated in your browser without sending your password anywhere.",
-        steps: [
-            "Enter the exact Wi-Fi network name (SSID, up to 32 UTF-8 bytes).",
-            "Choose the security mode (WPA/WPA2/WPA3, WEP, or None) and enter the password if protected.",
-            "Toggle Hidden SSID if your router does not broadcast the network name, and customize colors or card heading.",
-            "Download the QR code as SVG, PNG (256–1024 px), or a printable Guest Wi-Fi Sign Card PNG.",
-        ],
-        errors: [
-            { title: "SSID exceeds 32 bytes or is empty", description: "IEEE 802.11 Wi-Fi network names are limited to 32 UTF-8 bytes and cannot be blank or contain line breaks." },
-            { title: "WPA/WPA2/WPA3 or WEP password length is invalid", description: "WPA passphrases require 8–63 characters (or 64 hex digits). WEP keys require 5 or 13 ASCII characters, or 10 or 26 hex digits." },
-            { title: "Foreground and background colors must differ", description: "Pick distinct 6-digit hex colors with strong contrast so camera apps can scan the code reliably." },
-        ],
-        faqs: [
-            { question: "Does the QR code work on both iOS and Android?", answer: "Yes. Both iOS Camera and Android follow the standard WIFI:T:<auth>;S:<ssid>;P:<password>;H:<hidden>;; URI format with backslash escaping." },
-            { question: "What if my SSID or password contains semicolons, colons, or backslashes?", answer: "Special characters (\\, ;, ,, :, and \") are escaped automatically with a backslash per the Wi-Fi QR specification." },
-            { question: "Is my Wi-Fi password uploaded anywhere?", answer: "No. QR matrix generation and PNG/SVG rendering happen entirely inside your browser tab." },
-        ],
-        relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
-    },
-
-    "/decrypt-file": {
-        toolName: "Decrypt File",
-        pagePath: "/decrypt-file",
-        what: "Decrypt File unlocks and verifies files encrypted by Encrypt File (WUEF v1 .enc binary files) or Encrypt Text (WU1 encrypted text files) directly in your browser using Web Crypto AES-256-GCM and PBKDF2-HMAC-SHA-256. It inspects encrypted headers before decryption, validates ciphertext and header AAD integrity, verifies SHA-256 checksums, and lets you preview UTF-8 text or images locally before downloading.",
-        steps: [
-            "Drop or choose a .enc (WUEF) or WU1 encrypted file up to 100 MB.",
-            "Inspect the detected cipher format, PBKDF2 rounds, and stored filename header.",
-            "Enter the passphrase (optionally override the output filename) and click Decrypt & Download File.",
-            "Copy the verified SHA-256 checksum, preview decrypted text/images locally, or download the recovered file.",
-        ],
-        errors: [
-            { title: "Unrecognized or truncated encrypted file", description: "Only files created with Web Utils Encrypt File (WUEF .enc) or Encrypt Text (WU1) are supported." },
-            { title: "Wrong passphrase or modified encrypted file", description: "AES-256-GCM fails authentication whenever the passphrase is wrong or any byte of the header or ciphertext has been modified." },
-            { title: "Passphrase must be at least 8 characters", description: "Enter the full passphrase (minimum 8 characters) used when encrypting the file." },
-        ],
-        faqs: [
-            { question: "Does Decrypt File work offline or without uploading my file?", answer: "Yes. Key derivation (PBKDF2), decryption (AES-256-GCM), header parsing, and SHA-256 verification all run strictly inside your browser tab." },
-            { question: "Why did it restore the original filename automatically?", answer: "WUEF .enc files authenticate the original filename and MIME type in AES-GCM AAD metadata unless filename scrubbing was chosen during encryption. You can override the output filename before saving." },
-            { question: "Can I decrypt text files encrypted with Encrypt Text?", answer: "Yes. Both WUEF binary .enc envelopes and WU1 text-token files are detected and decrypted automatically." },
-        ],
-        relatedHrefs: ["/encrypt-file", "/encrypt-text", "/password-strength-checker"],
+        relatedHrefs: ["/screen-recorder", "/video-tools", "/audio-tools"],
     },
 
     "/encrypt-file": {
@@ -13076,7 +2094,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "What format are encrypted files saved in?", answer: "Files use the WUEF v1 binary envelope (.enc) containing version, PBKDF2 iterations, 16-byte salt, 12-byte IV, AAD-protected metadata JSON, and AES-256-GCM ciphertext." },
             { question: "Are files or passphrases uploaded?", answer: "Never. All encryption, hashing, and decryption execute locally in browser memory." },
         ],
-        relatedHrefs: ["/encrypt-text", "/password-strength-checker", "/passphrase-generator"],
+        relatedHrefs: ["/security-tools", "/passphrase-generator"],
     },
 
     "/barcode-scanner": {
@@ -13099,30 +2117,9 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "How does decoding work offline without a server?", answer: "The scanner uses the browser BarcodeDetector API when all selected formats are supported, or lazy-loads the ZXing 1D decoder in memory on your device." },
             { question: "Are camera frames or uploaded images stored anywhere?", answer: "No. Frames and images are processed purely in browser memory and released immediately on stop, reset, or tab close." },
         ],
-        relatedHrefs: ["/barcode-generator", "/qr", "/webcam-photo"],
+        relatedHrefs: ["/barcode-generator", "/qr", "/video-tools"],
     },
   
-    "/qr-code-scanner": {
-        toolName: "QR Code Scanner",
-        pagePath: "/qr-code-scanner",
-        what: "QR Code Scanner decodes QR codes locally in your browser from live camera feeds, uploaded PNG/JPEG/WebP/SVG images, or clipboard screenshots. It feature-detects the native BarcodeDetector API and lazy-loads the ZXing QR decoder fallback (including inverted dark-mode QR codes), automatically parsing URLs, Wi-Fi credentials, otpauth 2FA URIs, vCards, Email, Phone, SMS, Geo coordinates, and JSON without uploading anything.",
-        steps: [
-            "Upload or drag-and-drop a PNG, JPEG, WebP, or SVG QR image, press Ctrl+V to paste a screenshot, or switch to Live Camera and click Start Camera.",
-            "Review the decoded payload, parsed structured fields (such as Wi-Fi SSID/password or safe HTTPS URL open action), and engine indicator.",
-            "Copy the full raw payload or individual parsed fields, optionally toggle in-memory session history, or click Scan Again / Stop Camera.",
-        ],
-        errors: [
-            { title: "No QR code found in image", description: "Make sure the three corner finder squares and quiet-zone margin are sharp, well-lit, and uncropped." },
-            { title: "Unsupported or oversized image file", description: "Choose or paste a non-empty PNG, JPEG, WebP, or SVG image under 20 MB." },
-            { title: "Camera access denied or insecure context", description: "Grant camera permission in browser site settings, check connected cameras, and run over HTTPS or localhost." },
-        ],
-        faqs: [
-            { question: "Does QR Code Scanner read inverted white-on-black QR codes?", answer: "Yes. When scanning uploaded or pasted images, the ZXing fallback automatically checks both standard dark-on-light and inverted light-on-dark QR codes." },
-            { question: "Which QR payload formats are parsed automatically?", answer: "HTTP/HTTPS links, Wi-Fi configurations (WIFI:), authenticator otpauth:// URIs, vCards, mailto:, tel:, sms:/smsto:, geo:, and JSON objects." },
-            { question: "Are scanned QR codes or camera frames uploaded?", answer: "No. Decoding, parsing, and optional session history run strictly in memory inside your browser tab." },
-        ],
-        relatedHrefs: ["/qr", "/wifi-qr-code", "/webcam-photo"],
-    },
 
     "/barcode-generator": {
         toolName: "Barcode Generator",
@@ -13144,7 +2141,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Do I have to calculate the EAN or UPC check digit myself?", answer: "No. Enter 12 digits for EAN-13, 7 for EAN-8, 11 for UPC-A, or 13 for ITF-14 and the tool appends the valid GS1 check digit automatically." },
             { question: "Is my product data uploaded?", answer: "No. Every bar pattern, SVG, and PNG/WebP raster image is generated in memory inside your browser tab." },
         ],
-        relatedHrefs: ["/qr", "/time-card-calculator", "/expense-report"],
+        relatedHrefs: ["/qr", "/date-time-calculators", "/invoice-generator"],
     },
 
     "/subtitle-converter": {
@@ -13167,7 +2164,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does it strip ASS styling blocks like {\\pos(...)} or italic tags?", answer: "Yes. Check 'Strip styling tags' to remove ASS {...} override tags as well as inline HTML/WebVTT tags such as <i>, <b>, and <c>." },
             { question: "Are my subtitle files uploaded to a server?", answer: "No. Parsing, conversion, and file export all run inside your browser tab with zero network uploads." },
         ],
-        relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
+        relatedHrefs: ["/subtitle-sync-shifter", "/marketing-tools", "/audio-tools"],
     },
     "/encoder-decoder": {
         "toolName": "Encoder & Decoder",

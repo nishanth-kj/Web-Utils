@@ -9,20 +9,23 @@ import { cn } from "@/lib/utils";
 import { CodeVideoConfig, FPS_OPTIONS, RESOLUTIONS } from "./types";
 import { LANGUAGES } from "./languages";
 import { THEMES, BACKGROUNDS } from "./themes";
+import { useText } from "@/components/layout/page-text";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx(label)}</label>
             {children}
         </div>
     );
 }
 
 function RowField({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="flex items-center justify-between gap-3">
-            <label className="text-[11px] font-semibold text-foreground">{label}</label>
+            <label className="text-[11px] font-semibold text-foreground">{tx(label)}</label>
             {children}
         </div>
     );
@@ -35,15 +38,16 @@ export function SettingsPanel({
     config: CodeVideoConfig;
     onChange: (patch: Partial<CodeVideoConfig>) => void;
 }) {
+    const tx = useText();
     return (
         <div className="h-full overflow-y-auto custom-scrollbar bg-background">
             <div className="flex h-11 items-center border-b bg-muted/10 px-4">
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Style &amp; export settings</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Style & export settings")}</span>
             </div>
 
             <div className="space-y-5 p-4">
                 <div className="grid grid-cols-2 gap-3">
-                    <Field label="Language">
+                    <Field label={tx("Language")}>
                         <Select value={config.languageId} onValueChange={(v) => onChange({ languageId: v })}>
                             <SelectTrigger size="sm" className="w-full">
                                 <SelectValue />
@@ -51,13 +55,13 @@ export function SettingsPanel({
                             <SelectContent>
                                 {LANGUAGES.map((l) => (
                                     <SelectItem key={l.id} value={l.id}>
-                                        {l.label}
+                                        {tx(l.label)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
                     </Field>
-                    <Field label="File name">
+                    <Field label={tx("File name")}>
                         <Input
                             value={config.fileName}
                             onChange={(e) => onChange({ fileName: e.target.value })}
@@ -67,7 +71,7 @@ export function SettingsPanel({
                     </Field>
                 </div>
 
-                <Field label="Syntax theme">
+                <Field label={tx("Syntax theme")}>
                     <Select value={config.themeId} onValueChange={(v) => onChange({ themeId: v })}>
                         <SelectTrigger size="sm" className="w-full">
                             <SelectValue />
@@ -83,13 +87,13 @@ export function SettingsPanel({
                     </Select>
                 </Field>
 
-                <Field label="Background">
+                <Field label={tx("Background")}>
                     <div className="grid grid-cols-7 gap-2">
                         {BACKGROUNDS.map((bg) => (
                             <button
                                 key={bg.id}
                                 type="button"
-                                title={bg.name}
+                                title={tx(bg.name)}
                                 onClick={() => onChange({ backgroundId: bg.id })}
                                 className={cn(
                                     "aspect-square rounded-md ring-offset-2 ring-offset-background transition-all",
@@ -102,7 +106,7 @@ export function SettingsPanel({
                 </Field>
 
                 <div className="grid grid-cols-2 gap-3">
-                    <Field label="Resolution">
+                    <Field label={tx("Resolution")}>
                         <Select value={config.resolutionId} onValueChange={(v) => onChange({ resolutionId: v })}>
                             <SelectTrigger size="sm" className="w-full">
                                 <SelectValue />
@@ -110,13 +114,13 @@ export function SettingsPanel({
                             <SelectContent>
                                 {RESOLUTIONS.map((r) => (
                                     <SelectItem key={r.id} value={r.id}>
-                                        {r.label}
+                                        {tx(r.label)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
                     </Field>
-                    <Field label="Frame rate">
+                    <Field label={tx("Frame rate")}>
                         <Select value={String(config.fps)} onValueChange={(v) => onChange({ fps: Number(v) as CodeVideoConfig["fps"] })}>
                             <SelectTrigger size="sm" className="w-full">
                                 <SelectValue />
@@ -124,7 +128,7 @@ export function SettingsPanel({
                             <SelectContent>
                                 {FPS_OPTIONS.map((f) => (
                                     <SelectItem key={f} value={String(f)}>
-                                        {f} fps{f === 120 ? " (slow to render)" : ""}
+                                        {f}{" "}{tx("fps")}{f === 120 ? tx(" (slow to render)") : ""}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -132,23 +136,23 @@ export function SettingsPanel({
                     </Field>
                 </div>
 
-                <Field label={`Typing speed — ${config.cps} chars/sec`}>
+                <Field label={tx("Typing speed — {0} chars/sec", config.cps)}>
                     <Slider value={[config.cps]} min={8} max={60} step={1} onValueChange={([v]) => onChange({ cps: v })} />
                 </Field>
 
-                <Field label={`Font size — ${config.fontSize}px`}>
+                <Field label={tx("Font size — {0}px", config.fontSize)}>
                     <Slider value={[config.fontSize]} min={14} max={36} step={1} onValueChange={([v]) => onChange({ fontSize: v })} />
                 </Field>
 
-                <Field label={`Padding — ${config.padding}px`}>
+                <Field label={tx("Padding — {0}px", config.padding)}>
                     <Slider value={[config.padding]} min={12} max={56} step={2} onValueChange={([v]) => onChange({ padding: v })} />
                 </Field>
 
                 <div className="space-y-3 pt-1">
-                    <RowField label="Line numbers">
+                    <RowField label={tx("Line numbers")}>
                         <Switch checked={config.showLineNumbers} onCheckedChange={(v) => onChange({ showLineNumbers: v })} />
                     </RowField>
-                    <RowField label="Window chrome">
+                    <RowField label={tx("Window chrome")}>
                         <Switch checked={config.showWindowChrome} onCheckedChange={(v) => onChange({ showWindowChrome: v })} />
                     </RowField>
                 </div>

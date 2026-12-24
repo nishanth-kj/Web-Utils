@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/compress-video",
     title: "Compress Video",
-    description: "Compress Video runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Make a video smaller by lowering its resolution and bitrate, or aim for a size in MB. Runs in your browser with no upload.",
     keywords: [
         "compress video",
         "compress",
@@ -21,7 +21,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "MultimediaApplication",
     featureList: [
         "Make video files smaller by lowering the resolution and bitrate",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

@@ -8,6 +8,7 @@ import type { DrawEditor, Tool } from "@/lib/draw/editor";
 import { cn } from "@/lib/utils";
 import { DrawButton, PANEL } from "./draw-button";
 import { useDrawState } from "./use-draw-state";
+import { useText } from "@/components/layout/page-text";
 
 export const TOOLS: { tool: Tool; label: string; key: string; digit?: string; icon: LucideIcon; hint: string }[] = [
     { tool: "select", label: "Select", key: "v", digit: "1", icon: MousePointer2, hint: "Click to select, drag to move. Drag a corner to resize. Double-click a shape to write in it." },
@@ -24,13 +25,14 @@ export const TOOLS: { tool: Tool; label: string; key: string; digit?: string; ic
 ];
 
 export function Toolbar({ editor, onPicture }: { editor: DrawEditor; onPicture: () => void }) {
+    const tx = useText();
     const { tool, keepTool } = useDrawState(editor);
     return (
-        <div role="toolbar" aria-label="Drawing tools" className={cn(PANEL, "flex flex-wrap items-center gap-0.5 p-1 lg:flex-nowrap")}>
+        <div role="toolbar" aria-label={tx("Drawing tools")} className={cn(PANEL, "flex flex-wrap items-center gap-0.5 p-1 lg:flex-nowrap")}>
             {TOOLS.map((item) => (
                 <span key={item.tool} className="contents">
                     <DrawButton
-                        label={item.label}
+                        label={tx(item.label)}
                         shortcut={item.key.toUpperCase() + (item.digit ? ` or ${item.digit}` : "")}
                         active={tool === item.tool}
                         onClick={() => editor.setTool(item.tool)}
@@ -40,10 +42,10 @@ export function Toolbar({ editor, onPicture }: { editor: DrawEditor; onPicture: 
                     {item.tool === "hand" || item.tool === "text" ? <span className="mx-1 hidden h-6 w-px shrink-0 bg-border lg:block" /> : null}
                 </span>
             ))}
-            <DrawButton label="Add a picture" shortcut="9" onClick={onPicture}>
+            <DrawButton label={tx("Add a picture")} shortcut="9" onClick={onPicture}>
                 <ImagePlus className="size-4.5" />
             </DrawButton>
-            <DrawButton label={keepTool ? "Keep using the same tool: on" : "Keep using the same tool: off"} active={keepTool} onClick={editor.toggleKeepTool}>
+            <DrawButton label={keepTool ? tx("Keep using the same tool: on") : tx("Keep using the same tool: off")} active={keepTool} onClick={editor.toggleKeepTool}>
                 {keepTool ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
             </DrawButton>
         </div>

@@ -311,15 +311,15 @@ describe("TIFF to PNG", () => {
     });
 
     it("has a dedicated page component and tool-specific layout copy", () => {
-        const component = join(process.cwd(), "components/tools/tiff-to-png.tsx");
+        const component = join(process.cwd(), "app/image-converter/_components/tiff-to-png.tsx");
         expect(existsSync(component)).toBe(true);
         const source = readFileSync(component, "utf8");
         expect(source).toContain("TiffToPngPage");
         expect(source).toContain("decodeTiff");
         expect(source).not.toContain("Coming Soon");
-        const layout = readFileSync(join(process.cwd(), "app/tiff-to-png/layout.tsx"), "utf8");
+        const layout = readFileSync(join(process.cwd(), "app/image-converter/layout.tsx"), "utf8");
         expect(layout).toContain("featureList");
         expect(layout).toContain("TIFF");
-        expect(layout).toContain('path: "/tiff-to-png"');
+        expect(layout).toContain('path: "/image-converter"');
     });
 });

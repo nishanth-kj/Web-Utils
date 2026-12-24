@@ -1,17 +1,19 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useText } from "@/components/layout/page-text";
 
 export type { OnMount } from "@monaco-editor/react";
 
 function EditorSkeleton() {
+    const tx = useText();
     return (
         <div className="flex h-full w-full flex-col gap-2 bg-background p-4">
             <div className="h-3 w-2/5 animate-pulse rounded bg-muted" />
             <div className="h-3 w-3/5 animate-pulse rounded bg-muted" />
             <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
             <div className="h-3 w-4/5 animate-pulse rounded bg-muted" />
-            <span className="sr-only">Loading editor…</span>
+            <span className="sr-only">{tx("Loading editor…")}</span>
         </div>
     );
 }

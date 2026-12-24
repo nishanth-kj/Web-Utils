@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { LOCALES } from "@/lib/i18n";
-import { shippedCatalogSlugs } from "@/lib/catalog";
+import { SEARCH_CATALOG_SLUGS } from "@/lib/catalog/search-pages";
 import {
     INDEXABLE_PATHS,
+    INDEXED_LOCALES,
     INFO_ROUTES,
     TOOL_ROUTES,
     absoluteUrl,
@@ -25,16 +25,15 @@ function changeFrequencyFor(path: string): "weekly" | "monthly" {
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const localized = INDEXABLE_PATHS.flatMap((path) =>
-        LOCALES.map((locale) => ({
-            url: absoluteUrl(pathForLocale(locale.id, path)),
+        INDEXED_LOCALES.map((locale) => ({
+            url: absoluteUrl(pathForLocale(locale, path)),
             changeFrequency: changeFrequencyFor(path),
             priority: priorityFor(path),
-            alternates: { languages: languageAlternatesAbsolute(path) },
+            ...(INDEXED_LOCALES.length > 1 ? { alternates: { languages: languageAlternatesAbsolute(path) } } : {}),
         })),
     );
-    // Implemented catalog tools are English-only and indexable; Coming Soon
-    // catalog pages are noindex and stay out.
-    const catalog = shippedCatalogSlugs().map((slug) => ({
+    // Catalog tools are English-only. Those outside this list are noindex and stay out.
+    const catalog = [...SEARCH_CATALOG_SLUGS].map((slug) => ({
         url: absoluteUrl(`/${slug}`),
         changeFrequency: "weekly" as const,
         priority: 0.7,

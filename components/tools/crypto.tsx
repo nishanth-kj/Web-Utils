@@ -12,6 +12,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { downloadBytes } from "@/lib/download";
 import { createUuids, formatUuid, MAX_UUIDS, type UuidFormat, type UuidVersion } from "@/lib/uuid";
 import { cn } from "@/lib/utils";
+import { useText } from "@/components/layout/page-text";
 
 const AMOUNTS = [1, 5, 10, 50, 100];
 const VERSIONS: Record<UuidVersion, string> = {
@@ -21,6 +22,7 @@ const VERSIONS: Record<UuidVersion, string> = {
 const OPTIONS: [keyof UuidFormat, string][] = [["hyphens", "Hyphens"], ["uppercase", "Uppercase"], ["braces", "Braces { }"]];
 
 export function UuidBatchGenerator() {
+    const tx = useText();
     const [version, setVersion] = useState<UuidVersion>("v4");
     const [amount, setAmount] = useState("5");
     const [format, setFormat] = useState<UuidFormat>({ uppercase: false, hyphens: true, braces: false });
@@ -51,16 +53,16 @@ export function UuidBatchGenerator() {
             await navigator.clipboard.writeText(text);
             setCopied(which);
         } catch {
-            toast.error("Your browser blocked copying. Select the text and copy it yourself.");
+            toast.error(tx("Your browser blocked copying. Select the text and copy it yourself."));
         }
     };
 
     return (
-        <ToolFrame name="UUID Generator" description="Create UUIDs one at a time or up to 1,000 at once.">
+        <ToolFrame name="UUID Generator" description={tx("Create UUIDs one at a time or up to 1,000 at once.")}>
             <div className="space-y-6">
                 <div className="grid gap-5 sm:grid-cols-2">
                     <div className="space-y-2">
-                        <Label id="uuid-version">Version</Label>
+                        <Label id="uuid-version">{tx("Version")}</Label>
                         <Tabs
                             value={version}
                             onValueChange={(next) => {
@@ -69,14 +71,14 @@ export function UuidBatchGenerator() {
                             }}
                         >
                             <TabsList aria-labelledby="uuid-version" className="w-full">
-                                <TabsTrigger value="v4">v4 · random</TabsTrigger>
-                                <TabsTrigger value="v7">v7 · sortable</TabsTrigger>
+                                <TabsTrigger value="v4">{tx("v4 · random")}</TabsTrigger>
+                                <TabsTrigger value="v7">{tx("v7 · sortable")}</TabsTrigger>
                             </TabsList>
                         </Tabs>
-                        <p className="text-xs text-muted-foreground">{VERSIONS[version]}</p>
+                        <p className="text-xs text-muted-foreground">{tx(VERSIONS[version])}</p>
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="uuid-amount">How many</Label>
+                        <Label htmlFor="uuid-amount">{tx("How many")}</Label>
                         <div className="flex gap-1.5">
                             <Input
                                 id="uuid-amount"
@@ -95,7 +97,7 @@ export function UuidBatchGenerator() {
                                     key={n}
                                     type="button"
                                     variant="outline"
-                                    aria-label={`Create ${n}`}
+                                    aria-label={tx("Create {0}", n)}
                                     aria-pressed={amount === String(n)}
                                     className={cn("min-w-0 flex-1 px-0 tabular-nums", amount === String(n) && "border-primary bg-primary/10")}
                                     onClick={() => {
@@ -107,26 +109,26 @@ export function UuidBatchGenerator() {
                                 </Button>
                             ))}
                         </div>
-                        <p className="text-xs text-muted-foreground">Up to {MAX_UUIDS.toLocaleString("en")} at once.</p>
+                        <p className="text-xs text-muted-foreground">{tx("Up to")}{" "}{MAX_UUIDS.toLocaleString("en")}{" "}{tx("at once.")}</p>
                     </div>
                 </div>
 
-                <div role="group" aria-label="Format" className="flex flex-wrap gap-x-6 gap-y-3">
+                <div role="group" aria-label={tx("Format")} className="flex flex-wrap gap-x-6 gap-y-3">
                     {OPTIONS.map(([key, label]) => (
                         <Label key={key} className="cursor-pointer font-normal">
                             <Switch checked={format[key]} onCheckedChange={(on) => setFormat({ ...format, [key]: on })} />
-                            {label}
+                            {tx(label)}
                         </Label>
                     ))}
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                     <Button type="button" onClick={() => generate()} className="max-sm:w-full">
-                        <RefreshCw className="size-4" /> Generate
+                        <RefreshCw className="size-4" />{" "}{tx("Generate")}
                     </Button>
                     <Button type="button" variant="outline" className="max-sm:flex-1" disabled={!list.length} onClick={() => void copy(list.join("\n"), "all")}>
                         {copied === "all" ? <Check className="size-4" /> : <Copy className="size-4" />}
-                        {copied === "all" ? "Copied" : list.length > 1 ? `Copy all ${list.length}` : "Copy"}
+                        {copied === "all" ? tx("Copied") : list.length > 1 ? tx("Copy all {0}", list.length) : tx("Copy")}
                     </Button>
                     <Button
                         type="button"
@@ -135,16 +137,16 @@ export function UuidBatchGenerator() {
                         disabled={!list.length}
                         onClick={() => downloadBytes(new TextEncoder().encode(`${list.join("\n")}\n`), "uuids.txt", "text/plain")}
                     >
-                        <Download className="size-4" /> Download
+                        <Download className="size-4" />{" "}{tx("Download")}
                     </Button>
                 </div>
 
-                <ol aria-label="Generated UUIDs" className="max-h-[28rem] min-h-11 divide-y overflow-y-auto rounded-lg border bg-muted/20 custom-scrollbar">
+                <ol aria-label={tx("Generated UUIDs")} className="max-h-[28rem] min-h-11 divide-y overflow-y-auto rounded-lg border bg-muted/20 custom-scrollbar">
                     {list.map((text, i) => (
                         <li key={values[i]} className="flex items-center gap-3 py-1 pl-3 pr-1.5 hover:bg-muted/50">
                             <span className="w-7 shrink-0 text-right text-xs tabular-nums text-muted-foreground" aria-hidden>{i + 1}</span>
                             <code className="min-w-0 flex-1 select-all break-all font-mono text-[13px] sm:text-sm">{text}</code>
-                            <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0 text-muted-foreground" aria-label={copied === i ? "Copied" : `Copy UUID ${i + 1}`} onClick={() => void copy(text, i)}>
+                            <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0 text-muted-foreground" aria-label={copied === i ? tx("Copied") : tx("Copy UUID {0}", i + 1)} onClick={() => void copy(text, i)}>
                                 {copied === i ? <Check className="size-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="size-4" />}
                             </Button>
                         </li>

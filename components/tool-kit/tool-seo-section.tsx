@@ -9,11 +9,23 @@ import {
 import { JsonLdSchema } from "@/components/seo/schema";
 import { TOOLS } from "@/lib/constants/tools";
 import { ToolAd } from "@/components/ads/tool-ad";
+import { localizedToolName, type Locale } from "@/lib/i18n";
+import { pathForLocale } from "@/lib/i18n/locale-url";
+import { fillText } from "@/lib/i18n/phrases";
 import { TOOL_SEO_CONTENT, type ToolSeoContent } from "@/lib/seo/tool-seo-content";
 
 export type { ToolFaqEntry, ToolErrorEntry, ToolSeoContent } from "@/lib/seo/tool-seo-content";
 
-export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, relatedHrefs, privacy, adsenseOnly }: ToolSeoContent & { adsenseOnly?: boolean }) {
+const english = (text: string, ...values: unknown[]) => fillText(text, values);
+
+type ToolSeoSectionProps = ToolSeoContent & {
+    adsenseOnly?: boolean;
+    /** Language of the content passed in, and how to translate the headings and related tools around it. */
+    locale?: Locale;
+    text?: (english: string, ...values: unknown[]) => string;
+};
+
+export function ToolSeoSection({ toolName, pagePath, what, steps, examples, limits, errors, faqs, relatedHrefs, privacy, adsenseOnly, locale = "en", text = english }: ToolSeoSectionProps) {
     const relatedTools = relatedHrefs
         .map((href) => TOOLS.find((t) => t.href === href))
         .filter((t): t is NonNullable<typeof t> => Boolean(t));
@@ -40,17 +52,17 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
             <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <p className="text-sm text-foreground">
-                    {privacy ?? `Your data stays in the browser. ${toolName} runs entirely client-side, and nothing you paste or upload is sent to a server.`}
+                    {privacy ?? text("Your data stays in the browser. {0} runs entirely client-side, and nothing you paste or upload is sent to a server.", toolName)}
                 </p>
             </div>
 
             <div className="space-y-3">
-                <h2 className="text-xl font-semibold tracking-tight text-foreground">What is the {toolName}?</h2>
+                <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("What is the {0}?", toolName)}</h2>
                 <p className="leading-relaxed text-muted-foreground">{what}</p>
             </div>
 
             <div className="space-y-3">
-                <h2 className="text-xl font-semibold tracking-tight text-foreground">How to use it</h2>
+                <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("How to use it")}</h2>
                 <ol className="space-y-2">
                     {steps.map((step, i) => (
                         <li key={i} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
@@ -63,12 +75,36 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
                 </ol>
             </div>
 
-            {/* Wide screens: slide-in card at the right. Narrow: here, below the tool and its instructions. */}
+            {examples && examples.length > 0 && (
+                <div className="space-y-3">
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("Examples")}</h2>
+                    <dl className="space-y-3">
+                        {examples.map((example) => (
+                            <div key={example.title}>
+                                <dt className="text-sm font-medium text-foreground">{example.title}</dt>
+                                <dd className="mt-0.5 break-words text-sm leading-relaxed text-muted-foreground">{example.body}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            )}
+
+            {limits && limits.length > 0 && (
+                <div className="space-y-3">
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("Limits to know about")}</h2>
+                    <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                        {limits.map((limit) => (
+                            <li key={limit}>{limit}</li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+
             <ToolAd adsenseOnly={adsenseOnly} />
 
             {errors.length > 0 && (
                 <div className="space-y-3">
-                    <h2 className="text-xl font-semibold tracking-tight text-foreground">Common errors</h2>
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("Common errors")}</h2>
                     <div className="space-y-2">
                         {errors.map((err, i) => (
                             <div key={i} className="flex gap-3 rounded-lg border border-border bg-card px-4 py-3">
@@ -85,7 +121,7 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
 
             {faqs.length > 0 && (
                 <div className="space-y-3">
-                    <h2 className="text-xl font-semibold tracking-tight text-foreground">Frequently asked questions</h2>
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("Frequently asked questions")}</h2>
                     <Accordion type="single" collapsible className="w-full space-y-2">
                         {faqs.map((faq, i) => (
                             <AccordionItem key={i} value={`faq-${i}`} className="rounded-lg border bg-card px-4">
@@ -102,24 +138,24 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
             )}
 
             {/* Only where there is enough to read between the two in-page ads. */}
-            {errors.length + faqs.length >= 3 ? <ToolAd place="end" adsenseOnly={adsenseOnly} /> : null}
+            {errors.length + faqs.length >= 3 ? <ToolAd adsenseOnly={adsenseOnly} /> : null}
 
             {relatedTools.length > 0 && (
                 <div className="space-y-3">
-                    <h2 className="text-xl font-semibold tracking-tight text-foreground">Related tools</h2>
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">{text("Related tools")}</h2>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {relatedTools.map((tool) => (
                             <Link
                                 key={tool.href}
-                                href={tool.href}
+                                href={pathForLocale(locale, tool.href)}
                                 className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/15 hover:bg-accent/40"
                             >
                                 <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-foreground">
                                     <tool.icon className="size-4" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-semibold text-foreground">{tool.name}</p>
-                                    <p className="truncate text-xs text-muted-foreground">{tool.description}</p>
+                                    <p className="text-sm font-semibold text-foreground">{localizedToolName(locale, tool.name)}</p>
+                                    <p className="truncate text-xs text-muted-foreground">{text(tool.description)}</p>
                                 </div>
                                 <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
                             </Link>
