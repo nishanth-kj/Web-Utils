@@ -75,6 +75,10 @@
     "title": "Krets-simulator",
     "description": "Koppla batterier, motstånd, lampor, lysdioder, strömbrytare och kondensatorer och se spänning och ström live."
   },
+  "/network-simulator": {
+    "title": "Nätverkssimulator",
+    "description": "Koppla ihop datorer, switchar, routrar och servrar, skicka ping och webbförfrågningar och följ varje paket."
+  },
   "/code-video": {
     "title": "Generator för kodskrivningsvideo",
     "description": "Gör ett kodutdrag till en skrivvideo och exportera MP4 eller PNG. I webbläsaren."

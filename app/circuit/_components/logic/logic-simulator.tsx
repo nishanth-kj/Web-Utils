@@ -1,30 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ReactFlow, {
-    Background,
-    ConnectionLineType,
-    Controls,
-    ReactFlowProvider,
-    addEdge,
-    useEdgesState,
-    useNodesState,
-    useReactFlow,
-    type Connection,
-    type Edge,
-    type Node,
-    type NodeChange,
-} from "reactflow";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import ReactFlow, { Background, ConnectionLineType, ReactFlowProvider, addEdge, type Connection, type Edge, type Node } from "reactflow";
 import "reactflow/dist/style.css";
 import { toast } from "sonner";
-import { Activity, AlertTriangle, ChevronDown, Download, Eraser, FolderOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Activity, AlertTriangle, Table2 } from "lucide-react";
+import { BoardShell } from "@/components/board/board-shell";
+import { useText } from "@/components/layout/page-text";
+import { GRID, useBoard } from "@/hooks/use-board";
+import { nextFreeId } from "@/lib/board/board";
+import { downloadJson } from "@/lib/board/download";
 import { CIRCUIT_FILE_VERSION } from "@/lib/circuit/analog/document";
 import {
     FLIP_FLOP_KINDS,
@@ -42,21 +27,19 @@ import {
     type LogicDocument,
     type LogicKind,
     type LogicPart,
+    type PlacedLogicPart,
     type LogicResult,
     type LogicWire,
 } from "@/lib/circuit/logic/logic";
-import { downloadJson } from "../download";
 import { SimulationControls, SimulationNotice, type SimStatus } from "../simulation-controls";
-import { LogicPanel } from "./logic-panel";
+import { SelectionPanel, TruthTablePanel } from "./logic-panel";
 import { GateSymbol, LOGIC_NODE_TYPES } from "./logic-nodes";
 import { LogicRuntimeContext, type LogicNodeData } from "./logic-runtime";
 import { SignalEdge } from "./signal-edge";
 import { TimingDiagram, type TimingSample, type TimingSignal } from "./timing-diagram";
-import { useText } from "@/components/layout/page-text";
 
 const EDGE_TYPES = { signal: SignalEdge };
 const STORAGE_KEY = "web-circuit-logic";
-const FIT_OPTIONS = { padding: 0.4 };
 const PALETTE_GROUPS: { label: string; kinds: LogicKind[] }[] = [
     { label: "Inputs", kinds: ["switch", "button", "clock"] },
     { label: "Gates", kinds: GATE_KINDS },
@@ -85,6 +68,14 @@ const PALETTE_BADGES: Partial<Record<LogicKind, string>> = {
     jkff: "JK",
     tff: "T",
 };
+const PALETTE = PALETTE_GROUPS.map((group) => ({
+    label: group.label,
+    items: group.kinds.map((kind) => ({
+        kind,
+        name: isGate(kind) ? kind.toUpperCase() : (PART_NAMES[kind] ?? kind),
+        symbol: isGate(kind) ? <GateSymbol kind={kind} size={34} /> : <span className="rounded border px-1.5 py-0.5 text-[10px] font-bold">{PALETTE_BADGES[kind]}</span>,
+    })),
+}));
 // Seconds of history the timing diagram shows (it keeps twice that).
 const TIMING_WINDOW = 10;
 
@@ -133,49 +124,34 @@ function newPartData(kind: LogicKind, nodes: LogicNodeT[]): LogicNodeData {
     return { kind };
 }
 
-function nextId(kind: LogicKind, nodes: LogicNodeT[]) {
-    const prefix = kind === "switch" ? "sw" : kind === "clock" ? "clk" : kind;
-    let n = 1;
-    while (nodes.some((node) => node.id === `${prefix}${n}`)) n++;
-    return `${prefix}${n}`;
-}
+const idPrefix = (kind: LogicKind) => (kind === "switch" ? "sw" : kind === "clock" ? "clk" : kind);
 
-export function LogicSimulator() {
+// A push button is only on while pressed, so that is neither saved nor undone.
+const settled = (part: PlacedLogicPart): PlacedLogicPart => (part.kind === "button" ? { ...part, on: false } : part);
+
+export function LogicSimulator({ modes }: { modes: ReactNode }) {
     return (
         <ReactFlowProvider>
-            <LogicSimulatorInner />
+            <LogicSimulatorInner modes={modes} />
         </ReactFlowProvider>
     );
 }
 
-function LogicSimulatorInner() {
+function LogicSimulatorInner({ modes }: { modes: ReactNode }) {
     const tx = useText();
-    const initial = useMemo(() => toFlow(LOGIC_EXAMPLES[1].circuit), []);
-    const [nodes, setNodes, onNodesChange] = useNodesState<LogicNodeData>(initial.nodes);
-    const [edges, setEdges, onEdgesChange] = useEdgesState(initial.edges);
-    const { fitView, screenToFlowPosition } = useReactFlow();
-    const canvasRef = useRef<HTMLDivElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const addCount = useRef(0);
-
-    // Fit once newly loaded parts are measured (see the analog simulator).
-    const fitPending = useRef(false);
-    const fitLoadedCircuit = useCallback(() => {
-        if (!fitPending.current) return;
-        fitPending.current = false;
-        fitView(FIT_OPTIONS);
-    }, [fitView]);
-    const requestFit = useCallback(() => {
-        fitPending.current = true;
-        window.setTimeout(fitLoadedCircuit, 200);
-    }, [fitLoadedCircuit]);
-    const handleNodesChange = useCallback(
-        (changes: NodeChange[]) => {
-            onNodesChange(changes);
-            if (fitPending.current && changes.some((change) => change.type === "dimensions")) requestAnimationFrame(fitLoadedCircuit);
-        },
-        [onNodesChange, fitLoadedCircuit]
-    );
+    const resetRef = useRef<() => void>(() => {});
+    const board = useBoard<LogicNodeData, PlacedLogicPart, LogicWire>({
+        storageKey: STORAGE_KEY,
+        initial: LOGIC_EXAMPLES[1].circuit,
+        parse: parseLogicDocument,
+        toFlow,
+        toDocument,
+        settled,
+        onLoad: useCallback(() => resetRef.current(), []),
+        fitPadding: 0.3,
+    });
+    const { nodes, edges, setNodes, setEdges, load } = board;
+    const [showTable, setShowTable] = useState(true);
 
     // --- Simulation
     const modelKey = useMemo(() => JSON.stringify(toModel(nodes, edges)), [nodes, edges]);
@@ -250,39 +226,15 @@ function LogicSimulatorInner() {
     const table = useMemo(() => truthTable(model.parts, model.wires), [model]);
     const currentInputs = model.parts.filter((part) => part.kind === "switch" || part.kind === "button").map((part) => Boolean(part.on));
 
-    // --- Persistence for this tab
-    useEffect(() => {
-        try {
-            const saved = sessionStorage.getItem(STORAGE_KEY);
-            if (!saved) return;
-            const flow = toFlow(parseLogicDocument(JSON.parse(saved)));
-            setNodes(flow.nodes);
-            setEdges(flow.edges);
-            requestFit();
-        } catch {
-            sessionStorage.removeItem(STORAGE_KEY);
-        }
-    }, [setNodes, setEdges, requestFit]);
-
-    useEffect(() => {
-        const timer = setTimeout(() => sessionStorage.setItem(STORAGE_KEY, JSON.stringify(toDocument(nodes, edges))), 400);
-        return () => clearTimeout(timer);
-    }, [nodes, edges]);
-
     // --- Editing
-    const loadDocument = useCallback(
-        (doc: LogicDocument) => {
-            const flow = toFlow(doc);
-            setNodes(flow.nodes);
-            setEdges(flow.edges);
-            // A new circuit starts powered up fresh: part ids get reused between
-            // circuits, so old flip-flop memory and traces must not carry over.
+    useEffect(() => {
+        // A new circuit starts powered up fresh: part ids get reused between
+        // circuits, so old flip-flop memory and traces must not carry over.
+        resetRef.current = () => {
             setResult(POWERED_OFF);
             setTiming([]);
-            requestFit();
-        },
-        [setNodes, setEdges, requestFit]
-    );
+        };
+    }, []);
 
     const updatePart = useCallback(
         (id: string, patch: Partial<LogicNodeData>) => {
@@ -305,26 +257,12 @@ function LogicSimulatorInner() {
         [setNodes]
     );
 
-    const deleteSelected = useCallback(() => {
-        const removed = new Set(nodes.filter((node) => node.selected).map((node) => node.id));
-        setNodes((current) => current.filter((node) => !node.selected));
-        setEdges((current) => current.filter((edge) => !edge.selected && !removed.has(edge.source) && !removed.has(edge.target)));
-    }, [nodes, setNodes, setEdges]);
-
-    const addPart = (kind: LogicKind) => {
-        const rect = canvasRef.current?.getBoundingClientRect();
-        const center = rect ? screenToFlowPosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }) : { x: 0, y: 0 };
-        const offset = (addCount.current++ % 5) * 24;
-        const id = nextId(kind, nodes);
+    const addPart = (kind: string, at?: { x: number; y: number }) => {
+        const part = kind as LogicKind;
+        const position = board.place(80, at);
         setNodes((current) => [
-            ...current.map((node) => ({ ...node, selected: false })),
-            {
-                id,
-                type: nodeType(kind),
-                position: { x: Math.round(center.x - 40 + offset), y: Math.round(center.y - 30 + offset) },
-                selected: true,
-                data: newPartData(kind, current),
-            },
+            ...current.map((node) => (node.selected ? { ...node, selected: false } : node)),
+            { id: nextFreeId(idPrefix(part), current.map((node) => node.id)), type: nodeType(part), position, selected: true, data: newPartData(part, current) },
         ]);
     };
 
@@ -343,17 +281,16 @@ function LogicSimulatorInner() {
     );
 
     const clearCircuit = () => {
-        const previous = toDocument(nodes, edges);
-        loadDocument({ parts: [], wires: [] });
-        toast(tx("Circuit cleared"), { action: { label: "Undo", onClick: () => loadDocument(previous) } });
+        const previous = board.doc;
+        load({ parts: [], wires: [] });
+        toast(tx("Circuit cleared"), { action: { label: tx("Undo"), onClick: () => load(previous) } });
     };
 
-    const openCircuit = async (file: File | undefined) => {
-        if (!file) return;
+    const openCircuit = async (file: File) => {
         try {
             const json = JSON.parse(await file.text());
             if (json?.mode === "analog") throw new Error("This is an analog circuit. Open it from the Analog tab.");
-            loadDocument(parseLogicDocument(json));
+            load(parseLogicDocument(json));
             toast.success(tx("Opened {0}", file.name));
         } catch (error) {
             toast.error(tx("Couldn't open that file"), { description: error instanceof Error ? tx(error.message) : String(error) });
@@ -366,134 +303,46 @@ function LogicSimulatorInner() {
     );
 
     const runtime = useMemo(() => ({ result: shownResult, toggleSwitch, setPressed }), [shownResult, toggleSwitch, setPressed]);
-    const selectedNode = nodes.find((node) => node.selected);
+    const chosen = nodes.filter((node) => node.selected);
+    const selectedNode = chosen.length === 1 ? chosen[0] : undefined;
     const selectedEdge = edges.find((edge) => edge.selected);
 
     return (
         <LogicRuntimeContext.Provider value={runtime}>
-            <div className="flex h-full min-h-0 flex-col">
-                <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">
-                                {tx("Examples")}{" "}<ChevronDown className="size-3.5" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="max-w-xs">
-                            {LOGIC_EXAMPLES.map((example) => (
-                                <DropdownMenuItem key={example.id} onClick={() => loadDocument(example.circuit)} className="flex-col items-start gap-0.5">
-                                    <span className="text-xs font-semibold">{tx(example.label)}</span>
-                                    <span className="text-[11px] text-muted-foreground">{tx(example.description)}</span>
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                    <SimulationControls status={status} onRun={runSimulation} onPause={pauseSimulation} onStop={stopSimulation} />
-                    <Button
-                        variant={showTiming ? "secondary" : "ghost"}
-                        size="sm"
-                        className="h-8 gap-1.5 text-xs font-semibold"
-                        onClick={() => {
-                            setTimingNow(clockTime.current);
-                            setShowTiming((shown) => !shown);
-                        }}
-                        aria-pressed={showTiming}
-                    >
-                        <Activity className="size-3.5" />{" "}{tx("Timing diagram")}
-                    </Button>
-                    <div className="ml-auto flex items-center gap-1">
-                        <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={clearCircuit}>
-                            <Eraser className="size-3.5" />{" "}{tx("Clear")}
-                        </Button>
-                        <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={() => fileInputRef.current?.click()}>
-                            <FolderOpen className="size-3.5" />{" "}{tx("Open")}
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 gap-1.5 text-xs font-semibold"
-                            onClick={() => downloadJson({ version: CIRCUIT_FILE_VERSION, mode: "logic", ...toDocument(nodes, edges) }, "logic-circuit.json")}
-                        >
-                            <Download className="size-3.5" />{" "}{tx("Save")}
-                        </Button>
-                        <input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="application/json,.json"
-                            className="hidden"
-                            onChange={(event) => {
-                                void openCircuit(event.target.files?.[0]);
-                                event.target.value = "";
-                            }}
-                        />
-                    </div>
-                </div>
-
-                <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label={tx("Add a part")}>
-                        {PALETTE_GROUPS.map((group) => (
-                            <div key={group.label} className="flex shrink-0 gap-1 md:flex-col">
-                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{tx(group.label)}</span>
-                                {group.kinds.map((kind) => (
-                                    <button
-                                        key={kind}
-                                        type="button"
-                                        onClick={() => addPart(kind)}
-                                        className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-left text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                        title={isGate(kind) ? tx("Add an {0} gate", kind.toUpperCase()) : tx("Add a {0}", (PART_NAMES[kind] ?? kind).toLowerCase())}
-                                    >
-                                        <span className="flex w-8 shrink-0 justify-center text-muted-foreground">
-                                            {isGate(kind) ? <GateSymbol kind={kind} size={30} /> : <span className="text-[10px] font-bold">{tx(PALETTE_BADGES[kind])}</span>}
-                                        </span>
-                                        {isGate(kind) ? kind.toUpperCase() : tx(PART_NAMES[kind])}
-                                    </button>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                        <div ref={canvasRef} className="relative min-h-[320px] min-w-0 flex-1">
-                            <SimulationNotice status={status} />
-                            {!shownResult.stable && (
-                                <div role="alert" className="absolute inset-x-3 top-3 z-10 flex gap-2 rounded-lg border border-destructive/40 bg-background/95 px-3 py-2 text-xs text-destructive shadow-sm backdrop-blur">
-                                    <AlertTriangle className="size-4 shrink-0" />
-                                    {tx("This circuit oscillates: a feedback loop never settles (for example a NOT gate wired to its own input).")}
-                                </div>
-                            )}
-                            <ReactFlow
-                                nodes={nodes}
-                                edges={edges}
-                                onNodesChange={handleNodesChange}
-                                onEdgesChange={onEdgesChange}
-                                onConnect={onConnect}
-                                nodeTypes={LOGIC_NODE_TYPES}
-                                edgeTypes={EDGE_TYPES}
-                                connectionLineType={ConnectionLineType.SmoothStep}
-                                defaultEdgeOptions={{ type: "signal" }}
-                                snapToGrid
-                                snapGrid={[20, 20]}
-                                deleteKeyCode={["Backspace", "Delete"]}
-                                fitView
-                                fitViewOptions={FIT_OPTIONS}
-                                minZoom={0.2}
-                                maxZoom={3}
-                                proOptions={{ hideAttribution: true }}
-                                className="bg-transparent"
-                            >
-                                <Background gap={20} size={1} />
-                                <Controls showInteractive={false} />
-                            </ReactFlow>
-                        </div>
-                        {showTiming && (
-                            <section className="max-h-60 shrink-0 overflow-y-auto border-t" aria-label={tx("Timing diagram")}>
-                                <TimingDiagram signals={timingSignals} samples={timing} now={timingNow} window={TIMING_WINDOW} />
-                            </section>
+            <BoardShell
+                board={board}
+                empty={!nodes.length}
+                emptyText="Add a part and wire it up"
+                palette={PALETTE}
+                onAdd={addPart}
+                examples={LOGIC_EXAMPLES}
+                onExample={(id) => load(LOGIC_EXAMPLES.find((example) => example.id === id)!.circuit)}
+                onOpen={(file) => void openCircuit(file)}
+                onSave={() => downloadJson({ version: CIRCUIT_FILE_VERSION, mode: "logic", ...board.doc }, "logic-circuit.json")}
+                onClear={clearCircuit}
+                fileName="logic-circuit"
+                keys={{ " ": () => (status === "running" ? pauseSimulation() : runSimulation()) }}
+                keyHelp={[["Run or pause", "Space"]]}
+                controls={
+                    <>
+                        {modes}
+                        <SimulationControls status={status} onRun={runSimulation} onPause={pauseSimulation} onStop={stopSimulation} />
+                    </>
+                }
+                alerts={
+                    <>
+                        {!shownResult.stable && (
+                            <p role="alert" className="flex gap-2 rounded-xl border border-destructive/40 bg-background/95 px-3 py-2 text-xs text-destructive shadow-sm backdrop-blur">
+                                <AlertTriangle className="size-4 shrink-0" />
+                                {tx("This circuit oscillates: a feedback loop never settles (for example a NOT gate wired to its own input).")}
+                            </p>
                         )}
-                    </div>
-
-                    <aside className="max-h-72 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label={tx("Selected part and truth table")}>
-                        <LogicPanel
+                        <SimulationNotice status={status} />
+                    </>
+                }
+                details={
+                    selectedNode || (selectedEdge && !chosen.length) ? (
+                        <SelectionPanel
                             part={
                                 selectedNode && {
                                     id: selectedNode.id,
@@ -505,14 +354,48 @@ function LogicSimulatorInner() {
                                 }
                             }
                             wire={selectedEdge && { id: selectedEdge.id, value: Boolean(shownResult.wires[selectedEdge.id]) }}
-                            table={table}
-                            currentInputs={currentInputs}
                             onUpdate={(patch) => selectedNode && updatePart(selectedNode.id, patch)}
-                            onDelete={deleteSelected}
+                            onDelete={board.remove}
                         />
-                    </aside>
-                </div>
-            </div>
+                    ) : null
+                }
+                views={[
+                    { label: "Truth table", icon: Table2, narrow: !("reason" in table), open: showTable, onToggle: () => setShowTable(!showTable), content: <TruthTablePanel table={table} currentInputs={currentInputs} /> },
+                    {
+                        label: "Timing diagram",
+                        icon: Activity,
+                        open: showTiming,
+                        onToggle: () => {
+                            setTimingNow(clockTime.current);
+                            setShowTiming(!showTiming);
+                        },
+                    },
+                ]}
+                footer={showTiming ? <TimingDiagram signals={timingSignals} samples={timing} now={timingNow} window={TIMING_WINDOW} /> : null}
+            >
+                <ReactFlow
+                    nodes={nodes}
+                    edges={edges}
+                    onNodesChange={board.handleNodesChange}
+                    onEdgesChange={board.onEdgesChange}
+                    onConnect={onConnect}
+                    nodeTypes={LOGIC_NODE_TYPES}
+                    edgeTypes={EDGE_TYPES}
+                    connectionLineType={ConnectionLineType.SmoothStep}
+                    connectionRadius={26}
+                    defaultEdgeOptions={{ type: "signal" }}
+                    snapToGrid
+                    snapGrid={[GRID, GRID]}
+                    deleteKeyCode={["Backspace", "Delete"]}
+                    onInit={board.onInit}
+                    minZoom={0.1}
+                    maxZoom={3}
+                    proOptions={{ hideAttribution: true }}
+                    className="bg-transparent"
+                >
+                    <Background gap={GRID} size={1} />
+                </ReactFlow>
+            </BoardShell>
         </LogicRuntimeContext.Provider>
     );
 }

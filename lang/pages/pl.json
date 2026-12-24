@@ -75,6 +75,10 @@
     "title": "Symulator obwodów",
     "description": "Łącz baterie, rezystory, żarówki, LED, przełączniki i kondensatory i oglądaj napięcia oraz prądy na żywo."
   },
+  "/network-simulator": {
+    "title": "Symulator sieci",
+    "description": "Łącz komputery, przełączniki, routery i serwery, wysyłaj pingi i żądania WWW i śledź drogę każdego pakietu."
+  },
   "/code-video": {
     "title": "Generator wideo z wpisywanym kodem",
     "description": "Zamień fragment kodu na film z pisaniem i eksportuj MP4 lub PNG. W przeglądarce."

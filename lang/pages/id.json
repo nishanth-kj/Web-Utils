@@ -75,6 +75,10 @@
     "title": "Simulator rangkaian",
     "description": "Sambungkan baterai, resistor, lampu, LED, sakelar, dan kapasitor, lalu lihat tegangan dan arus secara langsung."
   },
+  "/network-simulator": {
+    "title": "Simulator jaringan",
+    "description": "Hubungkan PC, switch, router, dan server, kirim ping dan permintaan web, lalu lihat perjalanan setiap paket."
+  },
   "/code-video": {
     "title": "Pembuat video mengetik kode",
     "description": "Ubah cuplikan kode jadi video ketikan, ekspor MP4 atau PNG. Di browser."

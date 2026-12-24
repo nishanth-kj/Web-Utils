@@ -255,8 +255,8 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         <div className={`flex flex-col w-full bg-background transition-all duration-300 h-full`}>
             {/* JSON Formatter Toolbar & Live Validator */}
             {format === 'json' && jsonValidation && (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/10 px-6 py-2 text-xs">
-                    <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 border-b bg-muted/10 px-3 py-2 text-xs md:justify-between md:px-6">
+                    <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
                         {jsonValidation.valid ? (
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2 className="size-3.5" />
@@ -288,7 +288,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 md:justify-end">
                         <div className="inline-flex items-center rounded-md border bg-background p-0.5">
                             {([
                                 { value: 2 as const, label: '2sp' },
@@ -342,28 +342,29 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
 
             {/* Split UI with Resizable Panels */}
             <div className="flex-1 flex min-w-0 min-h-0 overflow-hidden">
-                <ResizablePanelGroup direction={isMobile ? "vertical" : "horizontal"} className="min-w-0 min-h-0">
+                {/* The static HTML can't know the screen size, so CSS stacks the panels on phones until useIsMobile does. */}
+                <ResizablePanelGroup direction={isMobile ? "vertical" : "horizontal"} className="min-w-0 min-h-0 max-md:flex-col!">
                     {showEditor && (
                         <>
                             <ResizablePanel defaultSize={50} minSize={20} className="min-w-0 min-h-0">
                                 <div className="flex flex-col h-full min-w-0 min-h-0 border-b md:border-b-0 md:border-r bg-muted/5">
-                                    <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
+                                    <div className="flex items-center justify-between px-3 md:px-4 h-11 border-b bg-muted/10">
                                         <div className="flex items-center gap-2">
                                             <Code2 className="size-4 text-primary" />
-                                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Source")}</span>
+                                            <span className="sr-only sm:not-sr-only sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Source")}</span>
                                         </div>
-                                        <div className="flex items-center gap-1">
-                                            <Button variant="ghost" size="icon" onClick={handleOpenInEditor} className="size-7" title={tx("Open in Editor")} aria-label={tx("Open in Editor")}>
+                                        <div className="flex items-center sm:gap-1">
+                                            <Button variant="ghost" size="icon" onClick={handleOpenInEditor} className="size-8 md:size-7" title={tx("Open in Editor")} aria-label={tx("Open in Editor")}>
                                                 <FileEdit className="size-3.5" />
                                             </Button>
-                                            <Separator orientation="vertical" className="h-4 mx-1" />
-                                            <Button variant="ghost" size="icon" onClick={handleAutoFormat} className="size-7" title={tx("Format")} aria-label={tx("Format document")}>
+                                            <Separator orientation="vertical" className="hidden h-4 mx-1 sm:block" />
+                                            <Button variant="ghost" size="icon" onClick={handleAutoFormat} className="size-8 md:size-7" title={tx("Format")} aria-label={tx("Format document")}>
                                                 <AlignLeft className="size-3.5" />
                                             </Button>
                                             {conversions.length > 0 && (
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-[10px] font-bold uppercase" title={tx("Convert to another format")}>
+                                                        <Button variant="ghost" size="sm" className="h-8 md:h-7 gap-1.5 px-2 text-[10px] font-bold uppercase" title={tx("Convert to another format")}>
                                                             <ArrowLeftRight className="size-3.5" />
                                                             <span className="hidden sm:inline">{tx("Convert")}</span>
                                                             <span className="sr-only sm:hidden">{tx("Convert")}</span>
@@ -378,20 +379,20 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                     </DropdownMenuContent>
                                                 </DropdownMenu>
                                             )}
-                                            <Button variant="ghost" size="icon" onClick={handleWordWrapToggle} className="size-7" title={tx("Toggle word wrap")} aria-label={tx("Toggle word wrap")}>
+                                            <Button variant="ghost" size="icon" onClick={handleWordWrapToggle} className="size-8 md:size-7" title={tx("Toggle word wrap")} aria-label={tx("Toggle word wrap")}>
                                                 <Type className="size-3.5" />
                                             </Button>
-                                            <Separator orientation="vertical" className="h-4 mx-1" />
-                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7" title={tx("Copy code")} aria-label={tx("Copy source")}>
+                                            <Separator orientation="vertical" className="hidden h-4 mx-1 sm:block" />
+                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-8 md:size-7" title={tx("Copy code")} aria-label={tx("Copy source")}>
                                                 <Copy className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-7" title={tx("Copy as Markdown code block")} aria-label={tx("Copy as Markdown code block")}>
+                                            <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-8 md:size-7" title={tx("Copy as Markdown code block")} aria-label={tx("Copy as Markdown code block")}>
                                                 <FileCode2 className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleDownload} className="size-7" title={tx("Download")} aria-label={tx("Download file")}>
+                                            <Button variant="ghost" size="icon" onClick={handleDownload} className="size-8 md:size-7" title={tx("Download")} aria-label={tx("Download file")}>
                                                 <Download className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleClear} className="size-7 text-destructive" title={tx("Clear")} aria-label={tx("Clear editor")}>
+                                            <Button variant="ghost" size="icon" onClick={handleClear} className="size-8 md:size-7 text-destructive" title={tx("Clear")} aria-label={tx("Clear editor")}>
                                                 <Trash2 className="size-3.5" />
                                             </Button>
                                         </div>
@@ -417,14 +418,14 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                     </div>
                                 </div>
                             </ResizablePanel>
-                            <ResizableHandle withHandle />
+                            <ResizableHandle withHandle className="max-md:h-px max-md:w-full" />
                         </>
                     )}
 
                     <ResizablePanel defaultSize={showEditor ? 50 : 100} className="min-w-0 min-h-0">
                         <div className="flex flex-col h-full min-w-0 min-h-0 bg-background">
                             <div className="flex-1 flex flex-col overflow-hidden">
-                                <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
+                                <div className="flex items-center justify-between px-3 md:px-4 h-11 border-b bg-muted/10">
                                     <div className="flex items-center h-8">
                                         <div className="inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-[10px] font-bold uppercase ring-offset-background transition-all bg-background text-foreground shadow-sm h-7">
                                             <Eye className="size-3 mr-2" />{" "}{tx("Preview")}

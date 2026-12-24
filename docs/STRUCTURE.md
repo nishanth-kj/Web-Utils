@@ -62,14 +62,14 @@ app/<slug>/
 | `layout/` | The app shell: navbar, sidebar, footer, command menu, providers |
 | `consent/` | Cookie consent and consent-gated loaders |
 | `ads/` | Ad slots and loaders |
-| `<feature>/` | A feature shared by several routes (`editor/`, `preview-pane/`, `workspace/`, `format-tool/`) |
+| `<feature>/` | A feature shared by several routes (`board/`, `editor/`, `preview-pane/`, `workspace/`, `format-tool/`) |
 
 No `common/`, `shared/` or `misc/` folders: name a folder after what it holds.
 
 ## `lib/`: framework-free logic
 
 - Cross-cutting infrastructure gets a folder: `catalog/`, `i18n/`, `seo/`, `workers/`, `ads/`.
-- Logic for a group of tools gets a domain folder (`image/`, `pdf/`, `sql-visu/`, `code-visualizer/`).
+- Logic for a group of tools gets a domain folder (`image/`, `pdf/`, `sql-visu/`, `code-visualizer/`, `circuit/`, `network/`); `board/` holds what the circuit and network boards share.
 - A module used by one tool may stay a single file in `lib/` so `tests/unit/` can test it without React.
 - No re-export-only shim files: import from the real module.
 - Worker entry files end in `.worker.ts`.

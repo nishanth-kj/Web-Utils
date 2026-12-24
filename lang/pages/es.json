@@ -75,6 +75,10 @@
     "title": "Simulador de circuitos",
     "description": "Conecta baterías, resistencias, bombillas, LED, interruptores y condensadores y ve tensiones y corrientes en vivo."
   },
+  "/network-simulator": {
+    "title": "Simulador de redes",
+    "description": "Conecta PC, switches, routers y servidores, envía pings y peticiones web y mira cómo viaja cada paquete."
+  },
   "/code-video": {
     "title": "Generador de vídeo de código tecleado",
     "description": "Convierte un fragmento de código en un vídeo de escritura y expórtalo como MP4 o PNG. En el navegador."

@@ -23,7 +23,7 @@ import { useText } from "@/components/layout/page-text";
 
 interface PropertiesPanelProps {
     part?: { id: string; data: PartNodeData; reading?: PartReading };
-    wire?: { id: string; current: number };
+    wire?: { id: string; current: number; voltage: number };
     onUpdate: (patch: Partial<PartNodeData>) => void;
     onRotate: () => void;
     onDelete: () => void;
@@ -46,6 +46,7 @@ export function PropertiesPanel({ part, wire, onUpdate, onRotate, onDelete, onRe
             <div className="space-y-3 p-4">
                 <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("Wire")}</h2>
                 <Readout label={tx("Current")} value={formatSI(Math.abs(wire.current), "A")} />
+                <Readout label={tx("Voltage to 0 V")} value={formatSI(wire.voltage, "V")} />
                 <Button variant="outline" size="sm" className="w-full gap-1.5" onClick={onDelete}>
                     <Trash2 className="size-3.5" />{" "}{tx("Delete wire")}
                 </Button>
@@ -53,21 +54,7 @@ export function PropertiesPanel({ part, wire, onUpdate, onRotate, onDelete, onRe
         );
     }
 
-    if (!part) {
-        return (
-            <div className="space-y-3 p-4 text-xs leading-relaxed text-muted-foreground">
-                <h2 className="text-xs font-bold uppercase tracking-widest">{tx("How to use")}</h2>
-                <ul className="list-disc space-y-1.5 pl-4">
-                    <li>{tx("Add parts from the palette, then drag between the dots on their ends to connect wires.")}</li>
-                    <li>{tx("Select a part to change its value, rotate it, or delete it. Values accept 4.7k, 100µ, 2.2M.")}</li>
-                    <li>{tx("Click a switch to flip it.")}</li>
-                    <li>{tx("Run, Pause and Stop control the simulation: pause freezes the readings, stop switches everything off.")}</li>
-                    <li>{tx("Moving dashes show current and its direction; faster means more current.")}</li>
-                    <li>{tx("Press Delete or Backspace to remove the selection.")}</li>
-                </ul>
-            </div>
-        );
-    }
+    if (!part) return null;
 
     const def = PART_DEFS[part.data.kind];
     const reading = part.reading;
@@ -76,7 +63,7 @@ export function PropertiesPanel({ part, wire, onUpdate, onRotate, onDelete, onRe
     return (
         <div className="space-y-4 p-4">
             <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx(def.label)}</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{part.data.kind !== "junction" && `${part.id.toUpperCase()} · `}{tx(def.label)}</h2>
                 <div className="flex gap-1">
                     <Button variant="ghost" size="icon" className="size-7" onClick={onRotate} aria-label={tx("Rotate part")} title={tx("Rotate (R)")}>
                         <RotateCw className="size-3.5" />
@@ -231,7 +218,7 @@ export function PropertiesPanel({ part, wire, onUpdate, onRotate, onDelete, onRe
                 </div>
             )}
 
-            {reading && part.data.kind !== "ground" && part.data.kind !== "oscilloscope" && part.data.kind !== "npn" && part.data.kind !== "pnp" && (
+            {reading && part.data.kind !== "ground" && part.data.kind !== "junction" && part.data.kind !== "oscilloscope" && part.data.kind !== "npn" && part.data.kind !== "pnp" && (
                 <div className="space-y-1.5 rounded-lg border bg-muted/30 p-3">
                     <Readout label={isBattery ? tx("Terminal voltage") : tx("Voltage")} value={formatSI(Math.abs(reading.voltage), "V")} />
                     <Readout label={isBattery ? tx("Delivers") : tx("Current")} value={formatSI(Math.abs(reading.current), "A")} />

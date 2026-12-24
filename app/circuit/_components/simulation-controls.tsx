@@ -22,7 +22,7 @@ const STATUS_TEXT: Record<SimStatus, string> = { running: "Running", paused: "Pa
 export function SimulationControls({ status, onRun, onPause, onStop, detail }: SimulationControlsProps) {
     const tx = useText();
     return (
-        <div role="group" aria-label={tx("Simulation")} className="flex items-center gap-0.5 rounded-lg border bg-background p-0.5">
+        <div role="group" aria-label={tx("Simulation")} className="flex items-center gap-0.5">
             <Button
                 variant="ghost"
                 size="icon"
@@ -71,7 +71,7 @@ export function SimulationNotice({ status }: { status: SimStatus }) {
     const tx = useText();
     if (status === "running") return null;
     return (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border bg-background/95 px-3 py-1 text-[11px] text-muted-foreground shadow-sm backdrop-blur">
+        <div className="pointer-events-none mx-auto w-fit rounded-full border bg-background/95 px-3 py-1 text-[11px] text-muted-foreground shadow-sm backdrop-blur">
             {status === "paused" ? tx("Paused: readings are frozen. Press Run to continue.") : tx("Stopped: press Run to start the simulation.")}
         </div>
     );

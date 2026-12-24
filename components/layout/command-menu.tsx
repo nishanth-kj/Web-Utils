@@ -13,16 +13,14 @@ import {
     CommandList,
 } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
 import { LISTED_TOOLS, POPULAR_TOOL_PATHS } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { useToolSearch, type ToolHit } from "@/hooks/use-tool-search";
 import { useRecentTools } from "@/hooks/use-recent-tools";
-import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-/** Tool search, also opened with Ctrl K or Cmd K. `compact` shows only the icon. */
-export function CommandMenu({ compact = false }: { compact?: boolean }) {
+/** Tool search, also opened with Ctrl K or Cmd K. */
+export function CommandMenu() {
     const [open, setOpen] = React.useState(false);
     const [isMac, setIsMac] = React.useState(false);
     const router = useRouter();
@@ -70,20 +68,14 @@ export function CommandMenu({ compact = false }: { compact?: boolean }) {
         <>
             <Button
                 type="button"
-                variant={compact ? "ghost" : "outline"}
+                variant="ghost"
                 size="sm"
                 aria-label={t("nav.search")}
-                title={compact ? `${t("nav.search")} (${isMac ? "⌘" : "Ctrl "}K)` : undefined}
+                title={`${t("nav.search")} (${isMac ? "⌘" : "Ctrl "}K)`}
                 onClick={() => setOpen(true)}
-                className={cn("h-8 w-8 justify-center px-0", !compact && "text-muted-foreground md:w-56 md:justify-start md:px-3")}
+                className="h-8 w-8 justify-center px-0"
             >
                 <Search className="size-4" />
-                <span className={cn("hidden flex-1 text-start text-sm font-normal", !compact && "md:inline")}>
-                    {t("nav.search")}
-                </span>
-                <Kbd className={cn("ml-auto hidden", !compact && "md:inline-flex")}>
-                    {isMac ? "⌘" : "Ctrl"}K
-                </Kbd>
             </Button>
             <CommandDialog
                 open={open}

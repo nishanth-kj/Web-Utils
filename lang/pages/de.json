@@ -75,6 +75,10 @@
     "title": "Schaltkreis-Simulator",
     "description": "Batterien, Widerstände, Lampen, LEDs, Schalter und Kondensatoren verdrahten und Spannungen und Ströme live sehen."
   },
+  "/network-simulator": {
+    "title": "Netzwerksimulator",
+    "description": "PCs, Switches, Router und Server verbinden, Pings und Webanfragen senden und jedes Paket auf seinem Weg verfolgen."
+  },
   "/code-video": {
     "title": "Code-Tipp-Video-Generator",
     "description": "Code-Schnipsel in ein Tipp-Video verwandeln und als MP4 oder PNG exportieren. Im Browser."

@@ -34,6 +34,26 @@ Drag-and-drop architecture and system-design diagrams.
 - **Templates**: Three-tier web app, URL shortener, chat / messaging, and media upload pipeline.
 - **Files**: Autosaves in `localStorage`, saves and opens JSON, and exports a standalone SVG in the current light or dark theme.
 
+### 🔌 Circuit Simulator (`/circuit`)
+
+Build electronic circuits and run them in the browser.
+
+- **Analog**: Batteries, AC sources, resistors, capacitors, inductors, diodes, transistors, bulbs, motors and fuses, with voltmeters, ammeters and an oscilloscope.
+- **Logic**: Gates, flip-flops, clocks and outputs, with a truth table and a timing diagram.
+- **Files**: Kept in this browser, saved to and opened from a file, and downloaded as a PNG.
+- **Privacy**: Everything happens in this tab; nothing is uploaded.
+
+### 🌐 Network Simulator (`/network-simulator`)
+
+Build a small network and watch each packet cross it. The engine is in `lib/network/`.
+
+- **Devices**: PC, laptop, server, printer, network switch, hub, router and Wi-Fi access point. Drag from the dot under a device to another device to connect them.
+- **Actions**: Ping, traceroute, open a web page (DNS, TCP and HTTP) and get an address with DHCP.
+- **Packet log**: Step, message, IP addresses, MAC addresses and TTL of every packet. Select a row to go back to that step.
+- **Device panel**: Addresses, gateway, DNS, static routes and server settings, plus the ARP, MAC address and routing tables. Fill in suggests a free address, and Check settings lists mistakes.
+- **Files**: Kept in this browser, saved to and opened from a JSON file, and downloaded as a PNG.
+- **Limits**: A simplified teaching model with no VLANs, NAT, firewalls, IPv6 or spanning tree. It never touches the real network.
+
 ### 💻 Code Editor (`/editor`)
 
 Full-featured in-browser code editor powered by Monaco Editor. Source only — live previews live on the format pages (`/html-preview`, `/markdown-preview`, …).

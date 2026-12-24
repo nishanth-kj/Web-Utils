@@ -75,6 +75,10 @@
     "title": "电路仿真器",
     "description": "连接电池、电阻、灯泡、LED、开关和电容，实时查看电压与电流。"
   },
+  "/network-simulator": {
+    "title": "网络模拟器",
+    "description": "连接电脑、交换机、路由器和服务器，发送 ping 和网页请求，查看每个数据包的传输过程。"
+  },
   "/code-video": {
     "title": "代码打字视频生成器",
     "description": "把代码片段做成打字动画视频，导出 MP4 或 PNG。在浏览器中运行。"

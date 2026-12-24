@@ -270,3 +270,24 @@
     animation: none;
   }
 }
+
+/* Network simulator: a packet crossing one cable. */
+@keyframes net-packet {
+  from {
+    transform: translate(var(--x1), var(--y1));
+  }
+  to {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+
+.net-packet {
+  transform: translate(var(--mx), var(--my));
+  animation: net-packet 0.7s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-packet {
+    animation: none;
+  }
+}

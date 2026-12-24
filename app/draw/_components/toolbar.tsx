@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import type { DrawEditor, Tool } from "@/lib/draw/editor";
 import { cn } from "@/lib/utils";
-import { DrawButton, PANEL } from "./draw-button";
+import { CanvasButton, PANEL } from "@/components/tool-kit/canvas-button";
 import { useDrawState } from "./use-draw-state";
 import { useText } from "@/components/layout/page-text";
 
@@ -31,23 +31,23 @@ export function Toolbar({ editor, onPicture }: { editor: DrawEditor; onPicture: 
         <div role="toolbar" aria-label={tx("Drawing tools")} className={cn(PANEL, "flex flex-wrap items-center gap-0.5 p-1 lg:flex-nowrap")}>
             {TOOLS.map((item) => (
                 <span key={item.tool} className="contents">
-                    <DrawButton
+                    <CanvasButton
                         label={tx(item.label)}
                         shortcut={item.key.toUpperCase() + (item.digit ? ` or ${item.digit}` : "")}
                         active={tool === item.tool}
                         onClick={() => editor.setTool(item.tool)}
                     >
                         <item.icon className="size-4.5" />
-                    </DrawButton>
+                    </CanvasButton>
                     {item.tool === "hand" || item.tool === "text" ? <span className="mx-1 hidden h-6 w-px shrink-0 bg-border lg:block" /> : null}
                 </span>
             ))}
-            <DrawButton label={tx("Add a picture")} shortcut="9" onClick={onPicture}>
+            <CanvasButton label={tx("Add a picture")} shortcut="9" onClick={onPicture}>
                 <ImagePlus className="size-4.5" />
-            </DrawButton>
-            <DrawButton label={keepTool ? tx("Keep using the same tool: on") : tx("Keep using the same tool: off")} active={keepTool} onClick={editor.toggleKeepTool}>
+            </CanvasButton>
+            <CanvasButton label={keepTool ? tx("Keep using the same tool: on") : tx("Keep using the same tool: off")} active={keepTool} onClick={editor.toggleKeepTool}>
                 {keepTool ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
-            </DrawButton>
+            </CanvasButton>
         </div>
     );
 }

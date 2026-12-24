@@ -6,7 +6,7 @@ import {
     DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DrawEditor } from "@/lib/draw/editor";
-import { PANEL } from "./draw-button";
+import { PANEL } from "@/components/tool-kit/canvas-button";
 import { useDrawState } from "./use-draw-state";
 import { useText } from "@/components/layout/page-text";
 

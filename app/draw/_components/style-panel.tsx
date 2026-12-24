@@ -11,7 +11,7 @@ import type { DrawEditor } from "@/lib/draw/editor";
 import { isLinear, isShape, type DrawStyle } from "@/lib/draw/elements";
 import { INK, type Theme } from "@/lib/draw/render";
 import { cn } from "@/lib/utils";
-import { DrawButton, PANEL } from "./draw-button";
+import { CanvasButton, PANEL } from "@/components/tool-kit/canvas-button";
 import { useDrawState } from "./use-draw-state";
 import { useText } from "@/components/layout/page-text";
 
@@ -214,35 +214,35 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
                 <Section title={selected.length > 1 ? tx("{0} selected", selected.length) : tx("Arrange")} className="gap-0.5" first={selected.length > 1}>
                     {selected.length > 1 ? (
                         <>
-                            <DrawButton className="size-7" label={tx("Align left edges")} onClick={() => editor.align("left")}><AlignStartVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label={tx("Align centres")} onClick={() => editor.align("center")}><AlignCenterVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label={tx("Align right edges")} onClick={() => editor.align("right")}><AlignEndVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label={tx("Align tops")} onClick={() => editor.align("top")}><AlignStartHorizontal className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label={tx("Align middles")} onClick={() => editor.align("middle")}><AlignCenterHorizontal className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label={tx("Align bottoms")} onClick={() => editor.align("bottom")}><AlignEndHorizontal className="size-4" /></DrawButton>
+                            <CanvasButton className="size-7" label={tx("Align left edges")} onClick={() => editor.align("left")}><AlignStartVertical className="size-4" /></CanvasButton>
+                            <CanvasButton className="size-7" label={tx("Align centres")} onClick={() => editor.align("center")}><AlignCenterVertical className="size-4" /></CanvasButton>
+                            <CanvasButton className="size-7" label={tx("Align right edges")} onClick={() => editor.align("right")}><AlignEndVertical className="size-4" /></CanvasButton>
+                            <CanvasButton className="size-7" label={tx("Align tops")} onClick={() => editor.align("top")}><AlignStartHorizontal className="size-4" /></CanvasButton>
+                            <CanvasButton className="size-7" label={tx("Align middles")} onClick={() => editor.align("middle")}><AlignCenterHorizontal className="size-4" /></CanvasButton>
+                            <CanvasButton className="size-7" label={tx("Align bottoms")} onClick={() => editor.align("bottom")}><AlignEndHorizontal className="size-4" /></CanvasButton>
                             {selected.length > 2 ? (
                                 <>
-                                    <DrawButton className="size-7" label={tx("Space out across")} onClick={() => editor.distribute("x")}><AlignHorizontalSpaceAround className="size-4" /></DrawButton>
-                                    <DrawButton className="size-7" label={tx("Space out down")} onClick={() => editor.distribute("y")}><AlignVerticalSpaceAround className="size-4" /></DrawButton>
+                                    <CanvasButton className="size-7" label={tx("Space out across")} onClick={() => editor.distribute("x")}><AlignHorizontalSpaceAround className="size-4" /></CanvasButton>
+                                    <CanvasButton className="size-7" label={tx("Space out down")} onClick={() => editor.distribute("y")}><AlignVerticalSpaceAround className="size-4" /></CanvasButton>
                                 </>
                             ) : null}
-                            <DrawButton className="size-7" label={tx("Group")} shortcut="Ctrl G" onClick={editor.group}><Group className="size-4" /></DrawButton>
+                            <CanvasButton className="size-7" label={tx("Group")} shortcut="Ctrl G" onClick={editor.group}><Group className="size-4" /></CanvasButton>
                         </>
                     ) : null}
                     {chosen.some((el) => el.group) ? (
-                        <DrawButton className="size-7" label={tx("Ungroup")} shortcut="Ctrl Shift G" onClick={editor.ungroup}><Ungroup className="size-4" /></DrawButton>
+                        <CanvasButton className="size-7" label={tx("Ungroup")} shortcut="Ctrl Shift G" onClick={editor.ungroup}><Ungroup className="size-4" /></CanvasButton>
                     ) : null}
-                    <DrawButton className="size-7" label={tx("Send to back")} shortcut="Shift [" onClick={() => editor.arrange("back")}><ArrowDownToLine className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label={tx("Send backward")} shortcut="[" onClick={() => editor.arrange("backward")}><ArrowDown className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label={tx("Bring forward")} shortcut="]" onClick={() => editor.arrange("forward")}><ArrowUp className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label={tx("Bring to front")} shortcut="Shift ]" onClick={() => editor.arrange("front")}><ArrowUpToLine className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label={locked ? tx("Unlock") : tx("Lock")} active={locked} onClick={editor.toggleLock}>
+                    <CanvasButton className="size-7" label={tx("Send to back")} shortcut="Shift [" onClick={() => editor.arrange("back")}><ArrowDownToLine className="size-4" /></CanvasButton>
+                    <CanvasButton className="size-7" label={tx("Send backward")} shortcut="[" onClick={() => editor.arrange("backward")}><ArrowDown className="size-4" /></CanvasButton>
+                    <CanvasButton className="size-7" label={tx("Bring forward")} shortcut="]" onClick={() => editor.arrange("forward")}><ArrowUp className="size-4" /></CanvasButton>
+                    <CanvasButton className="size-7" label={tx("Bring to front")} shortcut="Shift ]" onClick={() => editor.arrange("front")}><ArrowUpToLine className="size-4" /></CanvasButton>
+                    <CanvasButton className="size-7" label={locked ? tx("Unlock") : tx("Lock")} active={locked} onClick={editor.toggleLock}>
                         {locked ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
-                    </DrawButton>
-                    <DrawButton className="size-7" label={tx("Duplicate")} shortcut="Ctrl D" onClick={editor.duplicate}><Copy className="size-4" /></DrawButton>
-                    <DrawButton className="size-7 text-destructive hover:text-destructive" label={tx("Delete")} shortcut="Delete" disabled={locked} onClick={() => editor.remove()}>
+                    </CanvasButton>
+                    <CanvasButton className="size-7" label={tx("Duplicate")} shortcut="Ctrl D" onClick={editor.duplicate}><Copy className="size-4" /></CanvasButton>
+                    <CanvasButton className="size-7 text-destructive hover:text-destructive" label={tx("Delete")} shortcut="Delete" disabled={locked} onClick={() => editor.remove()}>
                         <Trash2 className="size-4" />
-                    </DrawButton>
+                    </CanvasButton>
                 </Section>
             ) : null}
         </aside>

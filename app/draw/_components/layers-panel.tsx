@@ -6,7 +6,7 @@ import type { DrawEditor } from "@/lib/draw/editor";
 import type { DrawElement, ElementType } from "@/lib/draw/elements";
 import { INK, type Theme } from "@/lib/draw/render";
 import { cn } from "@/lib/utils";
-import { DrawButton, PANEL } from "./draw-button";
+import { CanvasButton, PANEL } from "@/components/tool-kit/canvas-button";
 import { useDrawState } from "./use-draw-state";
 import { useText } from "@/components/layout/page-text";
 
@@ -53,7 +53,7 @@ export function LayersPanel({ editor, theme, className, onClose }: { editor: Dra
         <aside aria-label={tx("Layers")} className={cn(PANEL, "flex w-60 flex-col p-2", className)}>
             <div className="flex items-center justify-between pl-1">
                 <p className="text-xs font-medium text-muted-foreground">{tx("Layers (")}{elements.length})</p>
-                <DrawButton className="size-7" side="top" label={tx("Close layers")} onClick={onClose}><X className="size-4" /></DrawButton>
+                <CanvasButton className="size-7" side="top" label={tx("Close layers")} onClick={onClose}><X className="size-4" /></CanvasButton>
             </div>
             {elements.length ? (
                 <ul className="min-h-0 overflow-y-auto custom-scrollbar">
@@ -95,14 +95,14 @@ export function LayersPanel({ editor, theme, className, onClose }: { editor: Dra
                                 {el.locked ? (
                                     <Lock className="mx-2 size-3.5 shrink-0 text-muted-foreground" aria-label={tx("Locked")} />
                                 ) : (
-                                    <DrawButton
+                                    <CanvasButton
                                         className="size-7 text-muted-foreground opacity-0 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                                         side="left"
                                         label={tx("Delete {0}", name)}
                                         onClick={() => editor.remove([el.id])}
                                     >
                                         <Trash2 className="size-3.5" />
-                                    </DrawButton>
+                                    </CanvasButton>
                                 )}
                             </li>
                         );
