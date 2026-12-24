@@ -1,0 +1,36 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/0ur1gf9pj4r1b.js"
+4:I[339756,["$3"],"default"]
+5:I[837457,["$3"],"default"]
+9:"/_next/static/chunks/0h0u9cxdywtfc.js"
+a:"/_next/static/chunks/42vc59chjkp7i.js"
+b:"/_next/static/chunks/295ra_3tj88px.js"
+c:"/_next/static/chunks/1wd6sh-sadqg3.js"
+d:"/_next/static/chunks/1g5dm5uxgaj14.js"
+e:"/_next/static/chunks/3ob589i-eaayy.js"
+f:"/_next/static/chunks/2bqn30x_t8hmp.js"
+10:"/_next/static/chunks/2y1wmmada1y-w.js"
+11:"/_next/static/chunks/379kia42rlbxc.js"
+12:"/_next/static/chunks/1ghv-v23ix4lw.js"
+13:"/_next/static/chunks/3p6loyrg9kqs1.js"
+14:"/_next/static/chunks/2rg199jvkhfz7.js"
+15:"/_next/static/chunks/1lwg4y8jqutyp.js"
+16:I[220770,["$9","$a","$b","$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+17:I[897367,["$3"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1b:"ViewportBoundary"
+1c:I[897367,["$3"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[897367,["$3"],"$1d"]
+1f:I[27201,["$3"],"IconMark"]
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"h-full overflow-auto custom-scrollbar flex flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"ContactPage\",\"name\":\"Contact Web Utils\",\"url\":\"https://webutils.site/contact\"}"}}],["$","div",null,{"className":"max-w-4xl mx-auto space-y-8 flex-1 w-full p-6 py-12","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight text-foreground","children":"Contact Us"}],["$","div",null,{"className":"space-y-6 text-foreground/80 leading-relaxed mt-8","children":[["$","p",null,{"children":"We value your feedback and are always here to help. Whether you have a question about one of our developer tools, want to report a bug, or have a business inquiry, please don't hesitate to reach out."}],["$","section",null,{"className":"bg-muted/30 p-6 rounded-lg border","children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-4","children":"Email Us"}],["$","p",null,{"className":"mb-2","children":"For all general inquiries, support, and feedback, please email us directly at:"}],["$","a",null,{"href":"mailto:support@webutils.site","className":"text-primary font-medium hover:underline text-lg","children":"support@webutils.site"}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"Response Time"}],["$","p",null,{"children":"We aim to respond to all inquiries within 24-48 business hours. For complex technical issues regarding specific tools (like the Text Editor or Formatters), please include as much detail as possible so we can assist you quickly."}]]}]]}]]}],["$","$L16",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1lwg4y8jqutyp.js","async":true}]],["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}],"p":"$@1a","v":null,"s":"$7"}}]]
+1:[["children",{"s":"contact","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0a0a","media":"(prefers-color-scheme: dark)"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact Us | Web Utils"}],["$","meta","1",{"name":"description","content":"Get in touch with the Web Utils team for support, feedback, or business inquiries."}],["$","meta","2",{"name":"application-name","content":"Web Utils"}],["$","link","3",{"rel":"author","href":"https://webutils.site/about"}],["$","meta","4",{"name":"author","content":"Web Utils Team"}],["$","link","5",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","6",{"name":"generator","content":"Next.js"}],["$","meta","7",{"name":"keywords","content":"contact,support,help,email,feedback,web utils contact"}],["$","meta","8",{"name":"referrer","content":"origin-when-cross-origin"}],["$","meta","9",{"name":"creator","content":"Web Utils Team"}],["$","meta","10",{"name":"publisher","content":"Web Utils"}],["$","meta","11",{"name":"robots","content":"index, follow"}],["$","meta","12",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","13",{"name":"category","content":"technology"}],["$","meta","14",{"name":"google-adsense-account","content":"ca-pub-2215957287486434"}],["$","link","15",{"rel":"canonical","href":"https://webutils.site/contact"}],["$","link","16",{"rel":"alternate","hrefLang":"x-default","href":"https://webutils.site/contact"}],["$","link","17",{"rel":"alternate","hrefLang":"en","href":"https://webutils.site/contact"}],["$","link","18",{"rel":"alternate","hrefLang":"hi","href":"https://webutils.site/hi/contact"}],["$","link","19",{"rel":"alternate","hrefLang":"es","href":"https://webutils.site/es/contact"}],["$","meta","20",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","21",{"name":"google-site-verification","content":"b8Me6fVb2f6bXx3XPQH8XGKf8zikGX0y5WlNjBRgOmw"}],["$","meta","22",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","23",{"name":"apple-mobile-web-app-title","content":"Web Utils"}],["$","meta","24",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","meta","25",{"property":"og:title","content":"Contact Us | Web Utils"}],["$","meta","26",{"property":"og:description","content":"Get in touch with the Web Utils team."}],["$","meta","27",{"property":"og:url","content":"https://webutils.site/contact"}],["$","meta","28",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","29",{"name":"twitter:site","content":"@webutils"}],["$","meta","30",{"name":"twitter:creator","content":"@webutils"}],["$","meta","31",{"name":"twitter:title","content":"Web Utils | Developer tools that stay in your browser"}],["$","meta","32",{"name":"twitter:description","content":"Format, convert, preview, and generate. Free, local-first developer tools — no signup, nothing uploaded."}],["$","link","33",{"rel":"icon","href":"/icon.svg?icon.2s2kaqpkeo6mc.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","34",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$7"}},"u":"$@21","b":"kpjQd_Cjs6wp5apcYvDh6"}
+19:null
+21:true
+7:300
+7:C
+6:"$undefined"
+20:"$undefined"
+1a:"$undefined"

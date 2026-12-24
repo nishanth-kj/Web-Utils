@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,221570,a=>{"use strict";var b=a.i(843476),c=a.i(19222);a.s(["EventCountdownPage",0,function(){return(0,b.jsx)(c.f,{name:"Event Countdown",description:"Count down the days, hours, minutes and seconds to any event.",mode:"event"})}])}]);

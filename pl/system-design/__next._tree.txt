@@ -1,0 +1,13 @@
+:HL["/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/_next/static/chunks/2lqrgv0vqm2-c.css","style"]
+:HL["/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3mpe2jejel0v2.css","style"]
+:HL["/_next/static/chunks/0wr03pdwrhypj.css","style"]
+:HL["/_next/static/chunks/3n11df0oig6kv.css","style"]
+:HL["/_next/static/chunks/3utxuxbzbbbai.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"system-design","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"pl","s":["about","ai-image-checker","android-xml-viewer","api-client","audio-analyzer","audio-tools","audio-trimmer","barcode-generator","barcode-scanner","business-calculators","case-converter","circuit","code-and-id-validators","code-formatter","code-to-image","code-video","code-visualizer","color-tools","compress-video","contact","contrast-checker","crypto","css-generators","css-gradient-generator","csv-json-converter","csv-to-xlsx","csv-tools","csv-viewer","date-time-calculators","diff-checker","docs","documentation","draw","dummy","editor","encoder-decoder","encrypt-file","encrypted-share-link","excel-viewer","faq","file-tools","finance-calculators","git-devops-tools","hash-generator","health-calculators","hearing-test","html-preview","ide","image-combiner","image-converter","image-editor","image-inspector","image-layouts","image-to-text","invoice-generator","json-formatter","json-tools","jwt-decoder","letter-case-tools","markdown-preview","markdown-tools","marketing-tools","math-calculators","mic-camera-test","mockup-maker","network-simulator","network-tools","number-tools","og","passphrase-generator","passport-photo-maker","password","pdf-editor","percentage-calculator","photo-effects","privacy","privacy-checkers","qr","react-preview","regex-tools","request-builder","resistor-color-code","screen-recorder","security-tools","settings","signature","social-image-maker","sql-visualization","subtitle-converter","subtitle-sync-shifter","svg-tools","svg-viewer","system-design","terms","text-converters","text-tools","time","typing-speed-test","uml","unit-converter","url-tools","video-editor","video-to-gif","video-tools","voice-recorder","word-counter","xlsx-to-csv","xml-formatter","yaml-formatter","zip-extractor","zip-maker"]},"h":393280,"c":"$Q2"}]]
+0:{"b":"kpjQd_Cjs6wp5apcYvDh6","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

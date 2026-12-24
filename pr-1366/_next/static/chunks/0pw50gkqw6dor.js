@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,536765,a=>{"use strict";var b=a.i(843476),c=a.i(433438);let d=[];a.s(["ImageConverterPage",0,function(){return(0,b.jsx)(c.f,{name:"Image Converter",description:"Convert images between PNG, JPG and WebP in your browser.",controls:d,defaultFormat:"webp"})}])}]);

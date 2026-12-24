@@ -1,0 +1,36 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/0ur1gf9pj4r1b.js"
+4:I[339756,["$3"],"default"]
+5:I[837457,["$3"],"default"]
+9:"/_next/static/chunks/0h0u9cxdywtfc.js"
+a:"/_next/static/chunks/42vc59chjkp7i.js"
+b:"/_next/static/chunks/295ra_3tj88px.js"
+c:"/_next/static/chunks/1wd6sh-sadqg3.js"
+d:"/_next/static/chunks/1g5dm5uxgaj14.js"
+e:"/_next/static/chunks/3ob589i-eaayy.js"
+f:"/_next/static/chunks/2bqn30x_t8hmp.js"
+10:"/_next/static/chunks/2y1wmmada1y-w.js"
+11:"/_next/static/chunks/379kia42rlbxc.js"
+12:"/_next/static/chunks/1ghv-v23ix4lw.js"
+13:"/_next/static/chunks/3p6loyrg9kqs1.js"
+14:"/_next/static/chunks/2rg199jvkhfz7.js"
+15:"/_next/static/chunks/3kbu95y5a6bun.js"
+16:I[746256,["$9","$a","$b","$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:I[897367,["$3"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1b:"ViewportBoundary"
+1c:I[897367,["$3"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[897367,["$3"],"$1d"]
+1f:I[27201,["$3"],"IconMark"]
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L16",null,{}],[["$","script","script-0",{"src":"/_next/static/chunks/3kbu95y5a6bun.js","async":true}]],["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}],"p":"$@1a","v":null,"s":"$7"}}]]
+1:[["children",{"s":"docs","h":64,"d":{"r":["$","$2","c",{"children":[null,[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"API & System Docs | Web Utils\",\"description\":\"Technical API documentation and system architecture references for the Web Utils ecosystem.\",\"url\":\"https://webutils.site/docs\",\"applicationCategory\":\"DeveloperApplication\",\"operatingSystem\":\"Any\"}"}}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0a0a","media":"(prefers-color-scheme: dark)"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"API & System Docs | Web Utils"}],["$","meta","1",{"name":"description","content":"Technical API documentation and system architecture references for the Web Utils ecosystem."}],["$","meta","2",{"name":"application-name","content":"Web Utils"}],["$","link","3",{"rel":"author","href":"https://webutils.site/about"}],["$","meta","4",{"name":"author","content":"Web Utils Team"}],["$","link","5",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","6",{"name":"generator","content":"Next.js"}],["$","meta","7",{"name":"keywords","content":"api docs,system documentation,library references,technical specs,architecture docs,developer api"}],["$","meta","8",{"name":"referrer","content":"origin-when-cross-origin"}],["$","meta","9",{"name":"creator","content":"Web Utils Team"}],["$","meta","10",{"name":"publisher","content":"Web Utils"}],["$","meta","11",{"name":"robots","content":"index, follow"}],["$","meta","12",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","13",{"name":"category","content":"technology"}],["$","meta","14",{"name":"google-adsense-account","content":"ca-pub-2215957287486434"}],["$","link","15",{"rel":"canonical","href":"https://webutils.site/docs"}],["$","link","16",{"rel":"alternate","hrefLang":"x-default","href":"https://webutils.site/docs"}],["$","link","17",{"rel":"alternate","hrefLang":"en","href":"https://webutils.site/docs"}],["$","link","18",{"rel":"alternate","hrefLang":"hi","href":"https://webutils.site/hi/docs"}],["$","link","19",{"rel":"alternate","hrefLang":"es","href":"https://webutils.site/es/docs"}],["$","meta","20",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","21",{"name":"google-site-verification","content":"b8Me6fVb2f6bXx3XPQH8XGKf8zikGX0y5WlNjBRgOmw"}],["$","meta","22",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","23",{"name":"apple-mobile-web-app-title","content":"Web Utils"}],["$","meta","24",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","meta","25",{"property":"og:title","content":"API & System Docs | Web Utils"}],["$","meta","26",{"property":"og:description","content":"Technical API documentation and system architecture references."}],["$","meta","27",{"property":"og:url","content":"https://webutils.site/docs"}],["$","meta","28",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","29",{"name":"twitter:site","content":"@webutils"}],["$","meta","30",{"name":"twitter:creator","content":"@webutils"}],["$","meta","31",{"name":"twitter:title","content":"Web Utils | Developer tools that stay in your browser"}],["$","meta","32",{"name":"twitter:description","content":"Format, convert, preview, and generate. Free, local-first developer tools — no signup, nothing uploaded."}],["$","link","33",{"rel":"icon","href":"/icon.svg?icon.2s2kaqpkeo6mc.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","34",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$7"}},"u":"$@21","b":"kpjQd_Cjs6wp5apcYvDh6"}
+19:null
+21:true
+7:300
+7:C
+6:"$undefined"
+20:"$undefined"
+1a:"$undefined"

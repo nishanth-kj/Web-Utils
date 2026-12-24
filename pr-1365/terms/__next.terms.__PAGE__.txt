@@ -1,0 +1,68 @@
+2:"$Sreact.fragment"
+3:"/pr-1365/_next/static/chunks/0ur1gf9pj4r1b.js"
+4:I[339756,["$3"],"default"]
+5:I[837457,["$3"],"default"]
+d:"ViewportBoundary"
+e:I[897367,["$3"],"$d"]
+f:"MetadataBoundary"
+10:I[897367,["$3"],"$f"]
+11:"$Sreact.suspense"
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"h-full overflow-auto bg-background custom-scrollbar flex flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Terms of Service\",\"url\":\"https://webutils.site/terms\"}"}}],["$","div",null,{"className":"max-w-4xl mx-auto space-y-8 flex-1 w-full p-6 py-12","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight text-foreground","children":"Terms of Service"}],["$","p",null,{"className":"text-muted-foreground","children":["Effective date: ","October 14, 2026"]}],["$","div",null,{"className":"space-y-6 text-foreground/80 leading-relaxed","children":[["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"1. Terms"}],["$","p",null,{"children":"By accessing this Website, accessible from https://webutils.site, you are agreeing to be bound by these Website Terms and Conditions of Use and agree that you are responsible for the agreement with any applicable local laws. If you disagree with any of these terms, you are prohibited from accessing this site."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"2. Using the tools"}],["$","p",null,{"children":"You may use the tools on this Website free of charge for personal and commercial work. Anything you create with them (formatted code, converted files, images, videos, diagrams) belongs to you, and you are responsible for having the right to use the content you put into them."}],["$","p",null,{"className":"mt-2","children":"You agree not to:"}],["$","ul",null,{"className":"list-disc pl-6 mt-2 space-y-1","children":[["$","li",null,{"children":"disrupt or overload the Website, for example with automated requests at an abusive rate;"}],["$","li",null,{"children":"use the Website to distribute malware or to break the law;"}],["$","li",null,{"children":"present the Website, or a copy of it, as an official Web Utils service when it is not."}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"3. Source code license"}],["$","p",null,{"children":["The Web Utils source code is published under the ",["$","a",null,{"href":"https://github.com/nishanth-kj/Web-Utils/blob/main/LICENSE","className":"text-primary underline-offset-4 hover:underline","target":"_blank","rel":"noopener noreferrer","children":"MIT License"}]," on ",["$","a",null,{"href":"https://github.com/nishanth-kj/Web-Utils","className":"text-primary underline-offset-4 hover:underline","target":"_blank","rel":"noopener noreferrer","children":"GitHub"}],". That license governs copying, modifying and redistributing the code; these Terms govern use of the hosted Website at webutils.site. The Web Utils name and logo are not covered by the code license."]}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"4. Disclaimer"}],["$","p",null,{"children":"All the materials on Web Utils's Website are provided \"as is\". Web Utils makes no warranties, expressed or implied, and disclaims all other warranties. Furthermore, Web Utils does not make any representations concerning the accuracy or reliability of the use of the materials on its Website or otherwise relating to such materials or any sites linked to this Website."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-foreground mb-3","children":"5. Limitations"}],["$","p",null,{"children":"Web Utils or its suppliers will not be held accountable for any damages that will arise with the use or inability to use the materials on Web Utils's Website, even if Web Utils or an authorized representative of this Website has been notified, orally or written, of the possibility of such damage."}]]}]]}]]}],"$L9"]}],["$La"],"$Lb"]}],"p":"$@c","v":null,"s":"$7"}}]]
+1:[["children",{"s":"terms","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0a0a","media":"(prefers-color-scheme: dark)"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms of Service | Web Utils"}],["$","meta","1",{"name":"description","content":"Read the Terms of Service for using the Web Utils suite of developer utilities."}],["$","meta","2",{"name":"application-name","content":"Web Utils"}],["$","link","3",{"rel":"author","href":"https://webutils.site/about"}],["$","meta","4",{"name":"author","content":"Web Utils Team"}],["$","link","5",{"rel":"manifest","href":"/pr-1365/manifest.webmanifest"}],["$","meta","6",{"name":"generator","content":"Next.js"}],["$","meta","7",{"name":"keywords","content":"terms of service,TOS,legal,usage terms,conditions,user agreement,web utils terms"}],["$","meta","8",{"name":"referrer","content":"origin-when-cross-origin"}],["$","meta","9",{"name":"creator","content":"Web Utils Team"}],["$","meta","10",{"name":"publisher","content":"Web Utils"}],["$","meta","11",{"name":"robots","content":"index, follow"}],["$","meta","12",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","13",{"name":"category","content":"technology"}],["$","meta","14",{"name":"google-adsense-account","content":"ca-pub-2215957287486434"}],["$","link","15",{"rel":"canonical","href":"https://webutils.site/terms"}],["$","link","16",{"rel":"alternate","hrefLang":"x-default","href":"https://webutils.site/terms"}],["$","link","17",{"rel":"alternate","hrefLang":"en","href":"https://webutils.site/terms"}],["$","link","18",{"rel":"alternate","hrefLang":"es","href":"https://webutils.site/es/terms"}],["$","link","19",{"rel":"alternate","hrefLang":"pt","href":"https://webutils.site/pt/terms"}],["$","link","20",{"rel":"alternate","hrefLang":"de","href":"https://webutils.site/de/terms"}],["$","link","21",{"rel":"alternate","hrefLang":"fr","href":"https://webutils.site/fr/terms"}],["$","link","22",{"rel":"alternate","hrefLang":"it","href":"https://webutils.site/it/terms"}],["$","link","23",{"rel":"alternate","hrefLang":"nl","href":"https://webutils.site/nl/terms"}],["$","link","24",{"rel":"alternate","hrefLang":"pl","href":"https://webutils.site/pl/terms"}],["$","link","25",{"rel":"alternate","hrefLang":"cs","href":"https://webutils.site/cs/terms"}],["$","link","26",{"rel":"alternate","hrefLang":"sv","href":"https://webutils.site/sv/terms"}],["$","link","27",{"rel":"alternate","hrefLang":"tr","href":"https://webutils.site/tr/terms"}],["$","link","28",{"rel":"alternate","hrefLang":"ru","href":"https://webutils.site/ru/terms"}],["$","link","29",{"rel":"alternate","hrefLang":"uk","href":"https://webutils.site/uk/terms"}],["$","link","30",{"rel":"alternate","hrefLang":"hi","href":"https://webutils.site/hi/terms"}],["$","link","31",{"rel":"alternate","hrefLang":"bn","href":"https://webutils.site/bn/terms"}],["$","link","32",{"rel":"alternate","hrefLang":"ta","href":"https://webutils.site/ta/terms"}],["$","link","33",{"rel":"alternate","hrefLang":"te","href":"https://webutils.site/te/terms"}],["$","link","34",{"rel":"alternate","hrefLang":"mr","href":"https://webutils.site/mr/terms"}],["$","link","35",{"rel":"alternate","hrefLang":"gu","href":"https://webutils.site/gu/terms"}],["$","link","36",{"rel":"alternate","hrefLang":"kn","href":"https://webutils.site/kn/terms"}],["$","link","37",{"rel":"alternate","hrefLang":"ml","href":"https://webutils.site/ml/terms"}],["$","link","38",{"rel":"alternate","hrefLang":"pa","href":"https://webutils.site/pa/terms"}],["$","link","39",{"rel":"alternate","hrefLang":"ar","href":"https://webutils.site/ar/terms"}],["$","link","40",{"rel":"alternate","hrefLang":"ur","href":"https://webutils.site/ur/terms"}],["$","link","41",{"rel":"alternate","hrefLang":"fa","href":"https://webutils.site/fa/terms"}],["$","link","42",{"rel":"alternate","hrefLang":"he","href":"https://webutils.site/he/terms"}],["$","link","43",{"rel":"alternate","hrefLang":"ja","href":"https://webutils.site/ja/terms"}],["$","link","44",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://webutils.site/zh/terms"}],"$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e"]}]}],null]}],"$L2f"]}],"p":"$@30","v":null,"s":"$7"}},"u":"$@31","b":"TdVYpkiWKn5wz8PmcTQD9"}
+32:"/pr-1365/_next/static/chunks/26ha2c5qzj9zm.js"
+33:"/pr-1365/_next/static/chunks/40c-pwclec1av.js"
+34:"/pr-1365/_next/static/chunks/213tvua4r33o9.js"
+35:"/pr-1365/_next/static/chunks/2y1wmmada1y-w.js"
+36:"/pr-1365/_next/static/chunks/0o96h-0ybm_x5.js"
+37:"/pr-1365/_next/static/chunks/16csqa14oah9p.js"
+38:"/pr-1365/_next/static/chunks/2bqn30x_t8hmp.js"
+39:"/pr-1365/_next/static/chunks/03fuj4ozaaunc.js"
+3a:"/pr-1365/_next/static/chunks/0cyoqmlm6az2l.js"
+3b:"/pr-1365/_next/static/chunks/18gnt43bwdui-.js"
+3c:"/pr-1365/_next/static/chunks/1zat1uk0srzio.js"
+3d:"/pr-1365/_next/static/chunks/0nbr_znsatnje.js"
+3e:I[220770,["$32","$33","$34","$35","$36","$37","$38","$39","$3a","$3b","$3c","$3d"],"default"]
+3f:I[897367,["$3"],"OutletBoundary"]
+41:I[27201,["$3"],"IconMark"]
+9:["$","$L3e",null,{}]
+a:["$","script","script-0",{"src":"/pr-1365/_next/static/chunks/0nbr_znsatnje.js","async":true}]
+b:["$","$L3f",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+12:["$","link","45",{"rel":"alternate","hrefLang":"ko","href":"https://webutils.site/ko/terms"}]
+13:["$","link","46",{"rel":"alternate","hrefLang":"vi","href":"https://webutils.site/vi/terms"}]
+14:["$","link","47",{"rel":"alternate","hrefLang":"th","href":"https://webutils.site/th/terms"}]
+15:["$","link","48",{"rel":"alternate","hrefLang":"id","href":"https://webutils.site/id/terms"}]
+16:["$","link","49",{"rel":"alternate","hrefLang":"da","href":"https://webutils.site/da/terms"}]
+17:["$","link","50",{"rel":"alternate","hrefLang":"no","href":"https://webutils.site/no/terms"}]
+18:["$","link","51",{"rel":"alternate","hrefLang":"fi","href":"https://webutils.site/fi/terms"}]
+19:["$","link","52",{"rel":"alternate","hrefLang":"ro","href":"https://webutils.site/ro/terms"}]
+1a:["$","link","53",{"rel":"alternate","hrefLang":"hu","href":"https://webutils.site/hu/terms"}]
+1b:["$","link","54",{"rel":"alternate","hrefLang":"el","href":"https://webutils.site/el/terms"}]
+1c:["$","link","55",{"rel":"alternate","hrefLang":"ms","href":"https://webutils.site/ms/terms"}]
+1d:["$","link","56",{"rel":"alternate","hrefLang":"tl","href":"https://webutils.site/tl/terms"}]
+1e:["$","link","57",{"rel":"alternate","hrefLang":"sw","href":"https://webutils.site/sw/terms"}]
+1f:["$","link","58",{"rel":"alternate","hrefLang":"ne","href":"https://webutils.site/ne/terms"}]
+20:["$","meta","59",{"name":"format-detection","content":"telephone=no, address=no, email=no"}]
+21:["$","meta","60",{"name":"google-site-verification","content":"b8Me6fVb2f6bXx3XPQH8XGKf8zikGX0y5WlNjBRgOmw"}]
+22:["$","meta","61",{"name":"mobile-web-app-capable","content":"yes"}]
+23:["$","meta","62",{"name":"apple-mobile-web-app-title","content":"Web Utils"}]
+24:["$","meta","63",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}]
+25:["$","meta","64",{"property":"og:title","content":"Terms of Service | Web Utils"}]
+26:["$","meta","65",{"property":"og:description","content":"Read the Terms of Service."}]
+27:["$","meta","66",{"property":"og:url","content":"https://webutils.site/terms"}]
+28:["$","meta","67",{"name":"twitter:card","content":"summary_large_image"}]
+29:["$","meta","68",{"name":"twitter:site","content":"@webutils"}]
+2a:["$","meta","69",{"name":"twitter:creator","content":"@webutils"}]
+2b:["$","meta","70",{"name":"twitter:title","content":"Web Utils | Developer tools that stay in your browser"}]
+2c:["$","meta","71",{"name":"twitter:description","content":"Format, convert, preview, and generate. Free, local-first developer tools — no signup, nothing uploaded."}]
+2d:["$","link","72",{"rel":"icon","href":"/pr-1365/icon.svg?icon.2s2kaqpkeo6mc.svg","sizes":"any","type":"image/svg+xml"}]
+2e:["$","$L41","73",{}]
+2f:["$","meta",null,{"name":"next-size-adjust","content":""}]
+31:true
+7:300
+40:null
+7:C
+6:"$undefined"
+30:"$undefined"
+c:"$undefined"

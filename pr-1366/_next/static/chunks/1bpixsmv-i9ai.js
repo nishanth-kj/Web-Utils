@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,382025,a=>{"use strict";var b=a.i(843476),c=a.i(433438);let d=[];a.s(["InvertColorsPage",0,function(){return(0,b.jsx)(c.f,{name:"Invert Colors",description:"Invert the colours of an image to make a negative.",controls:d,filter:"invert"})}])}]);

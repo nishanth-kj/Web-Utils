@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,691777,a=>{"use strict";var b=a.i(843476),c=a.i(433438);let d=[];a.s(["BmpToPngPage",0,function(){return(0,b.jsx)(c.f,{name:"BMP To PNG",description:"Convert BMP images to PNG in your browser. Files stay on this device.",controls:d,outputFormat:"png"})}])}]);

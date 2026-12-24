@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,150037,a=>{"use strict";var b=a.i(843476),c=a.i(19222);a.s(["PomodoroTimerPage",0,function(){return(0,b.jsx)(c.f,{name:"Pomodoro Timer",description:"A pomodoro focus timer with short and long breaks.",mode:"pomodoro"})}])}]);

@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,882703,a=>{"use strict";var b=a.i(843476),c=a.i(433438);let d=[];a.s(["AvifToJpgPage",0,function(){return(0,b.jsx)(c.f,{name:"AVIF To JPG",description:"Convert AVIF images to JPG in your browser. Files stay on this device.",controls:d,outputFormat:"jpeg"})}])}]);
