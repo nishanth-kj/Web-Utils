@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/word-counter",
     title: "Word Counter",
-    description: "Count words, characters, lines and reading time in this tab. Nothing is uploaded.",
+    description: "Count words, characters, lines and reading time in this tab. Nothing is uploaded. Works in your browser.",
     keywords: ["word counter", "character counter", "line counter", "reading time calculator"],
     applicationCategory: "UtilitiesApplication",
     featureList: [

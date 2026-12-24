@@ -5,6 +5,7 @@ import { Handle, Position } from "reactflow";
 import { DEFAULT_TIME_PER_DIV, SCOPE_DIVISIONS_X, SCOPE_DIVISIONS_Y, autoVoltsPerDiv, type ScopeBuffer } from "@/lib/circuit/analog/scope";
 import { formatSI } from "@/lib/circuit/units";
 import { cn } from "@/lib/utils";
+import { useText } from "@/components/layout/page-text";
 
 const WIDTH = 200;
 const HEIGHT = 128;
@@ -28,6 +29,7 @@ interface ScopeScreenProps {
 // Two-channel oscilloscope in roll mode: the newest sample is at the right
 // edge and the trace scrolls left as simulated time advances.
 export function ScopeScreen({ id, buffer, timePerDiv = DEFAULT_TIME_PER_DIV, voltsPerDiv, selected }: ScopeScreenProps) {
+    const tx = useText();
     const window = timePerDiv * SCOPE_DIVISIONS_X;
     const samples = buffer?.window(window, 400) ?? [];
     const latest = samples.at(-1);
@@ -44,10 +46,10 @@ export function ScopeScreen({ id, buffer, timePerDiv = DEFAULT_TIME_PER_DIV, vol
             <div className="mb-1 flex items-center justify-between font-mono text-[10px]">
                 <span className="font-bold text-zinc-100">{id.toUpperCase()}</span>
                 <span>
-                    {formatSI(timePerDiv, "s")}/div · {formatSI(vDiv, "V")}/div{voltsPerDiv === undefined ? " auto" : ""}
+                    {formatSI(timePerDiv, "s")}{tx("/div ·")}{" "}{formatSI(vDiv, "V")}{tx("/div")}{voltsPerDiv === undefined ? tx(" auto") : ""}
                 </span>
             </div>
-            <svg width={WIDTH} height={HEIGHT} className="block rounded bg-black" aria-label={`${id.toUpperCase()} screen`} role="img">
+            <svg width={WIDTH} height={HEIGHT} className="block rounded bg-black" aria-label={tx("{0} screen", id.toUpperCase())} role="img">
                 {Array.from({ length: SCOPE_DIVISIONS_X - 1 }, (_, i) => (
                     <line key={`x${i}`} x1={((i + 1) * WIDTH) / SCOPE_DIVISIONS_X} x2={((i + 1) * WIDTH) / SCOPE_DIVISIONS_X} y1={0} y2={HEIGHT} stroke="#27272a" />
                 ))}
@@ -69,7 +71,7 @@ export function ScopeScreen({ id, buffer, timePerDiv = DEFAULT_TIME_PER_DIV, vol
                 )}
                 {!latest && (
                     <text x={WIDTH / 2} y={HEIGHT / 2 - 6} textAnchor="middle" fontSize={10} fill="#71717a">
-                        No signal
+                        {tx("No signal")}
                     </text>
                 )}
             </svg>

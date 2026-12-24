@@ -18,7 +18,7 @@ The Rust crate in `wasm/` is not rebuilt in CI. If you change `wasm/src`, run `w
 npm run build
 ```
 
-Under the hood, `npm run build` runs `next build`, then writes the redirect pages. Around it:
+Under the hood, `npm run build` runs `next build`, then `scripts/set-page-language.mjs`, which marks each translated page with its own `<html lang>`. Around it:
 1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/json-formatter`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
 2. **IndexNow** (`.github/workflows/indexnow.yml`): after each successful run of the **Deploy** workflow, a GitHub Action submits every URL in the live `sitemap.xml` to IndexNow (Bing, Yandex, Seznam). The build itself makes no network calls. It can also be run by hand from the Actions tab.
 
@@ -99,7 +99,7 @@ Because previews share the `dev.webutils.site` origin with staging, a preview's 
 - **Google ads by country** (`lib/ads/ad-region.ts`): in `OPT_OUT_AD_COUNTRIES` (US, NZ) they show before a choice and **Decline** turns them off. Every other or unknown country waits for **Accept**, as do browsers sending Global Privacy Control and the health tools in `HEALTH_TOOL_PATHS`. The country comes from Cloudflare's `/cdn-cgi/trace`; where that is missing (local builds), visitors are asked first. To test locally, run `sessionStorage.setItem("visitor-country", "US")` and reload. Adding a country is a legal decision, needs a matching change in `app/privacy/page.tsx`, and is never allowed for the EEA, UK or Switzerland.
 - Google Tag Manager and Adsterra load only after a visitor accepts the cookie banner, in every country (`ConsentGate` in `components/consent/consent-gate.tsx`; Google ads use `GoogleAdsGate`). Visitors can change their choice from **Cookie settings** in the footer.
 - Coming Soon catalog routes are `noindex` and never unpause ad requests. They are **not** blocked in `robots.txt`: Google has to crawl a page to see its `noindex`.
-- Explicit ad placements use `components/ads/ad-slot.tsx` (labelled, reserved height). On the homepage one follows the first tool group and then every third. On tool pages one follows the instructions and, where the help is long enough, another follows the questions; never next to tool controls. Each starts loading shortly before it scrolls into view, shows AdSense, and falls back to the widest Adsterra banner that fits. Tool pages also show one Adsterra ad beside the tool (rail or slide-in, wide screens) or directly under it (phones); the slide-in moves away while an in-page ad is on screen. The PDF Editor uses AdSense only (`<ToolHelp adsenseOnly />`): Adsterra's frame shares the page's origin, so it stays off pages that hold private documents. Pass a different `slot` to use a dedicated AdSense unit for a placement.
+- Explicit ad placements use `components/ads/ad-slot.tsx` (labelled, reserved height). On the homepage one follows the first tool group and then every third. On tool pages one follows the instructions and, where the help is long enough, another follows the questions; never next to tool controls. Each starts loading shortly before it scrolls into view, shows AdSense, and falls back to the widest Adsterra banner that fits. Tool pages also show one Adsterra ad beside the tool (rail, where the window is wide enough) or directly under it (phones and tablets). There is no floating ad. Pages kept out of search show no ads from either network (`hooks/use-ads-allowed.ts`). The PDF Editor uses AdSense only (`<ToolHelp adsenseOnly />`): Adsterra's frame shares the page's origin, so it stays off pages that hold private documents. Pass a different `slot` to use a dedicated AdSense unit for a placement.
 - For visitors in the EEA, UK and Switzerland, Google requires a Google-certified consent management platform (CMP) for personalized ads. The simplest option is AdSense's own **Privacy & messaging → European regulations** message; if you enable it, review whether the custom banner should still show in those regions.
 
 ---
@@ -109,6 +109,7 @@ Because previews share the `dev.webutils.site` origin with staging, a preview's 
 ### 1. Dynamic Sitemap (`app/sitemap.ts`)
 
 - Automatically enumerates all tool routes, document format viewer routes, and documentation pages.
+- Lists only the languages in `INDEXED_LOCALES` (`lib/i18n/locale-url.ts`), currently English, Hindi and Spanish. The other translations still work but are `noindex` and carry no ads until their full page text is translated.
 - Sets appropriate `changeFrequency` (`weekly` for high-traffic tools, `monthly` for informational pages) and priority weights.
 
 ### 2. Speculation Rules & Fast Navigation

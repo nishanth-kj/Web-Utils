@@ -52,6 +52,7 @@ import { GateSymbol, LOGIC_NODE_TYPES } from "./logic-nodes";
 import { LogicRuntimeContext, type LogicNodeData } from "./logic-runtime";
 import { SignalEdge } from "./signal-edge";
 import { TimingDiagram, type TimingSample, type TimingSignal } from "./timing-diagram";
+import { useText } from "@/components/layout/page-text";
 
 const EDGE_TYPES = { signal: SignalEdge };
 const STORAGE_KEY = "web-circuit-logic";
@@ -148,6 +149,7 @@ export function LogicSimulator() {
 }
 
 function LogicSimulatorInner() {
+    const tx = useText();
     const initial = useMemo(() => toFlow(LOGIC_EXAMPLES[1].circuit), []);
     const [nodes, setNodes, onNodesChange] = useNodesState<LogicNodeData>(initial.nodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initial.edges);
@@ -343,7 +345,7 @@ function LogicSimulatorInner() {
     const clearCircuit = () => {
         const previous = toDocument(nodes, edges);
         loadDocument({ parts: [], wires: [] });
-        toast("Circuit cleared", { action: { label: "Undo", onClick: () => loadDocument(previous) } });
+        toast(tx("Circuit cleared"), { action: { label: "Undo", onClick: () => loadDocument(previous) } });
     };
 
     const openCircuit = async (file: File | undefined) => {
@@ -352,9 +354,9 @@ function LogicSimulatorInner() {
             const json = JSON.parse(await file.text());
             if (json?.mode === "analog") throw new Error("This is an analog circuit. Open it from the Analog tab.");
             loadDocument(parseLogicDocument(json));
-            toast.success(`Opened ${file.name}`);
+            toast.success(tx("Opened {0}", file.name));
         } catch (error) {
-            toast.error("Couldn't open that file", { description: error instanceof Error ? error.message : String(error) });
+            toast.error(tx("Couldn't open that file"), { description: error instanceof Error ? tx(error.message) : String(error) });
         }
     };
 
@@ -374,14 +376,14 @@ function LogicSimulatorInner() {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">
-                                Examples <ChevronDown className="size-3.5" />
+                                {tx("Examples")}{" "}<ChevronDown className="size-3.5" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="max-w-xs">
                             {LOGIC_EXAMPLES.map((example) => (
                                 <DropdownMenuItem key={example.id} onClick={() => loadDocument(example.circuit)} className="flex-col items-start gap-0.5">
-                                    <span className="text-xs font-semibold">{example.label}</span>
-                                    <span className="text-[11px] text-muted-foreground">{example.description}</span>
+                                    <span className="text-xs font-semibold">{tx(example.label)}</span>
+                                    <span className="text-[11px] text-muted-foreground">{tx(example.description)}</span>
                                 </DropdownMenuItem>
                             ))}
                         </DropdownMenuContent>
@@ -397,14 +399,14 @@ function LogicSimulatorInner() {
                         }}
                         aria-pressed={showTiming}
                     >
-                        <Activity className="size-3.5" /> Timing diagram
+                        <Activity className="size-3.5" />{" "}{tx("Timing diagram")}
                     </Button>
                     <div className="ml-auto flex items-center gap-1">
                         <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={clearCircuit}>
-                            <Eraser className="size-3.5" /> Clear
+                            <Eraser className="size-3.5" />{" "}{tx("Clear")}
                         </Button>
                         <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={() => fileInputRef.current?.click()}>
-                            <FolderOpen className="size-3.5" /> Open
+                            <FolderOpen className="size-3.5" />{" "}{tx("Open")}
                         </Button>
                         <Button
                             variant="outline"
@@ -412,7 +414,7 @@ function LogicSimulatorInner() {
                             className="h-8 gap-1.5 text-xs font-semibold"
                             onClick={() => downloadJson({ version: CIRCUIT_FILE_VERSION, mode: "logic", ...toDocument(nodes, edges) }, "logic-circuit.json")}
                         >
-                            <Download className="size-3.5" /> Save
+                            <Download className="size-3.5" />{" "}{tx("Save")}
                         </Button>
                         <input
                             ref={fileInputRef}
@@ -428,22 +430,22 @@ function LogicSimulatorInner() {
                 </div>
 
                 <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label="Add a part">
+                    <div className="flex shrink-0 gap-1 overflow-x-auto border-b p-2 md:w-40 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r" role="toolbar" aria-label={tx("Add a part")}>
                         {PALETTE_GROUPS.map((group) => (
                             <div key={group.label} className="flex shrink-0 gap-1 md:flex-col">
-                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{group.label}</span>
+                                <span className="hidden px-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:block">{tx(group.label)}</span>
                                 {group.kinds.map((kind) => (
                                     <button
                                         key={kind}
                                         type="button"
                                         onClick={() => addPart(kind)}
                                         className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-left text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                        title={isGate(kind) ? `Add an ${kind.toUpperCase()} gate` : `Add a ${(PART_NAMES[kind] ?? kind).toLowerCase()}`}
+                                        title={isGate(kind) ? tx("Add an {0} gate", kind.toUpperCase()) : tx("Add a {0}", (PART_NAMES[kind] ?? kind).toLowerCase())}
                                     >
                                         <span className="flex w-8 shrink-0 justify-center text-muted-foreground">
-                                            {isGate(kind) ? <GateSymbol kind={kind} size={30} /> : <span className="text-[10px] font-bold">{PALETTE_BADGES[kind]}</span>}
+                                            {isGate(kind) ? <GateSymbol kind={kind} size={30} /> : <span className="text-[10px] font-bold">{tx(PALETTE_BADGES[kind])}</span>}
                                         </span>
-                                        {isGate(kind) ? kind.toUpperCase() : PART_NAMES[kind]}
+                                        {isGate(kind) ? kind.toUpperCase() : tx(PART_NAMES[kind])}
                                     </button>
                                 ))}
                             </div>
@@ -456,7 +458,7 @@ function LogicSimulatorInner() {
                             {!shownResult.stable && (
                                 <div role="alert" className="absolute inset-x-3 top-3 z-10 flex gap-2 rounded-lg border border-destructive/40 bg-background/95 px-3 py-2 text-xs text-destructive shadow-sm backdrop-blur">
                                     <AlertTriangle className="size-4 shrink-0" />
-                                    This circuit oscillates: a feedback loop never settles (for example a NOT gate wired to its own input).
+                                    {tx("This circuit oscillates: a feedback loop never settles (for example a NOT gate wired to its own input).")}
                                 </div>
                             )}
                             <ReactFlow
@@ -484,13 +486,13 @@ function LogicSimulatorInner() {
                             </ReactFlow>
                         </div>
                         {showTiming && (
-                            <section className="max-h-60 shrink-0 overflow-y-auto border-t" aria-label="Timing diagram">
+                            <section className="max-h-60 shrink-0 overflow-y-auto border-t" aria-label={tx("Timing diagram")}>
                                 <TimingDiagram signals={timingSignals} samples={timing} now={timingNow} window={TIMING_WINDOW} />
                             </section>
                         )}
                     </div>
 
-                    <aside className="max-h-72 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label="Selected part and truth table">
+                    <aside className="max-h-72 shrink-0 overflow-y-auto border-t md:max-h-none md:w-64 md:border-l md:border-t-0" aria-label={tx("Selected part and truth table")}>
                         <LogicPanel
                             part={
                                 selectedNode && {

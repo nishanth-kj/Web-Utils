@@ -13,7 +13,8 @@ import {
     tempoLabel,
 } from "@/lib/tap-tempo";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
+import { TOOLS } from "@/lib/constants/tools";
 
 describe("tap tempo maths", () => {
     it("measures a steady 120 BPM from 500 ms taps", () => {
@@ -214,8 +215,8 @@ describe("parsing and reporting", () => {
 
 describe("registration and catalog wiring", () => {
     it("is listed as an available catalog tool", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("tap-tempo")).toBe(true);
-        const tool = TOOLS.find((item) => item.href === "/tap-tempo");
+        expect(suiteForTool("tap-tempo")?.slug).toBe("audio-analyzer");
+        const tool = TOOLS.find((item) => item.href === "/audio-analyzer");
         expect(tool?.status).toBe("Available");
         expect(tool?.category).toBe("audio");
     });
@@ -236,7 +237,7 @@ describe("registration and catalog wiring", () => {
     it("the dedicated page wires the button, keyboard, file, microphone and metronome controls", async () => {
         const { readFileSync } = await import("node:fs");
         const { join } = await import("node:path");
-        const source = readFileSync(join(process.cwd(), "components/tools/tap-tempo.tsx"), "utf8");
+        const source = readFileSync(join(process.cwd(), "app/audio-analyzer/_components/tap-tempo.tsx"), "utf8");
         expect(source).toContain("TapTempoPage");
         expect(source).toContain("recordTap");
         expect(source).toContain('event.code !== "Space"');

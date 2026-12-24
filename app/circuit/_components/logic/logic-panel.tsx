@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { GATE_KINDS, isFlipFlop, isGate, isIndicator, type GateKind, type LogicKind, type TruthTable } from "@/lib/circuit/logic/logic";
 import { cn } from "@/lib/utils";
 import type { LogicNodeData } from "./logic-runtime";
+import { useText, type Tx } from "@/components/layout/page-text";
 
 const CLOCK_PERIODS = [0.25, 0.5, 1, 2, 4];
 
@@ -33,11 +34,12 @@ interface LogicPanelProps {
 }
 
 export function LogicPanel({ part, wire, table, currentInputs, onUpdate, onDelete }: LogicPanelProps) {
+    const tx = useText();
     return (
         <div className="divide-y">
-            <div className="space-y-3 p-4">{renderSelection(part, wire, onUpdate, onDelete)}</div>
+            <div className="space-y-3 p-4">{renderSelection(tx, part, wire, onUpdate, onDelete)}</div>
             <div className="space-y-2 p-4">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Truth table</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("Truth table")}</h2>
                 {"reason" in table ? (
                     <p className="text-xs leading-relaxed text-muted-foreground">{table.reason}</p>
                 ) : (
@@ -49,6 +51,7 @@ export function LogicPanel({ part, wire, table, currentInputs, onUpdate, onDelet
 }
 
 function renderSelection(
+    tx: Tx,
     part: LogicPanelProps["part"],
     wire: LogicPanelProps["wire"],
     onUpdate: LogicPanelProps["onUpdate"],
@@ -57,12 +60,12 @@ function renderSelection(
     if (wire && !part) {
         return (
             <>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Wire</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("Wire")}</h2>
                 <p className="text-xs">
-                    Carrying <span className="font-mono font-semibold">{wire.value ? "1 (high)" : "0 (low)"}</span>
+                    {tx("Carrying")}{" "}<span className="font-mono font-semibold">{wire.value ? tx("1 (high)") : tx("0 (low)")}</span>
                 </p>
                 <Button variant="outline" size="sm" className="w-full gap-1.5" onClick={onDelete}>
-                    <Trash2 className="size-3.5" /> Delete wire
+                    <Trash2 className="size-3.5" />{" "}{tx("Delete wire")}
                 </Button>
             </>
         );
@@ -71,13 +74,13 @@ function renderSelection(
     if (!part) {
         return (
             <>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">How to use</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("How to use")}</h2>
                 <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-muted-foreground">
-                    <li>Add switches, gates and LEDs from the palette.</li>
-                    <li>Drag from an output dot (right side) to an input dot (left side) to connect them.</li>
-                    <li>Click a switch to flip it. Green wires carry 1, grey wires carry 0.</li>
-                    <li>Run, Pause and Stop control the simulation: pause holds the clocks, stop powers everything off.</li>
-                    <li>Select a gate to change its type; press Delete to remove the selection.</li>
+                    <li>{tx("Add switches, gates and LEDs from the palette.")}</li>
+                    <li>{tx("Drag from an output dot (right side) to an input dot (left side) to connect them.")}</li>
+                    <li>{tx("Click a switch to flip it. Green wires carry 1, grey wires carry 0.")}</li>
+                    <li>{tx("Run, Pause and Stop control the simulation: pause holds the clocks, stop powers everything off.")}</li>
+                    <li>{tx("Select a gate to change its type; press Delete to remove the selection.")}</li>
                 </ul>
             </>
         );
@@ -88,16 +91,16 @@ function renderSelection(
         <>
             <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    {isGate(data.kind) ? `${data.kind.toUpperCase()} gate` : PART_TITLES[data.kind]}
+                    {isGate(data.kind) ? tx("{0} gate", data.kind.toUpperCase()) : tx(PART_TITLES[data.kind])}
                 </h2>
-                <Button variant="ghost" size="icon" className="size-7 text-destructive" onClick={onDelete} aria-label="Delete part" title="Delete">
+                <Button variant="ghost" size="icon" className="size-7 text-destructive" onClick={onDelete} aria-label={tx("Delete part")} title={tx("Delete")}>
                     <Trash2 className="size-3.5" />
                 </Button>
             </div>
 
             {isGate(data.kind) && (
                 <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="gate-type">Gate type</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="gate-type">{tx("Gate type")}</label>
                     <Select value={data.kind} onValueChange={(kind) => onUpdate({ kind: kind as GateKind })}>
                         <SelectTrigger id="gate-type" className="h-8 text-xs uppercase">
                             <SelectValue />
@@ -115,7 +118,7 @@ function renderSelection(
 
             {!isGate(data.kind) && (
                 <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="part-label">Name</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="part-label">{tx("Name")}</label>
                     <Input
                         id="part-label"
                         value={data.label ?? ""}
@@ -128,7 +131,7 @@ function renderSelection(
 
             {data.kind === "clock" && (
                 <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="clock-period">Period</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground" htmlFor="clock-period">{tx("Period")}</label>
                     <Select value={String(data.period ?? 1)} onValueChange={(period) => onUpdate({ period: Number(period) })}>
                         <SelectTrigger id="clock-period" className="h-8 text-xs">
                             <SelectValue />
@@ -136,7 +139,7 @@ function renderSelection(
                         <SelectContent>
                             {CLOCK_PERIODS.map((period) => (
                                 <SelectItem key={period} value={String(period)} className="text-xs">
-                                    {period} s ({1 / period} Hz)
+                                    {period} s ({1 / period}{" "}{tx("Hz)")}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -146,12 +149,12 @@ function renderSelection(
 
             {data.kind === "switch" && (
                 <Button variant="outline" size="sm" className="w-full" onClick={() => onUpdate({ on: !data.on })}>
-                    Turn {data.on ? "off" : "on"}
+                    {data.on ? tx("Turn off") : tx("Turn on")}
                 </Button>
             )}
 
             <p className="text-xs">
-                {data.kind === "seg7" ? "Showing" : isIndicator(data.kind) ? "Input" : isFlipFlop(data.kind) ? "Q" : "Output"}:{" "}
+                {data.kind === "seg7" ? tx("Showing") : isIndicator(data.kind) ? tx("Input") : isFlipFlop(data.kind) ? "Q" : tx("Output")}:{" "}
                 <span className="font-mono font-semibold">
                     {data.kind === "seg7" ? (part.display ?? 0).toString(16).toUpperCase() : part.value ? "1" : "0"}
                 </span>

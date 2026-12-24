@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2, ArrowUp, ArrowDown, ArrowUpDown, Columns, Search } from "lucide-react";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { useText } from "@/components/layout/page-text";
 
 interface TableViewerProps {
     data: Record<string, string>[];
@@ -13,6 +14,7 @@ interface TableViewerProps {
 }
 
 export function TableViewer({ data, onDataChange }: TableViewerProps) {
+    const tx = useText();
     const [rows, setRows] = useState<Record<string, string>[]>(data);
     const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' | null }>({ key: '', direction: null });
     const [columnWidths, setColumnWidths] = useState<Record<string, number>>({});
@@ -156,13 +158,13 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
     if (rows.length === 0) {
         return (
             <div className="p-12 text-center border-2 border-dashed rounded-lg border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20">
-                <p className="text-zinc-500 font-medium mb-4">No tabular data detected or empty dataset.</p>
+                <p className="text-zinc-500 font-medium mb-4">{tx("No tabular data detected or empty dataset.")}</p>
                 <Button variant="outline" size="sm" className="rounded-lg font-bold" onClick={() => {
                     const initialData = [{ id: "1", name: "", value: "" }];
                     setRows(initialData);
                     onDataChange(initialData);
                 }}>
-                    Initialize Table
+                    {tx("Initialize Table")}
                 </Button>
             </div>
         );
@@ -174,7 +176,7 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
                 <div className="relative w-full max-w-md">
                     <Search className="absolute left-2.5 top-2 size-4 text-zinc-500" />
                     <Input 
-                        placeholder="Search data..." 
+                        placeholder={tx("Search data...")} 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="pl-9 h-8 w-full bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus-visible:ring-1 focus-visible:ring-indigo-500"
@@ -184,11 +186,11 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="outline" size="sm" className="rounded-lg font-bold gap-2 h-8">
-                                <Columns className="size-4" /> Columns
+                                <Columns className="size-4" />{" "}{tx("Columns")}
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-[200px]">
-                            <DropdownMenuLabel className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">Toggle Columns</DropdownMenuLabel>
+                            <DropdownMenuLabel className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">{tx("Toggle Columns")}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             {headers.map((header) => (
                                 <DropdownMenuCheckboxItem
@@ -204,7 +206,7 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
                     </DropdownMenu>
 
                     <Button onClick={addRow} size="sm" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-sm gap-2 h-8">
-                        <Plus className="size-4" /> Add Row
+                        <Plus className="size-4" />{" "}{tx("Add Row")}
                     </Button>
                 </div>
             </div>
@@ -238,7 +240,7 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
                                             <>
                                                 <span 
                                                     className="truncate cursor-text flex-1" 
-                                                    title="Click to rename"
+                                                    title={tx("Click to rename")}
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         setEditingHeader(header);
@@ -253,7 +255,7 @@ export function TableViewer({ data, onDataChange }: TableViewerProps) {
                                                         handleSort(header);
                                                     }}
                                                     className="cursor-pointer hover:bg-zinc-200 dark:hover:bg-zinc-800 p-0.5 rounded transition-colors flex items-center justify-center"
-                                                    title="Sort column"
+                                                    title={tx("Sort column")}
                                                 >
                                                     {sortConfig.key === header ? (
                                                         sortConfig.direction === 'asc' ? <ArrowUp className="size-3 shrink-0" /> : <ArrowDown className="size-3 shrink-0" />

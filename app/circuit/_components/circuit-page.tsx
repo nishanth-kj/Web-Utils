@@ -6,6 +6,7 @@ import { SiteButtons, SiteMenuButton } from "@/components/layout/site-buttons";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnalogSimulator } from "./analog/analog-simulator";
 import { LogicSimulator } from "./logic/logic-simulator";
+import { useText } from "@/components/layout/page-text";
 
 type Mode = "analog" | "logic";
 const MODE_KEY = "web-circuit-mode";
@@ -18,6 +19,7 @@ const storedMode = (): Mode =>
     window.location.hash === "#logic" || sessionStorage.getItem(MODE_KEY) === "logic" ? "logic" : "analog";
 
 export function CircuitPage() {
+    const tx = useText();
     const initialMode = useSyncExternalStore(noSubscription, storedMode, () => "analog" as const);
     const [chosenMode, setChosenMode] = useState<Mode | null>(null);
     const mode = chosenMode ?? initialMode;
@@ -35,16 +37,16 @@ export function CircuitPage() {
                     <div className="rounded-md bg-primary/10 p-1.5">
                         <CircuitBoard className="size-4 text-primary" />
                     </div>
-                    <h1 className="text-xs font-black uppercase tracking-widest text-foreground">Circuit Simulator</h1>
+                    <h1 className="text-xs font-black uppercase tracking-widest text-foreground">{tx("Circuit Simulator")}</h1>
                 </div>
                 <SiteButtons className="order-1 ml-0 sm:order-last" />
                 <Tabs value={mode} onValueChange={changeMode} className="order-2 sm:ml-auto">
                     <TabsList className="h-9 bg-muted/50">
                         <TabsTrigger value="analog" className="px-3 text-[11px] font-bold uppercase tracking-wide">
-                            Analog
+                            {tx("Analog")}
                         </TabsTrigger>
                         <TabsTrigger value="logic" className="px-3 text-[11px] font-bold uppercase tracking-wide">
-                            Logic gates
+                            {tx("Logic gates")}
                         </TabsTrigger>
                     </TabsList>
                 </Tabs>

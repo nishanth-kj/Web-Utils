@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { svgToDataUrl } from '@/lib/preview-document';
+import { useText } from "@/components/layout/page-text";
 
 interface SVGViewerProps {
   content: string;
@@ -14,14 +15,15 @@ export function SVGViewer({ content }: SVGViewerProps) {
 }
 
 function SVGImage({ src, isEmpty }: { src: string; isEmpty: boolean }) {
+    const tx = useText();
   const [failed, setFailed] = useState(false);
 
   if (isEmpty || failed) {
     return (
       <div className="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground" role="status">
         {isEmpty
-          ? 'Paste SVG markup in the source panel to preview it.'
-          : 'This SVG could not be rendered. Check that it starts with an <svg> element and that every tag is closed.'}
+          ? tx("Paste SVG markup in the source panel to preview it.")
+          : tx("This SVG could not be rendered. Check that it starts with an <svg> element and that every tag is closed.")}
       </div>
     );
   }
@@ -31,7 +33,7 @@ function SVGImage({ src, isEmpty }: { src: string; isEmpty: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element -- data: URL preview, not an optimizable asset */}
       <img
         src={src}
-        alt="SVG preview"
+        alt={tx("SVG preview")}
         className="max-h-full max-w-full object-contain"
         onError={() => setFailed(true)}
       />

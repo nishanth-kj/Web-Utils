@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import {
     DEFAULT_PASSWORD_LENGTH,
     MAX_PASSWORD_COUNT,
@@ -183,7 +183,7 @@ describe("password generator", () => {
             }),
         ).rejects.toThrow(/between 4 and 128/);
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("password-generator")).toBe(true);
-        expect(isThinCatalogPath("/password-generator")).toBe(false);
+        expect(suiteForTool("password-generator")?.slug).toBe("security-tools");
+        expect(isThinCatalogPath("/security-tools")).toBe(false);
     });
 });

@@ -4,10 +4,12 @@ import { memo } from "react";
 import { Handle, Position, type NodeProps } from "reactflow";
 import type { StackFrame } from "@/lib/code-visualizer/types";
 import { FRAME_NODE_WIDTH } from "@/lib/code-visualizer/layout";
+import { useText } from "@/components/layout/page-text";
 
 export type FrameNodeData = { frame: StackFrame };
 
 function FrameNodeImpl({ data }: NodeProps<FrameNodeData>) {
+    const tx = useText();
     const { frame } = data;
 
     return (
@@ -19,7 +21,7 @@ function FrameNodeImpl({ data }: NodeProps<FrameNodeData>) {
             </div>
             <div>
                 {frame.variables.length === 0 && (
-                    <div className="h-6 flex items-center px-3 text-[10px] text-muted-foreground italic">(empty)</div>
+                    <div className="h-6 flex items-center px-3 text-[10px] text-muted-foreground italic">{tx("(empty)")}</div>
                 )}
                 {frame.variables.map((v) => (
                     <div

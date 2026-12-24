@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/image-to-text",
     title: "Image To Text",
-    description: "Image To Text runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Copy the text out of a photo, scan or screenshot with English text recognition that runs in your browser. No upload, no signup.",
     keywords: [
         "image to text",
         "image",
@@ -23,7 +23,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "MultimediaApplication",
     featureList: [
         "Extract text from images and screenshots with OCR",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

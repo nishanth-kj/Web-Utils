@@ -191,6 +191,8 @@ Every language has its own file in `lang/`: `lang/en.json`, `lang/fr.json`, `lan
 
 The title and description of each indexed page are in `lang/pages/<locale>.json`. A page with no entry uses English. They are separate because only the build needs them: never import them from a client component, or every visitor downloads them in all languages.
 
+- Only languages in `INDEXED_LOCALES` (`lib/i18n/locale-url.ts`) appear in search. Add one once its full page text is translated, not just the menus and titles.
+- The full page text of Hindi and Spanish is in `lang/text/<locale>.json`: `ui` holds the text of each tool's controls by route, `pages` the help and information pages, and `tools` the tool descriptions. Write the text of a core tool's controls as `tx("Copy")`, with `tx` from `useText()`. When you add or change English text on a core page, update both files: `tests/unit/page-translations.test.ts` fails until every phrase has a translation.
 - To fix or improve a translation, edit only that language's file.
 - Every file must have exactly the same `messages` keys as `en.json`; `tests/unit/lang-files.test.ts` checks this.
 - When you add a UI string, add it to `en.json` and to every other language file in the same PR.

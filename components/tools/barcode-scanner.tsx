@@ -50,6 +50,7 @@ import {
     normalizeMediaDevices,
     type NormalizedDeviceInventory,
 } from "@/lib/media-devices";
+import { useText } from "@/components/layout/page-text";
 
 const TOOL_NAME = "Barcode Scanner";
 const TOOL_DESCRIPTION =
@@ -132,6 +133,7 @@ async function decodeCanvasWithNative(
 }
 
 export function BarcodeScannerPage() {
+    const tx = useText();
     const [activeTab, setActiveTab] = useState<InputSourceTab>("image");
     const [enabledFormats, setEnabledFormats] = useState<ScanBarcodeFormatId[]>([...SCAN_BARCODE_FORMATS]);
     const [nativeSupport, setNativeSupport] = useState<NativeBarcodeSupport | null>(null);
@@ -579,10 +581,10 @@ export function BarcodeScannerPage() {
                             className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                             aria-hidden
                         />
-                        <span>100% client-side — frames and images stay on this device</span>
+                        <span>{tx("100% client-side — frames and images stay on this device")}</span>
                     </div>
                     <Badge variant="outline" className="text-[11px]">
-                        {engineLabel}
+                        {tx(engineLabel)}
                     </Badge>
                 </div>
 
@@ -599,11 +601,11 @@ export function BarcodeScannerPage() {
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="image" className="gap-1.5 text-xs sm:text-sm">
                             <ImageUp className="size-3.5" aria-hidden />
-                            Upload / Paste
+                            {tx("Upload / Paste")}
                         </TabsTrigger>
                         <TabsTrigger value="camera" className="gap-1.5 text-xs sm:text-sm">
                             <Camera className="size-3.5" aria-hidden />
-                            Live Camera
+                            {tx("Live Camera")}
                         </TabsTrigger>
                     </TabsList>
 
@@ -643,10 +645,10 @@ export function BarcodeScannerPage() {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-medium">
-                                    Drop a barcode image, browse files, or press Ctrl+V to paste
+                                    {tx("Drop a barcode image, browse files, or press Ctrl+V to paste")}
                                 </p>
                                 <p className="text-xs text-muted-foreground">
-                                    Supports PNG, JPEG, and WebP images up to 20 MB (horizontal or rotated 90°)
+                                    {tx("Supports PNG, JPEG, and WebP images up to 20 MB (horizontal or rotated 90°)")}
                                 </p>
                             </div>
                             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -656,7 +658,7 @@ export function BarcodeScannerPage() {
                                     onClick={() => fileInputRef.current?.click()}
                                 >
                                     <ImageUp className="mr-1.5 size-3.5" aria-hidden />
-                                    Choose Image
+                                    {tx("Choose Image")}
                                 </Button>
                                 {(previewUrl || result || noBarcodeFound || error) && (
                                     <Button
@@ -666,7 +668,7 @@ export function BarcodeScannerPage() {
                                         onClick={handleReset}
                                     >
                                         <RotateCcw className="mr-1.5 size-3.5" aria-hidden />
-                                        Scan Again
+                                        {tx("Scan Again")}
                                     </Button>
                                 )}
                             </div>
@@ -676,7 +678,7 @@ export function BarcodeScannerPage() {
                             <div className="space-y-2 rounded-xl border bg-muted/20 p-3">
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                                     <span className="truncate font-medium text-foreground">
-                                        {previewMeta?.name ?? "Image preview"}
+                                        {previewMeta?.name ?? tx("Image preview")}
                                     </span>
                                     {previewMeta && (
                                         <span>
@@ -689,7 +691,7 @@ export function BarcodeScannerPage() {
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={previewUrl}
-                                        alt="Uploaded barcode preview"
+                                        alt={tx("Uploaded barcode preview")}
                                         className="max-h-56 w-auto max-w-full object-contain"
                                     />
                                 </div>
@@ -700,7 +702,7 @@ export function BarcodeScannerPage() {
                     <TabsContent value="camera" className="mt-4 space-y-4">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                             <div className="min-w-0 flex-1 space-y-1.5">
-                                <Label htmlFor="barcode-camera-select">Camera Source</Label>
+                                <Label htmlFor="barcode-camera-select">{tx("Camera Source")}</Label>
                                 <Select
                                     value={selectedCameraId}
                                     onValueChange={(val) => {
@@ -712,21 +714,21 @@ export function BarcodeScannerPage() {
                                 >
                                     <SelectTrigger
                                         id="barcode-camera-select"
-                                        aria-label="Camera source"
+                                        aria-label={tx("Camera source")}
                                         className="w-full"
                                     >
-                                        <SelectValue placeholder="Default camera (rear preferred)" />
+                                        <SelectValue placeholder={tx("Default camera (rear preferred)")} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="default">
-                                            Default camera (rear preferred)
+                                            {tx("Default camera (rear preferred)")}
                                         </SelectItem>
                                         {inventory.cameras.map((cam) => (
                                             <SelectItem
                                                 key={cam.deviceId || cam.index}
                                                 value={cam.deviceId || `cam-${cam.index}`}
                                             >
-                                                {cam.label}
+                                                {tx(cam.label)}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -741,7 +743,7 @@ export function BarcodeScannerPage() {
                                         onClick={() => void startCamera()}
                                     >
                                         <Camera className="mr-1.5 size-3.5" aria-hidden />
-                                        Start Camera
+                                        {tx("Start Camera")}
                                     </Button>
                                 ) : (
                                     <Button
@@ -751,7 +753,7 @@ export function BarcodeScannerPage() {
                                         onClick={stopCamera}
                                     >
                                         <CameraOff className="mr-1.5 size-3.5" aria-hidden />
-                                        Stop Camera
+                                        {tx("Stop Camera")}
                                     </Button>
                                 )}
                             </div>
@@ -762,7 +764,7 @@ export function BarcodeScannerPage() {
                             className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs sm:text-sm"
                         >
                             <span className="font-medium">
-                                Stop camera automatically when a barcode is detected
+                                {tx("Stop camera automatically when a barcode is detected")}
                             </span>
                             <Switch
                                 id="barcode-auto-stop"
@@ -791,7 +793,7 @@ export function BarcodeScannerPage() {
                                         className="absolute top-3 left-3 gap-1.5 bg-zinc-900/85 text-xs text-zinc-100"
                                     >
                                         <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
-                                        Scanning{activeCameraName ? ` · ${activeCameraName}` : ""}
+                                        {tx("Scanning")}{activeCameraName ? ` · ${activeCameraName}` : ""}
                                     </Badge>
                                 </>
                             )}
@@ -799,7 +801,7 @@ export function BarcodeScannerPage() {
                                 <div className="flex flex-col items-center gap-2 p-6 text-center">
                                     <Camera className="size-8 text-zinc-400" aria-hidden />
                                     <p className="text-xs text-zinc-400 sm:text-sm">
-                                        Click Start Camera to scan a 1D barcode in real time.
+                                        {tx("Click Start Camera to scan a 1D barcode in real time.")}
                                     </p>
                                 </div>
                             )}
@@ -814,7 +816,7 @@ export function BarcodeScannerPage() {
                         className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground sm:text-sm"
                     >
                         <ScanBarcode className="size-4 animate-pulse text-primary" aria-hidden />
-                        Decoding barcode locally…
+                        {tx("Decoding barcode locally…")}
                     </div>
                 )}
 
@@ -824,7 +826,7 @@ export function BarcodeScannerPage() {
                         className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-xs text-destructive sm:text-sm"
                     >
                         <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-                        <span>{error}</span>
+                        <span>{tx(error)}</span>
                     </div>
                 )}
 
@@ -836,9 +838,9 @@ export function BarcodeScannerPage() {
                     >
                         <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
                         <div className="space-y-1">
-                            <p className="font-medium">No 1D barcode found in this image.</p>
+                            <p className="font-medium">{tx("No 1D barcode found in this image.")}</p>
                             <p className="text-muted-foreground">
-                                Make sure the bars and quiet zones are sharp, well-lit, and unobstructed, and verify the symbology below is enabled.
+                                {tx("Make sure the bars and quiet zones are sharp, well-lit, and unobstructed, and verify the symbology below is enabled.")}
                             </p>
                         </div>
                     </div>
@@ -857,8 +859,8 @@ export function BarcodeScannerPage() {
                                 </Badge>
                                 <Badge variant="outline" className="text-xs">
                                     {result.engine === "barcode-detector"
-                                        ? "BarcodeDetector"
-                                        : "ZXing"}
+                                        ? tx("BarcodeDetector")
+                                        : tx("ZXing")}
                                 </Badge>
                                 <Badge variant="secondary" className="text-xs capitalize">
                                     {result.source} · {result.scannedAt}
@@ -875,7 +877,7 @@ export function BarcodeScannerPage() {
                                     ) : (
                                         <Copy className="mr-1.5 size-3.5" aria-hidden />
                                     )}
-                                    {copiedValue === "primary" ? "Copied" : "Copy"}
+                                    {copiedValue === "primary" ? tx("Copied") : tx("Copy")}
                                 </Button>
                                 <Button
                                     type="button"
@@ -884,7 +886,7 @@ export function BarcodeScannerPage() {
                                     onClick={handleReset}
                                 >
                                     <RotateCcw className="mr-1.5 size-3.5" aria-hidden />
-                                    Reset
+                                    {tx("Reset")}
                                 </Button>
                             </div>
                         </div>
@@ -910,7 +912,7 @@ export function BarcodeScannerPage() {
                             ) : (
                                 <ClipboardPaste className="mt-0.5 size-3.5 shrink-0 opacity-70" aria-hidden />
                             )}
-                            <span>{result.checkDigit.summary}</span>
+                            <span>{tx(result.checkDigit.summary)}</span>
                         </div>
                     </div>
                 ) : (
@@ -918,7 +920,7 @@ export function BarcodeScannerPage() {
                     !error &&
                     !isDecoding && (
                         <div className="rounded-xl border border-dashed px-4 py-4 text-center text-xs text-muted-foreground">
-                            No barcode scanned yet. Upload a PNG/JPEG/WebP image, press Ctrl+V to paste a screenshot, or start your camera.
+                            {tx("No barcode scanned yet. Upload a PNG/JPEG/WebP image, press Ctrl+V to paste a screenshot, or start your camera.")}
                         </div>
                     )
                 )}
@@ -926,7 +928,7 @@ export function BarcodeScannerPage() {
                 <div className="space-y-2 border-t pt-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <Label className="text-xs font-medium text-muted-foreground">
-                            Supported 1D Formats ({enabledFormats.length} of {SCAN_BARCODE_FORMATS.length} active)
+                            {tx("Supported 1D Formats (")}{enabledFormats.length} of {SCAN_BARCODE_FORMATS.length}{" "}{tx("active)")}
                         </Label>
                         {enabledFormats.length < SCAN_BARCODE_FORMATS.length && (
                             <Button
@@ -936,7 +938,7 @@ export function BarcodeScannerPage() {
                                 className="h-6 px-2 text-xs"
                                 onClick={() => setEnabledFormats([...SCAN_BARCODE_FORMATS])}
                             >
-                                Enable all
+                                {tx("Enable all")}
                             </Button>
                         )}
                     </div>
@@ -952,13 +954,13 @@ export function BarcodeScannerPage() {
                                     size="sm"
                                     variant={active ? "secondary" : "outline"}
                                     aria-pressed={active}
-                                    title={meta.description}
+                                    title={tx(meta.description)}
                                     className="h-auto flex-col items-start gap-0.5 px-2.5 py-2 text-left"
                                     onClick={() => toggleFormat(fmt)}
                                 >
-                                    <span className="text-xs font-semibold">{meta.label}</span>
+                                    <span className="text-xs font-semibold">{tx(meta.label)}</span>
                                     <span className="w-full truncate text-[10px] font-normal text-muted-foreground">
-                                        {meta.categoryLabel}
+                                        {tx(meta.categoryLabel)}
                                     </span>
                                 </Button>
                             );
@@ -979,7 +981,7 @@ export function BarcodeScannerPage() {
                             />
                             <span className="flex items-center gap-1.5 font-medium">
                                 <History className="size-3.5 text-muted-foreground" aria-hidden />
-                                Keep session history (in-memory only)
+                                {tx("Keep session history (in-memory only)")}
                             </span>
                         </label>
                         {sessionHistory.length > 0 && (
@@ -991,7 +993,7 @@ export function BarcodeScannerPage() {
                                 onClick={() => setSessionHistory([])}
                             >
                                 <Trash2 className="size-3" aria-hidden />
-                                Clear history
+                                {tx("Clear history")}
                             </Button>
                         )}
                     </div>
@@ -1016,7 +1018,7 @@ export function BarcodeScannerPage() {
                                         size="sm"
                                         variant="outline"
                                         className="h-7 shrink-0 px-2 text-xs"
-                                        aria-label={`Copy ${item.rawValue}`}
+                                        aria-label={tx("Copy {0}", item.rawValue)}
                                         onClick={() => void copyText(item.rawValue, item.id)}
                                     >
                                         {copiedValue === item.id ? (

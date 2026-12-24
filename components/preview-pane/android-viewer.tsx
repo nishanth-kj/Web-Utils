@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Battery, Wifi, Signal } from 'lucide-react';
+import { useText } from "@/components/layout/page-text";
 
 interface AndroidXmlViewerProps {
     content: string;
 }
 
 export function AndroidXmlViewer({ content }: AndroidXmlViewerProps) {
+    const tx = useText();
     const [doc, setDoc] = useState<Document | null>(null);
     const [error, setError] = useState<string | null>(null);
 
@@ -38,7 +40,7 @@ export function AndroidXmlViewer({ content }: AndroidXmlViewerProps) {
     if (error) {
         return (
             <div className="flex flex-col items-center justify-center h-full p-8 text-destructive">
-                <p className="font-bold mb-2">XML Parse Error</p>
+                <p className="font-bold mb-2">{tx("XML Parse Error")}</p>
                 <pre className="text-xs bg-destructive/10 p-4 rounded-md overflow-auto max-w-full">
                     {error}
                 </pre>
@@ -71,7 +73,7 @@ export function AndroidXmlViewer({ content }: AndroidXmlViewerProps) {
                         <AndroidNode node={doc.firstElementChild} />
                     ) : (
                         <div className="flex-1 flex items-center justify-center text-zinc-400 text-sm">
-                            Empty Layout
+                            {tx("Empty Layout")}
                         </div>
                     )}
                 </div>
@@ -179,6 +181,7 @@ function parseAttributes(node: Element): React.CSSProperties {
 }
 
 function AndroidNode({ node }: { node: Element }) {
+    const tx = useText();
     const tagName = node.tagName;
     const style = parseAttributes(node);
     
@@ -268,7 +271,7 @@ function AndroidNode({ node }: { node: Element }) {
                 minWidth: style.width ? undefined : '48px',
                 minHeight: style.height ? undefined : '48px'
             }} className="android-imageview">
-                <span className="text-[10px] text-gray-500">IMG</span>
+                <span className="text-[10px] text-gray-500">{tx("IMG")}</span>
             </div>
         );
     }

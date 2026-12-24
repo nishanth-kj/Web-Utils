@@ -12,6 +12,7 @@ import { LayoutIcon } from "lucide-react";
 import { PREVIEWABLE_FORMATS } from '@/lib/constants/formats';
 import { csvToRecords, recordsToCsv } from '@/lib/csv';
 import { Format } from '@/lib/constants/formats';
+import { useText } from "@/components/layout/page-text";
 
 interface PreviewPaneProps {
     format: Format;
@@ -23,6 +24,7 @@ interface PreviewPaneProps {
 }
 
 export function PreviewPane({ format, content, setContent, useBootstrap = false, useTailwind = false, jsonViewMode = 'auto' }: PreviewPaneProps) {
+    const tx = useText();
     const { tableData, csvError } = useMemo(() => {
         try {
             if (format === 'json') {
@@ -79,7 +81,7 @@ export function PreviewPane({ format, content, setContent, useBootstrap = false,
                 <div className="p-8 bg-background h-full overflow-auto">
                     {csvError ? (
                         <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
-                            Couldn&apos;t read this CSV: {csvError}
+                            {tx("Couldn't read this CSV:")}{" "}{csvError}
                         </p>
                     ) : (
                         <TableViewer data={tableData || []} onDataChange={handleTableDataChange} />
@@ -113,9 +115,9 @@ export function PreviewPane({ format, content, setContent, useBootstrap = false,
                                 <LayoutIcon className="size-10 text-muted-foreground group-hover:scale-110 group-hover:text-primary transition-all duration-500" strokeWidth={1.5} />
                             </div>
                         </div>
-                        <h3 className="text-2xl font-bold tracking-tight mb-3">Preview Unavailable</h3>
+                        <h3 className="text-2xl font-bold tracking-tight mb-3">{tx("Preview Unavailable")}</h3>
                         <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-                            The <span className="font-mono text-primary font-bold px-1.5 py-0.5 rounded-md bg-primary/10">{format.toUpperCase()}</span> format cannot be rendered as a live preview. Switch to the Code Viewer or Raw Output to see the contents.
+                            {tx("The")}{" "}<span className="font-mono text-primary font-bold px-1.5 py-0.5 rounded-md bg-primary/10">{format.toUpperCase()}</span>{" "}{tx("format cannot be rendered as a live preview. Switch to the Code Viewer or Raw Output to see the contents.")}
                         </p>
                     </div>
                 </div>

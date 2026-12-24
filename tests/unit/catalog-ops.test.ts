@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { TOOLBOX_CATALOG } from "@/lib/catalog/categories";
+import { TOOL_SUITES } from "@/lib/catalog/tool-suites";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog/kind";
 import { runCatalogTool } from "@/lib/catalog/ops";
 
@@ -118,7 +119,12 @@ describe("catalog tool behavior", () => {
     it("runs every text, calc, design, developer, business and security catalog tool", async () => {
         const failures: string[] = [];
         let ran = 0;
-        for (const entry of TOOLBOX_CATALOG) {
+        const suites = new Set(TOOL_SUITES.map((suite) => suite.slug));
+        const entries = [
+            ...TOOLBOX_CATALOG.filter((entry) => !suites.has(entry.slug)),
+            ...TOOL_SUITES.flatMap((suite) => suite.tools.map((tool) => ({ slug: tool.id }))),
+        ];
+        for (const entry of entries) {
             const spec = catalogSpec(entry.slug);
             if (spec.ui === "files") continue;
             if (spec.op === "image" || spec.op === "pdf") continue;
@@ -143,7 +149,7 @@ describe("catalog tool behavior", () => {
         }
         expect(ran).toBeGreaterThan(300);
         expect(failures, failures.slice(0, 20).join("\n")).toEqual([]);
-    });
+    }, 20_000);
 
     it("image-combiner combines two images side-by-side", async () => {
         const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");

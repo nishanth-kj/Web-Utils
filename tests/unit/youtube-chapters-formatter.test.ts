@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { youtubeChaptersFormatter } from "@/lib/tools/text";
 import {
     MAX_YOUTUBE_CHAPTERS_INPUT_LENGTH,
@@ -115,8 +115,8 @@ describe("youtube-chapters-formatter parsing & formatting", () => {
         ).rejects.toThrow(/timestamp/i);
     });
 
-    it("registers youtube-chapters-formatter as a shipped non-thin catalog route", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("youtube-chapters-formatter")).toBe(true);
-        expect(isThinCatalogPath("/youtube-chapters-formatter")).toBe(false);
+    it("keeps youtube-chapters-formatter on a shipped, non-thin tool page", () => {
+        expect(suiteForTool("youtube-chapters-formatter")?.slug).toBe("marketing-tools");
+        expect(isThinCatalogPath("/marketing-tools")).toBe(false);
     });
 });

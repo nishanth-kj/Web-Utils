@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { socialCharacterCounter } from "@/lib/tools/text";
 import {
     MAX_SOCIAL_COUNTER_INPUT_LENGTH,
@@ -67,7 +67,7 @@ describe("social-character-counter metrics & platform rules", () => {
             fields: {},
         });
         expect(res.text).toBe(direct);
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("social-character-counter")).toBe(true);
-        expect(isThinCatalogPath("/social-character-counter")).toBe(false);
+        expect(suiteForTool("social-character-counter")?.slug).toBe("marketing-tools");
+        expect(isThinCatalogPath("/marketing-tools")).toBe(false);
     });
 });

@@ -9,8 +9,9 @@ import {
 import { timeCardCalculator } from "@/lib/tools/calc";
 import { runCatalogTool } from "@/lib/catalog/ops";
 import { catalogSpec } from "@/lib/catalog/kind";
-import { catalogMetadata, isAdsInventoryPath, isCatalogPath, isThinCatalogPath } from "@/lib/catalog";
-import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
+import { isAdsInventoryPath, isCatalogPath, isThinCatalogPath, robotsForPath } from "@/lib/catalog";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
+import { TOOLS } from "@/lib/constants/tools";
 
 describe("parseClockTime", () => {
     it("parses H:MM, HH:MM and HH:MM:SS", () => {
@@ -194,12 +195,12 @@ describe("field and catalog adapters", () => {
 });
 
 describe("registration", () => {
-    it("is an available, indexable dedicated catalog tool", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("time-card-calculator")).toBe(true);
-        expect(TOOLS.find((tool) => tool.href === "/time-card-calculator")?.status).toBe("Available");
-        expect(isCatalogPath("/time-card-calculator")).toBe(true);
-        expect(isThinCatalogPath("/time-card-calculator")).toBe(false);
-        expect(isAdsInventoryPath("/time-card-calculator")).toBe(true);
-        expect(catalogMetadata("time-card-calculator").robots).toMatchObject({ index: true, follow: true });
+    it("is an available tool on the date and time page", () => {
+        expect(suiteForTool("time-card-calculator")?.slug).toBe("date-time-calculators");
+        expect(TOOLS.find((tool) => tool.href === "/date-time-calculators")?.status).toBe("Available");
+        expect(isCatalogPath("/date-time-calculators")).toBe(true);
+        expect(isThinCatalogPath("/date-time-calculators")).toBe(false);
+        expect(isAdsInventoryPath("/date-time-calculators")).toBe(false);
+        expect(robotsForPath("/date-time-calculators")).toEqual({ index: false, follow: true });
     });
 });

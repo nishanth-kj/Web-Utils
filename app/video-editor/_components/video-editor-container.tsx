@@ -12,8 +12,10 @@ import { VIDEO_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import { FilterControls } from "./filter-controls";
 import { DEFAULT_FILTERS, VideoFilters, buildCanvasFilter, formatTime, withExtension } from "./types";
 import { ExportCancelledError, downloadBlob, exportTrimmedVideo, supportsVideoExport } from "./use-video-export";
+import { useText } from "@/components/layout/page-text";
 
 export function VideoEditorContainer() {
+    const tx = useText();
     const [file, setFile] = useState<File | null>(null);
     const [objectUrl, setObjectUrl] = useState<string | null>(null);
     const [fileName, setFileName] = useState("video");
@@ -77,7 +79,7 @@ export function VideoEditorContainer() {
 
     const loadFile = (f: File) => {
         if (!f.type.startsWith("video/")) {
-            toast.error("Please choose a video file.");
+            toast.error(tx("Please choose a video file."));
             return;
         }
         setFile(f);
@@ -206,13 +208,13 @@ export function VideoEditorContainer() {
                 signal: controller.signal,
             });
             downloadBlob(blob, withExtension(fileName, "webm"));
-            toast.success("Video exported.");
+            toast.success(tx("Video exported."));
         } catch (e) {
             if (e instanceof ExportCancelledError) {
-                toast.info("Export cancelled.");
+                toast.info(tx("Export cancelled."));
             } else {
                 console.error(e);
-                toast.error(e instanceof Error ? e.message : "Export failed.");
+                toast.error(e instanceof Error ? tx(e.message) : tx("Export failed."));
             }
         } finally {
             setExportState("idle");
@@ -232,8 +234,8 @@ export function VideoEditorContainer() {
             <div className="flex h-full w-full items-center justify-center p-6">
                 <FileDropZone
                     accept="video/*"
-                    label="Drop a video file here, or click to upload"
-                    description="Trim, adjust, and export — everything stays in your browser."
+                    label={tx("Drop a video file here, or click to upload")}
+                    description={tx("Trim, adjust, and export — everything stays in your browser.")}
                     icon={<Film className="size-8 text-muted-foreground" />}
                     warnBytes={VIDEO_SIZE_WARN_BYTES}
                     onFile={loadFile}
@@ -264,10 +266,10 @@ export function VideoEditorContainer() {
                         <div className="flex h-full flex-col bg-background">
                             <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
                                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                                    Preview{file ? ` · ${formatBytes(file.size)}` : ""}
+                                    {tx("Preview")}{file ? ` · ${formatBytes(file.size)}` : ""}
                                 </span>
                                 <Button variant="ghost" size="sm" className="h-6 gap-1.5 px-2 text-[10px] font-semibold" onClick={() => { setFile(null); setObjectUrl((p) => { if (p) URL.revokeObjectURL(p); return null; }); }}>
-                                    <X className="size-3" /> New file
+                                    <X className="size-3" />{" "}{tx("New file")}
                                 </Button>
                             </div>
 
@@ -285,10 +287,10 @@ export function VideoEditorContainer() {
 
                             <div className="shrink-0 space-y-3 border-t bg-muted/10 px-4 py-3">
                                 <div className="flex items-center gap-3">
-                                    <Button variant="outline" size="icon-sm" onClick={handleTogglePlay} disabled={exportState !== "idle"} title={isPlaying ? "Pause" : "Play"}>
+                                    <Button variant="outline" size="icon-sm" onClick={handleTogglePlay} disabled={exportState !== "idle"} title={isPlaying ? tx("Pause") : tx("Play")}>
                                         {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
                                     </Button>
-                                    <Button variant="ghost" size="icon-sm" onClick={handleRestart} disabled={exportState !== "idle"} title="Jump to trim start">
+                                    <Button variant="ghost" size="icon-sm" onClick={handleRestart} disabled={exportState !== "idle"} title={tx("Jump to trim start")}>
                                         <RotateCcw className="size-3.5" />
                                     </Button>
                                     <span className="w-20 shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground">
@@ -306,7 +308,7 @@ export function VideoEditorContainer() {
                                 </div>
 
                                 <div className="flex items-center gap-3">
-                                    <span className="w-20 shrink-0 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Trim</span>
+                                    <span className="w-20 shrink-0 text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Trim")}</span>
                                     <Slider
                                         value={trimRange}
                                         min={0}
@@ -339,10 +341,10 @@ export function VideoEditorContainer() {
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Button size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleExport} disabled={!canExport || trimRange[1] - trimRange[0] < 0.1}>
                                             <Film className="size-3.5" />
-                                            Export trimmed video
+                                            {tx("Export trimmed video")}
                                         </Button>
                                         <span className="text-[10px] text-muted-foreground">
-                                            {canExport ? "Exports the trimmed range as WebM, in real time. The video element stays on this thread; filters are drawn per frame." : "Your browser doesn't support in-browser video export (MediaRecorder + canvas.captureStream)."}
+                                            {canExport ? tx("Exports the trimmed range as WebM, in real time. The video element stays on this thread; filters are drawn per frame.") : tx("Your browser doesn't support in-browser video export (MediaRecorder + canvas.captureStream).")}
                                         </span>
                                     </div>
                                 )}

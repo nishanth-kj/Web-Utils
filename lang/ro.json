@@ -15,7 +15,9 @@
       "favorite": "Favorit",
       "unfavorite": "Elimină favorit",
       "favorites": "Favorite",
-      "languageSearch": "Caută limbi"
+      "languageSearch": "Caută limbi",
+      "new": "Nou",
+      "skipToContent": "Salt la conținutul principal"
     },
     "sidebar": {
       "tools": "Instrumente",

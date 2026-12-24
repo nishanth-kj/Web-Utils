@@ -61,6 +61,7 @@ import { getLanguage } from '@/lib/constants/formats';
 import { routeForFormat } from '@/lib/constants/formats';
 import { buildPreviewDocument, openSandboxedPreview, svgToDataUrl } from '@/lib/preview-document';
 import { Separator } from '@/components/ui/separator';
+import { useText } from "@/components/layout/page-text";
 
 // Prettier parser per format; formats missing here have their own formatter
 // (JSON, YAML, XML family, SQL) or none at all.
@@ -74,6 +75,7 @@ const PRETTIER_PARSERS: Partial<Record<Format, string>> = {
 };
 
 export function ViewerContainer({ initialContent, initialFormat }: ContainerProps) {
+    const tx = useText();
     const router = useRouter();
     const { resolvedTheme } = useTheme();
     // Side-by-side panes leave each about 180px wide on a phone; stack them instead.
@@ -140,14 +142,14 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
             } else {
                 const parser = PRETTIER_PARSERS[format];
                 if (!parser) {
-                    toast.info(`Formatting isn't available for ${labelForFormat(format)}.`);
+                    toast.info(tx("Formatting isn't available for {0}.", labelForFormat(format)));
                     return;
                 }
                 setContent(await formatWithPrettier(content, parser));
             }
         } catch (error) {
-            toast.error(`Couldn't format this ${labelForFormat(format)}`, {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't format this {0}", labelForFormat(format)), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
         }
     };
@@ -166,12 +168,12 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         try {
             writeSessionContent(conversion.to, conversion.convert(content));
         } catch (error) {
-            toast.error(`Couldn't convert to ${labelForFormat(conversion.to)}`, {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't convert to {0}", labelForFormat(conversion.to)), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
             return;
         }
-        toast.success(`Converted to ${labelForFormat(conversion.to)}`);
+        toast.success(tx("Converted to {0}", labelForFormat(conversion.to)));
         router.push(routeForFormat(conversion.to));
     };
 
@@ -180,8 +182,8 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         try {
             setContent(minifyJson(content));
         } catch (error) {
-            toast.error("Couldn't minify JSON", {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't minify JSON"), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
         }
     };
@@ -190,10 +192,10 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         if (!content.trim()) return;
         try {
             setContent(formatJson(content, { indent: jsonIndent, sortKeys: true }));
-            toast.success("Sorted JSON keys alphabetically");
+            toast.success(tx("Sorted JSON keys alphabetically"));
         } catch (error) {
-            toast.error("Couldn't sort JSON keys", {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't sort JSON keys"), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
         }
     };
@@ -202,10 +204,10 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         if (!content.trim()) return;
         try {
             setContent(repairJson(content, jsonIndent));
-            toast.success("Repaired JSON");
+            toast.success(tx("Repaired JSON"));
         } catch (error) {
-            toast.error("Couldn't repair JSON", {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't repair JSON"), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
         }
     };
@@ -220,23 +222,23 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         try {
             setContent(unescapeJsonString(content));
         } catch (error) {
-            toast.error("Couldn't unescape JSON string", {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(tx("Couldn't unescape JSON string"), {
+                description: error instanceof Error ? tx(error.message) : String(error),
             });
         }
     };
 
     const handleCopy = () => {
         navigator.clipboard.writeText(content).then(
-            () => toast.success('Copied code to clipboard'),
-            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+            () => toast.success(tx("Copied code to clipboard")),
+            () => toast.error(tx("Couldn't copy: the browser blocked clipboard access."))
         );
     };
 
     const handleCopyAsCodeBlock = () => {
         navigator.clipboard.writeText(copyAsCode(content, format)).then(
-            () => toast.success('Copied as Markdown code block'),
-            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+            () => toast.success(tx("Copied as Markdown code block")),
+            () => toast.error(tx("Couldn't copy: the browser blocked clipboard access."))
         );
     };
 
@@ -258,18 +260,18 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                         {jsonValidation.valid ? (
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2 className="size-3.5" />
-                                Valid JSON
+                                {tx("Valid JSON")}
                             </span>
                         ) : (
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-destructive/10 px-2.5 py-0.5 font-medium text-destructive">
                                 <AlertCircle className="size-3.5" />
-                                {jsonValidation.line ? `Line ${jsonValidation.line}:${jsonValidation.column ?? 1} · ` : ''}
-                                {jsonValidation.error}
+                                {jsonValidation.line ? tx("Line {0}:{1} · ", jsonValidation.line, jsonValidation.column ?? 1) : ''}
+                                {tx(jsonValidation.error)}
                             </span>
                         )}
                         {jsonValidation.valid && (
                             <span className="text-[11px] tabular-nums text-muted-foreground">
-                                {jsonValidation.stats.keys} keys · depth {jsonValidation.stats.maxDepth} · {jsonValidation.stats.lines} lines · {(jsonValidation.stats.bytes / 1024).toFixed(1)} KB
+                                {jsonValidation.stats.keys}{" "}{tx("keys · depth")}{" "}{jsonValidation.stats.maxDepth} · {jsonValidation.stats.lines}{" "}{tx("lines ·")}{" "}{(jsonValidation.stats.bytes / 1024).toFixed(1)}{" "}{tx("KB")}
                             </span>
                         )}
                         {!jsonValidation.valid && content.trim() && (
@@ -281,7 +283,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                 onClick={handleRepairJson}
                             >
                                 <Wrench className="size-3" />
-                                Repair JSON
+                                {tx("Repair JSON")}
                             </Button>
                         )}
                     </div>
@@ -312,27 +314,27 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                             : 'text-muted-foreground hover:text-foreground'
                                     }`}
                                 >
-                                    {opt.label}
+                                    {tx(opt.label)}
                                 </button>
                             ))}
                         </div>
                         <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleAutoFormat}>
                             <AlignLeft className="size-3" />
-                            Format
+                            {tx("Format")}
                         </Button>
                         <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleMinifyJson}>
                             <Minimize2 className="size-3" />
-                            Minify
+                            {tx("Minify")}
                         </Button>
                         <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleSortJsonKeys}>
                             <ArrowUpDown className="size-3" />
-                            Sort Keys
+                            {tx("Sort Keys")}
                         </Button>
-                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleEscapeJson} title="Escape as JSON string">
-                            Escape
+                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleEscapeJson} title={tx("Escape as JSON string")}>
+                            {tx("Escape")}
                         </Button>
-                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleUnescapeJson} title="Unescape JSON string literal">
-                            Unescape
+                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleUnescapeJson} title={tx("Unescape JSON string literal")}>
+                            {tx("Unescape")}
                         </Button>
                     </div>
                 </div>
@@ -348,48 +350,48 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
                                         <div className="flex items-center gap-2">
                                             <Code2 className="size-4 text-primary" />
-                                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Source</span>
+                                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Source")}</span>
                                         </div>
                                         <div className="flex items-center gap-1">
-                                            <Button variant="ghost" size="icon" onClick={handleOpenInEditor} className="size-7" title="Open in Editor" aria-label="Open in Editor">
+                                            <Button variant="ghost" size="icon" onClick={handleOpenInEditor} className="size-7" title={tx("Open in Editor")} aria-label={tx("Open in Editor")}>
                                                 <FileEdit className="size-3.5" />
                                             </Button>
                                             <Separator orientation="vertical" className="h-4 mx-1" />
-                                            <Button variant="ghost" size="icon" onClick={handleAutoFormat} className="size-7" title="Format" aria-label="Format document">
+                                            <Button variant="ghost" size="icon" onClick={handleAutoFormat} className="size-7" title={tx("Format")} aria-label={tx("Format document")}>
                                                 <AlignLeft className="size-3.5" />
                                             </Button>
                                             {conversions.length > 0 && (
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-[10px] font-bold uppercase" title="Convert to another format">
+                                                        <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-[10px] font-bold uppercase" title={tx("Convert to another format")}>
                                                             <ArrowLeftRight className="size-3.5" />
-                                                            <span className="hidden sm:inline">Convert</span>
-                                                            <span className="sr-only sm:hidden">Convert</span>
+                                                            <span className="hidden sm:inline">{tx("Convert")}</span>
+                                                            <span className="sr-only sm:hidden">{tx("Convert")}</span>
                                                         </Button>
                                                     </DropdownMenuTrigger>
                                                     <DropdownMenuContent align="end">
                                                         {conversions.map((conversion) => (
                                                             <DropdownMenuItem key={conversion.to} onClick={() => handleConvert(conversion)} className="text-xs">
-                                                                {conversion.label}
+                                                                {tx(conversion.label)}
                                                             </DropdownMenuItem>
                                                         ))}
                                                     </DropdownMenuContent>
                                                 </DropdownMenu>
                                             )}
-                                            <Button variant="ghost" size="icon" onClick={handleWordWrapToggle} className="size-7" title="Toggle word wrap" aria-label="Toggle word wrap">
+                                            <Button variant="ghost" size="icon" onClick={handleWordWrapToggle} className="size-7" title={tx("Toggle word wrap")} aria-label={tx("Toggle word wrap")}>
                                                 <Type className="size-3.5" />
                                             </Button>
                                             <Separator orientation="vertical" className="h-4 mx-1" />
-                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7" title="Copy code" aria-label="Copy source">
+                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7" title={tx("Copy code")} aria-label={tx("Copy source")}>
                                                 <Copy className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-7" title="Copy as Markdown code block" aria-label="Copy as Markdown code block">
+                                            <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-7" title={tx("Copy as Markdown code block")} aria-label={tx("Copy as Markdown code block")}>
                                                 <FileCode2 className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleDownload} className="size-7" title="Download" aria-label="Download file">
+                                            <Button variant="ghost" size="icon" onClick={handleDownload} className="size-7" title={tx("Download")} aria-label={tx("Download file")}>
                                                 <Download className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" onClick={handleClear} className="size-7 text-destructive" title="Clear" aria-label="Clear editor">
+                                            <Button variant="ghost" size="icon" onClick={handleClear} className="size-7 text-destructive" title={tx("Clear")} aria-label={tx("Clear editor")}>
                                                 <Trash2 className="size-3.5" />
                                             </Button>
                                         </div>
@@ -425,7 +427,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                 <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
                                     <div className="flex items-center h-8">
                                         <div className="inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-[10px] font-bold uppercase ring-offset-background transition-all bg-background text-foreground shadow-sm h-7">
-                                            <Eye className="size-3 mr-2" /> Preview
+                                            <Eye className="size-3 mr-2" />{" "}{tx("Preview")}
                                         </div>
                                     </div>
 
@@ -442,7 +444,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                     }`}
                                                 >
                                                     <Braces className="size-3" />
-                                                    Tree
+                                                    {tx("Tree")}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -454,7 +456,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                     }`}
                                                 >
                                                     <Table2 className="size-3" />
-                                                    Auto
+                                                    {tx("Auto")}
                                                 </button>
                                             </div>
                                         )}
@@ -466,7 +468,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                     className="h-7 text-[10px] uppercase px-2 font-bold"
                                                     onClick={() => setUseBootstrap(!useBootstrap)}
                                                 >
-                                                    BS
+                                                    {tx("BS")}
                                                 </Button>
                                                 <Button
                                                     variant={useTailwind ? "secondary" : "ghost"}
@@ -474,13 +476,13 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                     className="h-7 text-[10px] uppercase px-2 font-bold"
                                                     onClick={() => setUseTailwind(!useTailwind)}
                                                 >
-                                                    TW
+                                                    {tx("TW")}
                                                 </Button>
                                             </div>
                                         )}
                                         {(format === 'html' || format === 'svg') && (
                                             <Button variant="outline" size="sm" className="h-7 text-[10px] font-bold uppercase rounded-md px-3" onClick={openFullPage}>
-                                                <ExternalLink className="size-3 mr-2" /> Full Page
+                                                <ExternalLink className="size-3 mr-2" />{" "}{tx("Full Page")}
                                             </Button>
                                         )}
                                     </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
 import { ConsentGate } from "@/components/consent/consent-gate";
 import { pickRailUnit, RAIL_GUTTER, type AdsterraUnit } from "@/lib/ads/adsterra";
-import { setRailShowing } from "@/lib/ads/rail-state";
+import { useAdsAllowed } from "@/hooks/use-ads-allowed";
 
 /**
  * The empty column to the right of a centered tool. When the column is wide
@@ -12,6 +12,7 @@ import { setRailShowing } from "@/lib/ads/rail-state";
  * scrolls. Narrower than that, it stays empty and loads nothing.
  */
 export function ToolAdRail() {
+    const allowed = useAdsAllowed();
     const boxRef = useRef<HTMLDivElement>(null);
     const [unit, setUnit] = useState<AdsterraUnit | null>(null);
 
@@ -31,7 +32,7 @@ export function ToolAdRail() {
 
     return (
         <div ref={boxRef} className="col-start-3 row-start-1 min-w-0">
-            {unit ? (
+            {allowed && unit ? (
                 <ConsentGate>
                     <RailAd key={unit.key} unit={unit} />
                 </ConsentGate>
@@ -42,12 +43,6 @@ export function ToolAdRail() {
 
 function RailAd({ unit }: { unit: AdsterraUnit }) {
     const [state, setState] = useState<"loading" | "filled" | "empty">("loading");
-
-    useEffect(() => {
-        if (state !== "filled") return;
-        setRailShowing(true);
-        return () => setRailShowing(false);
-    }, [state]);
 
     if (state === "empty") return null;
     return (

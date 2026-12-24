@@ -3,6 +3,7 @@
 import { memo } from "react";
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, type EdgeProps } from "reactflow";
 import { X } from "lucide-react";
+import { useText } from "@/components/layout/page-text";
 
 export type FkEdgeData = {
     onDelete: () => void;
@@ -14,6 +15,7 @@ export type FkEdgeData = {
 // rather than relying on select-then-press-Delete (easy to miss, and easy to mis-click on
 // a thin curved line).
 function FkEdgeImpl({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, style, markerEnd, data }: EdgeProps<FkEdgeData>) {
+    const tx = useText();
     const [path, labelX, labelY] = getSmoothStepPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
 
     return (
@@ -31,7 +33,7 @@ function FkEdgeImpl({ id, sourceX, sourceY, targetX, targetY, sourcePosition, ta
                     <button
                         type="button"
                         className="flex size-4 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:border-destructive hover:text-destructive"
-                        title="Remove this relationship"
+                        title={tx("Remove this relationship")}
                         onClick={(e) => {
                             e.stopPropagation();
                             data?.onDelete();

@@ -15,7 +15,9 @@
       "favorite": "Favori",
       "unfavorite": "Favoriden çıkar",
       "favorites": "Favoriler",
-      "languageSearch": "Dil ara"
+      "languageSearch": "Dil ara",
+      "new": "Yeni",
+      "skipToContent": "Ana içeriğe geç"
     },
     "sidebar": {
       "tools": "Araçlar",

@@ -9,10 +9,12 @@ import { DIALECTS, type SqlDialect } from "@/lib/sql-visu/types";
 import { FormatView } from "./format-view";
 import { ErDiagramView } from "./er-diagram-view";
 import { QueryFlowView } from "./query-flow-view";
+import { useText } from "@/components/layout/page-text";
 
 type Mode = "format" | "er" | "query";
 
 export function SqlVisuPage() {
+    const tx = useText();
     const [mode, setMode] = useState<Mode>("er");
     const [dialect, setDialect] = useState<SqlDialect>("postgresql");
     const [ddl, setDdl] = useState("");
@@ -28,7 +30,7 @@ export function SqlVisuPage() {
                         <Database className="size-4 text-primary" />
                     </div>
                     <h1 className="text-xs font-black uppercase tracking-widest text-foreground">
-                        SQL Visualizer
+                        {tx("SQL Visualizer")}
                     </h1>
                 </div>
 
@@ -42,7 +44,7 @@ export function SqlVisuPage() {
                             <SelectContent>
                                 {DIALECTS.map((d) => (
                                     <SelectItem key={d.value} value={d.value} className="text-[11px] font-bold">
-                                        {d.label}
+                                        {tx(d.label)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -52,13 +54,13 @@ export function SqlVisuPage() {
                     <Tabs value={mode} onValueChange={(v) => setMode(v as Mode)}>
                         <TabsList className="h-9 bg-muted/50">
                             <TabsTrigger value="er" className="text-[10px] font-bold uppercase tracking-wide px-3">
-                                ER Diagram
+                                {tx("ER Diagram")}
                             </TabsTrigger>
                             <TabsTrigger value="query" className="text-[10px] font-bold uppercase tracking-wide px-3">
-                                Query Flow
+                                {tx("Query Flow")}
                             </TabsTrigger>
                             <TabsTrigger value="format" className="text-[10px] font-bold uppercase tracking-wide px-3">
-                                Format
+                                {tx("Format")}
                             </TabsTrigger>
                         </TabsList>
                     </Tabs>

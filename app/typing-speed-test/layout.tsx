@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/typing-speed-test",
     title: "Typing Speed Test",
-    description: "Typing Speed Test runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Measure your typing speed in words per minute and your accuracy with a 30, 60 or 120 second test. Free, no signup. Works in your browser.",
     keywords: [
         "typing speed test",
         "typing",
@@ -22,7 +22,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "UtilitiesApplication",
     featureList: [
         "Measure your typing speed in words per minute and your accuracy",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

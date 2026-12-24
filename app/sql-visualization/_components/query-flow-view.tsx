@@ -26,6 +26,7 @@ import { layoutQueryFlow } from "@/lib/sql-visu/query-flow-layout";
 import { computeFitViewport } from "@/lib/sql-visu/fit-view";
 import { toFriendlyParseError } from "@/lib/sql-visu/friendly-error";
 import type { QueryStage, SqlDialect } from "@/lib/sql-visu/types";
+import { useText } from "@/components/layout/page-text";
 
 export const SAMPLE_QUERY = `SELECT u.name, COUNT(p.id) AS post_count
 FROM users u
@@ -46,6 +47,7 @@ interface QueryFlowViewProps {
 }
 
 export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewProps) {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const isMobile = useIsMobile();
     const [nodes, setNodes, onNodesChange] = useNodesState<{ stage: QueryStage }>([]);
@@ -128,9 +130,9 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
             a.click();
         } catch (err) {
             console.error(err);
-            toast.error("Couldn't export the diagram as PNG.");
+            toast.error(tx("Couldn't export the diagram as PNG."));
         }
-    }, [resolvedTheme]);
+    }, [resolvedTheme, tx]);
 
     return (
         <ResizablePanelGroup key={isMobile ? "mobile" : "desktop"} direction={isMobile ? "vertical" : "horizontal"} className="flex-1 min-h-0 min-w-0">
@@ -138,7 +140,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                 <div className={`flex flex-col h-full bg-muted/5 min-h-0 min-w-0 ${isMobile ? "border-b" : "border-r"}`}>
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10 shrink-0">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                            Query
+                            {tx("Query")}
                         </span>
                         <Button
                             variant="ghost"
@@ -146,7 +148,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                             className="h-7 text-[10px] font-bold uppercase gap-1.5"
                             onClick={() => onQueryChange(SAMPLE_QUERY)}
                         >
-                            <Wand2 className="size-3" /> Load Sample
+                            <Wand2 className="size-3" />{" "}{tx("Load Sample")}
                         </Button>
                     </div>
                     <div className="flex-1 relative overflow-hidden min-h-0 min-w-0">
@@ -184,7 +186,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                     {error && (
                         <Alert variant="destructive" className="m-3 mt-0">
                             <AlertTriangle className="size-4" />
-                            <AlertDescription>{error}</AlertDescription>
+                            <AlertDescription>{tx(error)}</AlertDescription>
                         </Alert>
                     )}
                 </div>
@@ -196,7 +198,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                 <div className="sql-visu-flow h-full flex flex-col bg-background min-h-0 min-w-0">
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/5 shrink-0">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                            Query Flow
+                            {tx("Query Flow")}
                         </span>
                         <Button
                             variant="ghost"
@@ -205,7 +207,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                             onClick={handleDownload}
                             disabled={nodes.length === 0}
                         >
-                            <Download className="size-3" /> PNG
+                            <Download className="size-3" />{" "}{tx("PNG")}
                         </Button>
                     </div>
                     <div className="flex-1 relative h-full w-full min-h-0 overflow-hidden" ref={flowContainerRef}>
@@ -227,7 +229,7 @@ export function QueryFlowView({ dialect, query, onQueryChange }: QueryFlowViewPr
                         {nodes.length === 0 && !error && (
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <p className="text-sm text-muted-foreground">
-                                    Paste a SELECT query to see its execution pipeline.
+                                    {tx("Paste a SELECT query to see its execution pipeline.")}
                                 </p>
                             </div>
                         )}

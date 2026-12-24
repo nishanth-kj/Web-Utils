@@ -15,7 +15,9 @@
       "favorite": "Suosikki",
       "unfavorite": "Poista suosikeista",
       "favorites": "Suosikit",
-      "languageSearch": "Hae kieliä"
+      "languageSearch": "Hae kieliä",
+      "new": "Uusi",
+      "skipToContent": "Siirry pääsisältöön"
     },
     "sidebar": {
       "tools": "Työkalut",

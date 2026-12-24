@@ -12,6 +12,7 @@ import { HASH_ALGORITHMS } from "@/lib/password/crack";
 import { disposePasswordWorker, runPasswordCrack } from "@/lib/password/process";
 import { OperationStatus } from "@/components/tool-kit/operation-status";
 import { WorkerCancelledError } from "@/lib/workers/tool-worker";
+import { useText } from "@/components/layout/page-text";
 
 interface CrackerTabProps {
   dbContent: string | null;
@@ -45,6 +46,7 @@ function formatEstimatedTime(combinations: number, hashesPerSecond: number = 1_0
 }
 
 export function CrackerTab({ dbContent }: CrackerTabProps) {
+    const tx = useText();
   const [crackMode, setCrackMode] = useState<"dictionary" | "bruteforce">("dictionary");
   const [targetHash, setTargetHash] = useState("");
   const [crackAlgo, setCrackAlgo] = useState<string>(HASH_ALGORITHMS[0]);
@@ -156,8 +158,8 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
           <div className="mx-auto size-12 bg-destructive/10 text-destructive rounded-full flex items-center justify-center mb-4">
             <Unlock className="size-6" />
           </div>
-          <h2 className="text-2xl font-bold tracking-tight">Offline Hash Cracker</h2>
-          <p className="text-sm text-muted-foreground">Perform a dictionary attack using our local 10,000-word password database, or upload your own.</p>
+          <h2 className="text-2xl font-bold tracking-tight">{tx("Offline Hash Cracker")}</h2>
+          <p className="text-sm text-muted-foreground">{tx("Perform a dictionary attack using our local 10,000-word password database, or upload your own.")}</p>
         </div>
 
         <div className="bg-card border rounded-xl p-6 shadow-sm space-y-6">
@@ -166,13 +168,13 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
               onClick={() => setCrackMode("dictionary")}
               className={cn("text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all", crackMode === "dictionary" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground")}
             >
-              Dictionary Attack
+              {tx("Dictionary Attack")}
             </button>
             <button
               onClick={() => setCrackMode("bruteforce")}
               className={cn("text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all", crackMode === "bruteforce" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground")}
             >
-              Brute Force
+              {tx("Brute Force")}
             </button>
           </div>
 
@@ -185,34 +187,34 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
                     <UploadCloud className="size-5" />
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-foreground hover:underline">Upload Custom Dictionary</span>
+                    <span className="text-sm font-bold text-foreground hover:underline">{tx("Upload Custom Dictionary")}</span>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {customDictName ? `Loaded: ${customDictName}` : "Supports any .txt wordlist"}
+                      {customDictName ? tx("Loaded: {0}", customDictName) : tx("Supports any .txt wordlist")}
                     </p>
                   </div>
                 </Label>
               </div>
             )}
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Target Hash</Label>
+              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Target Hash")}</Label>
               <input
                 type="text"
                 value={targetHash}
                 onChange={(e) => setTargetHash(e.target.value)}
-                placeholder="Paste any supported hash here..."
+                placeholder={tx("Paste any supported hash here...")}
                 className="w-full h-10 px-3 rounded-lg bg-background border border-muted/50 focus:border-primary/50 outline-none transition-all text-sm font-mono shadow-sm"
                 disabled={isCracking}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Hash Algorithm</Label>
+              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Hash Algorithm")}</Label>
               <Select
                 value={crackAlgo}
                 onValueChange={(val) => setCrackAlgo(val)}
                 disabled={isCracking}
               >
                 <SelectTrigger className="w-full h-10 bg-background shadow-sm text-sm overflow-hidden">
-                  <SelectValue placeholder="Select algorithm" />
+                  <SelectValue placeholder={tx("Select algorithm")} />
                 </SelectTrigger>
                 <SelectContent className="w-[var(--radix-select-trigger-width)]">
                   {HASH_ALGORITHMS.map(algo => (
@@ -225,7 +227,7 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
             {crackMode === "bruteforce" && (
               <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
                 <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Charset</Label>
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Charset")}</Label>
                   <input
                     type="text"
                     value={bruteCharset}
@@ -236,8 +238,8 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
                 </div>
                 <div className="space-y-4 pt-2">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Start Length</Label>
-                    <span className="text-sm font-mono bg-muted px-2 py-0.5 rounded-md">{bruteMinLen[0]} chars</span>
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Start Length")}</Label>
+                    <span className="text-sm font-mono bg-muted px-2 py-0.5 rounded-md">{bruteMinLen[0]}{" "}{tx("chars")}</span>
                   </div>
                   <Slider
                     min={1}
@@ -249,30 +251,30 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
                   />
                   <div className="flex flex-col gap-2 pt-2 border-t text-[10px] text-muted-foreground mt-2">
                     <div className="flex justify-between items-center">
-                      <span>Total Combinations:</span>
+                      <span>{tx("Total Combinations:")}</span>
                       <span className="font-mono">{Math.pow(bruteCharset.length, bruteMinLen[0]).toLocaleString('en-US')}</span>
                     </div>
                     
                     <div className="space-y-1 mt-2">
-                      <span className="font-bold uppercase tracking-wider text-[9px]">Big O Time Complexity</span>
+                      <span className="font-bold uppercase tracking-wider text-[9px]">{tx("Big O Time Complexity")}</span>
                       
                       <div className="flex justify-between items-center">
-                        <span>Best Case <span className="font-mono opacity-80">O(1)</span></span>
-                        <span className="font-bold text-foreground">Instantly</span>
+                        <span>{tx("Best Case")}{" "}<span className="font-mono opacity-80">O(1)</span></span>
+                        <span className="font-bold text-foreground">{tx("Instantly")}</span>
                       </div>
                       
                       <div className="flex justify-between items-center">
-                        <span>Average Case <span className="font-mono opacity-80">O(Bᴸ / 2)</span></span>
+                        <span>{tx("Average Case")}{" "}<span className="font-mono opacity-80">O(Bᴸ / 2)</span></span>
                         <span className="font-bold text-foreground">{formatEstimatedTime(Math.pow(bruteCharset.length, bruteMinLen[0]) / 2)}</span>
                       </div>
                       
                       <div className="flex justify-between items-center">
-                        <span>Worst Case <span className="font-mono opacity-80">O(Bᴸ)</span></span>
+                        <span>{tx("Worst Case")}{" "}<span className="font-mono opacity-80">O(Bᴸ)</span></span>
                         <span className="font-bold text-foreground">{formatEstimatedTime(Math.pow(bruteCharset.length, bruteMinLen[0]))}</span>
                       </div>
                     </div>
                   </div>
-                  <p className="text-[9px] text-muted-foreground pt-1 text-center">B = Charset Size, L = Password Length. Limited to ~10 million guesses for browser demo.</p>
+                  <p className="text-[9px] text-muted-foreground pt-1 text-center">{tx("B = Charset Size, L = Password Length. Limited to ~10 million guesses for browser demo.")}</p>
                 </div>
               </div>
             )}
@@ -288,7 +290,7 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
                 disabled={!targetHash || (crackMode === "dictionary" && !dbContent)}
               >
                 <Zap className="size-4 mr-2" />
-                Start {crackMode === "dictionary" ? "Dictionary" : "Brute Force"} Attack
+                {tx("Start")}{" "}{crackMode === "dictionary" ? tx("Dictionary") : tx("Brute Force")}{" "}{tx("Attack")}
               </Button>
             ) : (
               <Button
@@ -297,7 +299,7 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
                 className="w-full font-bold"
                 onClick={stopCracking}
               >
-                Stop Attack
+                {tx("Stop Attack")}
               </Button>
             )}
           </div>
@@ -320,13 +322,13 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
             )}>
               <div className="text-center">
                 <p className="text-xs font-bold uppercase tracking-widest mb-1 opacity-80">
-                  {crackResult === "NOT_FOUND" ? "Result" : "Password Cracked!"}
+                  {crackResult === "NOT_FOUND" ? tx("Result") : tx("Password Cracked!")}
                 </p>
                 <p className={cn(
                   "font-mono text-xl",
                   crackResult === "NOT_FOUND" ? "font-medium" : "font-bold select-all"
                 )}>
-                  {crackResult === "NOT_FOUND" ? "Not found in 10k dictionary." : crackResult}
+                  {crackResult === "NOT_FOUND" ? tx("Not found in 10k dictionary.") : crackResult}
                 </p>
               </div>
             </div>

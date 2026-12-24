@@ -28,6 +28,7 @@ import {
     dummySizeBytes,
     type DummyUnit,
 } from "@/lib/dummy";
+import { useText } from "@/components/layout/page-text";
 
 type Unit = DummyUnit;
 
@@ -70,6 +71,7 @@ function formatBytes(bytes: number): string {
 }
 
 export function DummyFilePage() {
+    const tx = useText();
     const [sizeInput, setSizeInput] = useState('1');
     const [unit, setUnit] = useState<Unit>('MB');
     const [extension, setExtension] = useState('bin');
@@ -194,10 +196,10 @@ export function DummyFilePage() {
                     <div className="space-y-2">
                         <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
                             <FilePlus className="size-8 text-primary" />
-                            Dummy File Generator
+                            {tx("Dummy File Generator")}
                         </h1>
                         <p className="text-muted-foreground text-sm">
-                            Create placeholder files for testing uploads, storage, or network performance.
+                            {tx("Create placeholder files for testing uploads, storage, or network performance.")}
                         </p>
                     </div>
                 </div>
@@ -206,27 +208,27 @@ export function DummyFilePage() {
                     <Card className="md:col-span-2 border-border/50 shadow-md bg-muted/5">
                         <CardHeader>
                             <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                <Settings2 className="size-3" /> Configuration
+                                <Settings2 className="size-3" />{" "}{tx("Configuration")}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">File Name</label>
+                                    <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{tx("File Name")}</label>
                                     <Input
                                         value={fileName}
                                         onChange={(e) => setFileName(e.target.value)}
-                                        placeholder="test-file"
+                                        placeholder={tx("test-file")}
                                         disabled={isGenerating}
                                         className="h-10 font-bold"
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Extension</label>
+                                    <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{tx("Extension")}</label>
                                     <Input
                                         value={extension}
                                         onChange={(e) => setExtension(e.target.value)}
-                                        placeholder="bin"
+                                        placeholder={tx("bin")}
                                         disabled={isGenerating}
                                         className="h-10 font-bold"
                                     />
@@ -234,7 +236,7 @@ export function DummyFilePage() {
                             </div>
 
                             <div className="space-y-3">
-                                <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">File Size</label>
+                                <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">{tx("File Size")}</label>
                                 <div className="flex gap-4">
                                     <Input
                                         type="number"
@@ -251,14 +253,14 @@ export function DummyFilePage() {
                                         className="flex-1"
                                     >
                                         <TabsList className="grid w-full grid-cols-3 h-12 bg-muted/50">
-                                            <TabsTrigger value="KB" disabled={isGenerating} className="font-bold text-xs">KB</TabsTrigger>
-                                            <TabsTrigger value="MB" disabled={isGenerating} className="font-bold text-xs">MB</TabsTrigger>
-                                            <TabsTrigger value="GB" disabled={isGenerating} className="font-bold text-xs">GB</TabsTrigger>
+                                            <TabsTrigger value="KB" disabled={isGenerating} className="font-bold text-xs">{tx("KB")}</TabsTrigger>
+                                            <TabsTrigger value="MB" disabled={isGenerating} className="font-bold text-xs">{tx("MB")}</TabsTrigger>
+                                            <TabsTrigger value="GB" disabled={isGenerating} className="font-bold text-xs">{tx("GB")}</TabsTrigger>
                                         </TabsList>
                                     </Tabs>
                                 </div>
                                 <p className="text-xs text-muted-foreground font-medium">
-                                    ≈ {formatBytes(byteSize)} ({byteSize.toLocaleString('en-US')} bytes)
+                                    ≈ {formatBytes(byteSize)} ({byteSize.toLocaleString('en-US')}{" "}{tx("bytes)")}
                                 </p>
                             </div>
 
@@ -267,8 +269,8 @@ export function DummyFilePage() {
                                     <AlertTriangle className="size-4" />
                                     <AlertDescription>
                                         {overMemoryLimit
-                                            ? `Your browser can't stream files to disk, so sizes above ${formatBytes(DUMMY_MAX_IN_MEMORY_BYTES)} risk crashing the tab. Use Chrome or Edge for larger files, or pick a smaller size.`
-                                            : `${formatBytes(DUMMY_MAX_STREAM_BYTES)} is the largest file this tool will generate in one go. Pick a smaller size.`}
+                                            ? tx("Your browser can't stream files to disk, so sizes above {0} risk crashing the tab. Use Chrome or Edge for larger files, or pick a smaller size.", formatBytes(DUMMY_MAX_IN_MEMORY_BYTES))
+                                            : tx("{0} is the largest file this tool will generate in one go. Pick a smaller size.", formatBytes(DUMMY_MAX_STREAM_BYTES))}
                                     </AlertDescription>
                                 </Alert>
                             )}
@@ -276,14 +278,14 @@ export function DummyFilePage() {
                             {error && (
                                 <Alert variant="destructive">
                                     <AlertTriangle className="size-4" />
-                                    <AlertDescription>{error}</AlertDescription>
+                                    <AlertDescription>{tx(error)}</AlertDescription>
                                 </Alert>
                             )}
 
                             {isGenerating && (
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
-                                        <span>Generating…</span>
+                                        <span>{tx("Generating…")}</span>
                                         <span className="tabular-nums">{progress}%</span>
                                     </div>
                                     <Progress value={progress} />
@@ -301,7 +303,7 @@ export function DummyFilePage() {
                                     ) : (
                                         <Download className="size-5" />
                                     )}
-                                    {isGenerating ? 'Generating…' : 'Generate & Download'}
+                                    {isGenerating ? tx("Generating…") : tx("Generate & Download")}
                                 </Button>
                                 {isGenerating && (
                                     <Button
@@ -309,7 +311,7 @@ export function DummyFilePage() {
                                         variant="outline"
                                         className="h-14 px-4"
                                         onClick={handleCancel}
-                                        aria-label="Cancel generation"
+                                        aria-label={tx("Cancel generation")}
                                     >
                                         <X className="size-5" />
                                     </Button>
@@ -321,38 +323,35 @@ export function DummyFilePage() {
                     <Card className="border-border/50 shadow-sm bg-muted/20">
                         <CardHeader>
                             <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                <Info className="size-3 text-primary" /> Info
+                                <Info className="size-3 text-primary" />{" "}{tx("Info")}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 text-xs text-muted-foreground leading-relaxed">
                             <p>
-                                This tool creates a file of the specified size filled with null bytes (0x00).
+                                {tx("This tool creates a file of the specified size filled with null bytes (0x00).")}
                             </p>
                             <div className="space-y-2 pt-2">
                                 <div className="flex items-center gap-2">
                                     <FileText className="size-3 text-primary" />
-                                    <span>Simulate log files</span>
+                                    <span>{tx("Simulate log files")}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Binary className="size-3 text-primary" />
-                                    <span>Test binary uploads</span>
+                                    <span>{tx("Test binary uploads")}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Database className="size-3 text-primary" />
-                                    <span>Stress test storage</span>
+                                    <span>{tx("Stress test storage")}</span>
                                 </div>
                             </div>
                             <Separator className="my-4" />
                             {streamingSupported ? (
                                 <p>
-                                    Your browser supports streaming files directly to disk, so generation
-                                    isn&apos;t limited by available memory (up to {formatBytes(DUMMY_MAX_STREAM_BYTES)} per file).
+                                    {tx("Your browser supports streaming files directly to disk, so generation isn't limited by available memory (up to")}{" "}{formatBytes(DUMMY_MAX_STREAM_BYTES)}{" "}{tx("per file).")}
                                 </p>
                             ) : (
                                 <p className="italic">
-                                    Your browser builds the file in memory before download, so sizes are capped
-                                    at {formatBytes(DUMMY_MAX_IN_MEMORY_BYTES)} to avoid crashing the tab. Chrome or
-                                    Edge can stream larger files directly to disk instead.
+                                    {tx("Your browser builds the file in memory before download, so sizes are capped at")}{" "}{formatBytes(DUMMY_MAX_IN_MEMORY_BYTES)}{" "}{tx("to avoid crashing the tab. Chrome or Edge can stream larger files directly to disk instead.")}
                                 </p>
                             )}
                         </CardContent>

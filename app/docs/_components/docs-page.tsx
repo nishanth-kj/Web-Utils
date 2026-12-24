@@ -15,6 +15,8 @@ import {
 
 import Footer from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/components/layout/locale-provider";
+import { useText } from "@/components/layout/page-text";
 
 const GITHUB_URL = "https://github.com/nishanth-kj/Web-Utils";
 
@@ -72,19 +74,21 @@ const DOCS_SECTIONS = [
 ];
 
 export function DocsPage() {
+    const tx = useText();
+    const { hrefFor } = useI18n();
     return (
         <div className="h-full overflow-y-auto custom-scrollbar px-4 py-16 md:py-20">
             <div className="max-w-4xl mx-auto">
                 <header className="mb-16 text-center">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6">
                         <Book className="size-3" />
-                        <span>Documentation</span>
+                        <span>{tx("Documentation")}</span>
                     </div>
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
-                        Everything you need to <br /> scale your workflow.
+                        {tx("Everything you need to")} <br /> {tx("scale your workflow.")}
                     </h1>
                     <p className="text-lg text-muted-foreground">
-                        A guide to using and extending the Web Utils platform.
+                        {tx("A guide to using and extending the Web Utils platform.")}
                     </p>
                 </header>
 
@@ -93,7 +97,7 @@ export function DocsPage() {
                         <section key={section.title}>
                             <h2 className="text-xl font-bold mb-8 border-b border-border pb-4 flex items-center gap-3 text-foreground">
                                 <span className="size-1.5 rounded-full bg-primary" />
-                                {section.title}
+                                {tx(section.title)}
                             </h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {section.items.map((item) => (
@@ -101,9 +105,9 @@ export function DocsPage() {
                                         <div className="size-10 rounded-lg bg-background border border-border flex items-center justify-center text-foreground mb-5">
                                             <item.icon className="size-5" />
                                         </div>
-                                        <h3 className="font-semibold text-lg mb-3 text-foreground">{item.label}</h3>
+                                        <h3 className="font-semibold text-lg mb-3 text-foreground">{tx(item.label)}</h3>
                                         <p className="text-sm text-muted-foreground leading-relaxed">
-                                            {item.content}
+                                            {tx(item.content)}
                                         </p>
                                     </div>
                                 ))}
@@ -113,17 +117,17 @@ export function DocsPage() {
                 </div>
 
                 <div className="mt-20 mb-16 p-8 rounded-xl border border-border bg-muted/30 text-center">
-                    <h2 className="text-2xl font-bold mb-3 text-foreground">Ready to get started?</h2>
+                    <h2 className="text-2xl font-bold mb-3 text-foreground">{tx("Ready to get started?")}</h2>
                     <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-                        Free, browser-based developer tools — no signup, nothing uploaded.
+                        {tx("Free, browser-based developer tools — no signup, nothing uploaded.")}
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                         <Button asChild size="lg">
-                            <Link href="/">Explore tools</Link>
+                            <Link href={hrefFor("/")}>{tx("Explore tools")}</Link>
                         </Button>
                         <Button asChild variant="outline" size="lg">
                             <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-                                Star on GitHub
+                                {tx("Star on GitHub")}
                             </a>
                         </Button>
                     </div>

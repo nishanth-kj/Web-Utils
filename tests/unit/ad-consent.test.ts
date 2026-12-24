@@ -34,9 +34,9 @@ describe("ad region", () => {
     });
 
     it("recognises health tools, translated ones too, and lists only real tools", () => {
-        expect(isHealthToolPath("/bmi-calculator")).toBe(true);
-        expect(isHealthToolPath("/bmi-calculator/")).toBe(true);
-        expect(isHealthToolPath("/es/bmi-calculator")).toBe(true);
+        expect(isHealthToolPath("/health-calculators")).toBe(true);
+        expect(isHealthToolPath("/health-calculators/")).toBe(true);
+        expect(isHealthToolPath("/es/health-calculators")).toBe(true);
         expect(isHealthToolPath("/word-counter")).toBe(false);
         expect(isHealthToolPath("/")).toBe(false);
         const slugs = new Set(TOOLBOX_CATALOG.map((entry) => `/${entry.slug}`));
@@ -92,7 +92,7 @@ describe("consent", () => {
         const { consent, before, lastUpdate } = await visit("US");
         expect(before).toBe(false);
         expect(consent.googleAdsAllowed("/word-counter")).toBe(true);
-        expect(consent.googleAdsAllowed("/bmi-calculator")).toBe(false);
+        expect(consent.googleAdsAllowed("/health-calculators")).toBe(false);
         expect(consent.hasAccepted()).toBe(false);
         expect(consent.consentBanner()).toBe("ads-on");
         expect(lastUpdate()).toMatchObject({ ad_storage: "granted", analytics_storage: "denied" });
@@ -108,7 +108,7 @@ describe("consent", () => {
         expect(consent.consentBanner()).toBe("ask");
         expect(consent.googleAdsAllowed("/word-counter")).toBe(false);
         consent.setStoredConsent("accepted");
-        expect(consent.googleAdsAllowed("/bmi-calculator")).toBe(true);
+        expect(consent.googleAdsAllowed("/health-calculators")).toBe(true);
         expect(consent.hasAccepted()).toBe(true);
         expect(consent.consentBanner()).toBeNull();
     });

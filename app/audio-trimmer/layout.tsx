@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/audio-trimmer",
     title: "Audio Trimmer",
-    description: "Audio Trimmer runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Cut an audio file to an exact start and end time and save it as WAV or MP3. Runs in your browser with no upload.",
     keywords: [
         "audio trimmer",
         "audio",
@@ -21,7 +21,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "MultimediaApplication",
     featureList: [
         "Cut audio to a start and end time",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

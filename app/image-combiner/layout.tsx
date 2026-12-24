@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/image-combiner",
     title: "Image Combiner",
-    description: "Image Combiner runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Join pictures side by side or stacked, or overlay one on another, and save the result as one image in your browser.",
     keywords: [
         "image combiner",
         "image",

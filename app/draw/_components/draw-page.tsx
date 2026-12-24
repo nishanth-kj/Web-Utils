@@ -27,6 +27,7 @@ import { ShortcutsDialog } from "./shortcuts-dialog";
 import { StylePanel, useHasStyle } from "./style-panel";
 import { Toolbar, TOOLS } from "./toolbar";
 import { useDrawState } from "./use-draw-state";
+import { useText, type Tx } from "@/components/layout/page-text";
 
 const handwriting = Patrick_Hand({ weight: "400", subsets: ["latin"], preload: false, fallback: ["Comic Sans MS", "cursive"] });
 
@@ -54,7 +55,7 @@ function download(blob: Blob, name: string) {
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-const problem = (error: unknown) => toast.error(error instanceof Error ? error.message : "Something went wrong. Try again.");
+const showProblem = (tx: Tx, error: unknown) => toast.error(tx(error instanceof Error ? error.message : "Something went wrong. Try again."));
 
 const typing = (target: EventTarget | null) =>
     target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || !!target.closest('[role="dialog"],[role="menu"]'));
@@ -82,6 +83,7 @@ export function DrawPage() {
 }
 
 function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measure }) {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const theme: Theme = resolvedTheme === "dark" ? "dark" : "light";
     const state = useDrawState(editor);
@@ -106,7 +108,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
             timer = 0;
             last = editor.getState().elements;
             saveDrawing(serializeDrawing(last)).catch(() => {
-                if (!warned) toast.warning("This browser can't keep your drawing. Save it as a file before you leave.");
+                if (!warned) toast.warning(tx("This browser can't keep your drawing. Save it as a file before you leave."));
                 warned = true;
             });
         };
@@ -124,7 +126,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
             window.removeEventListener("pagehide", flush);
             document.removeEventListener("visibilitychange", flush);
         };
-    }, [editor]);
+    }, [editor, tx]);
 
     useEffect(() => {
         // The canvas has measured itself by now.
@@ -141,21 +143,21 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                 const { src, width, height } = await readPicture(file);
                 editor.insertImage(src, width, height, at);
             } catch (error) {
-                problem(error);
+                showProblem(tx, error);
             }
         }
-    }, [editor]);
+    }, [editor, tx]);
 
     const openFile = useCallback(async (file: File) => {
         try {
             const elements = parseDrawing(await file.text());
             const replaced = editor.getState().elements.length > 0;
             editor.load(elements);
-            toast.success(`Opened ${file.name}`, replaced ? { description: "Undo brings your previous drawing back." } : undefined);
+            toast.success(tx("Opened {0}", file.name), replaced ? { description: tx("Undo brings your previous drawing back.") } : undefined);
         } catch (error) {
-            problem(error);
+            showProblem(tx, error);
         }
-    }, [editor]);
+    }, [editor, tx]);
 
     const actions = useMemo(() => {
         const options = { theme, fonts: FONTS, measure };
@@ -164,15 +166,15 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
             return editor.getState().elements;
         };
         const png = (background: boolean) =>
-            drawingToPng(drawn(), { ...options, background }).then((blob) => download(blob, "drawing.png")).catch(problem);
+            drawingToPng(drawn(), { ...options, background }).then((blob) => download(blob, "drawing.png")).catch((error) => showProblem(tx, error));
         const copyPicture = async (elements: DrawElement[]) => {
             try {
                 if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") throw new Error("This browser can't copy pictures. Download the PNG instead.");
                 // Passed as a promise: Safari only allows copying straight from the click.
                 await navigator.clipboard.write([new ClipboardItem({ "image/png": drawingToPng(elements, { ...options, background: true }) })]);
-                toast.success("Copied as a picture");
+                toast.success(tx("Copied as a picture"));
             } catch (error) {
-                problem(error);
+                showProblem(tx, error);
             }
         };
         return {
@@ -183,16 +185,16 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
             },
             png: () => void png(true),
             clearPng: () => void png(false),
-            svg: () => void drawingToSvgFile(drawn(), { ...options, background: false }).then((svg) => download(new Blob([svg], { type: "image/svg+xml" }), "drawing.svg")).catch(problem),
+            svg: () => void drawingToSvgFile(drawn(), { ...options, background: false }).then((svg) => download(new Blob([svg], { type: "image/svg+xml" }), "drawing.svg")).catch((error) => showProblem(tx, error)),
             copyPng: () => void copyPicture(drawn()),
             copySelectionPng: () => void copyPicture(editor.selection()),
             clear: () => {
                 editor.clear();
-                toast("Canvas cleared", { action: { label: "Undo", onClick: editor.undo } });
+                toast(tx("Canvas cleared"), { action: { label: "Undo", onClick: editor.undo } });
             },
             help: () => setHelp(true),
         };
-    }, [editor, measure, theme]);
+    }, [editor, measure, theme, tx]);
 
     const copy = useCallback(() => {
         copied.current = editor.selection();
@@ -347,23 +349,23 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                             {single && (isShape(single) || single.type === "text") && !locked ? (
                                 // After the menu has closed, or it would take the focus from the text box.
                                 <ContextMenuItem onSelect={() => window.setTimeout(() => editor.editText(single.id), 50)}>
-                                    Edit text<ContextMenuShortcut>Enter</ContextMenuShortcut>
+                                    {tx("Edit text")}<ContextMenuShortcut>{tx("Enter")}</ContextMenuShortcut>
                                 </ContextMenuItem>
                             ) : null}
                             <ContextMenuItem onSelect={() => void navigator.clipboard?.writeText(copy()).catch(() => undefined)}>
-                                Copy<ContextMenuShortcut>Ctrl C</ContextMenuShortcut>
+                                {tx("Copy")}<ContextMenuShortcut>{tx("Ctrl C")}</ContextMenuShortcut>
                             </ContextMenuItem>
-                            <ContextMenuItem onSelect={actions.copySelectionPng}>Copy as picture</ContextMenuItem>
-                            <ContextMenuItem onSelect={editor.duplicate}>Duplicate<ContextMenuShortcut>Ctrl D</ContextMenuShortcut></ContextMenuItem>
+                            <ContextMenuItem onSelect={actions.copySelectionPng}>{tx("Copy as picture")}</ContextMenuItem>
+                            <ContextMenuItem onSelect={editor.duplicate}>{tx("Duplicate")}<ContextMenuShortcut>{tx("Ctrl D")}</ContextMenuShortcut></ContextMenuItem>
                             <ContextMenuSeparator />
-                            <ContextMenuItem onSelect={() => editor.arrange("front")}>Bring to front<ContextMenuShortcut>Shift ]</ContextMenuShortcut></ContextMenuItem>
-                            <ContextMenuItem onSelect={() => editor.arrange("back")}>Send to back<ContextMenuShortcut>Shift [</ContextMenuShortcut></ContextMenuItem>
-                            {chosen.length > 1 ? <ContextMenuItem onSelect={editor.group}>Group<ContextMenuShortcut>Ctrl G</ContextMenuShortcut></ContextMenuItem> : null}
-                            {chosen.some((el) => el.group) ? <ContextMenuItem onSelect={editor.ungroup}>Ungroup</ContextMenuItem> : null}
-                            <ContextMenuItem onSelect={editor.toggleLock}>{locked ? "Unlock" : "Lock"}</ContextMenuItem>
+                            <ContextMenuItem onSelect={() => editor.arrange("front")}>{tx("Bring to front")}<ContextMenuShortcut>{tx("Shift ]")}</ContextMenuShortcut></ContextMenuItem>
+                            <ContextMenuItem onSelect={() => editor.arrange("back")}>{tx("Send to back")}<ContextMenuShortcut>{tx("Shift [")}</ContextMenuShortcut></ContextMenuItem>
+                            {chosen.length > 1 ? <ContextMenuItem onSelect={editor.group}>{tx("Group")}<ContextMenuShortcut>{tx("Ctrl G")}</ContextMenuShortcut></ContextMenuItem> : null}
+                            {chosen.some((el) => el.group) ? <ContextMenuItem onSelect={editor.ungroup}>{tx("Ungroup")}</ContextMenuItem> : null}
+                            <ContextMenuItem onSelect={editor.toggleLock}>{locked ? tx("Unlock") : tx("Lock")}</ContextMenuItem>
                             <ContextMenuSeparator />
                             <ContextMenuItem variant="destructive" disabled={locked} onSelect={() => editor.remove()}>
-                                Delete<ContextMenuShortcut>Delete</ContextMenuShortcut>
+                                {tx("Delete")}<ContextMenuShortcut>{tx("Delete")}</ContextMenuShortcut>
                             </ContextMenuItem>
                         </>
                     ) : (
@@ -372,14 +374,14 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                                 onSelect={() => {
                                     const at = where();
                                     if (copied.current.length) return editor.paste(copied.current, at);
-                                    toast("Nothing copied here yet", { description: "To paste from another program, press Ctrl V." });
+                                    toast(tx("Nothing copied here yet"), { description: tx("To paste from another program, press Ctrl V.") });
                                 }}
                             >
-                                Paste<ContextMenuShortcut>Ctrl V</ContextMenuShortcut>
+                                {tx("Paste")}<ContextMenuShortcut>{tx("Ctrl V")}</ContextMenuShortcut>
                             </ContextMenuItem>
-                            <ContextMenuItem disabled={empty} onSelect={editor.selectAll}>Select everything<ContextMenuShortcut>Ctrl A</ContextMenuShortcut></ContextMenuItem>
-                            <ContextMenuItem disabled={empty} onSelect={() => editor.fit()}>Show everything<ContextMenuShortcut>Shift 1</ContextMenuShortcut></ContextMenuItem>
-                            <ContextMenuItem onSelect={editor.toggleGrid}>{state.grid ? "Turn off grid" : "Snap to grid"}</ContextMenuItem>
+                            <ContextMenuItem disabled={empty} onSelect={editor.selectAll}>{tx("Select everything")}<ContextMenuShortcut>{tx("Ctrl A")}</ContextMenuShortcut></ContextMenuItem>
+                            <ContextMenuItem disabled={empty} onSelect={() => editor.fit()}>{tx("Show everything")}<ContextMenuShortcut>{tx("Shift 1")}</ContextMenuShortcut></ContextMenuItem>
+                            <ContextMenuItem onSelect={editor.toggleGrid}>{state.grid ? tx("Turn off grid") : tx("Snap to grid")}</ContextMenuItem>
                         </>
                     )}
                 </ContextMenuContent>
@@ -387,11 +389,11 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
 
             {empty && !editor.busy ? (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 pt-10 text-center">
-                    <p className="text-2xl text-muted-foreground" style={{ fontFamily: FONTS.hand }}>Pick a tool and draw anywhere</p>
-                    <p className="max-w-sm text-sm text-muted-foreground">Your drawing is saved in this browser as you work. Nothing is uploaded.</p>
+                    <p className="text-2xl text-muted-foreground" style={{ fontFamily: FONTS.hand }}>{tx("Pick a tool and draw anywhere")}</p>
+                    <p className="max-w-sm text-sm text-muted-foreground">{tx("Your drawing is saved in this browser as you work. Nothing is uploaded.")}</p>
                     <div className="pointer-events-auto flex gap-2">
-                        <Button type="button" variant="outline" size="sm" onClick={() => editor.load(exampleDrawing())}>Start with an example</Button>
-                        <Button type="button" variant="ghost" size="sm" onClick={actions.open}>Open a drawing</Button>
+                        <Button type="button" variant="outline" size="sm" onClick={() => editor.load(exampleDrawing())}>{tx("Start with an example")}</Button>
+                        <Button type="button" variant="ghost" size="sm" onClick={actions.open}>{tx("Open a drawing")}</Button>
                     </div>
                 </div>
             ) : null}
@@ -405,7 +407,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                 <div className="pointer-events-auto w-fit justify-self-end xl:order-last"><SiteButtons floating /></div>
                 <div className="col-span-2 flex min-w-0 flex-col items-center gap-1.5 xl:col-span-1">
                     <div className="pointer-events-auto max-w-full"><Toolbar editor={editor} onPicture={() => pictureInput.current?.click()} /></div>
-                    <p className="hidden rounded-md px-2 text-center text-xs text-muted-foreground md:block">{hint}</p>
+                    <p className="hidden rounded-md px-2 text-center text-xs text-muted-foreground md:block">{tx(hint)}</p>
                 </div>
             </div>
 
@@ -429,20 +431,20 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
 
             <div className="absolute bottom-3 left-2 z-20 flex items-center gap-2 md:left-3">
                 <div className={cn(PANEL, "flex items-center p-1")}>
-                    <DrawButton side="top" label="Undo" shortcut="Ctrl Z" disabled={!state.canUndo} onClick={editor.undo}><Undo2 className="size-4" /></DrawButton>
-                    <DrawButton side="top" label="Redo" shortcut="Ctrl Shift Z" disabled={!state.canRedo} onClick={editor.redo}><Redo2 className="size-4" /></DrawButton>
+                    <DrawButton side="top" label={tx("Undo")} shortcut="Ctrl Z" disabled={!state.canUndo} onClick={editor.undo}><Undo2 className="size-4" /></DrawButton>
+                    <DrawButton side="top" label={tx("Redo")} shortcut="Ctrl Shift Z" disabled={!state.canRedo} onClick={editor.redo}><Redo2 className="size-4" /></DrawButton>
                 </div>
                 <div className={cn(PANEL, "flex items-center p-1")}>
-                    <DrawButton side="top" label="Zoom out" shortcut="Ctrl −" onClick={() => editor.zoomBy(0.8)}><Minus className="size-4" /></DrawButton>
-                    <Button type="button" variant="ghost" aria-label={`Zoom ${Math.round(state.view.zoom * 100)}%. Set to 100%`} className="h-9 w-14 rounded-lg px-0 text-xs tabular-nums" onClick={() => editor.zoomTo(1)}>
+                    <DrawButton side="top" label={tx("Zoom out")} shortcut="Ctrl −" onClick={() => editor.zoomBy(0.8)}><Minus className="size-4" /></DrawButton>
+                    <Button type="button" variant="ghost" aria-label={tx("Zoom {0}%. Set to 100%", Math.round(state.view.zoom * 100))} className="h-9 w-14 rounded-lg px-0 text-xs tabular-nums" onClick={() => editor.zoomTo(1)}>
                         {Math.round(state.view.zoom * 100)}%
                     </Button>
-                    <DrawButton side="top" label="Zoom in" shortcut="Ctrl +" onClick={() => editor.zoomBy(1.25)}><Plus className="size-4" /></DrawButton>
+                    <DrawButton side="top" label={tx("Zoom in")} shortcut="Ctrl +" onClick={() => editor.zoomBy(1.25)}><Plus className="size-4" /></DrawButton>
                 </div>
                 <div className={cn(PANEL, "p-1")}>
                     <DrawButton
                         side="top"
-                        label="Layers"
+                        label={tx("Layers")}
                         active={layersOpen}
                         onClick={() => {
                             setLayersOpen(!layersOpen);
@@ -457,7 +459,7 @@ function DrawWorkspace({ editor, measure }: { editor: DrawEditor; measure: Measu
                     <div className={cn(PANEL, "p-1 md:hidden")}>
                         <DrawButton
                             side="top"
-                            label="Style"
+                            label={tx("Style")}
                             active={styleOpen}
                             onClick={() => {
                                 setStyleOpen(!styleOpen);

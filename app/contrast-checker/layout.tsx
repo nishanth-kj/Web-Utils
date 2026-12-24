@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/contrast-checker",
     title: "Contrast Checker",
-    description: "Contrast Checker runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Check the contrast ratio between a text and background color against WCAG AA and AAA for normal text, large text and icons. Works in your browser.",
     keywords: [
         "contrast checker",
         "contrast",
@@ -21,7 +21,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "UtilitiesApplication",
     featureList: [
         "Check WCAG colour contrast between text and background colours",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

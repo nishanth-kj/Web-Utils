@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PREVIEW_SANDBOX_WITH_JS } from "@/lib/preview-document";
 import { buildReactPreviewDocument, compileReactSource } from "@/lib/react-preview";
+import { useText } from "@/components/layout/page-text";
 
 /** Wait for a pause in typing before recompiling and reloading the frame. */
 const COMPILE_DELAY_MS = 400;
@@ -17,6 +18,7 @@ interface ReactViewerProps {
  * this site's cookies, storage or DOM.
  */
 export function ReactViewer({ content }: ReactViewerProps) {
+    const tx = useText();
     const [srcDoc, setSrcDoc] = useState<string | null>(null);
 
     useEffect(() => {
@@ -39,19 +41,19 @@ export function ReactViewer({ content }: ReactViewerProps) {
     if (!content.trim()) {
         return (
             <div className="flex h-full items-center justify-center p-8 text-sm text-muted-foreground">
-                Paste a React component to see it rendered here.
+                {tx("Paste a React component to see it rendered here.")}
             </div>
         );
     }
 
     if (srcDoc === null) {
-        return <div className="p-6 text-sm text-muted-foreground">Compiling…</div>;
+        return <div className="p-6 text-sm text-muted-foreground">{tx("Compiling…")}</div>;
     }
 
     return (
         <iframe
             srcDoc={srcDoc}
-            title="React component preview"
+            title={tx("React component preview")}
             sandbox={PREVIEW_SANDBOX_WITH_JS}
             className="h-full min-h-[500px] w-full border-none bg-white"
         />

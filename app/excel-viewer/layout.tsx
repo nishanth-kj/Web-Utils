@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/excel-viewer",
     title: "Excel Viewer",
-    description: "Open an .xlsx workbook and browse each sheet as a table. Nothing is uploaded.",
+    description: "Open an .xlsx workbook and browse each sheet as a table. Nothing is uploaded. Works in your browser.",
     keywords: ["excel viewer", "xlsx viewer", "open excel in browser", "spreadsheet viewer"],
     applicationCategory: "BusinessApplication",
     featureList: [

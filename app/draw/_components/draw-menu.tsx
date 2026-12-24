@@ -8,6 +8,7 @@ import {
 import type { DrawEditor } from "@/lib/draw/editor";
 import { PANEL } from "./draw-button";
 import { useDrawState } from "./use-draw-state";
+import { useText } from "@/components/layout/page-text";
 
 export interface DrawActions {
     open: () => void;
@@ -21,18 +22,19 @@ export interface DrawActions {
 }
 
 export function DrawMenu({ editor, actions }: { editor: DrawEditor; actions: DrawActions }) {
+    const tx = useText();
     const { elements, grid } = useDrawState(editor);
     const empty = !elements.length;
     const item = (Icon: LucideIcon, label: string, onSelect: () => void, shortcut?: string, disabled = false) => (
         <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
-            <Icon className="size-4" /> {label}
+            <Icon className="size-4" /> {tx(label)}
             {shortcut ? <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut> : null}
         </DropdownMenuItem>
     );
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon" aria-label="Menu" className={`${PANEL} size-10.5 shrink-0`}>
+                <Button type="button" variant="ghost" size="icon" aria-label={tx("Menu")} className={`${PANEL} size-10.5 shrink-0`}>
                     <EllipsisVertical className="size-4.5" />
                 </Button>
             </DropdownMenuTrigger>
@@ -47,13 +49,13 @@ export function DrawMenu({ editor, actions }: { editor: DrawEditor; actions: Dra
                 {item(ClipboardCopy, "Copy as picture", actions.copyPng, undefined, empty)}
                 <DropdownMenuSeparator />
                 <DropdownMenuCheckboxItem checked={grid} onCheckedChange={editor.toggleGrid}>
-                    <Grid3x3 className="size-4" /> Snap to grid
+                    <Grid3x3 className="size-4" />{" "}{tx("Snap to grid")}
                 </DropdownMenuCheckboxItem>
                 {item(Maximize, "Show everything", () => editor.fit(), "Shift 1", empty)}
                 {item(Keyboard, "Keyboard shortcuts", actions.help, "?")}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={actions.clear} disabled={empty}>
-                    <Trash2 className="size-4" /> Clear the canvas
+                    <Trash2 className="size-4" />{" "}{tx("Clear the canvas")}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "@/lib/i18n";
 import {
     INDEXABLE_PATHS,
+    INDEXED_LOCALES,
     englishFallbackPath,
     RANKING_LOCALES,
     hreflangCode,
@@ -32,14 +32,16 @@ describe("locale URLs", () => {
         expect(stripLocalePrefix("/ar")).toBe("/");
     });
 
-    it("builds a complete hreflang map with x-default on English", () => {
+    it("lists only indexed languages in hreflang, with x-default on English", () => {
         const languages = languageAlternates("/json-formatter");
         expect(languages["x-default"]).toBe("/json-formatter");
         expect(languages.en).toBe("/json-formatter");
-        expect(languages.es).toBe("/es/json-formatter");
-        expect(languages["zh-Hans"]).toBe("/zh/json-formatter");
         expect(hreflangCode("zh")).toBe("zh-Hans");
-        expect(Object.keys(languages)).toHaveLength(LOCALES.length + 1);
+        expect(Object.keys(languages)).toHaveLength(INDEXED_LOCALES.length + 1);
+        // A half-translated language must not be offered to search engines.
+        expect(languages.fr).toBeUndefined();
+        expect(languages.es).toBe("/es/json-formatter");
+        expect(metadataAlternates("/json-formatter")).toEqual({ canonical: "/json-formatter", languages });
         expect(metadataAlternates("/es/json-formatter").canonical).toBe("/json-formatter");
     });
 
