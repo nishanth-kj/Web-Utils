@@ -7,6 +7,7 @@ import { elementBounds, outline } from "@/lib/draw/geometry";
 import { renderElement, textColour, type FontFamilies, type Theme } from "@/lib/draw/render";
 import { labelWidth, LINE_HEIGHT, textLines, type Measure } from "@/lib/draw/text";
 import { useDrawState } from "./use-draw-state";
+import { useText } from "@/components/layout/page-text";
 
 const ACCENT = "#4c6ef5";
 
@@ -22,6 +23,7 @@ interface DrawCanvasProps {
 }
 
 export function DrawCanvas({ editor, theme, fonts, measure, pointerRef, spaceHeldRef }: DrawCanvasProps) {
+    const tx = useText();
     const boxRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const images = useRef(new Map<string, HTMLImageElement>());
@@ -272,7 +274,7 @@ export function DrawCanvas({ editor, theme, fonts, measure, pointerRef, spaceHel
         <div ref={boxRef} className="absolute inset-0 overflow-hidden">
             <canvas
                 ref={canvasRef}
-                aria-label="Drawing canvas"
+                aria-label={tx("Drawing canvas")}
                 role="img"
                 className="absolute inset-0 size-full touch-none select-none"
                 onPointerDown={onPointerDown}
@@ -291,6 +293,7 @@ export function DrawCanvas({ editor, theme, fonts, measure, pointerRef, spaceHel
 
 /** The text box shown over the canvas while typing, placed exactly where the text will be drawn. */
 function TextBox({ editor, theme, fonts, measure }: Pick<DrawCanvasProps, "editor" | "theme" | "fonts" | "measure">) {
+    const tx = useText();
     const { editing, elements, view } = useDrawState(editor);
     const ref = useRef<HTMLTextAreaElement>(null);
     const el = editing ? elements.find((other) => other.id === editing) : undefined;
@@ -322,7 +325,7 @@ function TextBox({ editor, theme, fonts, measure }: Pick<DrawCanvasProps, "edito
             <textarea
                 key={el.id}
                 ref={ref}
-                aria-label="Text"
+                aria-label={tx("Text")}
                 defaultValue={el.text ?? ""}
                 spellCheck={false}
                 onChange={(e) => editor.typeText(e.target.value)}

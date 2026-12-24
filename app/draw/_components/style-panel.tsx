@@ -13,25 +13,28 @@ import { INK, type Theme } from "@/lib/draw/render";
 import { cn } from "@/lib/utils";
 import { DrawButton, PANEL } from "./draw-button";
 import { useDrawState } from "./use-draw-state";
+import { useText } from "@/components/layout/page-text";
 
 const STROKES = [["ink", "Black or white"], ["#e03131", "Red"], ["#2f9e44", "Green"], ["#1971c2", "Blue"], ["#f08c00", "Orange"], ["#9c36b5", "Purple"]] as const;
 const FILLS = [["none", "No fill"], ["#ffc9c9", "Light red"], ["#b2f2bb", "Light green"], ["#a5d8ff", "Light blue"], ["#ffec99", "Light yellow"], ["#eebefa", "Light purple"]] as const;
 
 function Section({ title, className, first, children }: { title: string; className?: string; first?: boolean; children: ReactNode }) {
+    const tx = useText();
     return (
-        <div role="group" aria-label={title} className={cn("shrink-0 space-y-1.5", first && "order-first")}>
-            <p className="text-xs font-medium text-muted-foreground">{title}</p>
+        <div role="group" aria-label={tx(title)} className={cn("shrink-0 space-y-1.5", first && "order-first")}>
+            <p className="text-xs font-medium text-muted-foreground">{tx(title)}</p>
             <div className={cn("flex flex-wrap items-center gap-1", className)}>{children}</div>
         </div>
     );
 }
 
 function Choice({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: ReactNode }) {
+    const tx = useText();
     return (
         <button
             type="button"
-            aria-label={label}
-            title={label}
+            aria-label={tx(label)}
+            title={tx(label)}
             aria-pressed={active}
             onClick={onClick}
             className={cn(
@@ -51,6 +54,7 @@ function Colours({ value, options, custom, theme, onPick }: {
     theme: Theme;
     onPick: (colour: string) => void;
 }) {
+    const tx = useText();
     const known = options.some(([colour]) => colour === value);
     return (
         <>
@@ -71,14 +75,14 @@ function Colours({ value, options, custom, theme, onPick }: {
                 />
             ))}
             <label
-                title="Choose any colour"
+                title={tx("Choose any colour")}
                 className={cn("relative flex size-6.5 cursor-pointer items-center justify-center rounded-md border focus-within:ring-2 focus-within:ring-ring", !known && "ring-2 ring-primary")}
                 style={known ? undefined : { backgroundColor: value }}
             >
                 <Pipette className="size-3.5 text-muted-foreground" />
                 <input
                     type="color"
-                    aria-label="Choose any colour"
+                    aria-label={tx("Choose any colour")}
                     value={/^#[0-9a-f]{6}$/i.test(value) ? value : custom}
                     onChange={(e) => onPick(e.target.value)}
                     className="absolute inset-0 cursor-pointer opacity-0"
@@ -113,6 +117,7 @@ export function useHasStyle(editor: DrawEditor) {
 }
 
 export function StylePanel({ editor, theme, className }: { editor: DrawEditor; theme: Theme; className?: string }) {
+    const tx = useText();
     const { tool, selected } = useDrawState(editor);
     const chosen = editor.selection();
     const style = editor.activeStyle();
@@ -125,25 +130,25 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
     const locked = chosen.length > 0 && chosen.every((el) => el.locked);
 
     return (
-        <aside aria-label="Style" className={cn(PANEL, "flex w-60 flex-col gap-3.5 overflow-y-auto p-3 custom-scrollbar", className)}>
+        <aside aria-label={tx("Style")} className={cn(PANEL, "flex w-60 flex-col gap-3.5 overflow-y-auto p-3 custom-scrollbar", className)}>
             {inked || text ? (
-                <Section title={text && !inked ? "Text colour" : "Colour"}>
+                <Section title={text && !inked ? tx("Text colour") : tx("Colour")}>
                     <Colours value={style.stroke} options={STROKES} custom="#1971c2" theme={theme} onPick={(stroke) => set({ stroke })} />
                 </Section>
             ) : null}
             {shapes ? (
-                <Section title="Fill">
+                <Section title={tx("Fill")}>
                     <Colours value={style.fill} options={FILLS} custom="#a5d8ff" theme={theme} onPick={(fill) => set({ fill })} />
                     {style.fill !== "none" ? (
                         <div className="mt-1 flex w-full gap-1">
-                            <Choice label="Solid fill" active={style.fillStyle === "solid"} onClick={() => set({ fillStyle: "solid" })}>Solid</Choice>
-                            <Choice label="Striped fill" active={style.fillStyle === "hachure"} onClick={() => set({ fillStyle: "hachure" })}>Stripes</Choice>
+                            <Choice label={tx("Solid fill")} active={style.fillStyle === "solid"} onClick={() => set({ fillStyle: "solid" })}>{tx("Solid")}</Choice>
+                            <Choice label={tx("Striped fill")} active={style.fillStyle === "hachure"} onClick={() => set({ fillStyle: "hachure" })}>{tx("Stripes")}</Choice>
                         </div>
                     ) : null}
                 </Section>
             ) : null}
             {inked ? (
-                <Section title="Line">
+                <Section title={tx("Line")}>
                     {([[1, "Thin"], [2, "Medium"], [4, "Thick"], [8, "Extra thick"]] as const).map(([width, name]) => (
                         <Choice key={width} label={name} active={style.strokeWidth === width} onClick={() => set({ strokeWidth: width })}>
                             <Stroke width={width * 0.9} />
@@ -158,12 +163,12 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
                 </Section>
             ) : null}
             {shapes || linear ? (
-                <Section title="Look">
+                <Section title={tx("Look")}>
                     {([[0, "Clean"], [1, "Sketch"], [2.5, "Rough"]] as const).map(([roughness, name]) => (
                         <Choice key={name} label={name} active={style.roughness === roughness} onClick={() => set({ roughness })}>{name}</Choice>
                     ))}
                     {some((type) => type === "rectangle") ? (
-                        <Choice label="Rounded corners" active={style.rounded} onClick={() => set({ rounded: !style.rounded })}>
+                        <Choice label={tx("Rounded corners")} active={style.rounded} onClick={() => set({ rounded: !style.rounded })}>
                             <Path d="M6 14V8Q6 3 11 3H18" />
                         </Choice>
                     ) : null}
@@ -171,16 +176,16 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
             ) : null}
             {linear ? (
                 <>
-                    <Section title="Path">
-                        <Choice label="Straight" active={style.route === "straight"} onClick={() => set({ route: "straight" })}><Path d="M3 14L21 2" /></Choice>
-                        <Choice label="Curved" active={style.route === "curved"} onClick={() => set({ route: "curved" })}><Path d="M3 14C12 14 12 2 21 2" /></Choice>
-                        <Choice label="Right angles" active={style.route === "elbow"} onClick={() => set({ route: "elbow" })}><Path d="M3 14H12V2H21" /></Choice>
+                    <Section title={tx("Path")}>
+                        <Choice label={tx("Straight")} active={style.route === "straight"} onClick={() => set({ route: "straight" })}><Path d="M3 14L21 2" /></Choice>
+                        <Choice label={tx("Curved")} active={style.route === "curved"} onClick={() => set({ route: "curved" })}><Path d="M3 14C12 14 12 2 21 2" /></Choice>
+                        <Choice label={tx("Right angles")} active={style.route === "elbow"} onClick={() => set({ route: "elbow" })}><Path d="M3 14H12V2H21" /></Choice>
                     </Section>
                     {(["startHead", "endHead"] as const).map((end) => (
-                        <Section key={end} title={end === "startHead" ? "Start" : "End"}>
+                        <Section key={end} title={end === "startHead" ? tx("Start") : tx("End")}>
                             {(Object.keys(HEADS) as DrawStyle["endHead"][]).map((head) => (
-                                <Choice key={head} label={HEADS[head][0]} active={style[end] === head} onClick={() => set({ [end]: head })}>
-                                    <span className={end === "startHead" ? "-scale-x-100" : undefined}>{HEADS[head][1]}</span>
+                                <Choice key={head} label={tx(HEADS[head][0])} active={style[end] === head} onClick={() => set({ [end]: head })}>
+                                    <span className={end === "startHead" ? "-scale-x-100" : undefined}>{tx(HEADS[head][1])}</span>
                                 </Choice>
                             ))}
                         </Section>
@@ -188,9 +193,9 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
                 </>
             ) : null}
             {text ? (
-                <Section title="Text">
+                <Section title={tx("Text")}>
                     {([[14, "S", "Small"], [20, "M", "Medium"], [28, "L", "Large"], [44, "XL", "Extra large"]] as const).map(([fontSize, short, name]) => (
-                        <Choice key={short} label={`${name} text`} active={Math.round(style.fontSize) === fontSize} onClick={() => set({ fontSize })}>{short}</Choice>
+                        <Choice key={short} label={tx("{0} text", name)} active={Math.round(style.fontSize) === fontSize} onClick={() => set({ fontSize })}>{short}</Choice>
                     ))}
                     <span className="basis-full" />
                     {([["left", "Align left", AlignLeft], ["center", "Align centre", AlignCenter], ["right", "Align right", AlignRight]] as const).map(([align, name, Icon]) => (
@@ -198,44 +203,44 @@ export function StylePanel({ editor, theme, className }: { editor: DrawEditor; t
                     ))}
                     <span className="basis-full" />
                     {([["hand", "Handwriting"], ["sans", "Normal"], ["mono", "Code"]] as const).map(([font, name]) => (
-                        <Choice key={font} label={`${name} font`} active={style.font === font} onClick={() => set({ font })}>{name}</Choice>
+                        <Choice key={font} label={tx("{0} font", name)} active={style.font === font} onClick={() => set({ font })}>{name}</Choice>
                     ))}
                 </Section>
             ) : null}
-            <Section title={`Opacity ${Math.round(style.opacity)}%`}>
-                <Slider aria-label="Opacity" min={10} max={100} step={5} value={[style.opacity]} onValueChange={([opacity]) => set({ opacity })} className="py-1.5" />
+            <Section title={tx("Opacity {0}%", Math.round(style.opacity))}>
+                <Slider aria-label={tx("Opacity")} min={10} max={100} step={5} value={[style.opacity]} onValueChange={([opacity]) => set({ opacity })} className="py-1.5" />
             </Section>
             {selected.length ? (
-                <Section title={selected.length > 1 ? `${selected.length} selected` : "Arrange"} className="gap-0.5" first={selected.length > 1}>
+                <Section title={selected.length > 1 ? tx("{0} selected", selected.length) : tx("Arrange")} className="gap-0.5" first={selected.length > 1}>
                     {selected.length > 1 ? (
                         <>
-                            <DrawButton className="size-7" label="Align left edges" onClick={() => editor.align("left")}><AlignStartVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label="Align centres" onClick={() => editor.align("center")}><AlignCenterVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label="Align right edges" onClick={() => editor.align("right")}><AlignEndVertical className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label="Align tops" onClick={() => editor.align("top")}><AlignStartHorizontal className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label="Align middles" onClick={() => editor.align("middle")}><AlignCenterHorizontal className="size-4" /></DrawButton>
-                            <DrawButton className="size-7" label="Align bottoms" onClick={() => editor.align("bottom")}><AlignEndHorizontal className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align left edges")} onClick={() => editor.align("left")}><AlignStartVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align centres")} onClick={() => editor.align("center")}><AlignCenterVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align right edges")} onClick={() => editor.align("right")}><AlignEndVertical className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align tops")} onClick={() => editor.align("top")}><AlignStartHorizontal className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align middles")} onClick={() => editor.align("middle")}><AlignCenterHorizontal className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Align bottoms")} onClick={() => editor.align("bottom")}><AlignEndHorizontal className="size-4" /></DrawButton>
                             {selected.length > 2 ? (
                                 <>
-                                    <DrawButton className="size-7" label="Space out across" onClick={() => editor.distribute("x")}><AlignHorizontalSpaceAround className="size-4" /></DrawButton>
-                                    <DrawButton className="size-7" label="Space out down" onClick={() => editor.distribute("y")}><AlignVerticalSpaceAround className="size-4" /></DrawButton>
+                                    <DrawButton className="size-7" label={tx("Space out across")} onClick={() => editor.distribute("x")}><AlignHorizontalSpaceAround className="size-4" /></DrawButton>
+                                    <DrawButton className="size-7" label={tx("Space out down")} onClick={() => editor.distribute("y")}><AlignVerticalSpaceAround className="size-4" /></DrawButton>
                                 </>
                             ) : null}
-                            <DrawButton className="size-7" label="Group" shortcut="Ctrl G" onClick={editor.group}><Group className="size-4" /></DrawButton>
+                            <DrawButton className="size-7" label={tx("Group")} shortcut="Ctrl G" onClick={editor.group}><Group className="size-4" /></DrawButton>
                         </>
                     ) : null}
                     {chosen.some((el) => el.group) ? (
-                        <DrawButton className="size-7" label="Ungroup" shortcut="Ctrl Shift G" onClick={editor.ungroup}><Ungroup className="size-4" /></DrawButton>
+                        <DrawButton className="size-7" label={tx("Ungroup")} shortcut="Ctrl Shift G" onClick={editor.ungroup}><Ungroup className="size-4" /></DrawButton>
                     ) : null}
-                    <DrawButton className="size-7" label="Send to back" shortcut="Shift [" onClick={() => editor.arrange("back")}><ArrowDownToLine className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label="Send backward" shortcut="[" onClick={() => editor.arrange("backward")}><ArrowDown className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label="Bring forward" shortcut="]" onClick={() => editor.arrange("forward")}><ArrowUp className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label="Bring to front" shortcut="Shift ]" onClick={() => editor.arrange("front")}><ArrowUpToLine className="size-4" /></DrawButton>
-                    <DrawButton className="size-7" label={locked ? "Unlock" : "Lock"} active={locked} onClick={editor.toggleLock}>
+                    <DrawButton className="size-7" label={tx("Send to back")} shortcut="Shift [" onClick={() => editor.arrange("back")}><ArrowDownToLine className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label={tx("Send backward")} shortcut="[" onClick={() => editor.arrange("backward")}><ArrowDown className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label={tx("Bring forward")} shortcut="]" onClick={() => editor.arrange("forward")}><ArrowUp className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label={tx("Bring to front")} shortcut="Shift ]" onClick={() => editor.arrange("front")}><ArrowUpToLine className="size-4" /></DrawButton>
+                    <DrawButton className="size-7" label={locked ? tx("Unlock") : tx("Lock")} active={locked} onClick={editor.toggleLock}>
                         {locked ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
                     </DrawButton>
-                    <DrawButton className="size-7" label="Duplicate" shortcut="Ctrl D" onClick={editor.duplicate}><Copy className="size-4" /></DrawButton>
-                    <DrawButton className="size-7 text-destructive hover:text-destructive" label="Delete" shortcut="Delete" disabled={locked} onClick={() => editor.remove()}>
+                    <DrawButton className="size-7" label={tx("Duplicate")} shortcut="Ctrl D" onClick={editor.duplicate}><Copy className="size-4" /></DrawButton>
+                    <DrawButton className="size-7 text-destructive hover:text-destructive" label={tx("Delete")} shortcut="Delete" disabled={locked} onClick={() => editor.remove()}>
                         <Trash2 className="size-4" />
                     </DrawButton>
                 </Section>

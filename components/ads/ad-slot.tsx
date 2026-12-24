@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AdBanner } from "@/components/ads/ad-banner";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
 import { ConsentGate, GoogleAdsGate } from "@/components/consent/consent-gate";
-import { setInPageAdVisible } from "@/lib/ads/rail-state";
+import { useAdsAllowed } from "@/hooks/use-ads-allowed";
 import { cn } from "@/lib/utils";
 
 // The site's AdSense in-feed unit. To use a dedicated unit for a placement
@@ -33,6 +33,10 @@ interface AdSlotProps {
 // always after "Accept"), are always labelled, and are meant for content
 // areas below the tool, never next to its controls.
 export function AdSlot(props: AdSlotProps) {
+    return useAdsAllowed() ? <LazySlot {...props} /> : null;
+}
+
+function LazySlot(props: AdSlotProps) {
     const boxRef = useRef<HTMLDivElement>(null);
     const [near, setNear] = useState(false);
 
@@ -64,7 +68,8 @@ function LoadedSlot({
     const Gate = source === "adsense" ? GoogleAdsGate : ConsentGate;
     return (
         <Gate>
-            <VisibleAd className={className}>
+            <aside aria-label="Advertisement" className={cn("w-full", className)}>
+                <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Advertisement</p>
                 <div style={{ minHeight }}>
                     {source === "adsense" ? (
                         <AdBanner
@@ -77,34 +82,7 @@ function LoadedSlot({
                         <AdsterraBanner onEmpty={() => setSource("none")} />
                     )}
                 </div>
-            </VisibleAd>
+            </aside>
         </Gate>
-    );
-}
-
-/** The labelled box. While it is on screen the floating banner steps aside, so it never covers an ad. */
-function VisibleAd({ className, children }: { className?: string; children: React.ReactNode }) {
-    const ref = useRef<HTMLElement>(null);
-    useEffect(() => {
-        const box = ref.current;
-        if (!box) return;
-        let visible = false;
-        const report = (next: boolean) => {
-            if (next === visible) return;
-            visible = next;
-            setInPageAdVisible(next);
-        };
-        const observer = new IntersectionObserver((entries) => report(entries[entries.length - 1].isIntersecting));
-        observer.observe(box);
-        return () => {
-            observer.disconnect();
-            report(false);
-        };
-    }, []);
-    return (
-        <aside ref={ref} aria-label="Advertisement" className={cn("w-full", className)}>
-            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Advertisement</p>
-            {children}
-        </aside>
     );
 }

@@ -14,12 +14,7 @@ export const OPT_OUT_AD_COUNTRIES: ReadonlySet<string> = new Set([
 
 /** Pages that say something about a visitor's health. Their ads wait for "Accept" in every country. */
 export const HEALTH_TOOL_PATHS: ReadonlySet<string> = new Set([
-    "/bmi-calculator",
-    "/ideal-weight-calculator",
-    "/body-fat-calculator",
-    "/calorie-calculator",
-    "/due-date-calculator",
-    "/sleep-calculator",
+    "/health-calculators",
     "/hearing-test",
 ]);
 

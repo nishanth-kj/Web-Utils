@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/diff-checker",
     title: "Diff Checker",
-    description: "Diff Checker runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Compare two texts or code files and see every added, removed and changed line, with options to ignore case and spaces. No upload. Works in your browser.",
     keywords: [
         "diff checker",
         "diff",
@@ -21,7 +21,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "DeveloperApplication",
     featureList: [
         "Find the differences between two pieces of text or code",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

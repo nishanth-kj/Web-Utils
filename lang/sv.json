@@ -15,7 +15,9 @@
       "favorite": "Favorit",
       "unfavorite": "Ta bort favorit",
       "favorites": "Favoriter",
-      "languageSearch": "Sök språk"
+      "languageSearch": "Sök språk",
+      "new": "Ny",
+      "skipToContent": "Hoppa till huvudinnehållet"
     },
     "sidebar": {
       "tools": "Verktyg",

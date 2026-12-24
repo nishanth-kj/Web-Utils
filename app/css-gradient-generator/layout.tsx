@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/css-gradient-generator",
     title: "CSS Gradient Generator",
-    description: "CSS Gradient Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Build linear, radial and conic CSS gradients with up to four colors, preview them live and copy the code. Free, no signup. Works in your browser.",
     keywords: [
         "css gradient generator",
         "css",
@@ -22,7 +22,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "UtilitiesApplication",
     featureList: [
         "Build linear, radial and conic CSS gradients with up to four colours",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

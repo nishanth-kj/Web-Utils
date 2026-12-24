@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isAdsInventoryPath, isCatalogPath, isThinCatalogPath } from "@/lib/catalog";
+import { isAdsInventoryPath, isCatalogPath, isThinCatalogPath, robotsForPath } from "@/lib/catalog";
 import { IMPLEMENTED_CATALOG_SLUGS, LISTED_TOOLS, TOOLS } from "@/lib/constants/tools";
+import { SEARCH_CATALOG_SLUGS } from "@/lib/catalog/search-pages";
+import { INDEXED_LOCALES, localeFromPathname } from "@/lib/i18n/locale-url";
 import { TOOLBOX_CATALOG } from "@/lib/catalog/categories";
+import sitemap from "@/app/sitemap";
+import { generateMetadata } from "@/app/[locale]/[[...slug]]/page";
 import { TOOL_SEO_CONTENT } from "@/lib/seo/tool-seo-content";
 
 // Google Publisher Policies: no ads on screens "without publisher-content or with low-value
@@ -26,6 +30,36 @@ describe("AdSense readiness", () => {
     it("never serves ads on Coming Soon placeholders", () => {
         const comingSoon = TOOLS.filter((tool) => tool.status !== "Available" && tool.id.startsWith("catalog-"));
         expect(comingSoon.filter((tool) => isAdsInventoryPath(tool.href)).map((tool) => tool.href)).toEqual([]);
+    });
+
+    it("keeps half-translated pages out of the sitemap, search and ads", async () => {
+        const urls = sitemap().map((entry) => entry.url);
+        expect(urls).toContain("https://webutils.site/json-formatter");
+        expect(urls).toContain("https://webutils.site/hi/json-formatter");
+        const languages = new Set(urls.map((url) => localeFromPathname(new URL(url).pathname) ?? "en"));
+        expect([...languages].sort()).toEqual([...INDEXED_LOCALES].sort());
+        const metadata = await generateMetadata({ params: Promise.resolve({ locale: "fr", slug: ["json-formatter"] }) });
+        expect(metadata.robots).toEqual({ index: false, follow: true });
+        expect(metadata.alternates?.languages).toBeUndefined();
+        expect(isAdsInventoryPath("/fr/json-formatter")).toBe(false);
+        expect(isAdsInventoryPath("/fr")).toBe(false);
+        expect(isAdsInventoryPath("/hi/json-formatter")).toBe(true);
+        expect(isAdsInventoryPath("/json-formatter")).toBe(true);
+    });
+
+    it("offers search engines only the chosen catalog tools, and shows ads only there", () => {
+        const urls = new Set(sitemap().map((entry) => entry.url));
+        const listed = TOOLBOX_CATALOG.map((entry) => `/${entry.slug}`).filter(
+            (path) => isCatalogPath(path) && urls.has(`https://webutils.site${path}`),
+        );
+        expect(listed.map((path) => path.slice(1)).sort()).toEqual([...SEARCH_CATALOG_SLUGS].sort());
+        for (const slug of SEARCH_CATALOG_SLUGS) {
+            expect(IMPLEMENTED_CATALOG_SLUGS.has(slug), slug).toBe(true);
+            expect(robotsForPath(`/${slug}`), slug).toMatchObject({ index: true });
+            expect(isAdsInventoryPath(`/${slug}`), slug).toBe(true);
+        }
+        expect(robotsForPath("/photo-effects")).toEqual({ index: false, follow: true });
+        expect(isAdsInventoryPath("/photo-effects")).toBe(false);
     });
 
     it("lists only working tools in navigation", () => {

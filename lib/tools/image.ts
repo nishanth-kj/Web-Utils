@@ -268,14 +268,6 @@ export function addLogoToImage(files: File[], fields: Record<string, string>, te
     return runCatalogTool("add-logo-to-image", { files, fields, text });
 }
 
-export function avifToJpg(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("avif-to-jpg", { files, fields, text });
-}
-
-export function avifToPng(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("avif-to-png", { files, fields, text });
-}
-
 export function batchImageConverter(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("batch-image-converter", { files, fields, text });
 }
@@ -290,10 +282,6 @@ export function thresholdImage(files: File[], fields: Record<string, string>, te
 
 export function blurImage(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("blur-image", { files, fields, text });
-}
-
-export function bmpToPng(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("bmp-to-png", { files, fields, text });
 }
 
 export function duotoneEffect(files: File[], fields: Record<string, string>, text: string) {
@@ -314,14 +302,6 @@ export function filmGrain(files: File[], fields: Record<string, string>, text: s
 
 export function gammaCorrection(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("gamma-correction", { files, fields, text });
-}
-
-export function gifToJpg(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("gif-to-jpg", { files, fields, text });
-}
-
-export function gifToPng(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("gif-to-png", { files, fields, text });
 }
 
 export function grayscaleImage(files: File[], fields: Record<string, string>, text: string) {
@@ -350,14 +330,6 @@ export function invertColors(files: File[], fields: Record<string, string>, text
 
 export function jpgToGif(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("jpg-to-gif", { files, fields, text });
-}
-
-export function jpgToPng(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("jpg-to-png", { files, fields, text });
-}
-
-export function jpgToWebp(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("jpg-to-webp", { files, fields, text });
 }
 
 export function laptopMockup(files: File[], fields: Record<string, string>, text: string) {
@@ -398,14 +370,6 @@ export function pngToGif(files: File[], fields: Record<string, string>, text: st
 
 export function pngToIco(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("png-to-ico", { files, fields, text });
-}
-
-export function pngToJpg(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("png-to-jpg", { files, fields, text });
-}
-
-export function pngToWebp(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("png-to-webp", { files, fields, text });
 }
 
 export function posterizeImage(files: File[], fields: Record<string, string>, text: string) {
@@ -454,14 +418,6 @@ export function vignetteEffect(files: File[], fields: Record<string, string>, te
 
 export function webImageOptimizer(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("web-image-optimizer", { files, fields, text });
-}
-
-export function webpToJpg(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("webp-to-jpg", { files, fields, text });
-}
-
-export function webpToPng(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("webp-to-png", { files, fields, text });
 }
 
 export function windowsWindowFrame(files: File[], fields: Record<string, string>, text: string) {

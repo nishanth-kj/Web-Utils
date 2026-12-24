@@ -9,6 +9,7 @@ import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatSql } from "@/lib/format-code";
+import { useText } from "@/components/layout/page-text";
 
 export const SAMPLE_FORMAT_QUERY = `select u.id, u.name, count(p.id) as post_count from users u left join posts p on p.user_id = u.id where u.active = 1 group by u.id, u.name order by post_count desc limit 20;`;
 
@@ -18,6 +19,7 @@ interface FormatViewProps {
 }
 
 export function FormatView({ input, onInputChange }: FormatViewProps) {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const isMobile = useIsMobile();
     const [output, setOutput] = useState("");
@@ -46,7 +48,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                 <div className={`flex flex-col h-full bg-muted/5 min-h-0 min-w-0 ${isMobile ? "border-b" : "border-r"}`}>
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10 shrink-0">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                            Source SQL
+                            {tx("Source SQL")}
                         </span>
                         <div className="flex items-center gap-1">
                             <Button
@@ -55,7 +57,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                                 onClick={handleFormat}
                                 disabled={isFormatting || !input.trim()}
                             >
-                                <Wand2 className="size-3" /> Format
+                                <Wand2 className="size-3" />{" "}{tx("Format")}
                             </Button>
                             <Button
                                 variant="ghost"
@@ -65,7 +67,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                                     onInputChange("");
                                     setOutput("");
                                 }}
-                                title="Clear"
+                                title={tx("Clear")}
                             >
                                 <Trash className="size-3.5" />
                             </Button>
@@ -106,7 +108,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                     {error && (
                         <Alert variant="destructive" className="m-3 mt-0">
                             <AlertTriangle className="size-4" />
-                            <AlertDescription>{error}</AlertDescription>
+                            <AlertDescription>{tx(error)}</AlertDescription>
                         </Alert>
                     )}
                 </div>
@@ -118,7 +120,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                 <div className="flex flex-col h-full bg-background min-h-0 min-w-0">
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/5 shrink-0">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                            Formatted Output
+                            {tx("Formatted Output")}
                         </span>
                         <Button
                             variant="ghost"
@@ -126,7 +128,7 @@ export function FormatView({ input, onInputChange }: FormatViewProps) {
                             className="size-7 text-muted-foreground hover:text-foreground"
                             onClick={handleCopy}
                             disabled={!output}
-                            title="Copy"
+                            title={tx("Copy")}
                         >
                             <Copy className="size-3.5" />
                         </Button>

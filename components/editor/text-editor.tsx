@@ -24,6 +24,7 @@ import {
 } from "@/lib/editor-tabs";
 import { clearEditorFormat, readEditorFormat, readSessionContent } from "@/hooks/use-editor";
 import { cn } from "@/lib/utils";
+import { useText } from "@/components/layout/page-text";
 
 const STORAGE_KEY = "wu-text-editor-tabs";
 
@@ -46,6 +47,7 @@ function loadTabs(): EditorTabsState {
  * plain text by default, a language per tab, and everything saved locally.
  */
 export function TextEditor() {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     // Server render and hydration show nothing in the strip; the saved tabs appear right after.
     const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
@@ -85,8 +87,8 @@ export function TextEditor() {
     const copy = () => {
         if (!tab) return;
         navigator.clipboard.writeText(tab.content).then(
-            () => toast.success("Copied to clipboard"),
-            () => toast.error("Couldn't copy: the browser blocked clipboard access."),
+            () => toast.success(tx("Copied to clipboard")),
+            () => toast.error(tx("Couldn't copy: the browser blocked clipboard access.")),
         );
     };
 
@@ -107,7 +109,7 @@ export function TextEditor() {
             {/* Tab strip + actions */}
             <div className="flex h-10 items-stretch border-b bg-muted/30">
                 <div className="flex shrink-0 items-center border-r px-1.5"><SiteMenuButton /></div>
-                <div ref={stripRef} role="tablist" aria-label="Open files" className="flex min-w-0 flex-1 items-stretch overflow-x-auto">
+                <div ref={stripRef} role="tablist" aria-label={tx("Open files")} className="flex min-w-0 flex-1 items-stretch overflow-x-auto">
                     {state?.tabs.map((t) => {
                         const isActive = t.id === state.activeId;
                         return (
@@ -132,7 +134,7 @@ export function TextEditor() {
                                     <input
                                         autoFocus
                                         defaultValue={t.name}
-                                        aria-label="Tab name"
+                                        aria-label={tx("Tab name")}
                                         onClick={(e) => e.stopPropagation()}
                                         onFocus={(e) => e.currentTarget.select()}
                                         onBlur={(e) => {
@@ -151,7 +153,7 @@ export function TextEditor() {
                                 )}
                                 <button
                                     type="button"
-                                    aria-label={`Close ${t.name}`}
+                                    aria-label={tx("Close {0}", t.name)}
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         setState((s) => s && closeTab(s, t.id));
@@ -168,8 +170,8 @@ export function TextEditor() {
                     })}
                     <button
                         type="button"
-                        aria-label="New tab"
-                        title="New tab"
+                        aria-label={tx("New tab")}
+                        title={tx("New tab")}
                         onClick={() => setState((s) => s && addTab(s))}
                         className="flex shrink-0 items-center px-2.5 text-muted-foreground transition-colors hover:text-foreground"
                     >
@@ -177,10 +179,10 @@ export function TextEditor() {
                     </button>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5 border-l px-1.5">
-                    <Button variant="ghost" size="icon" onClick={copy} className={iconButton} title="Copy" aria-label="Copy">
+                    <Button variant="ghost" size="icon" onClick={copy} className={iconButton} title={tx("Copy")} aria-label={tx("Copy")}>
                         <Copy className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={download} className={iconButton} title="Download" aria-label="Download">
+                    <Button variant="ghost" size="icon" onClick={download} className={iconButton} title={tx("Download")} aria-label={tx("Download")}>
                         <Download className="size-4" />
                     </Button>
                     <SiteButtons />
@@ -215,13 +217,13 @@ export function TextEditor() {
             {/* Status bar: per-tab language like Notepad++ */}
             <div className="flex h-7 items-center justify-between gap-4 border-t bg-muted/30 px-3 text-[11px] tabular-nums text-muted-foreground">
                 <span>
-                    Ln {cursor.line}, Col {cursor.col}
+                    {tx("Ln")}{" "}{cursor.line}{tx(", Col")}{" "}{cursor.col}
                     <span className="mx-2 opacity-40">|</span>
-                    {tab?.content.length ?? 0} characters
+                    {tab?.content.length ?? 0}{" "}{tx("characters")}
                 </span>
                 {tab ? (
                     <select
-                        aria-label="Language of this tab"
+                        aria-label={tx("Language of this tab")}
                         value={tab.language}
                         onChange={(e) => {
                             const language = e.target.value;
@@ -231,7 +233,7 @@ export function TextEditor() {
                     >
                         {EDITOR_LANGUAGES.map((lang) => (
                             <option key={lang.id} value={lang.id}>
-                                {lang.label}
+                                {tx(lang.label)}
                             </option>
                         ))}
                     </select>

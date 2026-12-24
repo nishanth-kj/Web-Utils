@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PartSymbol } from "./part-symbol";
 import { ScopeScreen } from "./scope-node";
 import { AnalogRuntimeContext, type PartNodeData } from "./runtime";
+import { useText } from "@/components/layout/page-text";
 
 const SIDES = [Position.Left, Position.Top, Position.Right, Position.Bottom];
 
@@ -106,6 +107,7 @@ function meterText(kind: "voltmeter" | "ammeter", reading: PartReading | undefin
 }
 
 function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
+    const tx = useText();
     const runtime = useContext(AnalogRuntimeContext);
     const updateNodeInternals = useUpdateNodeInternals();
     const reading = runtime?.result.readings[id];
@@ -178,8 +180,8 @@ function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
                     type="button"
                     className="nodrag absolute inset-4 cursor-pointer rounded-md hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
                     onClick={() => runtime?.toggleSwitch(id)}
-                    aria-label={data.closed ? "Open switch" : "Close switch"}
-                    title={data.closed ? "Click to open the switch" : "Click to close the switch"}
+                    aria-label={data.closed ? tx("Open switch") : tx("Close switch")}
+                    title={data.closed ? tx("Click to open the switch") : tx("Click to close the switch")}
                 />
             )}
 
@@ -200,9 +202,9 @@ function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
                         if (event.key === " " || event.key === "Enter") press(false);
                     }}
                     onBlur={() => data.closed && press(false)}
-                    aria-label="Push button: hold to press"
+                    aria-label={tx("Push button: hold to press")}
                     aria-pressed={Boolean(data.closed)}
-                    title="Hold to press"
+                    title={tx("Hold to press")}
                 />
             )}
 
@@ -212,8 +214,8 @@ function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
                         type="button"
                         className="flex size-5 items-center justify-center rounded border bg-background text-xs font-bold leading-none hover:bg-accent"
                         onClick={() => nudge(-0.1)}
-                        aria-label={`Turn ${id.toUpperCase()} down`}
-                        title="Turn down 10%"
+                        aria-label={tx("Turn {0} down", id.toUpperCase())}
+                        title={tx("Turn down 10%")}
                     >
                         −
                     </button>
@@ -221,8 +223,8 @@ function PartNodeImpl({ id, data, selected }: NodeProps<PartNodeData>) {
                         type="button"
                         className="flex size-5 items-center justify-center rounded border bg-background text-xs font-bold leading-none hover:bg-accent"
                         onClick={() => nudge(0.1)}
-                        aria-label={`Turn ${id.toUpperCase()} up`}
-                        title="Turn up 10%"
+                        aria-label={tx("Turn {0} up", id.toUpperCase())}
+                        title={tx("Turn up 10%")}
                     >
                         +
                     </button>

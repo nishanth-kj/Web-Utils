@@ -15,7 +15,9 @@
       "favorite": "Αγαπημένο",
       "unfavorite": "Αφαίρεση",
       "favorites": "Αγαπημένα",
-      "languageSearch": "Αναζήτηση γλωσσών"
+      "languageSearch": "Αναζήτηση γλωσσών",
+      "new": "Νέο",
+      "skipToContent": "Μετάβαση στο κύριο περιεχόμενο"
     },
     "sidebar": {
       "tools": "Εργαλεία",

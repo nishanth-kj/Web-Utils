@@ -15,7 +15,9 @@
       "favorite": "Favorit",
       "unfavorite": "Fjern favorit",
       "favorites": "Favoritter",
-      "languageSearch": "Søg sprog"
+      "languageSearch": "Søg sprog",
+      "new": "Ny",
+      "skipToContent": "Gå til hovedindhold"
     },
     "sidebar": {
       "tools": "Værktøjer",

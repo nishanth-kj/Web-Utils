@@ -23,6 +23,7 @@ import {
     statusTone,
     toCurl,
 } from "@/lib/api-client";
+import { useText } from "@/components/layout/page-text";
 
 interface ApiResponse {
     status: number;
@@ -74,6 +75,7 @@ function KeyValueEditor({
     onChange: (rows: KeyValue[]) => void;
     keyPlaceholder: string;
 }) {
+    const tx = useText();
     const update = (i: number, patch: Partial<KeyValue>) => {
         const next = rows.map((r, j) => (j === i ? { ...r, ...patch } : r));
         // Always keep one blank row at the end to type into.
@@ -93,7 +95,7 @@ function KeyValueEditor({
                     <Checkbox
                         checked={row.enabled}
                         onCheckedChange={(v) => update(i, { enabled: v === true })}
-                        aria-label={`Include row ${i + 1}`}
+                        aria-label={tx("Include row {0}", i + 1)}
                     />
                     <Input
                         value={row.key}
@@ -104,18 +106,18 @@ function KeyValueEditor({
                     />
                     <Input
                         value={row.value}
-                        placeholder="Value"
+                        placeholder={tx("Value")}
                         onChange={(e) => update(i, { value: e.target.value })}
                         className="h-9 font-mono text-xs"
-                        aria-label={`Value ${i + 1}`}
+                        aria-label={tx("Value {0}", i + 1)}
                     />
-                    <Button variant="ghost" size="icon" className="size-9 shrink-0" onClick={() => remove(i)} aria-label={`Remove row ${i + 1}`}>
+                    <Button variant="ghost" size="icon" className="size-9 shrink-0" onClick={() => remove(i)} aria-label={tx("Remove row {0}", i + 1)}>
                         <Trash2 className="size-4" />
                     </Button>
                 </div>
             ))}
             <Button variant="outline" size="sm" className="gap-1" onClick={() => onChange([...rows, emptyRow()])}>
-                <Plus className="size-3" /> Add row
+                <Plus className="size-3" />{" "}{tx("Add row")}
             </Button>
         </div>
     );
@@ -133,6 +135,7 @@ function useCopy() {
 }
 
 export function ApiClientPage() {
+    const tx = useText();
     const [req, setReq] = useState<ApiRequest>(DEFAULT_REQUEST);
     const [response, setResponse] = useState<ApiResponse | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -243,12 +246,11 @@ export function ApiClientPage() {
             <div className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 md:p-6">
                 <header className="space-y-1">
                     <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight md:text-3xl">
-                        <Waypoints className="size-7 text-primary" /> API Client
+                        <Waypoints className="size-7 text-primary" />{" "}{tx("API Client")}
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Send GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS requests straight from your browser and inspect the
-                        response. Nothing goes through a proxy. Press <kbd className="rounded border px-1 text-xs">Ctrl</kbd>+
-                        <kbd className="rounded border px-1 text-xs">Enter</kbd> to send.
+                        {tx("Send GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS requests straight from your browser and inspect the response. Nothing goes through a proxy. Press")}{" "}<kbd className="rounded border px-1 text-xs">Ctrl</kbd>+
+                        <kbd className="rounded border px-1 text-xs">Enter</kbd>{" "}{tx("to send.")}
                     </p>
                 </header>
 
@@ -260,7 +262,7 @@ export function ApiClientPage() {
                     }}
                 >
                     <Select value={req.method} onValueChange={(v) => patch({ method: v as HttpMethod })}>
-                        <SelectTrigger className={cn("h-11 w-full font-mono font-bold sm:w-32", METHOD_COLORS[req.method])} aria-label="HTTP method">
+                        <SelectTrigger className={cn("h-11 w-full font-mono font-bold sm:w-32", METHOD_COLORS[req.method])} aria-label={tx("HTTP method")}>
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -277,53 +279,53 @@ export function ApiClientPage() {
                         onPaste={onUrlPaste}
                         placeholder="https://api.example.com/resource"
                         className="h-11 flex-1 font-mono text-sm"
-                        aria-label="Request URL"
+                        aria-label={tx("Request URL")}
                         spellCheck={false}
                     />
                     {loading ? (
                         <Button type="button" variant="secondary" className="h-11 gap-2 px-6" onClick={() => abortRef.current?.abort()}>
-                            <Square className="size-4" /> Cancel
+                            <Square className="size-4" />{" "}{tx("Cancel")}
                         </Button>
                     ) : (
                         <Button type="submit" className="h-11 gap-2 px-6 font-bold">
-                            <Send className="size-4" /> Send
+                            <Send className="size-4" />{" "}{tx("Send")}
                         </Button>
                     )}
                 </form>
 
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <section aria-label="Request" className="min-w-0 rounded-xl border bg-card p-4">
+                    <section aria-label={tx("Request")} className="min-w-0 rounded-xl border bg-card p-4">
                         <Tabs defaultValue="params">
                             <TabsList className="w-full justify-start overflow-x-auto">
-                                <TabsTrigger value="params">Params</TabsTrigger>
-                                <TabsTrigger value="headers">Headers</TabsTrigger>
-                                <TabsTrigger value="body">Body</TabsTrigger>
+                                <TabsTrigger value="params">{tx("Params")}</TabsTrigger>
+                                <TabsTrigger value="headers">{tx("Headers")}</TabsTrigger>
+                                <TabsTrigger value="body">{tx("Body")}</TabsTrigger>
                                 <TabsTrigger value="curl">cURL</TabsTrigger>
                                 <TabsTrigger value="history" className="gap-1">
-                                    <History className="size-3" /> History
+                                    <History className="size-3" />{" "}{tx("History")}
                                 </TabsTrigger>
                             </TabsList>
                             <TabsContent value="params" className="pt-3">
-                                <KeyValueEditor rows={req.params} onChange={(params) => patch({ params })} keyPlaceholder="Query param" />
+                                <KeyValueEditor rows={req.params} onChange={(params) => patch({ params })} keyPlaceholder={tx("Query param")} />
                             </TabsContent>
                             <TabsContent value="headers" className="pt-3">
-                                <KeyValueEditor rows={req.headers} onChange={(headers) => patch({ headers })} keyPlaceholder="Header" />
+                                <KeyValueEditor rows={req.headers} onChange={(headers) => patch({ headers })} keyPlaceholder={tx("Header")} />
                             </TabsContent>
                             <TabsContent value="body" className="space-y-3 pt-3">
                                 {!bodyAllowed && (
                                     <p className="rounded-md bg-muted p-2 text-xs text-muted-foreground">
-                                        {req.method} requests don&apos;t send a body. Switch the method to POST, PUT, PATCH or DELETE.
+                                        {req.method}{" "}{tx("requests don't send a body. Switch the method to POST, PUT, PATCH or DELETE.")}
                                     </p>
                                 )}
                                 <Select value={req.bodyType} onValueChange={(v) => patch({ bodyType: v as BodyType })} disabled={!bodyAllowed}>
-                                    <SelectTrigger className="h-9 w-48" aria-label="Body type">
+                                    <SelectTrigger className="h-9 w-48" aria-label={tx("Body type")}>
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="none">No body</SelectItem>
-                                        <SelectItem value="json">JSON</SelectItem>
-                                        <SelectItem value="text">Plain text</SelectItem>
-                                        <SelectItem value="form">Form (key=value per line)</SelectItem>
+                                        <SelectItem value="none">{tx("No body")}</SelectItem>
+                                        <SelectItem value="json">{tx("JSON")}</SelectItem>
+                                        <SelectItem value="text">{tx("Plain text")}</SelectItem>
+                                        <SelectItem value="form">{tx("Form (key=value per line)")}</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 {req.bodyType !== "none" && (
@@ -333,7 +335,7 @@ export function ApiClientPage() {
                                         disabled={!bodyAllowed}
                                         className="min-h-48 font-mono text-xs"
                                         spellCheck={false}
-                                        aria-label="Request body"
+                                        aria-label={tx("Request body")}
                                     />
                                 )}
                             </TabsContent>
@@ -342,12 +344,12 @@ export function ApiClientPage() {
                                     {curl || "Enter a valid URL to see the cURL command."}
                                 </pre>
                                 <Button variant="outline" size="sm" className="gap-1" disabled={!curl} onClick={() => copy("curl", curl)}>
-                                    {copied === "curl" ? <Check className="size-3" /> : <Copy className="size-3" />} Copy cURL
+                                    {copied === "curl" ? <Check className="size-3" /> : <Copy className="size-3" />}{" "}{tx("Copy cURL")}
                                 </Button>
                             </TabsContent>
                             <TabsContent value="history" className="pt-3">
                                 {history.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">Requests you send are listed here. They are stored only in this browser.</p>
+                                    <p className="text-sm text-muted-foreground">{tx("Requests you send are listed here. They are stored only in this browser.")}</p>
                                 ) : (
                                     <ul className="divide-y rounded-md border">
                                         {history.map((h, i) => (
@@ -374,23 +376,23 @@ export function ApiClientPage() {
                                             localStorage.removeItem(HISTORY_KEY);
                                         }}
                                     >
-                                        <Trash2 className="size-3" /> Clear history
+                                        <Trash2 className="size-3" />{" "}{tx("Clear history")}
                                     </Button>
                                 )}
                             </TabsContent>
                         </Tabs>
                     </section>
 
-                    <section aria-label="Response" aria-live="polite" className="min-w-0 rounded-xl border bg-card p-4">
+                    <section aria-label={tx("Response")} aria-live="polite" className="min-w-0 rounded-xl border bg-card p-4">
                         {loading && (
                             <div className="flex h-40 items-center justify-center gap-2 text-sm text-muted-foreground">
-                                <Loader2 className="size-4 animate-spin" /> Waiting for the response…
+                                <Loader2 className="size-4 animate-spin" />{" "}{tx("Waiting for the response…")}
                             </div>
                         )}
-                        {!loading && error && <p className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
+                        {!loading && error && <p className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{tx(error)}</p>}
                         {!loading && !error && !response && (
                             <p className="flex h-40 items-center justify-center text-center text-sm text-muted-foreground">
-                                Press Send to see the status, timing, headers and body here.
+                                {tx("Press Send to see the status, timing, headers and body here.")}
                             </p>
                         )}
                         {!loading && response && (
@@ -404,15 +406,15 @@ export function ApiClientPage() {
                                 </div>
                                 <Tabs defaultValue="body">
                                     <TabsList>
-                                        <TabsTrigger value="body">Body</TabsTrigger>
-                                        <TabsTrigger value="headers">Headers ({response.headers.length})</TabsTrigger>
+                                        <TabsTrigger value="body">{tx("Body")}</TabsTrigger>
+                                        <TabsTrigger value="headers">{tx("Headers (")}{response.headers.length})</TabsTrigger>
                                     </TabsList>
                                     <TabsContent value="body" className="space-y-2 pt-3">
                                         <pre className="max-h-[28rem] overflow-auto rounded-md bg-muted p-3 font-mono text-xs whitespace-pre-wrap break-all">
                                             {response.body || "(empty body)"}
                                         </pre>
                                         <Button variant="outline" size="sm" className="gap-1" onClick={() => copy("body", response.body)}>
-                                            {copied === "body" ? <Check className="size-3" /> : <Copy className="size-3" />} Copy body
+                                            {copied === "body" ? <Check className="size-3" /> : <Copy className="size-3" />}{" "}{tx("Copy body")}
                                         </Button>
                                     </TabsContent>
                                     <TabsContent value="headers" className="pt-3">
@@ -427,7 +429,7 @@ export function ApiClientPage() {
                                             </tbody>
                                         </table>
                                         <p className="mt-2 text-xs text-muted-foreground">
-                                            Browsers only expose headers the server lists in Access-Control-Expose-Headers.
+                                            {tx("Browsers only expose headers the server lists in Access-Control-Expose-Headers.")}
                                         </p>
                                     </TabsContent>
                                 </Tabs>

@@ -15,7 +15,9 @@
       "favorite": "பிடித்தது",
       "unfavorite": "பிடித்ததிலிருந்து நீக்கு",
       "favorites": "பிடித்தவை",
-      "languageSearch": "மொழிகளைத் தேடு"
+      "languageSearch": "மொழிகளைத் தேடு",
+      "new": "புதியது",
+      "skipToContent": "முதன்மை உள்ளடக்கத்திற்குச் செல்"
     },
     "sidebar": {
       "tools": "கருவிகள்",

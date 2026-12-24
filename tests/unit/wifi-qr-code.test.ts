@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import {
     MAX_SSID_UTF8_BYTES,
     buildWifiQrPayload,
@@ -160,7 +160,7 @@ describe("wifi qr code generator", () => {
             }),
         ).rejects.toThrow(/8–63 characters/);
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("wifi-qr-code")).toBe(true);
-        expect(isThinCatalogPath("/wifi-qr-code")).toBe(false);
+        expect(suiteForTool("wifi-qr-code")?.slug).toBe("code-and-id-validators");
+        expect(isThinCatalogPath("/code-and-id-validators")).toBe(false);
     });
 });

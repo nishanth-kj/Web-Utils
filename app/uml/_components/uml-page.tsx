@@ -19,6 +19,7 @@ import { svgToDataUrl } from "@/lib/preview-document";
 import { diagramToPng, renderUml, type UmlDiagram } from "@/lib/uml/render";
 import { DEFAULT_UML_SOURCE, UML_SAMPLES, type UmlSample } from "@/lib/uml/samples";
 import { ZoomablePreview } from "@/app/uml/_components/zoomable-preview";
+import { useText } from "@/components/layout/page-text";
 
 const STORAGE_KEY = "web-uml-source";
 const RENDER_DELAY_MS = 250;
@@ -35,6 +36,7 @@ function downloadBlob(blob: Blob, fileName: string) {
 }
 
 export function UmlPage() {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const isDark = resolvedTheme === "dark";
     const isMobile = useIsMobile();
@@ -82,7 +84,7 @@ export function UmlPage() {
         setSource(sample.source);
         // Never silently drop the user's own diagram.
         if (previous.trim() && !UML_SAMPLES.some((s) => s.source === previous)) {
-            toast(`Loaded the ${sample.label.toLowerCase()} example`, {
+            toast(tx("Loaded the {0} example", sample.label.toLowerCase()), {
                 action: { label: "Undo", onClick: () => setSource(previous) },
             });
         }
@@ -90,8 +92,8 @@ export function UmlPage() {
 
     const handleCopy = () => {
         navigator.clipboard.writeText(source).then(
-            () => toast.success("Copied the diagram source"),
-            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+            () => toast.success(tx("Copied the diagram source")),
+            () => toast.error(tx("Couldn't copy: the browser blocked clipboard access."))
         );
     };
 
@@ -104,7 +106,7 @@ export function UmlPage() {
         try {
             downloadBlob(await diagramToPng(diagram, isDark ? "#0a0a0a" : "#ffffff"), "diagram.png");
         } catch {
-            toast.error("Couldn't export a PNG in this browser. Download the SVG instead.");
+            toast.error(tx("Couldn't export a PNG in this browser. Download the SVG instead."));
         }
     };
 
@@ -116,7 +118,7 @@ export function UmlPage() {
                     <div className="rounded-md bg-primary/10 p-1.5">
                         <Workflow className="size-4 text-primary" />
                     </div>
-                    <h1 className="text-xs font-black uppercase tracking-widest text-foreground">UML Diagram Editor</h1>
+                    <h1 className="text-xs font-black uppercase tracking-widest text-foreground">{tx("UML Diagram Editor")}</h1>
                 </div>
 
                 <SiteButtons className="order-1 ml-0 lg:order-last" />
@@ -124,25 +126,25 @@ export function UmlPage() {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold">
-                                Examples <ChevronDown className="size-3.5" />
+                                {tx("Examples")}{" "}<ChevronDown className="size-3.5" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             {UML_SAMPLES.map((sample) => (
                                 <DropdownMenuItem key={sample.id} onClick={() => loadSample(sample)} className="text-xs">
-                                    {sample.label}
+                                    {tx(sample.label)}
                                 </DropdownMenuItem>
                             ))}
                         </DropdownMenuContent>
                     </DropdownMenu>
                     <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleCopy}>
-                        <Copy className="size-3.5" /> Copy
+                        <Copy className="size-3.5" />{" "}{tx("Copy")}
                     </Button>
                     <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleDownloadSvg} disabled={!diagram}>
-                        <Download className="size-3.5" /> SVG
+                        <Download className="size-3.5" />{" "}{tx("SVG")}
                     </Button>
                     <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleDownloadPng} disabled={!diagram}>
-                        <FileImage className="size-3.5" /> PNG
+                        <FileImage className="size-3.5" />{" "}{tx("PNG")}
                     </Button>
                 </div>
             </div>
@@ -173,7 +175,7 @@ export function UmlPage() {
                     <ResizablePanel defaultSize={60} minSize={20} className="min-h-0 min-w-0">
                         <div className="flex h-full flex-col">
                             {error && (
-                                <div role="alert" aria-label="Diagram syntax error" className="flex max-h-40 shrink-0 gap-2 overflow-auto border-b border-destructive/30 bg-destructive/5 px-4 py-3 text-destructive">
+                                <div role="alert" aria-label={tx("Diagram syntax error")} className="flex max-h-40 shrink-0 gap-2 overflow-auto border-b border-destructive/30 bg-destructive/5 px-4 py-3 text-destructive">
                                     <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                                     <pre className="whitespace-pre-wrap break-words font-mono text-xs">{error}</pre>
                                 </div>
@@ -184,13 +186,13 @@ export function UmlPage() {
                                         src={imageSrc}
                                         width={diagram.width}
                                         height={diagram.height}
-                                        alt="Rendered UML diagram"
+                                        alt={tx("Rendered UML diagram")}
                                         dimmed={Boolean(error)}
                                     />
                                 ) : (
                                     !error && (
                                         <p role="status" className="p-6 text-sm text-muted-foreground">
-                                            Rendering diagram…
+                                            {tx("Rendering diagram…")}
                                         </p>
                                     )
                                 )}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Upload } from "lucide-react";
+import { useText } from "@/components/layout/page-text";
 import { Button } from "@/components/ui/button";
 import { formatBytes } from "@/lib/files";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ export function FileDropZone({
     accept,
     label,
     description,
-    chooseLabel = "Choose file",
+    chooseLabel,
     icon,
     warnBytes,
     multiple = false,
@@ -31,6 +32,7 @@ export function FileDropZone({
     onFile,
     onFiles,
 }: FileDropZoneProps) {
+    const tx = useText();
     const [isDragging, setIsDragging] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -85,7 +87,7 @@ export function FileDropZone({
                 <p className="text-sm font-semibold text-foreground">{label}</p>
                 <p className="text-xs text-muted-foreground">{description}</p>
                 <Button size="sm" className="mt-1 gap-1.5" type="button">
-                    <Upload className="size-3.5" /> {chooseLabel}
+                    <Upload className="size-3.5" /> {chooseLabel ?? tx("Choose file")}
                 </Button>
                 <input
                     ref={inputRef}

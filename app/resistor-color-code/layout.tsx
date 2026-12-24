@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/resistor-color-code",
     title: "Resistor Color Code",
-    description: "Resistor Color Code runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Read a 4-band or 5-band resistor: choose the band colors to get its resistance, tolerance and allowed range. Free, no signup. Works in your browser.",
     keywords: [
         "resistor color code",
         "resistor",
@@ -22,7 +22,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "UtilitiesApplication",
     featureList: [
         "Find a resistor's value and tolerance from its colour bands",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

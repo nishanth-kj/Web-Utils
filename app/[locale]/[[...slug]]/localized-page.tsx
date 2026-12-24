@@ -1,9 +1,12 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { absoluteUrl, isLocalizedPath, pathForLocale } from "@/lib/i18n/locale-url";
-import { pageSeo } from "@/lib/i18n/page-seo";
+import { isIndexablePath, pageSeo } from "@/lib/i18n/page-seo";
 import { FORMAT_ROUTES, type Format } from "@/lib/constants/formats";
 import { FormatToolPage } from "@/components/format-tool/format-tool";
+import { PageTextProvider } from "@/components/layout/page-text";
+import { pageText, uiPhrases } from "@/lib/i18n/page-text";
+import { translatePage } from "./translate-page";
 
 const ROUTE_FORMATS: Record<string, Format> = Object.fromEntries(
     Object.entries(FORMAT_ROUTES).map(([format, route]) => [route, format as Format]),
@@ -28,10 +31,17 @@ export function LocalizedJsonLd({ path, locale }: { path: string; locale: Locale
     );
 }
 
-export async function renderLocalizedPage(path: string, locale: Locale): Promise<React.ReactNode> {
+export async function renderLocalizedPage(path: string, locale: Locale): Promise<ReactNode> {
+    const text = pageText(locale);
+    const phrases = uiPhrases(locale, path);
+    const translated = (page: ReactNode) =>
+        text && phrases ? <PageTextProvider phrases={phrases}>{translatePage(page, locale, text)}</PageTextProvider> : page;
+
     const format = ROUTE_FORMATS[path];
     if (format) {
-        return <FormatToolPage format={format} heading={pageSeo(path, locale).title} />;
+        const heading = pageSeo(path, locale).title;
+        // Called, not rendered, so that its markup can be translated.
+        return text ? translated(FormatToolPage({ format, heading })) : <FormatToolPage format={format} heading={heading} />;
     }
 
     if (!isLocalizedPath(path)) return null;
@@ -41,5 +51,7 @@ export async function renderLocalizedPage(path: string, locale: Locale): Promise
         ? await import(`@/app/${slug}/page`)
         : await import("@/app/page-client")) as { default: ComponentType };
 
-    return <Page />;
+    // Indexed pages are plain markup. Home, settings and the like are client components, which translate themselves.
+    if (!text || !slug || !isIndexablePath(path)) return translated(<Page />);
+    return translated((Page as () => ReactNode)());
 }

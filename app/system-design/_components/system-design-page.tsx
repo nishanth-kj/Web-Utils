@@ -74,6 +74,7 @@ import {
     parseDiagram,
     serializeDiagram,
 } from "@/lib/system-design";
+import { useText } from "@/components/layout/page-text";
 
 const ICONS: Record<ComponentKind, LucideIcon> = {
     client: Monitor,
@@ -111,6 +112,7 @@ interface NodeData {
 const HANDLE = "!size-2.5 !border-2 !border-background !bg-muted-foreground opacity-0 transition-opacity group-hover:opacity-100";
 
 const ComponentNode = memo(function ComponentNode({ data, selected }: NodeProps<NodeData>) {
+    const tx = useText();
     const Icon = ICONS[data.kind];
     return (
         <div
@@ -124,8 +126,8 @@ const ComponentNode = memo(function ComponentNode({ data, selected }: NodeProps<
                 <Icon className="size-5" />
             </span>
             <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold">{data.label}</span>
-                <span className="block truncate text-[11px] text-muted-foreground">{COMPONENT_KINDS[data.kind].label}</span>
+                <span className="block truncate text-sm font-semibold">{tx(data.label)}</span>
+                <span className="block truncate text-[11px] text-muted-foreground">{tx(COMPONENT_KINDS[data.kind].label)}</span>
             </span>
             {/* Loose connection mode: every handle can start or end a connection. */}
             <Handle id="t" type="source" position={Position.Top} className={HANDLE} />
@@ -195,6 +197,7 @@ export function SystemDesignPage() {
 }
 
 function SystemDesignInner() {
+    const tx = useText();
     const [nodes, setNodes, onNodesChange] = useNodesState<NodeData>([]);
     const [edges, setEdges, onEdgesChange] = useEdgesState([]);
     const [loaded, setLoaded] = useState(false);
@@ -282,9 +285,9 @@ function SystemDesignInner() {
     const importFile = async (file: File) => {
         try {
             load(parseDiagram(await file.text()));
-            toast.success(`Opened ${file.name}`);
+            toast.success(tx("Opened {0}", file.name));
         } catch (e) {
-            toast.error((e as Error).message);
+            toast.error(tx((e as Error).message));
         }
     };
 
@@ -298,24 +301,24 @@ function SystemDesignInner() {
             <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
                 <SiteMenuButton />
                 <h1 className="mr-2 flex items-center gap-2 text-base font-bold">
-                    <Workflow className="size-5" /> System Design
+                    <Workflow className="size-5" />{" "}{tx("System Design")}
                 </h1>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="sm" className="gap-1"><LayoutTemplate className="size-4" /> Templates</Button>
+                        <Button variant="outline" size="sm" className="gap-1"><LayoutTemplate className="size-4" />{" "}{tx("Templates")}</Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-80">
                         {TEMPLATES.map((t) => (
                             <DropdownMenuItem key={t.id} onSelect={() => load(t.diagram)} className="flex-col items-start gap-0.5">
-                                <span className="font-semibold">{t.label}</span>
-                                <span className="text-xs text-muted-foreground">{t.description}</span>
+                                <span className="font-semibold">{tx(t.label)}</span>
+                                <span className="text-xs text-muted-foreground">{tx(t.description)}</span>
                             </DropdownMenuItem>
                         ))}
-                        <DropdownMenuItem onSelect={() => load({ nodes: [], edges: [] })}>Blank canvas</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => load({ nodes: [], edges: [] })}>{tx("Blank canvas")}</DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
                 <Button variant="outline" size="sm" className="gap-1" onClick={() => fileRef.current?.click()}>
-                    <FolderOpen className="size-4" /> Open
+                    <FolderOpen className="size-4" />{" "}{tx("Open")}
                 </Button>
                 <input
                     ref={fileRef}
@@ -329,22 +332,22 @@ function SystemDesignInner() {
                     }}
                 />
                 <Button variant="outline" size="sm" className="gap-1" onClick={() => downloadText("system-design.json", serializeDiagram(fromFlow(nodes, edges)), "application/json")}>
-                    <FileJson className="size-4" /> Save JSON
+                    <FileJson className="size-4" />{" "}{tx("Save JSON")}
                 </Button>
                 <Button size="sm" className="gap-1" onClick={exportSvg} disabled={nodes.length === 0}>
-                    <Download className="size-4" /> Export SVG
+                    <Download className="size-4" />{" "}{tx("Export SVG")}
                 </Button>
-                <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground 2xl:inline" title="Drag components onto the canvas, drag between the edges of two boxes to connect them, Delete removes the selection">
-                    Drag components onto the canvas · drag between edges of two boxes to connect · Delete removes the selection
+                <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground 2xl:inline" title={tx("Drag components onto the canvas, drag between the edges of two boxes to connect them, Delete removes the selection")}>
+                    {tx("Drag components onto the canvas · drag between edges of two boxes to connect · Delete removes the selection")}
                 </span>
                 <SiteButtons />
             </div>
 
             <div className="flex min-h-0 flex-1">
-                <aside className="hidden w-52 shrink-0 overflow-y-auto border-r p-2 custom-scrollbar sm:block" aria-label="Components">
+                <aside className="hidden w-52 shrink-0 overflow-y-auto border-r p-2 custom-scrollbar sm:block" aria-label={tx("Components")}>
                     {palette.map(({ group, kinds }) => (
                         <div key={group} className="mb-3">
-                            <p className="px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{group}</p>
+                            <p className="px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{tx(group)}</p>
                             {kinds.map((k) => {
                                 const Icon = ICONS[k];
                                 return (
@@ -357,10 +360,10 @@ function SystemDesignInner() {
                                             e.dataTransfer.effectAllowed = "move";
                                         }}
                                         onClick={() => addComponent(k)}
-                                        title={COMPONENT_KINDS[k].hint}
+                                        title={tx(COMPONENT_KINDS[k].hint)}
                                         className="flex w-full cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted active:cursor-grabbing"
                                     >
-                                        <Icon className="size-4 text-muted-foreground" /> {COMPONENT_KINDS[k].label}
+                                        <Icon className="size-4 text-muted-foreground" /> {tx(COMPONENT_KINDS[k].label)}
                                     </button>
                                 );
                             })}
@@ -399,12 +402,12 @@ function SystemDesignInner() {
                     >
                         <Background gap={16} size={1} />
                         <Controls showInteractive={false} />
-                        <MiniMap pannable zoomable className="!hidden md:!block" />
+                        <MiniMap ariaLabel={tx("Diagram overview")} pannable zoomable className="!hidden md:!block" />
                     </ReactFlow>
 
                     {nodes.length === 0 && loaded && (
                         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-muted-foreground">
-                            Drag a component from the left, or pick a template to start from.
+                            {tx("Drag a component from the left, or pick a template to start from.")}
                         </div>
                     )}
 
@@ -412,27 +415,27 @@ function SystemDesignInner() {
                         <div className="absolute right-3 top-3 z-10 w-64 space-y-3 rounded-lg border bg-card p-3 shadow-lg">
                             {selectedNode && (
                                 <>
-                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{COMPONENT_KINDS[selectedNode.data.kind].label}</p>
+                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx(COMPONENT_KINDS[selectedNode.data.kind].label)}</p>
                                     <label className="block space-y-1 text-xs font-semibold">
-                                        Name
+                                        {tx("Name")}
                                         <Input value={selectedNode.data.label} onChange={(e) => updateNode(selectedNode.id, { label: e.target.value })} className="h-8" />
                                     </label>
                                 </>
                             )}
                             {!selectedNode && selectedEdge && (
                                 <>
-                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Connection</p>
+                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Connection")}</p>
                                     <label className="block space-y-1 text-xs font-semibold">
-                                        Label
+                                        {tx("Label")}
                                         <Input
                                             value={typeof selectedEdge.label === "string" ? selectedEdge.label : ""}
                                             onChange={(e) => updateEdge(selectedEdge.id, e.target.value, !!selectedEdge.data?.async)}
-                                            placeholder="e.g. HTTPS, writes, events"
+                                            placeholder={tx("e.g. HTTPS, writes, events")}
                                             className="h-8"
                                         />
                                     </label>
                                     <label className="flex items-center justify-between text-xs font-semibold">
-                                        Asynchronous (dashed)
+                                        {tx("Asynchronous (dashed)")}
                                         <Switch
                                             checked={!!selectedEdge.data?.async}
                                             onCheckedChange={(v) => updateEdge(selectedEdge.id, typeof selectedEdge.label === "string" ? selectedEdge.label : "", v)}
@@ -441,7 +444,7 @@ function SystemDesignInner() {
                                 </>
                             )}
                             <Button variant="outline" size="sm" className="w-full gap-1 text-destructive" onClick={deleteSelected}>
-                                <Trash2 className="size-4" /> Delete
+                                <Trash2 className="size-4" />{" "}{tx("Delete")}
                             </Button>
                         </div>
                     )}

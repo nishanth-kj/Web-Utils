@@ -15,7 +15,9 @@
       "favorite": "Oblíbené",
       "unfavorite": "Odebrat z oblíbených",
       "favorites": "Oblíbené",
-      "languageSearch": "Hledat jazyky"
+      "languageSearch": "Hledat jazyky",
+      "new": "Nové",
+      "skipToContent": "Přejít na hlavní obsah"
     },
     "sidebar": {
       "tools": "Nástroje",

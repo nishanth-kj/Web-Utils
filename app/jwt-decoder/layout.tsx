@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/jwt-decoder",
     title: "JWT Decoder",
-    description: "JWT Decoder runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Read a JSON Web Token's header, claims and expiry time without sending the token to a server. Works in your browser.",
     keywords: [
         "jwt decoder",
         "jwt",
@@ -21,7 +21,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "DeveloperApplication",
     featureList: [
         "Decode a JSON Web Token's header and payload without sending it anywhere",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

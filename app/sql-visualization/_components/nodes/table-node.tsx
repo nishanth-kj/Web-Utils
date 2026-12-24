@@ -16,6 +16,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useText } from "@/components/layout/page-text";
 
 export type TableNodeData = {
     table: ParsedTable;
@@ -25,6 +26,7 @@ export type TableNodeData = {
 };
 
 function TableNodeImpl({ data }: NodeProps<TableNodeData>) {
+    const tx = useText();
     const { table, onAddColumn, onDropColumn, onDropTable } = data;
 
     return (
@@ -42,21 +44,21 @@ function TableNodeImpl({ data }: NodeProps<TableNodeData>) {
                         <button
                             type="button"
                             className="nodrag shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
-                            title="Drop table"
+                            title={tx("Drop table")}
                         >
                             <X className="size-3.5" />
                         </button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
-                            <AlertDialogTitle>Drop table &quot;{table.name}&quot;?</AlertDialogTitle>
+                            <AlertDialogTitle>{tx("Drop table \"")}{table.name}&quot;?</AlertDialogTitle>
                             <AlertDialogDescription>
-                                This removes it — and any foreign keys pointing to it — from the DDL.
+                                {tx("This removes it — and any foreign keys pointing to it — from the DDL.")}
                             </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => onDropTable(table.name)}>Drop table</AlertDialogAction>
+                            <AlertDialogCancel>{tx("Cancel")}</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => onDropTable(table.name)}>{tx("Drop table")}</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
                 </AlertDialog>
@@ -65,7 +67,7 @@ function TableNodeImpl({ data }: NodeProps<TableNodeData>) {
             <div>
                 {table.columns.length === 0 && (
                     <div className="h-7 flex items-center px-3 text-[10px] text-muted-foreground italic">
-                        No columns
+                        {tx("No columns")}
                     </div>
                 )}
                 {table.columns.map((column) => (
@@ -95,7 +97,7 @@ function TableNodeImpl({ data }: NodeProps<TableNodeData>) {
                             <button
                                 type="button"
                                 className="nodrag rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover/row:opacity-100"
-                                title="Drop column"
+                                title={tx("Drop column")}
                                 onClick={() => onDropColumn(table.name, column.name)}
                             >
                                 <X className="size-3" />
@@ -117,7 +119,7 @@ function TableNodeImpl({ data }: NodeProps<TableNodeData>) {
                 className="nodrag flex h-7 w-full items-center justify-center gap-1.5 border-t border-border/50 text-[10px] font-bold uppercase tracking-wide text-muted-foreground hover:bg-accent hover:text-foreground"
                 onClick={() => onAddColumn(table.name)}
             >
-                <Plus className="size-3" /> Add Column
+                <Plus className="size-3" />{" "}{tx("Add Column")}
             </button>
         </div>
     );

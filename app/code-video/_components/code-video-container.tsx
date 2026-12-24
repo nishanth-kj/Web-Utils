@@ -16,6 +16,7 @@ import { getTheme, getBackground } from "./themes";
 import { buildRenderModel, renderFrame, FontInfo } from "./renderer";
 import { exportVideo, exportPng, downloadBlob, ExportCancelledError, supportsWebCodecs } from "./use-video-export";
 import { SettingsPanel } from "./settings-panel";
+import { useText } from "@/components/layout/page-text";
 
 const MONACO_LANGUAGE_MAP: Record<string, string> = {
     markup: "html",
@@ -54,6 +55,7 @@ function withExtension(fileName: string, ext: string) {
 }
 
 export function CodeVideoContainer({ fontClassName }: { fontClassName: string }) {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const [settings, setSettings] = useLocalStorage<PersistedSettings>("codeVideoSettings", DEFAULT_SETTINGS);
     const [code, setCode] = useState(DEFAULT_CONFIG.code);
@@ -184,16 +186,16 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
             });
             downloadBlob(blob, withExtension(config.fileName, extension));
             if (usedFallback) {
-                toast.info("Exported as real-time WebM — this browser doesn't support the fast WebCodecs encoder at these settings.");
+                toast.info(tx("Exported as real-time WebM — this browser doesn't support the fast WebCodecs encoder at these settings."));
             } else {
-                toast.success("Video exported.");
+                toast.success(tx("Video exported."));
             }
         } catch (e) {
             if (e instanceof ExportCancelledError) {
-                toast.info("Export cancelled.");
+                toast.info(tx("Export cancelled."));
             } else {
                 console.error(e);
-                toast.error("Export failed — try a lower resolution or frame rate.");
+                toast.error(tx("Export failed — try a lower resolution or frame rate."));
             }
         } finally {
             setExportState("idle");
@@ -207,10 +209,10 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
             setExportState("png");
             const blob = await exportPng(config, theme, background, model, font);
             downloadBlob(blob, withExtension(config.fileName, "png"));
-            toast.success("PNG exported.");
+            toast.success(tx("PNG exported."));
         } catch (e) {
             console.error(e);
-            toast.error("PNG export failed.");
+            toast.error(tx("PNG export failed."));
         } finally {
             setExportState("idle");
         }
@@ -233,8 +235,8 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                             <ResizablePanel defaultSize={55} minSize={20} className="min-h-0 min-w-0">
                                 <div className="flex h-full flex-col border-r bg-muted/5">
                                     <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Source</span>
-                                        <span className="text-[10px] font-medium text-muted-foreground">{config.code.length.toLocaleString()} chars</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Source")}</span>
+                                        <span className="text-[10px] font-medium text-muted-foreground">{config.code.length.toLocaleString()}{" "}{tx("chars")}</span>
                                     </div>
                                     <div className="relative min-h-0 flex-1">
                                         <Editor
@@ -267,9 +269,9 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                     <ResizablePanel defaultSize={58} minSize={30} className="min-h-0 min-w-0">
                         <div className="flex h-full flex-col bg-background">
                             <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Preview</span>
+                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Preview")}</span>
                                 <span className="text-[10px] font-medium text-muted-foreground">
-                                    {resolution.width}×{resolution.height} · {config.fps}fps
+                                    {resolution.width}×{resolution.height} · {config.fps}{tx("fps")}
                                 </span>
                             </div>
 
@@ -277,7 +279,7 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                                 {!fontReady ? (
                                     <div className="flex flex-col items-center gap-2 text-muted-foreground">
                                         <Loader2 className="size-5 animate-spin" />
-                                        <span className="text-xs">Loading font…</span>
+                                        <span className="text-xs">{tx("Loading font…")}</span>
                                     </div>
                                 ) : (
                                     <canvas
@@ -295,7 +297,7 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                                     <Button variant="outline" size="icon-sm" onClick={handleTogglePlay} disabled={!fontReady}>
                                         {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
                                     </Button>
-                                    <Button variant="ghost" size="icon-sm" onClick={handleRestart} disabled={!fontReady} title="Restart">
+                                    <Button variant="ghost" size="icon-sm" onClick={handleRestart} disabled={!fontReady} title={tx("Restart")}>
                                         <RotateCcw className="size-3.5" />
                                     </Button>
                                     <span className="w-24 shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground">
@@ -322,7 +324,7 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                                             {exportState === "video" ? `${Math.round(exportProgress * 100)}%` : "…"}
                                         </span>
                                         {exportState === "video" && (
-                                            <Button variant="ghost" size="icon-sm" onClick={handleCancelExport} title="Cancel export">
+                                            <Button variant="ghost" size="icon-sm" onClick={handleCancelExport} title={tx("Cancel export")}>
                                                 <X className="size-3.5" />
                                             </Button>
                                         )}
@@ -330,13 +332,13 @@ export function CodeVideoContainer({ fontClassName }: { fontClassName: string })
                                 ) : (
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Button size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleExportVideo} disabled={!fontReady}>
-                                            <Video className="size-3.5" /> Export video
+                                            <Video className="size-3.5" />{" "}{tx("Export video")}
                                         </Button>
                                         <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleExportPng} disabled={!fontReady}>
-                                            <ImageIcon className="size-3.5" /> Download PNG
+                                            <ImageIcon className="size-3.5" />{" "}{tx("Download PNG")}
                                         </Button>
                                         <span className="text-[10px] text-muted-foreground">
-                                            {webCodecsSupported ? "Exports as MP4 (H.264)." : "This browser will export a real-time WebM."}
+                                            {webCodecsSupported ? tx("Exports as MP4 (H.264).") : tx("This browser will export a real-time WebM.")}
                                         </span>
                                     </div>
                                 )}

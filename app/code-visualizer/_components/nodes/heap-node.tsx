@@ -4,6 +4,7 @@ import { memo } from "react";
 import { Handle, Position, type NodeProps } from "reactflow";
 import type { HeapObject } from "@/lib/code-visualizer/types";
 import { HEAP_NODE_WIDTH } from "@/lib/code-visualizer/layout";
+import { useText } from "@/components/layout/page-text";
 
 export type HeapNodeData = { object: HeapObject };
 
@@ -17,17 +18,18 @@ const KIND_COLOR: Record<HeapObject["kind"], string> = {
 };
 
 function HeapNodeImpl({ data }: NodeProps<HeapNodeData>) {
+    const tx = useText();
     const { object } = data;
 
     return (
         <div className="relative rounded-lg border border-border bg-card shadow-md overflow-hidden" style={{ width: HEAP_NODE_WIDTH }}>
             <Handle type="target" id="in" position={Position.Left} className="!size-1.5 !bg-sky-500 !border-none" style={{ top: 16 }} />
             <div className={`h-8 flex items-center px-3 border-b border-border ${KIND_COLOR[object.kind]}`}>
-                <span className="text-[11px] font-black text-foreground truncate">{object.label}</span>
+                <span className="text-[11px] font-black text-foreground truncate">{tx(object.label)}</span>
             </div>
             <div>
                 {object.entries.length === 0 && (
-                    <div className="h-6 flex items-center px-3 text-[10px] text-muted-foreground italic">(empty)</div>
+                    <div className="h-6 flex items-center px-3 text-[10px] text-muted-foreground italic">{tx("(empty)")}</div>
                 )}
                 {object.entries.map((entry) => (
                     <div

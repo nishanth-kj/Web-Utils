@@ -15,7 +15,9 @@
       "favorite": "برگزیده",
       "unfavorite": "حذف از برگزیده‌ها",
       "favorites": "برگزیده‌ها",
-      "languageSearch": "جستجوی زبان‌ها"
+      "languageSearch": "جستجوی زبان‌ها",
+      "new": "جدید",
+      "skipToContent": "رفتن به محتوای اصلی"
     },
     "sidebar": {
       "tools": "ابزارها",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { threadSplitter } from "@/lib/tools/text";
 import {
     MAX_POST_LIMIT,
@@ -121,7 +121,7 @@ describe("thread-splitter logic & edge cases", () => {
         });
         expect(res.text).toContain("1/1");
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("thread-splitter")).toBe(true);
-        expect(isThinCatalogPath("/thread-splitter")).toBe(false);
+        expect(suiteForTool("thread-splitter")?.slug).toBe("marketing-tools");
+        expect(isThinCatalogPath("/marketing-tools")).toBe(false);
     });
 });

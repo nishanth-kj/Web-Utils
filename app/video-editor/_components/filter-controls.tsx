@@ -5,20 +5,23 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { VideoFilters } from "./types";
+import { useText } from "@/components/layout/page-text";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx(label)}</label>
             {children}
         </div>
     );
 }
 
 function RowField({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="flex items-center justify-between gap-3">
-            <label className="text-[11px] font-semibold text-foreground">{label}</label>
+            <label className="text-[11px] font-semibold text-foreground">{tx(label)}</label>
             {children}
         </div>
     );
@@ -41,60 +44,61 @@ export function FilterControls({
     muted: boolean;
     onMutedChange: (v: boolean) => void;
 }) {
+    const tx = useText();
     return (
         <div className="h-full overflow-y-auto custom-scrollbar bg-background">
             <div className="flex h-11 items-center justify-between border-b bg-muted/10 px-4">
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Adjustments</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Adjustments")}</span>
                 <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] font-semibold" onClick={onReset}>
-                    Reset
+                    {tx("Reset")}
                 </Button>
             </div>
 
             <div className="space-y-5 p-4">
-                <Field label="Rotate &amp; flip">
+                <Field label={tx("Rotate & flip")}>
                     <div className="flex flex-wrap gap-2">
-                        <Button variant="outline" size="icon-sm" title="Rotate left" onClick={() => onChange({ rotation: (((filters.rotation - 90) % 360) + 360) % 360 as VideoFilters["rotation"] })}>
+                        <Button variant="outline" size="icon-sm" title={tx("Rotate left")} onClick={() => onChange({ rotation: (((filters.rotation - 90) % 360) + 360) % 360 as VideoFilters["rotation"] })}>
                             <RotateCcw className="size-3.5" />
                         </Button>
-                        <Button variant="outline" size="icon-sm" title="Rotate right" onClick={() => onChange({ rotation: ((filters.rotation + 90) % 360) as VideoFilters["rotation"] })}>
+                        <Button variant="outline" size="icon-sm" title={tx("Rotate right")} onClick={() => onChange({ rotation: ((filters.rotation + 90) % 360) as VideoFilters["rotation"] })}>
                             <RotateCw className="size-3.5" />
                         </Button>
-                        <Button variant={filters.flipH ? "default" : "outline"} size="icon-sm" title="Flip horizontal" onClick={() => onChange({ flipH: !filters.flipH })}>
+                        <Button variant={filters.flipH ? "default" : "outline"} size="icon-sm" title={tx("Flip horizontal")} onClick={() => onChange({ flipH: !filters.flipH })}>
                             <FlipHorizontal2 className="size-3.5" />
                         </Button>
-                        <Button variant={filters.flipV ? "default" : "outline"} size="icon-sm" title="Flip vertical" onClick={() => onChange({ flipV: !filters.flipV })}>
+                        <Button variant={filters.flipV ? "default" : "outline"} size="icon-sm" title={tx("Flip vertical")} onClick={() => onChange({ flipV: !filters.flipV })}>
                             <FlipVertical2 className="size-3.5" />
                         </Button>
                     </div>
                 </Field>
 
-                <Field label={`Brightness — ${filters.brightness}%`}>
+                <Field label={tx("Brightness — {0}%", filters.brightness)}>
                     <Slider value={[filters.brightness]} min={0} max={200} step={1} onValueChange={([v]) => onChange({ brightness: v })} />
                 </Field>
 
-                <Field label={`Contrast — ${filters.contrast}%`}>
+                <Field label={tx("Contrast — {0}%", filters.contrast)}>
                     <Slider value={[filters.contrast]} min={0} max={200} step={1} onValueChange={([v]) => onChange({ contrast: v })} />
                 </Field>
 
-                <Field label={`Saturation — ${filters.saturation}%`}>
+                <Field label={tx("Saturation — {0}%", filters.saturation)}>
                     <Slider value={[filters.saturation]} min={0} max={200} step={1} onValueChange={([v]) => onChange({ saturation: v })} />
                 </Field>
 
                 <div className="space-y-3 pt-1">
-                    <RowField label="Grayscale">
+                    <RowField label={tx("Grayscale")}>
                         <Switch checked={filters.grayscale} onCheckedChange={(v) => onChange({ grayscale: v })} />
                     </RowField>
-                    <RowField label="Sepia">
+                    <RowField label={tx("Sepia")}>
                         <Switch checked={filters.sepia} onCheckedChange={(v) => onChange({ sepia: v })} />
                     </RowField>
-                    <RowField label="Invert">
+                    <RowField label={tx("Invert")}>
                         <Switch checked={filters.invert} onCheckedChange={(v) => onChange({ invert: v })} />
                     </RowField>
                 </div>
 
-                <Field label="Volume">
+                <Field label={tx("Volume")}>
                     <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon-sm" onClick={() => onMutedChange(!muted)} title={muted ? "Unmute" : "Mute"}>
+                        <Button variant="ghost" size="icon-sm" onClick={() => onMutedChange(!muted)} title={muted ? tx("Unmute") : tx("Mute")}>
                             {muted || volume === 0 ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
                         </Button>
                         <Slider value={[muted ? 0 : volume * 100]} min={0} max={100} step={1} onValueChange={([v]) => { onVolumeChange(v / 100); if (v > 0) onMutedChange(false); }} className="flex-1" />

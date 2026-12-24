@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { useText } from "@/components/layout/page-text";
 
 function matchesQuery(value: unknown, label: string | undefined, query: string): boolean {
     if (!query) return true;
@@ -38,6 +39,7 @@ interface JsonNodeProps {
 }
 
 const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery }: JsonNodeProps) => {
+    const tx = useText();
     const [manualOpen, setManualOpen] = useState<boolean | null>(null);
     const [lastSeq, setLastSeq] = useState(expandSignal.seq);
 
@@ -66,14 +68,14 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
         e.stopPropagation();
         const target = path || '$';
         navigator.clipboard.writeText(target);
-        toast.success(`Path copied: ${target}`);
+        toast.success(tx("Path copied: {0}", target));
     };
 
     const copyValue = (e: React.MouseEvent) => {
         e.stopPropagation();
         const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
         navigator.clipboard.writeText(text);
-        toast.success('Value copied');
+        toast.success(tx("Value copied"));
     };
 
     if (isObject) {
@@ -95,27 +97,27 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
                     </div>
 
                     {label !== undefined && (
-                        <span className="text-indigo-600 dark:text-indigo-400 font-bold text-xs">{label}:</span>
+                        <span className="text-indigo-600 dark:text-indigo-400 font-bold text-xs">{tx(label)}:</span>
                     )}
 
                     <span className="text-zinc-400 text-[10px] font-mono">
-                        {isArray ? `Array[${keys.length}]` : `Object{${keys.length}}`}
+                        {isArray ? tx("Array[{0}]", keys.length) : tx("Object{{0}}", keys.length)}
                     </span>
 
                     <button
                         type="button"
                         onClick={copyPath}
                         className="opacity-0 group-hover:opacity-100 px-1 py-0.5 text-[10px] text-muted-foreground hover:text-indigo-500 transition-opacity"
-                        title="Copy property path"
+                        title={tx("Copy property path")}
                     >
-                        Path
+                        {tx("Path")}
                     </button>
                     <button
                         type="button"
                         onClick={copyValue}
                         className="opacity-0 group-hover:opacity-100 p-0.5 text-muted-foreground hover:text-indigo-500 transition-opacity"
-                        title="Copy value JSON"
-                        aria-label="Copy value"
+                        title={tx("Copy value JSON")}
+                        aria-label={tx("Copy value")}
                     >
                         <Copy className="size-3" />
                     </button>
@@ -148,7 +150,7 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
         <div className="flex items-center gap-2 px-2 py-0.5 group hover:bg-zinc-100 dark:hover:bg-white/5 rounded transition-colors">
             <div className="size-3.5" />
             {label !== undefined && (
-                <span className="text-zinc-900 dark:text-zinc-200 font-medium text-xs">{label}:</span>
+                <span className="text-zinc-900 dark:text-zinc-200 font-medium text-xs">{tx(label)}:</span>
             )}
             <span
                 className={cn(
@@ -169,7 +171,7 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
 
             {type === 'number' && numValue > 1000000000 && numValue < 3000000000 && (
                 <Badge variant="outline" className="text-[9px] bg-indigo-500/10 text-indigo-500 border-indigo-500/20 py-0 h-4 px-1.5">
-                    Epoch
+                    {tx("Epoch")}
                 </Badge>
             )}
 
@@ -177,16 +179,16 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
                 type="button"
                 onClick={copyPath}
                 className="opacity-0 group-hover:opacity-100 px-1 py-0.5 text-[10px] text-muted-foreground hover:text-indigo-500 transition-opacity"
-                title="Copy property path"
+                title={tx("Copy property path")}
             >
-                Path
+                {tx("Path")}
             </button>
             <button
                 type="button"
                 onClick={copyValue}
                 className="opacity-0 group-hover:opacity-100 p-0.5 text-muted-foreground hover:text-indigo-500 transition-opacity"
-                title="Copy value"
-                aria-label="Copy value"
+                title={tx("Copy value")}
+                aria-label={tx("Copy value")}
             >
                 <Copy className="size-3" />
             </button>
@@ -195,6 +197,7 @@ const JsonNode = ({ data, depth = 0, path = "", label, expandSignal, searchQuery
 };
 
 export function JsonTreeViewer({ data }: { data: unknown }) {
+    const tx = useText();
     const [search, setSearch] = useState("");
     const [expandSignal, setExpandSignal] = useState<{ mode: 'default' | 'expand' | 'collapse'; seq: number }>({
         mode: 'default',
@@ -204,7 +207,7 @@ export function JsonTreeViewer({ data }: { data: unknown }) {
     const query = useMemo(() => search.trim().toLowerCase(), [search]);
 
     if (data === undefined) {
-        return <div className="p-8 text-center text-sm text-muted-foreground">Enter valid JSON to inspect its tree</div>;
+        return <div className="p-8 text-center text-sm text-muted-foreground">{tx("Enter valid JSON to inspect its tree")}</div>;
     }
 
     return (
@@ -215,15 +218,15 @@ export function JsonTreeViewer({ data }: { data: unknown }) {
                     <Input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Filter keys or values..."
-                        aria-label="Filter JSON tree"
+                        placeholder={tx("Filter keys or values...")}
+                        aria-label={tx("Filter JSON tree")}
                         className="h-7 pl-8 pr-7 text-xs"
                     />
                     {search && (
                         <button
                             type="button"
                             onClick={() => setSearch("")}
-                            aria-label="Clear tree filter"
+                            aria-label={tx("Clear tree filter")}
                             className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                         >
                             <X className="size-3.5" />
@@ -238,7 +241,7 @@ export function JsonTreeViewer({ data }: { data: unknown }) {
                     onClick={() => setExpandSignal((prev) => ({ mode: 'expand', seq: prev.seq + 1 }))}
                 >
                     <ChevronsUpDown className="size-3" />
-                    Expand
+                    {tx("Expand")}
                 </Button>
                 <Button
                     type="button"
@@ -248,7 +251,7 @@ export function JsonTreeViewer({ data }: { data: unknown }) {
                     onClick={() => setExpandSignal((prev) => ({ mode: 'collapse', seq: prev.seq + 1 }))}
                 >
                     <ChevronsDownUp className="size-3" />
-                    Collapse
+                    {tx("Collapse")}
                 </Button>
             </div>
             <div className="flex-1 overflow-auto p-3 font-mono select-text">

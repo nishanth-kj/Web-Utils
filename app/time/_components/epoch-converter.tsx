@@ -77,6 +77,7 @@ import {
   useSortable
 } from '@dnd-kit/sortable';
 import { CSS } from "@dnd-kit/utilities";
+import { useText } from "@/components/layout/page-text";
 
 type CopiedField = string | null;
 
@@ -163,6 +164,7 @@ function SortableRow({
     copied: string | null;
     onRemove: (id: string) => void;
 }) {
+    const tx = useText();
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
 
     const style = {
@@ -190,7 +192,7 @@ function SortableRow({
                 </button>
                 <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">{icon}</span>
-                    <span className="font-semibold text-xs tracking-tight">{label}</span>
+                    <span className="font-semibold text-xs tracking-tight">{tx(label)}</span>
                 </div>
             </div>
 
@@ -214,6 +216,7 @@ function SortableRow({
 // Main Component
 // ----------------------------------------------------------------------
 export function EpochConverter() {
+    const tx = useText();
     const [clockFormat, setClockFormat] = useLocalStorage('clockFormat', '12h');
     const [activeOptions, setActiveOptions] = useLocalStorage<string[]>('activeEpochOptions', DEFAULT_ACTIVE);
 
@@ -417,17 +420,17 @@ export function EpochConverter() {
             <div className="flex items-center justify-between px-6 py-3 border-b bg-card/50">
                 <div className="flex items-center gap-2">
                     <Clock className="size-5 text-primary" />
-                    <span className="font-bold tracking-tight">Epoch Converter</span>
+                    <span className="font-bold tracking-tight">{tx("Epoch Converter")}</span>
                 </div>
                 
                 <div className="flex items-center gap-4">
                     <Select value={clockFormat} onValueChange={setClockFormat}>
                         <SelectTrigger className="h-8 text-xs w-[90px] bg-transparent border-none focus:ring-0">
-                            <SelectValue placeholder="Clock" />
+                            <SelectValue placeholder={tx("Clock")} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="12h" className="text-xs">12-Hour</SelectItem>
-                            <SelectItem value="24h" className="text-xs">24-Hour</SelectItem>
+                            <SelectItem value="12h" className="text-xs">{tx("12-Hour")}</SelectItem>
+                            <SelectItem value="24h" className="text-xs">{tx("24-Hour")}</SelectItem>
                         </SelectContent>
                     </Select>
                     <div className="h-4 w-px bg-border" />
@@ -462,8 +465,8 @@ export function EpochConverter() {
                         ref={titleRef}
                         className="text-center overflow-hidden flex flex-col items-center justify-center"
                     >
-                        <h1 className="text-3xl font-extrabold tracking-tight mb-2">Epoch Converter</h1>
-                        <p className="text-sm text-muted-foreground">Type a unix timestamp or date string to begin converting.</p>
+                        <h1 className="text-3xl font-extrabold tracking-tight mb-2">{tx("Epoch Converter")}</h1>
+                        <p className="text-sm text-muted-foreground">{tx("Type a unix timestamp or date string to begin converting.")}</p>
                     </div>
                     
                     {/* Unified Input + Controls */}
@@ -477,7 +480,7 @@ export function EpochConverter() {
                                     type="text"
                                     value={input}
                                     onChange={(e) => handleManualInput(e.target.value)}
-                                    placeholder="Enter timestamp or date..."
+                                    placeholder={tx("Enter timestamp or date...")}
                                     className="h-10 font-mono text-sm px-3 border-0 rounded-none shadow-none focus-visible:ring-0 bg-transparent"
                                 />
 
@@ -487,7 +490,7 @@ export function EpochConverter() {
                                             variant="secondary"
                                             className="text-[9px] tracking-wider uppercase font-semibold py-0 h-4"
                                         >
-                                            MILLIS
+                                            {tx("MILLIS")}
                                         </Badge>
                                     )}
 
@@ -496,7 +499,7 @@ export function EpochConverter() {
                                             type="button"
                                             className="size-5 rounded-sm flex items-center justify-center text-muted-foreground hover:bg-muted/50 pointer-events-auto"
                                             onClick={() => setInput("")}
-                                            aria-label="Clear input"
+                                            aria-label={tx("Clear input")}
                                         >
                                             <X className="size-3" />
                                         </button>
@@ -515,14 +518,14 @@ export function EpochConverter() {
                                         className="h-10 px-3 rounded-none text-muted-foreground hover:bg-muted/30"
                                     >
                                         <Calendar className="size-3.5 mr-1.5" />
-                                        <span className="text-xs">Date</span>
+                                        <span className="text-xs">{tx("Date")}</span>
                                     </Button>
 
                                     <Input
                                         type="datetime-local"
                                         onChange={(e) => handleManualInput(e.target.value)}
                                         className="absolute inset-0 opacity-0 cursor-pointer h-full w-full"
-                                        title="Pick a date"
+                                        title={tx("Pick a date")}
                                     />
                                 </div>
 
@@ -534,7 +537,7 @@ export function EpochConverter() {
                                     className="h-10 px-3 rounded-none font-medium text-xs hover:bg-muted/30 text-foreground"
                                 >
                                     <RefreshCw className="size-3.5 mr-1.5" />
-                                    Now
+                                    {tx("Now")}
                                 </Button>
 
                                 <div className="h-5 w-px bg-border" />
@@ -544,7 +547,7 @@ export function EpochConverter() {
                                     variant="ghost"
                                     size="icon"
                                     className="size-10 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted/40 touch-none"
-                                    title="Decrease by one second"
+                                    title={tx("Decrease by one second")}
                                     {...holdBackward}
                                 >
                                     <Minus className="size-3.5" />
@@ -556,8 +559,8 @@ export function EpochConverter() {
                                     size="icon"
                                     className="size-10 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted/40"
                                     onClick={() => setIsPaused((p) => !p)}
-                                    title={isPaused ? "Resume live clock" : "Pause live clock"}
-                                    aria-label={isPaused ? "Resume live clock" : "Pause live clock"}
+                                    title={isPaused ? tx("Resume live clock") : tx("Pause live clock")}
+                                    aria-label={isPaused ? tx("Resume live clock") : tx("Pause live clock")}
                                 >
                                     {isPaused ? (
                                         <Play className="size-3.5" />
@@ -571,7 +574,7 @@ export function EpochConverter() {
                                     variant="ghost"
                                     size="icon"
                                     className="size-10 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted/40 touch-none"
-                                    title="Increase by one second"
+                                    title={tx("Increase by one second")}
                                     {...holdForward}
                                 >
                                     <Plus className="size-3.5" />
@@ -580,7 +583,7 @@ export function EpochConverter() {
                         </div>
                     </div>
 
-                    {error && <p className="text-xs font-medium text-destructive mt-1.5 w-full px-1">{error}</p>}
+                    {error && <p className="text-xs font-medium text-destructive mt-1.5 w-full px-1">{tx(error)}</p>}
 
                     {/* Draggable Dynamic Workspace */}
                     {parsedDate && epochSeconds && epochMillis && (
@@ -588,25 +591,25 @@ export function EpochConverter() {
                             
                             {/* Actions Header */}
                             <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Converted Values</h3>
+                                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{tx("Converted Values")}</h3>
                                 
                                 <div className="flex items-center gap-2">
 <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
                                             <Button variant="outline" size="sm" className="h-7 text-xs px-2 bg-transparent border-dashed">
-                                                <Plus className="size-3 mr-1" /> Add Field
+                                                <Plus className="size-3 mr-1" />{" "}{tx("Add Field")}
                                             </Button>
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end" className="w-48">
                                             {availableStandardOptions.map(opt => (
                                                 <DropdownMenuItem key={opt.id} onClick={() => addOption(opt.id)}>
                                                     <div className="flex items-center gap-2 text-xs">
-                                                        {opt.icon} {opt.label}
+                                                        {opt.icon} {tx(opt.label)}
                                                     </div>
                                                 </DropdownMenuItem>
                                             ))}
                                             {availableStandardOptions.length === 0 && (
-                                                <DropdownMenuItem disabled className="text-xs text-muted-foreground">All fields added</DropdownMenuItem>
+                                                <DropdownMenuItem disabled className="text-xs text-muted-foreground">{tx("All fields added")}</DropdownMenuItem>
                                             )}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
@@ -614,14 +617,14 @@ export function EpochConverter() {
                                     <Popover open={openTz} onOpenChange={setOpenTz}>
                                         <PopoverTrigger asChild>
                                             <Button variant="outline" size="sm" className="h-7 text-xs px-2 bg-transparent border-dashed">
-                                                <Globe className="size-3 mr-1" /> Timezone
+                                                <Globe className="size-3 mr-1" />{" "}{tx("Timezone")}
                                             </Button>
                                         </PopoverTrigger>
                                         <PopoverContent className="w-[220px] p-0" align="end">
                                             <Command>
-                                                <CommandInput placeholder="Search timezone..." className="h-9 text-xs" />
+                                                <CommandInput placeholder={tx("Search timezone...")} className="h-9 text-xs" />
                                                 <CommandList>
-                                                    <CommandEmpty>No timezone found.</CommandEmpty>
+                                                    <CommandEmpty>{tx("No timezone found.")}</CommandEmpty>
                                                     <CommandGroup>
                                                         {typeof Intl !== 'undefined' && Intl.supportedValuesOf ? (
                                                             Intl.supportedValuesOf('timeZone').map((tz: string) => {
@@ -644,7 +647,7 @@ export function EpochConverter() {
                                                             })
                                                         ) : (
                                                             <CommandItem value="America/New_York" onSelect={() => { addOption('tz_America/New_York'); setOpenTz(false); }} className="text-xs">
-                                                                America/New_York
+                                                                {tx("America/New_York")}
                                                             </CommandItem>
                                                         )}
                                                     </CommandGroup>
@@ -672,7 +675,7 @@ export function EpochConverter() {
                                                 <SortableRow 
                                                     key={id}
                                                     id={id}
-                                                    label={details.label}
+                                                    label={tx(details.label)}
                                                     icon={details.icon}
                                                     value={details.value}
                                                     copied={copied}
@@ -687,7 +690,7 @@ export function EpochConverter() {
                             
                             {activeOptions.length === 0 && (
                                 <div className="text-center p-8 border border-dashed rounded-md text-muted-foreground mt-2">
-                                    <p className="text-sm">No fields visible.</p>
+                                    <p className="text-sm">{tx("No fields visible.")}</p>
                                 </div>
                             )}
                         </div>

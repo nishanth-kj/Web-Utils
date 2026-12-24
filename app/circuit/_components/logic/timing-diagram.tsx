@@ -2,6 +2,7 @@
 
 import React from "react";
 import { HIGH_COLOR } from "./logic-runtime";
+import { useText } from "@/components/layout/page-text";
 
 export interface TimingSample {
     time: number;
@@ -21,6 +22,7 @@ const LOW_Y = 18;
 // Logic-analyzer style timing diagram: one step trace per signal over the
 // last `window` seconds of simulated time, newest at the right.
 export function TimingDiagram({ signals, samples, now, window = 10 }: { signals: TimingSignal[]; samples: TimingSample[]; now: number; window?: number }) {
+    const tx = useText();
     const start = now - window;
     const x = (time: number) => (((time - start) / window) * WIDTH).toFixed(1);
 
@@ -44,14 +46,14 @@ export function TimingDiagram({ signals, samples, now, window = 10 }: { signals:
     };
 
     if (signals.length === 0) {
-        return <p className="p-3 text-xs text-muted-foreground">Add switches, clocks, flip-flops or LEDs to trace them here.</p>;
+        return <p className="p-3 text-xs text-muted-foreground">{tx("Add switches, clocks, flip-flops or LEDs to trace them here.")}</p>;
     }
 
     return (
-        <div className="space-y-0.5 p-2" role="img" aria-label={`Timing diagram of ${signals.map((s) => s.label).join(", ")} over the last ${window} seconds`}>
+        <div className="space-y-0.5 p-2" role="img" aria-label={tx("Timing diagram of {0} over the last {1} seconds", signals.map((s) => s.label).join(", "), window)}>
             {signals.map((signal) => (
                 <div key={signal.key} className="flex items-center gap-2">
-                    <span className="w-16 shrink-0 truncate text-right font-mono text-[10px] font-semibold">{signal.label}</span>
+                    <span className="w-16 shrink-0 truncate text-right font-mono text-[10px] font-semibold">{tx(signal.label)}</span>
                     <svg viewBox={`0 0 ${WIDTH} ${ROW}`} preserveAspectRatio="none" className="h-[22px] min-w-0 flex-1 rounded bg-muted/40">
                         <path d={trace(signal.key)} fill="none" stroke={HIGH_COLOR} strokeWidth={2} vectorEffect="non-scaling-stroke" />
                     </svg>
@@ -59,7 +61,7 @@ export function TimingDiagram({ signals, samples, now, window = 10 }: { signals:
             ))}
             <div className="flex justify-between pl-[72px] font-mono text-[9px] text-muted-foreground">
                 <span>−{window} s</span>
-                <span>now</span>
+                <span>{tx("now")}</span>
             </div>
         </div>
     );

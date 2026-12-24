@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/csv-json-converter",
     title: "CSV JSON Converter",
-    description: "CSV JSON Converter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Convert CSV to JSON objects or arrays, or JSON back to CSV, with delimiter and type detection. Runs in your browser.",
     keywords: [
         "csv json converter",
         "csv",
@@ -22,7 +22,6 @@ const SPEC: ToolSeoSpec = {
     applicationCategory: "DeveloperApplication",
     featureList: [
         "Convert CSV to JSON objects or arrays, or JSON back to CSV",
-        "Updates as you type",
         "Runs entirely in your browser",
         "Inputs never leave your device",
         "Free, no signup"

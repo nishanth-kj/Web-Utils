@@ -31,6 +31,7 @@ import { toFriendlyParseError } from "@/lib/sql-visu/friendly-error";
 import { serializeTablesToDdl } from "@/lib/sql-visu/ddl-serializer";
 import { withNewTable, withoutTable, withNewColumn, withoutColumn, withNewForeignKey, withoutForeignKey } from "@/lib/sql-visu/schema-edit";
 import type { ParsedTable, SqlDialect } from "@/lib/sql-visu/types";
+import { useText } from "@/components/layout/page-text";
 
 export const SAMPLE_DDL = `CREATE TABLE authors (
   id INT PRIMARY KEY,
@@ -65,6 +66,7 @@ interface ErDiagramViewProps {
 }
 
 export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps) {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const isMobile = useIsMobile();
     const [nodes, setNodes, onNodesChange] = useNodesState<TableNodeData>([]);
@@ -255,9 +257,9 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
             a.click();
         } catch (err) {
             console.error(err);
-            toast.error("Couldn't export the diagram as PNG.");
+            toast.error(tx("Couldn't export the diagram as PNG."));
         }
-    }, [resolvedTheme]);
+    }, [resolvedTheme, tx]);
 
     return (
         <ResizablePanelGroup key={isMobile ? "mobile" : "desktop"} direction={isMobile ? "vertical" : "horizontal"} className="flex-1 min-h-0 min-w-0">
@@ -265,7 +267,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                 <div className={`flex flex-col h-full bg-muted/5 min-h-0 min-w-0 ${isMobile ? "border-b" : "border-r"}`}>
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10 shrink-0">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                            Schema (DDL)
+                            {tx("Schema (DDL)")}
                         </span>
                         <Button
                             variant="ghost"
@@ -273,7 +275,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                             className="h-7 text-[10px] font-bold uppercase gap-1.5"
                             onClick={() => onDdlChange(SAMPLE_DDL)}
                         >
-                            <Wand2 className="size-3" /> Load Sample
+                            <Wand2 className="size-3" />{" "}{tx("Load Sample")}
                         </Button>
                     </div>
                     <div className="flex-1 relative overflow-hidden min-h-0 min-w-0">
@@ -311,7 +313,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                     {error && (
                         <Alert variant="destructive" className="m-3 mt-0">
                             <AlertTriangle className="size-4" />
-                            <AlertDescription>{error}</AlertDescription>
+                            <AlertDescription>{tx(error)}</AlertDescription>
                         </Alert>
                     )}
                 </div>
@@ -323,7 +325,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                 <div className="sql-visu-er h-full flex flex-col bg-background min-h-0 min-w-0">
                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/5 shrink-0 gap-2">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground shrink-0">
-                            ER Diagram
+                            {tx("ER Diagram")}
                         </span>
                         <div className="flex items-center gap-1">
                             <Button
@@ -332,7 +334,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                                 className="h-7 text-[10px] font-bold uppercase gap-1.5"
                                 onClick={handleAddTable}
                             >
-                                <Plus className="size-3" /> Table
+                                <Plus className="size-3" />{" "}{tx("Table")}
                             </Button>
                             <Button
                                 variant="ghost"
@@ -341,7 +343,7 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                                 onClick={handleDownload}
                                 disabled={nodes.length === 0}
                             >
-                                <Download className="size-3" /> PNG
+                                <Download className="size-3" />{" "}{tx("PNG")}
                             </Button>
                         </div>
                     </div>
@@ -364,12 +366,12 @@ export function ErDiagramView({ dialect, ddl, onDdlChange }: ErDiagramViewProps)
                         >
                             <Background color="#888" gap={20} size={1} className="opacity-20" />
                             <Controls />
-                            <MiniMap pannable zoomable className="!bg-card" />
+                            <MiniMap ariaLabel={tx("Diagram overview")} pannable zoomable className="!bg-card" />
                         </ReactFlow>
                         {nodes.length === 0 && !error && (
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <p className="text-sm text-muted-foreground">
-                                    Paste CREATE TABLE statements to see the diagram.
+                                    {tx("Paste CREATE TABLE statements to see the diagram.")}
                                 </p>
                             </div>
                         )}

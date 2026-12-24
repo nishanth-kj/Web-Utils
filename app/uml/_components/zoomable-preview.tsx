@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { Maximize, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useText } from "@/components/layout/page-text";
 
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 4;
@@ -23,6 +24,7 @@ interface ZoomablePreviewProps {
 // Scrollable, pannable and zoomable view of a fixed-size image. Fits the
 // panel until the user zooms, then keeps their zoom level.
 export function ZoomablePreview({ src, width, height, alt, dimmed }: ZoomablePreviewProps) {
+    const tx = useText();
     const scrollRef = useRef<HTMLDivElement>(null);
     const [zoom, setZoom] = useState(1);
     const [isFit, setIsFit] = useState(true);
@@ -124,7 +126,7 @@ export function ZoomablePreview({ src, width, height, alt, dimmed }: ZoomablePre
             <div
                 ref={scrollRef}
                 tabIndex={0}
-                aria-label="Diagram preview. Drag to pan, Ctrl or Command plus scroll to zoom, plus and minus keys to zoom, 0 to fit."
+                aria-label={tx("Diagram preview. Drag to pan, Ctrl or Command plus scroll to zoom, plus and minus keys to zoom, 0 to fit.")}
                 className={cn(
                     "h-full overflow-auto custom-scrollbar outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                     isPanning ? "cursor-grabbing select-none" : "cursor-grab"
@@ -149,19 +151,19 @@ export function ZoomablePreview({ src, width, height, alt, dimmed }: ZoomablePre
             </div>
 
             <div className="absolute right-3 top-3 flex items-center gap-0.5 rounded-lg border bg-background/90 p-1 shadow-sm backdrop-blur">
-                <Button variant="ghost" size="icon" className="size-7" onClick={() => zoomTo((current) => current / STEP)} aria-label="Zoom out" title="Zoom out">
+                <Button variant="ghost" size="icon" className="size-7" onClick={() => zoomTo((current) => current / STEP)} aria-label={tx("Zoom out")} title={tx("Zoom out")}>
                     <Minus className="size-3.5" />
                 </Button>
                 <button
                     type="button"
                     onClick={() => zoomTo(() => 1)}
                     className="min-w-12 rounded px-1 text-center text-[11px] font-semibold tabular-nums text-muted-foreground hover:text-foreground"
-                    title="Actual size (100%)"
-                    aria-label={`Zoom ${Math.round(zoom * 100)} percent. Reset to 100 percent`}
+                    title={tx("Actual size (100%)")}
+                    aria-label={tx("Zoom {0} percent. Reset to 100 percent", Math.round(zoom * 100))}
                 >
                     {Math.round(zoom * 100)}%
                 </button>
-                <Button variant="ghost" size="icon" className="size-7" onClick={() => zoomTo((current) => current * STEP)} aria-label="Zoom in" title="Zoom in">
+                <Button variant="ghost" size="icon" className="size-7" onClick={() => zoomTo((current) => current * STEP)} aria-label={tx("Zoom in")} title={tx("Zoom in")}>
                     <Plus className="size-3.5" />
                 </Button>
                 <Button
@@ -169,8 +171,8 @@ export function ZoomablePreview({ src, width, height, alt, dimmed }: ZoomablePre
                     size="icon"
                     className="size-7"
                     onClick={() => setIsFit(true)}
-                    aria-label="Fit diagram to panel"
-                    title="Fit to panel"
+                    aria-label={tx("Fit diagram to panel")}
+                    title={tx("Fit to panel")}
                 >
                     <Maximize className="size-3.5" />
                 </Button>

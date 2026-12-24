@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import { encodeWav } from "@/lib/video-converter";
 import { runCatalogTool } from "@/lib/catalog/ops";
 import { runOnMainThread, WorkerCancelledError } from "@/lib/workers/tool-worker";
@@ -198,8 +198,8 @@ describe("video-to-mp3 PCM preparation & real MP3 encoding", () => {
         ).rejects.toThrow(/empty/i);
     });
 
-    it("registers video-to-mp3 as a shipped non-thin catalog route", () => {
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("video-to-mp3")).toBe(true);
-        expect(isThinCatalogPath("/video-to-mp3")).toBe(false);
+    it("keeps video-to-mp3 on a shipped, non-thin tool page", () => {
+        expect(suiteForTool("video-to-mp3")?.slug).toBe("audio-tools");
+        expect(isThinCatalogPath("/audio-tools")).toBe(false);
     });
 });

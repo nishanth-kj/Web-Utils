@@ -15,7 +15,9 @@
       "favorite": "Preferito",
       "unfavorite": "Rimuovi dai preferiti",
       "favorites": "Preferiti",
-      "languageSearch": "Cerca lingue"
+      "languageSearch": "Cerca lingue",
+      "new": "Nuovo",
+      "skipToContent": "Vai al contenuto principale"
     },
     "sidebar": {
       "tools": "Strumenti",

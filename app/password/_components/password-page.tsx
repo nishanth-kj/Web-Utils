@@ -6,8 +6,10 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getWasmModule } from "@/wasm/loader";
 import { GeneratorTab } from "@/app/password/_components/generator-tab";
 import { CrackerTab } from "@/app/password/_components/cracker-tab";
+import { useText } from "@/components/layout/page-text";
 
 export function PasswordPage() {
+    const tx = useText();
   const [dbContent, setDbContent] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
 
@@ -32,15 +34,15 @@ export function PasswordPage() {
       <div className="flex flex-col w-full min-h-full">
         {/* HEADER SECTION */}
         <div className="px-6 py-4 border-b border-border/50 shrink-0 text-center">
-          <h1 className="text-2xl font-bold tracking-tight">Advanced Password Tool</h1>
-          <p className="text-sm text-muted-foreground mt-1">Generate highly secure passwords, assess strength, and test resilience.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{tx("Advanced Password Tool")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{tx("Generate highly secure passwords, assess strength, and test resilience.")}</p>
         </div>
 
         <Tabs defaultValue="generator" className="w-full flex flex-col">
           <div className="px-6 pt-4 pb-2 flex justify-center max-w-6xl mx-auto w-full shrink-0">
             <TabsList className="grid w-[400px] grid-cols-2">
-              <TabsTrigger value="generator">Generator & Analysis</TabsTrigger>
-              <TabsTrigger value="cracker">Hash Cracker</TabsTrigger>
+              <TabsTrigger value="generator">{tx("Generator & Analysis")}</TabsTrigger>
+              <TabsTrigger value="cracker">{tx("Hash Cracker")}</TabsTrigger>
             </TabsList>
           </div>
 
@@ -52,7 +54,7 @@ export function PasswordPage() {
               </>
             ) : (
               <div className="p-12 text-center text-sm text-muted-foreground animate-pulse">
-                Initializing engine and loading databases...
+                {tx("Initializing engine and loading databases...")}
               </div>
             )}
           </div>

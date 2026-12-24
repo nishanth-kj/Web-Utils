@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { QueryStage, QueryStageKind } from "@/lib/sql-visu/types";
 import { STAGE_NODE_WIDTH } from "@/lib/sql-visu/query-flow-layout";
+import { useText } from "@/components/layout/page-text";
 
 export type StageNodeData = { stage: QueryStage };
 
@@ -32,6 +33,7 @@ const KIND_STYLES: Record<QueryStageKind, { icon: typeof TableIcon; className: s
 };
 
 function StageNodeImpl({ data }: NodeProps<StageNodeData>) {
+    const tx = useText();
     const { stage } = data;
     const { icon: Icon, className } = KIND_STYLES[stage.kind];
 
@@ -44,7 +46,7 @@ function StageNodeImpl({ data }: NodeProps<StageNodeData>) {
 
             <div className="h-[34px] flex items-center gap-2 px-3 border-b border-inherit bg-background/40">
                 <Icon className="size-3.5 shrink-0" />
-                <span className="text-[11px] font-black uppercase tracking-wide truncate">{stage.title}</span>
+                <span className="text-[11px] font-black uppercase tracking-wide truncate">{tx(stage.title)}</span>
             </div>
 
             <div className="px-3 py-2 space-y-1">

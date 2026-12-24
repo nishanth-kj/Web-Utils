@@ -14,6 +14,7 @@ import { TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { getWasmModule, type WasmModule } from "@/wasm/loader";
+import { useText } from "@/components/layout/page-text";
 
 const HASH_RATES = [
   { value: 100_000, label: "Old Smartphone (100 kH/s)" },
@@ -36,6 +37,7 @@ interface GeneratorTabProps {
 
 
 export function GeneratorTab({ dbContent }: GeneratorTabProps) {
+    const tx = useText();
   const [wasmModule, setWasmModule] = useState<WasmModule | null>(null);
 
   const [password, setPassword] = useState("");
@@ -218,8 +220,8 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                       <Zap className="size-5" />
                     </div>
                     <div>
-                      <h2 className="font-bold text-lg leading-tight tracking-tight">Secure Generator</h2>
-                      <p className="text-xs text-muted-foreground">Rust-powered secure randomness</p>
+                      <h2 className="font-bold text-lg leading-tight tracking-tight">{tx("Secure Generator")}</h2>
+                      <p className="text-xs text-muted-foreground">{tx("Rust-powered secure randomness")}</p>
                     </div>
                   </div>
                 </div>
@@ -231,14 +233,14 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                       type="text"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Type a password..."
+                      placeholder={tx("Type a password...")}
                       className="w-full h-16 bg-muted/30 border border-muted/50 rounded-xl px-4 text-center font-mono text-2xl tracking-wider text-foreground outline-none focus:border-primary/50 transition-colors shadow-inner"
                     />
                     <div className="absolute inset-y-0 right-2 flex items-center gap-2">
                       <button
                         onClick={handleGenerate}
                         className="size-10 flex items-center justify-center rounded-lg bg-background border shadow-sm hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                        title="Generate New"
+                        title={tx("Generate New")}
                       >
                         <Zap className="size-4" />
                       </button>
@@ -257,13 +259,13 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                       onClick={() => setGenerateMode("random")}
                       className={cn("text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all", generateMode === "random" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground")}
                     >
-                      Random
+                      {tx("Random")}
                     </button>
                     <button
                       onClick={() => setGenerateMode("passphrase")}
                       className={cn("text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all", generateMode === "passphrase" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground")}
                     >
-                      Passphrase
+                      {tx("Passphrase")}
                     </button>
                   </div>
 
@@ -272,7 +274,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                     <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Length</Label>
+                          <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{tx("Length")}</Label>
                           <span className="text-xs font-mono font-bold">{length}</span>
                         </div>
                         <Slider
@@ -287,19 +289,19 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                         <label className="flex items-center gap-1.5 cursor-pointer group">
                           <Checkbox checked={useUpper} onCheckedChange={(c) => setUseUpper(c as boolean)} className="scale-75 data-[state=checked]:bg-primary" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">Uppercase</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">{tx("Uppercase")}</span>
                         </label>
                         <label className="flex items-center gap-1.5 cursor-pointer group">
                           <Checkbox checked={useLower} onCheckedChange={(c) => setUseLower(c as boolean)} className="scale-75 data-[state=checked]:bg-primary" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">Lowercase</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">{tx("Lowercase")}</span>
                         </label>
                         <label className="flex items-center gap-1.5 cursor-pointer group">
                           <Checkbox checked={useNumbers} onCheckedChange={(c) => setUseNumbers(c as boolean)} className="scale-75 data-[state=checked]:bg-primary" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">Numbers</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">{tx("Numbers")}</span>
                         </label>
                         <label className="flex items-center gap-1.5 cursor-pointer group">
                           <Checkbox checked={useSymbols} onCheckedChange={(c) => setUseSymbols(c as boolean)} className="scale-75 data-[state=checked]:bg-primary" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">Symbols</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors select-none">{tx("Symbols")}</span>
                         </label>
                       </div>
                     </div>
@@ -307,7 +309,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                     <div className="space-y-6 animate-in fade-in slide-in-from-top-2">
                       <div className="space-y-3">
                         <div className="flex justify-between">
-                          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Word Count</Label>
+                          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Word Count")}</Label>
                           <span className="text-xs font-mono font-bold">{numWords}</span>
                         </div>
                         <Slider
@@ -320,7 +322,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                         />
                       </div>
                       <div className="space-y-3 pt-2">
-                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Separator</Label>
+                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tx("Separator")}</Label>
                         <div className="flex gap-2">
                           {["-", "_", ".", " ", ","].map(sep => (
                             <button
@@ -331,7 +333,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                                 separator === sep ? "bg-primary text-primary-foreground border-primary" : "bg-background text-muted-foreground hover:bg-muted"
                               )}
                             >
-                              {sep === " " ? "SPC" : sep}
+                              {sep === " " ? tx("SPC") : sep}
                             </button>
                           ))}
                         </div>
@@ -348,16 +350,16 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                     <Cpu className="size-5" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-lg leading-tight tracking-tight">Strength Analysis</h2>
-                    <p className="text-xs text-muted-foreground">Advanced entropy and leak checks</p>
+                    <h2 className="font-bold text-lg leading-tight tracking-tight">{tx("Strength Analysis")}</h2>
+                    <p className="text-xs text-muted-foreground">{tx("Advanced entropy and leak checks")}</p>
                   </div>
                 </div>
 
                 <div className="p-5 space-y-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Information Entropy</span>
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{tx("Information Entropy")}</span>
                     <span className="font-mono font-bold text-lg">
-                      {strength?.entropy.toFixed(1) || 0} bits
+                      {strength?.entropy.toFixed(1) || 0}{" "}{tx("bits")}
                     </span>
                   </div>
 
@@ -378,7 +380,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                         )}
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Time to crack</span>
+                        <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{tx("Time to crack")}</span>
                         <span className="text-sm font-mono font-bold text-foreground truncate" title={strength?.time_string}>
                           {strength?.time_string || '...'}
                         </span>
@@ -391,9 +393,9 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                         <Database className={`size-5 ${isLeaked ? 'text-red-500' : 'text-emerald-500'}`} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Database Leak Check</span>
+                        <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{tx("Database Leak Check")}</span>
                         <span className={`text-xs font-bold truncate ${isLeaked ? 'text-red-500' : 'text-emerald-500'}`}>
-                          {isLeaked === null ? 'Checking...' : isLeaked ? 'Compromised!' : 'Safe (Not Found)'}
+                          {isLeaked === null ? tx("Checking...") : isLeaked ? tx("Compromised!") : tx("Safe (Not Found)")}
                         </span>
                       </div>
                     </div>
@@ -401,17 +403,17 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
 
                   {/* Hardware Attacker Selector */}
                   <div className="space-y-3 p-4 border border-muted/30 rounded-xl bg-muted/5 mt-4">
-                    <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Simulated Attacker Hardware</Label>
+                    <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{tx("Simulated Attacker Hardware")}</Label>
                     <Select
                       value={hashRate.toString()}
                       onValueChange={(val) => setHashRate(Number(val))}
                     >
                       <SelectTrigger className="w-full h-9 bg-background shadow-sm text-sm">
-                        <SelectValue placeholder="Select hardware" />
+                        <SelectValue placeholder={tx("Select hardware")} />
                       </SelectTrigger>
                       <SelectContent className="w-[var(--radix-select-trigger-width)]">
                         {HASH_RATES.map((rate, i) => (
-                          <SelectItem key={i} value={rate.value.toString()}>{rate.label}</SelectItem>
+                          <SelectItem key={i} value={rate.value.toString()}>{tx(rate.label)}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -427,20 +429,20 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                         disabled={!password || !strength}
                       >
                         <TerminalSquare className="size-3 mr-2" />
-                        Simulate Matrix Attack
+                        {tx("Simulate Matrix Attack")}
                       </Button>
                     ) : (
                       <div className="w-full bg-[#0a0a0a] rounded-lg border border-[#33ff33]/30 p-3 h-32 overflow-hidden shadow-inner flex flex-col relative">
                         <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] z-10 opacity-20" />
                         <div className="flex items-center gap-2 mb-2 border-b border-[#33ff33]/20 pb-2 shrink-0 z-20">
                           <div className="size-2 rounded-full bg-[#33ff33] animate-pulse shadow-[0_0_8px_#33ff33]" />
-                          <span className="text-[9px] font-bold uppercase tracking-widest text-[#33ff33]">Matrix Attack in Progress</span>
+                          <span className="text-[9px] font-bold uppercase tracking-widest text-[#33ff33]">{tx("Matrix Attack in Progress")}</span>
                         </div>
                         <div
                           ref={simulationRef}
                           className="text-[10px] sm:text-xs font-mono text-[#33ff33]/70 leading-relaxed overflow-hidden z-20 whitespace-nowrap"
                         >
-                          Initializing attack...
+                          {tx("Initializing attack...")}
                         </div>
                       </div>
                     )}
@@ -452,7 +454,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
                   <div className="space-y-3 pt-4 border-t border-muted/30 mt-4 px-5 pb-5">
                     <div className="flex items-center gap-2 mb-2">
                       <Hash className="size-3 text-muted-foreground" />
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Generated Hashes</span>
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{tx("Generated Hashes")}</span>
                     </div>
                     
                     <div className="space-y-2">

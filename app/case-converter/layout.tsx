@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/case-converter",
     title: "Case Converter",
-    description: "Switch text between upper, lower, title, camel, snake and kebab case. Nothing is uploaded.",
+    description: "Switch text between upper, lower, title, camel, snake and kebab case. Nothing is uploaded. Works in your browser.",
     keywords: ["case converter", "uppercase converter", "camel case", "snake case", "kebab case"],
     applicationCategory: "UtilitiesApplication",
     featureList: [

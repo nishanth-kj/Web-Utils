@@ -31,6 +31,7 @@ import { traceJavaScript } from "@/lib/code-visualizer/js-tracer";
 import { tracePython } from "@/lib/code-visualizer/py-tracer";
 import { layoutStep } from "@/lib/code-visualizer/layout";
 import type { ExecutionStep, TraceResult, VisualizerLanguage } from "@/lib/code-visualizer/types";
+import { useText } from "@/components/layout/page-text";
 
 const SAMPLES: Record<VisualizerLanguage, string> = {
     javascript: `function fib(n) {
@@ -140,6 +141,7 @@ function buildFlow(step: ExecutionStep | null): { nodes: Node[]; edges: Edge[] }
 }
 
 export function CodeVisualizerContainer() {
+    const tx = useText();
     const { resolvedTheme } = useTheme();
     const isMobile = useIsMobile();
 
@@ -277,26 +279,26 @@ export function CodeVisualizerContainer() {
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="javascript">JavaScript</SelectItem>
-                        <SelectItem value="python">Python</SelectItem>
+                        <SelectItem value="javascript">{tx("JavaScript")}</SelectItem>
+                        <SelectItem value="python">{tx("Python")}</SelectItem>
                     </SelectContent>
                 </Select>
                 <Button variant="ghost" size="sm" className="h-7 gap-1.5 text-[10px] font-bold uppercase" onClick={handleLoadSample}>
-                    <Wand2 className="size-3" /> Load Sample
+                    <Wand2 className="size-3" />{" "}{tx("Load Sample")}
                 </Button>
                 <div className="ml-auto flex items-center gap-2 text-[10px] text-muted-foreground">
                     {isTracing && (
                         <span className="flex items-center gap-1.5" role="status" aria-live="polite">
                             <Loader2 className="size-3 animate-spin" />
-                            {language === "python" ? "Loading Python runtime / tracing…" : "Tracing JavaScript…"}
+                            {language === "python" ? tx("Loading Python runtime / tracing…") : tx("Tracing JavaScript…")}
                             <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px]" onClick={handleCancelTrace}>
-                                Cancel
+                                {tx("Cancel")}
                             </Button>
                         </span>
                     )}
                     {!isTracing && stepCount > 0 && (
                         <span className="font-medium tabular-nums">
-                            Step {clampedIndex + 1} / {stepCount}
+                            {tx("Step")}{" "}{clampedIndex + 1} / {stepCount}
                         </span>
                     )}
                 </div>
@@ -337,10 +339,10 @@ export function CodeVisualizerContainer() {
                                 <div className={`flex h-full flex-col bg-muted/5 ${isMobile ? "border-b" : "border-r"}`}>
                                     <div className="flex h-8 shrink-0 items-center gap-1.5 border-b bg-muted/10 px-3">
                                         <Terminal className="size-3 text-muted-foreground" />
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Output</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Output")}</span>
                                     </div>
                                     <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words p-3 font-mono text-[11px] text-foreground">
-                                        {currentStep?.stdout || <span className="text-muted-foreground italic">No output yet.</span>}
+                                        {currentStep?.stdout || <span className="text-muted-foreground italic">{tx("No output yet.")}</span>}
                                     </pre>
                                 </div>
                             </ResizablePanel>
@@ -354,13 +356,13 @@ export function CodeVisualizerContainer() {
                             {trace.error && (
                                 <Alert variant="destructive" className="m-3 mb-0">
                                     <AlertTriangle className="size-4" />
-                                    <AlertDescription>{trace.error}</AlertDescription>
+                                    <AlertDescription>{tx(trace.error)}</AlertDescription>
                                 </Alert>
                             )}
                             <div className="relative min-h-0 flex-1" ref={flowContainerRef}>
                                 {stepCount === 0 && !isTracing && !trace.error && (
                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                        <p className="text-sm text-muted-foreground">Write some code to see it execute, step by step.</p>
+                                        <p className="text-sm text-muted-foreground">{tx("Write some code to see it execute, step by step.")}</p>
                                     </div>
                                 )}
                                 {stepCount > 0 && (
@@ -386,10 +388,10 @@ export function CodeVisualizerContainer() {
 
                             <div className="shrink-0 space-y-2 border-t bg-muted/10 px-4 py-3">
                                 <div className="flex items-center gap-2">
-                                    <Button variant="ghost" size="icon-sm" onClick={handleReset} disabled={stepCount === 0} title="Restart">
+                                    <Button variant="ghost" size="icon-sm" onClick={handleReset} disabled={stepCount === 0} title={tx("Restart")}>
                                         <RotateCcw className="size-3.5" />
                                     </Button>
-                                    <Button variant="outline" size="icon-sm" onClick={handleStepBack} disabled={stepCount === 0 || clampedIndex === 0} title="Previous step">
+                                    <Button variant="outline" size="icon-sm" onClick={handleStepBack} disabled={stepCount === 0 || clampedIndex === 0} title={tx("Previous step")}>
                                         <SkipBack className="size-3.5" />
                                     </Button>
                                     <Button variant="outline" size="icon-sm" onClick={handleTogglePlay} disabled={stepCount === 0}>
@@ -400,7 +402,7 @@ export function CodeVisualizerContainer() {
                                         size="icon-sm"
                                         onClick={handleStepForward}
                                         disabled={stepCount === 0 || clampedIndex >= stepCount - 1}
-                                        title="Next step"
+                                        title={tx("Next step")}
                                     >
                                         <SkipForward className="size-3.5" />
                                     </Button>
@@ -417,7 +419,7 @@ export function CodeVisualizerContainer() {
                                         className="flex-1"
                                     />
                                     <span className="w-14 shrink-0 text-right text-[10px] font-medium tabular-nums text-muted-foreground">
-                                        line {currentStep?.line ?? "–"}
+                                        {tx("line")}{" "}{currentStep?.line ?? "–"}
                                     </span>
                                 </div>
                             </div>

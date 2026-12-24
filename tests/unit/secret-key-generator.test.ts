@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { runCatalogTool } from "@/lib/catalog/ops";
-import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
+import { suiteForTool } from "@/lib/catalog/tool-suites";
 import {
     MAX_BYTE_LENGTH,
     MAX_KEY_COUNT,
@@ -196,7 +196,7 @@ describe("secret key generator", () => {
             }),
         ).rejects.toThrow(/between 8 and 512/);
 
-        expect(IMPLEMENTED_CATALOG_SLUGS.has("secret-key-generator")).toBe(true);
-        expect(isThinCatalogPath("/secret-key-generator")).toBe(false);
+        expect(suiteForTool("secret-key-generator")?.slug).toBe("security-tools");
+        expect(isThinCatalogPath("/security-tools")).toBe(false);
     });
 });

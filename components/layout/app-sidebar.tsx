@@ -305,6 +305,7 @@ function ToolSidebarItem({
     isFavorite: boolean;
     onToggleFavorite: () => void;
 }) {
+    const { t } = useI18n();
     const name = toolName(tool);
     const hasSubOptions = Boolean(tool.subOptions && tool.subOptions.length > 0);
     const isActive =
@@ -372,7 +373,7 @@ function ToolSidebarItem({
                         <span className="flex-1">{name}</span>
                         {tool.isNew ? (
                             <span className="rounded bg-foreground px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-background">
-                                New
+                                {t("nav.new")}
                             </span>
                         ) : null}
                     </Link>

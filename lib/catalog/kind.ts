@@ -1,7 +1,7 @@
 import { BUBBLE_TEXT_STYLES } from "@/lib/bubble-text";
 import type { CatalogCategoryId } from "@/lib/catalog/categories";
 import { catalogEntry } from "@/lib/catalog";
-import { suiteForTool } from "@/lib/catalog/tool-suites";
+import { suiteToolCategory } from "@/lib/catalog/tool-suites";
 
 export type CatalogUi = "files" | "text" | "form";
 
@@ -37,7 +37,7 @@ export function mergedCatalogFields(spec: CatalogSpec, fields: Record<string, st
 
 export function catalogSpec(slug: string): CatalogSpec {
     const entry = catalogEntry(slug);
-    const category: CatalogCategoryId = entry?.category ?? suiteForTool(slug)?.category ?? "text";
+    const category: CatalogCategoryId = entry?.category ?? suiteToolCategory(slug) ?? "text";
     if (category === "pdf") return { ui: "files", op: "pdf", accept: "application/pdf,.pdf", multiple: true };
     if (category === "images") return imageSpec(slug);
     if (category === "audio") return audioSpec(slug);

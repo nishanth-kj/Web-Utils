@@ -15,7 +15,9 @@
       "favorite": "В обране",
       "unfavorite": "Прибрати з обраного",
       "favorites": "Обране",
-      "languageSearch": "Пошук мов"
+      "languageSearch": "Пошук мов",
+      "new": "Нове",
+      "skipToContent": "Перейти до основного вмісту"
     },
     "sidebar": {
       "tools": "Інструменти",

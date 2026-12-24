@@ -15,7 +15,9 @@
       "favorite": "מועדף",
       "unfavorite": "הסר ממועדפים",
       "favorites": "מועדפים",
-      "languageSearch": "חיפוש שפות"
+      "languageSearch": "חיפוש שפות",
+      "new": "חדש",
+      "skipToContent": "דילוג לתוכן הראשי"
     },
     "sidebar": {
       "tools": "כלים",

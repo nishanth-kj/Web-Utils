@@ -12,6 +12,8 @@ export interface SuiteTool {
     description: string;
     /** The tool fills a fixed-height box (split panes) instead of growing with its content. */
     fullHeight?: boolean;
+    /** Set when the tool belongs to another category than its suite. */
+    category?: CatalogCategoryId;
 }
 
 export interface ToolSuite {
@@ -37,6 +39,12 @@ export function toolSuite(slug: string): ToolSuite {
 /** The suite a tool belongs to, or undefined when the tool has its own page. */
 export function suiteForTool(id: string): ToolSuite | undefined {
     return SUITE_BY_TOOL.get(id);
+}
+
+/** A suite tool's own category. */
+export function suiteToolCategory(id: string): CatalogCategoryId | undefined {
+    const suite = SUITE_BY_TOOL.get(id);
+    return suite?.tools.find((tool) => tool.id === id)?.category ?? suite?.category;
 }
 
 export function suiteToolHref(slug: string, id: string): string {

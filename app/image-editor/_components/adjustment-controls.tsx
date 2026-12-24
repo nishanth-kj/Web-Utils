@@ -8,20 +8,23 @@ import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { ExportFormat, ImageAdjustments } from "./types";
+import { useText } from "@/components/layout/page-text";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx(label)}</label>
             {children}
         </div>
     );
 }
 
 function RowField({ label, children }: { label: string; children: React.ReactNode }) {
+    const tx = useText();
     return (
         <div className="flex items-center justify-between gap-3">
-            <label className="text-[11px] font-semibold text-foreground">{label}</label>
+            <label className="text-[11px] font-semibold text-foreground">{tx(label)}</label>
             {children}
         </div>
     );
@@ -74,47 +77,48 @@ export function AdjustmentControls({
     onExport: () => void;
     disabled?: boolean;
 }) {
+    const tx = useText();
     return (
         <div className={cn("h-full overflow-y-auto custom-scrollbar bg-background", disabled && "pointer-events-none opacity-60")}>
             <div className="flex h-11 items-center justify-between border-b bg-muted/10 px-4">
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Tools &amp; adjustments</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{tx("Tools & adjustments")}</span>
                 <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] font-semibold" onClick={onResetAll}>
-                    Reset all
+                    {tx("Reset all")}
                 </Button>
             </div>
 
             <div className="space-y-5 p-4">
-                <Field label="Crop">
+                <Field label={tx("Crop")}>
                     <div className="flex flex-wrap gap-2">
                         <Button variant={cropMode ? "default" : "outline"} size="sm" className="h-8 gap-1.5 text-xs" onClick={onToggleCrop}>
-                            <Crop className="size-3.5" /> {cropMode ? "Cancel" : "Crop"}
+                            <Crop className="size-3.5" /> {cropMode ? tx("Cancel") : tx("Crop")}
                         </Button>
                         {cropMode && (
                             <Button size="sm" className="h-8 text-xs" onClick={onApplyCrop}>
-                                Apply crop
+                                {tx("Apply crop")}
                             </Button>
                         )}
                     </div>
                 </Field>
 
-                <Field label="Rotate &amp; flip">
+                <Field label={tx("Rotate & flip")}>
                     <div className="flex flex-wrap gap-2">
-                        <Button variant="outline" size="icon-sm" title="Rotate left" onClick={() => onRotate(false)}>
+                        <Button variant="outline" size="icon-sm" title={tx("Rotate left")} onClick={() => onRotate(false)}>
                             <RotateCcw className="size-3.5" />
                         </Button>
-                        <Button variant="outline" size="icon-sm" title="Rotate right" onClick={() => onRotate(true)}>
+                        <Button variant="outline" size="icon-sm" title={tx("Rotate right")} onClick={() => onRotate(true)}>
                             <RotateCw className="size-3.5" />
                         </Button>
-                        <Button variant="outline" size="icon-sm" title="Flip horizontal" onClick={() => onFlip(true)}>
+                        <Button variant="outline" size="icon-sm" title={tx("Flip horizontal")} onClick={() => onFlip(true)}>
                             <FlipHorizontal2 className="size-3.5" />
                         </Button>
-                        <Button variant="outline" size="icon-sm" title="Flip vertical" onClick={() => onFlip(false)}>
+                        <Button variant="outline" size="icon-sm" title={tx("Flip vertical")} onClick={() => onFlip(false)}>
                             <FlipVertical2 className="size-3.5" />
                         </Button>
                     </div>
                 </Field>
 
-                <Field label="Resize">
+                <Field label={tx("Resize")}>
                     <div className="flex items-center gap-2">
                         <Input
                             type="number"
@@ -123,7 +127,7 @@ export function AdjustmentControls({
                             onChange={(e) => onResizeWidthChange(Number(e.target.value) || 1)}
                             className="h-8 text-xs"
                         />
-                        <Button variant="ghost" size="icon-sm" title={keepAspect ? "Aspect ratio locked" : "Aspect ratio unlocked"} onClick={() => onKeepAspectChange(!keepAspect)}>
+                        <Button variant="ghost" size="icon-sm" title={keepAspect ? tx("Aspect ratio locked") : tx("Aspect ratio unlocked")} onClick={() => onKeepAspectChange(!keepAspect)}>
                             {keepAspect ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
                         </Button>
                         <Input
@@ -135,63 +139,63 @@ export function AdjustmentControls({
                         />
                     </div>
                     <Button size="sm" className="mt-2 h-8 w-full text-xs" onClick={onApplyResize}>
-                        Apply resize
+                        {tx("Apply resize")}
                     </Button>
                 </Field>
 
-                <Field label={`Brightness — ${adjustments.brightness}%`}>
+                <Field label={tx("Brightness — {0}%", adjustments.brightness)}>
                     <Slider value={[adjustments.brightness]} min={0} max={200} step={1} onValueChange={([v]) => onAdjustmentsChange({ brightness: v })} />
                 </Field>
 
-                <Field label={`Contrast — ${adjustments.contrast}%`}>
+                <Field label={tx("Contrast — {0}%", adjustments.contrast)}>
                     <Slider value={[adjustments.contrast]} min={0} max={200} step={1} onValueChange={([v]) => onAdjustmentsChange({ contrast: v })} />
                 </Field>
 
-                <Field label={`Saturation — ${adjustments.saturation}%`}>
+                <Field label={tx("Saturation — {0}%", adjustments.saturation)}>
                     <Slider value={[adjustments.saturation]} min={0} max={200} step={1} onValueChange={([v]) => onAdjustmentsChange({ saturation: v })} />
                 </Field>
 
-                <Field label={`Blur — ${adjustments.blur}px`}>
+                <Field label={tx("Blur — {0}px", adjustments.blur)}>
                     <Slider value={[adjustments.blur]} min={0} max={20} step={0.5} onValueChange={([v]) => onAdjustmentsChange({ blur: v })} />
                 </Field>
 
                 <div className="space-y-3 pt-1">
-                    <RowField label="Grayscale">
+                    <RowField label={tx("Grayscale")}>
                         <Switch checked={adjustments.grayscale} onCheckedChange={(v) => onAdjustmentsChange({ grayscale: v })} />
                     </RowField>
-                    <RowField label="Sepia">
+                    <RowField label={tx("Sepia")}>
                         <Switch checked={adjustments.sepia} onCheckedChange={(v) => onAdjustmentsChange({ sepia: v })} />
                     </RowField>
-                    <RowField label="Invert">
+                    <RowField label={tx("Invert")}>
                         <Switch checked={adjustments.invert} onCheckedChange={(v) => onAdjustmentsChange({ invert: v })} />
                     </RowField>
                 </div>
 
                 <Button variant="ghost" size="sm" className="h-7 w-full text-[11px]" onClick={onResetAdjustments}>
-                    Reset adjustments
+                    {tx("Reset adjustments")}
                 </Button>
 
                 <div className="space-y-3 border-t pt-4">
                     <div className="grid grid-cols-2 gap-3">
-                        <Field label="Format">
+                        <Field label={tx("Format")}>
                             <Select value={exportFormat} onValueChange={(v) => onExportFormatChange(v as ExportFormat)}>
                                 <SelectTrigger size="sm" className="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="png">PNG</SelectItem>
-                                    <SelectItem value="jpeg">JPEG</SelectItem>
+                                    <SelectItem value="png">{tx("PNG")}</SelectItem>
+                                    <SelectItem value="jpeg">{tx("JPEG")}</SelectItem>
                                 </SelectContent>
                             </Select>
                         </Field>
                         {exportFormat === "jpeg" && (
-                            <Field label={`Quality — ${Math.round(exportQuality * 100)}%`}>
+                            <Field label={tx("Quality — {0}%", Math.round(exportQuality * 100))}>
                                 <Slider value={[exportQuality * 100]} min={10} max={100} step={1} onValueChange={([v]) => onExportQualityChange(v / 100)} />
                             </Field>
                         )}
                     </div>
                     <Button size="sm" className="h-8 w-full gap-1.5 text-xs font-semibold" onClick={onExport}>
-                        <Download className="size-3.5" /> Download image
+                        <Download className="size-3.5" />{" "}{tx("Download image")}
                     </Button>
                 </div>
             </div>
