@@ -75,6 +75,10 @@
     "title": "Circuit Simulator",
     "description": "Wire up batteries, resistors, bulbs, LEDs, switches and capacitors and watch voltages and currents update live."
   },
+  "/network-simulator": {
+    "title": "Network Simulator",
+    "description": "Connect PCs, switches, routers and servers, then send pings and web requests and watch every packet travel."
+  },
   "/code-video": {
     "title": "Code Typing Video Generator",
     "description": "Turn a code snippet into a typing-animation video, then export as MP4 or a PNG snapshot. Runs in your browser."

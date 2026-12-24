@@ -18,6 +18,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "code-video": "tests/unit/code-video.test.ts",
     "uml-editor": "tests/unit/uml.test.ts",
     "circuit-simulator": "tests/unit/circuit-analog.test.ts",
+    "network-simulator": "tests/unit/network-simulator.test.ts",
     "code-visualizer": "tests/unit/code-visualizer.test.ts",
     "video-editor": "tests/unit/video-editor.test.ts",
     "image-editor": "tests/unit/image-ops.test.ts",

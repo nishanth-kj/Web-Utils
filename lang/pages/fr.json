@@ -75,6 +75,10 @@
     "title": "Simulateur de circuits",
     "description": "Branchez piles, résistances, ampoules, LED, interrupteurs et condensateurs et voyez tensions et courants en direct."
   },
+  "/network-simulator": {
+    "title": "Simulateur de réseau",
+    "description": "Reliez PC, switchs, routeurs et serveurs, envoyez des pings et des requêtes web et suivez le trajet de chaque paquet."
+  },
   "/code-video": {
     "title": "Générateur de vidéo de frappe de code",
     "description": "Transformez un extrait en vidéo de frappe, exportez en MP4 ou PNG. Dans le navigateur."

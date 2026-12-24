@@ -322,6 +322,16 @@ const CORE_TOOLS: Tool[] = [
         isNew: true
     },
     {
+        id: "network-simulator",
+        name: "Network Simulator",
+        description: "Connect PCs, switches, routers and servers, then send pings and web requests and watch every packet travel",
+        href: "/network-simulator",
+        category: "core",
+        status: "Available",
+        icon: Network,
+        isNew: true
+    },
+    {
         id: "code-visualizer",
         name: "Code Visualizer",
         description: "Step through JavaScript or Python line by line and watch variables, the call stack, and heap objects update live",

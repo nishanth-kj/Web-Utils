@@ -20,6 +20,7 @@ const TAKEN_SLUGS = new Set([
     "sql-visualization",
     "uml",
     "circuit",
+    "network-simulator",
     "code-video",
     "code-visualizer",
     "video-editor",

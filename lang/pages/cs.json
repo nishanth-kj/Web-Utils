@@ -75,6 +75,10 @@
     "title": "Simulátor obvodů",
     "description": "Zapojte baterie, odpory, žárovky, LED, spínače a kondenzátory a sledujte napětí a proudy živě."
   },
+  "/network-simulator": {
+    "title": "Simulátor sítí",
+    "description": "Propojte počítače, switche, routery a servery, posílejte pingy a webové požadavky a sledujte cestu každého paketu."
+  },
   "/code-video": {
     "title": "Generátor videa psaní kódu",
     "description": "Proměňte úryvek kódu na video psaní a exportujte MP4 nebo PNG. V prohlížeči."

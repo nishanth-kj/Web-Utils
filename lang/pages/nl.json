@@ -75,6 +75,10 @@
     "title": "Circuitsimulator",
     "description": "Batterijen, weerstanden, lampen, leds, schakelaars en condensatoren bedraden en spanningen en stromen live zien."
   },
+  "/network-simulator": {
+    "title": "Netwerksimulator",
+    "description": "Verbind pc's, switches, routers en servers, verstuur pings en webverzoeken en volg elk pakket onderweg."
+  },
   "/code-video": {
     "title": "Code-typvideo-generator",
     "description": "Maak van een codesnipper een typvideo en exporteer MP4 of PNG. In de browser."

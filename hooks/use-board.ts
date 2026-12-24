@@ -22,6 +22,13 @@ interface BoardOptions<D, P extends BoardPart, W extends BoardWire> {
     fitPadding?: number;
 }
 
+/** How much of each edge the floating panels cover. */
+function panelSpace(canvas: HTMLElement) {
+    const footer = canvas.parentElement?.querySelector<HTMLElement>("[data-board-footer]")?.offsetHeight ?? 0;
+    const sides = canvas.clientWidth >= 768 ? { left: 224, right: 268, top: 72 } : { left: 0, right: 0, top: 112 };
+    return { ...sides, bottom: 64 + footer };
+}
+
 /** The editing side of a board: parts, wires, undo, copy and paste, saving in the browser and picture export. */
 export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire>(options: BoardOptions<D, P, W>) {
     const { storageKey, initial, parse, toFlow, toDocument, settled, onLoad, fitPadding = 0.3 } = options;
@@ -36,8 +43,7 @@ export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire
             const canvas = canvasRef.current;
             const all = getNodes().filter((node) => node.width && node.height);
             if (!canvas || !all.length || all.length < getNodes().length) return false;
-            const wide = canvas.clientWidth >= 768;
-            const space = wide ? { left: 224, top: 72, bottom: 64 } : { left: 0, top: 112, bottom: 64 };
+            const space = panelSpace(canvas);
             const view = getViewportForBounds(getNodesBounds(all), canvas.clientWidth - space.left, canvas.clientHeight - space.top - space.bottom, 0.1, 1.5, fitPadding);
             setViewport({ x: view.x + space.left, y: view.y + space.top, zoom: view.zoom }, { duration });
             return true;
@@ -175,14 +181,30 @@ export function useBoard<D, P extends BoardPart, W extends BoardWire = BoardWire
     /** Where a new part goes: under the pointer, or a free spot near the middle of the view. */
     const place = useCallback(
         (size: number, at?: { x: number; y: number }) => {
-            const rect = canvasRef.current?.getBoundingClientRect();
-            const centre = at ?? (rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : { x: 0, y: 0 });
-            const point = screenToFlowPosition(centre);
-            const spot = { x: snap(point.x - size / 2), y: snap(point.y - size / 2) };
-            if (!at) {
-                while (nodes.some((node) => Math.abs(node.position.x - spot.x) < size && Math.abs(node.position.y - spot.y) < size)) spot.x += size + GRID;
+            const centred = (point: { x: number; y: number }) => ({ x: snap(point.x - size / 2), y: snap(point.y - size / 2) });
+            const canvas = canvasRef.current;
+            if (at) return centred(screenToFlowPosition(at));
+            if (!canvas) return { x: 0, y: 0 };
+            // The free spot nearest the middle of what can be seen, or just outside it when that is full.
+            const rect = canvas.getBoundingClientRect();
+            const space = panelSpace(canvas);
+            const min = screenToFlowPosition({ x: rect.left + space.left, y: rect.top + space.top });
+            const max = screenToFlowPosition({ x: rect.right - space.right, y: rect.bottom - space.bottom });
+            const middle = centred({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2 });
+            const taken = (x: number, y: number) => nodes.some((node) => Math.abs(node.position.x - x) < size && Math.abs(node.position.y - y) < size);
+            const seen = (x: number, y: number) => x >= min.x && y >= min.y && x + size <= max.x && y + size <= max.y;
+            const reach = 20;
+            const spots: { x: number; y: number; cost: number }[] = [];
+            for (let i = -reach; i <= reach; i++) {
+                for (let j = -reach; j <= reach; j++) {
+                    const x = middle.x + i * GRID * 2;
+                    const y = middle.y + j * GRID * 2;
+                    if (!taken(x, y)) spots.push({ x, y, cost: Math.hypot(i, j) + (seen(x, y) ? 0 : 1000) });
+                }
             }
-            return spot;
+            if (!spots.length) return { x: Math.max(...nodes.map((node) => node.position.x)) + size + GRID, y: middle.y };
+            const best = spots.reduce((a, b) => (b.cost < a.cost ? b : a));
+            return { x: best.x, y: best.y };
         },
         [nodes, screenToFlowPosition],
     );

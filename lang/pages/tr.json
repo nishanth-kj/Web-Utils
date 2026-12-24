@@ -75,6 +75,10 @@
     "title": "Devre simülatörü",
     "description": "Pil, direnç, ampul, LED, anahtar ve kondansatör bağlayın, gerilim ve akımı canlı izleyin."
   },
+  "/network-simulator": {
+    "title": "Ağ simülatörü",
+    "description": "Bilgisayar, switch, yönlendirici ve sunucuları bağlayın, ping ve web istekleri gönderin, her paketin yolunu izleyin."
+  },
   "/code-video": {
     "title": "Kod yazma videosu üreteci",
     "description": "Kod parçasını yazma videosuna çevirin, MP4 veya PNG dışa aktarın. Tarayıcıda."

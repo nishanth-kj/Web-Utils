@@ -213,7 +213,7 @@ export function BoardShell(props: BoardShellProps) {
                 </div>
             ) : null}
 
-            {props.footer ? <div className={cn(PANEL, "custom-scrollbar absolute bottom-16 left-58 right-3 z-10 max-h-56 overflow-y-auto max-md:left-2 max-md:right-2")}>{props.footer}</div> : null}
+            {props.footer ? <div data-board-footer className={cn(PANEL, "custom-scrollbar absolute bottom-16 left-58 right-3 z-10 max-h-56 overflow-y-auto max-md:left-2 max-md:right-2")}>{props.footer}</div> : null}
 
             <div className="absolute bottom-3 left-2 right-2 z-20 flex flex-wrap items-center gap-1.5 md:left-3 md:gap-2">
                 <div className={cn(PANEL, "p-1 md:hidden")}>

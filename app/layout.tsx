@@ -158,6 +158,7 @@ export default function RootLayout({
                             "/code-video",
                             "/uml",
                             "/circuit",
+                            "/network-simulator",
                             "/video-editor",
                             "/image-editor",
                             "/api-client",

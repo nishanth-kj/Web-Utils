@@ -1204,6 +1204,44 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/code-visualizer", "/draw", "/system-design"],
     },
 
+    "/network-simulator": {
+        toolName: "Network Simulator",
+        pagePath: "/network-simulator",
+        what: "The Network Simulator lets you build a small computer network and see how data crosses it. Add PCs, laptops, servers, printers, switches, hubs, routers and Wi-Fi access points, connect them, and give them IP addresses. Then send a ping, run a traceroute, open a web page or request an address with DHCP, and follow each packet from device to device. When something doesn't arrive, the page says where it stopped and why. It suits students learning IP addressing, subnets and routing, and teachers who want to show them.",
+        steps: [
+            "Open an example, or click devices in the list to add them.",
+            "Drag from the dot under one device to another device to connect them with a cable.",
+            "Select a device to set its IP address, default gateway and DNS server. Fill in suggests a free address that fits the network it is connected to.",
+            "Choose ping, traceroute, web page or DHCP, pick the sender and the target, and press Send.",
+            "Watch the packets move, and select a row in the packet log to go back to that moment. On wide screens each row also shows the IP addresses, MAC addresses and TTL.",
+            "Select a switch, router or computer again to see what it has learned in its MAC address, ARP and routing tables.",
+        ],
+        examples: [
+            { title: "Seeing ARP in the office network", body: "Open the Office network example and ping 192.168.1.20 from PC1. PC1 first asks \"Who has 192.168.1.20?\", the switch passes the question to every other device, and only the printer answers. Send the ping again and the question is gone, because PC1 now has the printer's MAC address in its ARP table." },
+            { title: "Following a traceroute through three routers", body: "In the Three routers example, a traceroute from PC1 to 192.168.2.10 lists 192.168.1.1, 10.1.0.2, 10.2.0.2 and then 192.168.2.10. Each try starts with a TTL one higher than the last, so it gets one router further before it runs out." },
+        ],
+        limits: [
+            "This is a simplified model for learning. It has no VLANs, NAT, firewalls, IPv6, spanning tree or routing protocols such as OSPF; routes between routers are entered by hand.",
+            "Nothing touches your real network. The simulator can't ping real devices, open real websites or test your internet connection.",
+            "Every cable takes one step, so there is no bandwidth, delay or random packet loss. Opening a TCP connection is shown as a request and an answer, not the full three-way handshake.",
+            "A Wi-Fi access point works like a switch. Signal strength, passwords and interference are left out.",
+        ],
+        errors: [
+            { title: "A device asked who has an address, and nobody answered", description: "No device on that network uses the address, or the one that does is switched off or not connected. If the address is the default gateway, compare it with the router's port: a gateway of 192.168.1.254 fails when the router is 192.168.1.1." },
+            { title: "The other device is on another network", description: "A computer needs a default gateway to send anything outside its own network. Set it to the address of the router port on the computer's side, and do the same for the computer at the other end so its reply can come back." },
+            { title: "A router has no route", description: "A router only knows the networks on its own ports. Select it and add a static route with the far network, such as 192.168.2.0/24, and the address of the next router. The routers on the way back need a route too." },
+            { title: "The switches are cabled in a circle", description: "Two paths between the same switches make a broadcast go round without end, because there is no spanning tree here to block one of them. Remove one cable. Check settings names a switch in the circle." },
+        ],
+        faqs: [
+            { question: "What is the difference between a switch, a hub and a router?", answer: "A hub repeats everything to every port. A switch learns which device is on which port and sends packets only there. A router joins different networks and picks the way from its routing table. Send the same ping through each one to see the difference." },
+            { question: "How do I give a device an address automatically?", answer: "Give a router or server an IP address, switch on its DHCP server, then select the computer and choose Use DHCP. The computer asks the whole network and takes the first free address offered. Without a DHCP server, use Fill in." },
+            { question: "How do I open a web page by name?", answer: "You need a server with the web server switched on, and a DNS server that lists the name with that server's address. Set the DNS server on the computer, then open the name. The Opening a website example has all of this ready." },
+            { question: "Can I type router commands?", answer: "No. Addresses, routes and services are set in the panel of each device, so you can learn the ideas without a vendor's command line." },
+            { question: "Is my network saved?", answer: "Yes, in this browser on this device as you work. Use Save file to keep a copy or move it to another device, and Download PNG for a picture." },
+        ],
+        relatedHrefs: ["/circuit", "/network-tools", "/draw"],
+    },
+
     "/word-counter": {
         toolName: "Word Counter",
         pagePath: "/word-counter",

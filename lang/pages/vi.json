@@ -75,6 +75,10 @@
     "title": "Mô phỏng mạch",
     "description": "Nối pin, điện trở, bóng, LED, công tắc, tụ và xem điện áp, dòng điện trực tiếp."
   },
+  "/network-simulator": {
+    "title": "Mô phỏng mạng",
+    "description": "Nối PC, switch, router và máy chủ, gửi ping và yêu cầu web, rồi xem từng gói tin di chuyển."
+  },
   "/code-video": {
     "title": "Tạo video gõ mã",
     "description": "Đổi đoạn mã thành video gõ, xuất MP4 hoặc PNG. Trong trình duyệt."
