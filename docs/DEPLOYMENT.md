@@ -59,7 +59,7 @@ Every pull request targets `development` (the default branch). Only `development
 - `dev`: a CNAME to `nishanth-kj.github.io`, **DNS only** (grey cloud), for staging.
 
 - **SSL/TLS → Overview:** Full (strict). Flexible causes a redirect loop.
-- Redirects come from `public/_redirects`, which the Worker applies. Security headers are not set: add a `public/_headers` file to send them.
+- Redirects come from `public/_redirects`, which the Worker applies. Caching and security headers come from `public/_headers`, which GitHub Pages (staging) ignores.
 - **Rules → Redirect Rules** (optional): `www.webutils.site/*` → `https://webutils.site/${1}` (301), and the old `/view/<format>` URLs listed in `public/_redirects` as 301s. Without these rules, the static redirect pages still send visitors and crawlers to the new URL.
 
 ### Cloudflare Workers (production and /mcp)

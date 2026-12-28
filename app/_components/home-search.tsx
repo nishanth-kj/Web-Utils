@@ -55,6 +55,18 @@ export function HomeSearch({ value, onChange, inputRef }: { value: string; onCha
         };
     }, [focused, value, inputRef, examples, t, toolName]);
 
+    // "/" jumps to the search box, unless the visitor is typing somewhere else.
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+            if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable], [role=dialog]")) return;
+            e.preventDefault();
+            inputRef.current?.focus();
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [inputRef]);
+
     const go = (hit: ToolHit | undefined) => {
         if (!hit) return;
         setClosed(true);
@@ -72,6 +84,7 @@ export function HomeSearch({ value, onChange, inputRef }: { value: string; onCha
                 aria-autocomplete="list"
                 aria-activedescendant={open ? `${listId}-${active}` : undefined}
                 aria-label={t("nav.search")}
+                aria-keyshortcuts="/"
                 autoComplete="off"
                 spellCheck={false}
                 placeholder={t("nav.search")}
@@ -115,7 +128,9 @@ export function HomeSearch({ value, onChange, inputRef }: { value: string; onCha
                 >
                     <X className="size-4" />
                 </button>
-            ) : null}
+            ) : focused ? null : (
+                <kbd aria-hidden className="pointer-events-none absolute right-3 top-1/2 z-10 hidden h-6 min-w-6 -translate-y-1/2 place-items-center rounded-md border bg-muted px-1.5 font-mono text-xs text-muted-foreground sm:grid">/</kbd>
+            )}
             <ul id={listId} role="listbox" aria-label={t("nav.search")} hidden={!open} className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-xl">
                 {hits.map((hit, i) => {
                     const Icon = hit.icon;

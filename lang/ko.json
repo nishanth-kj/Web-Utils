@@ -128,6 +128,7 @@
       "timeZone": "시간대",
       "addClock": "시계 추가",
       "removeClock": "시계 제거",
+      "popular": "인기 도구",
       "recent": "최근 사용",
       "recentClear": "지우기",
       "requestTool": "도구 요청",

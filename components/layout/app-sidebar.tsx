@@ -381,7 +381,7 @@ function ToolSidebarItem({
             </SidebarMenuButton>
             <SidebarMenuAction
                 showOnHover={false}
-                aria-label={favoriteLabel}
+                aria-label={`${favoriteLabel}: ${name}`}
                 aria-pressed={isFavorite}
                 onClick={(event) => {
                     event.preventDefault();

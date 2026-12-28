@@ -128,6 +128,7 @@
       "timeZone": "时区",
       "addClock": "添加时钟",
       "removeClock": "移除时钟",
+      "popular": "热门工具",
       "recent": "最近使用",
       "recentClear": "清除",
       "requestTool": "请求新工具",

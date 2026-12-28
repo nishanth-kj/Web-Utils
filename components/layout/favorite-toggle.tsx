@@ -7,11 +7,14 @@ import { useI18n } from "@/components/layout/locale-provider";
 import { cn } from "@/lib/utils";
 
 export function FavoriteToggle({
+    name,
     isFavorite,
     onToggle,
     className,
     size = "navbar",
 }: {
+    /** The tool it belongs to, so screen readers can tell the buttons in a list apart. */
+    name: string;
     isFavorite: boolean;
     onToggle: () => void;
     className?: string;
@@ -29,7 +32,7 @@ export function FavoriteToggle({
                     event.stopPropagation();
                     onToggle();
                 }}
-                aria-label={label}
+                aria-label={`${label}: ${name}`}
                 aria-pressed={isFavorite}
                 className={cn(
                     "flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -53,7 +56,7 @@ export function FavoriteToggle({
                     variant="ghost"
                     size={size === "card" ? "icon" : "icon-sm"}
                     className={cn(buttonSize, className)}
-                    aria-label={label}
+                    aria-label={`${label}: ${name}`}
                     aria-pressed={isFavorite}
                     onClick={(event) => {
                         event.preventDefault();

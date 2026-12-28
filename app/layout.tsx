@@ -101,8 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
       <head>
-        {/* The critical rendering path only reaches these two third-party origins (GTM, AdSense) */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        {/* Only AdSense: its script loads on every page. Tag Manager waits for consent, so nothing connects to it before that. */}
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         {/* PR previews never show ads or load analytics. */}
         {!IS_PREVIEW && (
@@ -210,7 +209,7 @@ export default function RootLayout({
                 "price": "0",
                 "priceCurrency": "USD"
               },
-              "description": "A professional tool for editing and previewing HTML, JSON, YAML, and React code with ease."
+              "description": "Free tools for PDFs, images, video, audio, code and data that run in your browser, with no uploads and no sign-up."
             }).replace(/</g, '\\u003c')
           }}
         />

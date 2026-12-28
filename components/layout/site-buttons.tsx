@@ -32,10 +32,11 @@ export function SiteMenuButton({ className }: { className?: string }) {
  */
 export function SiteButtons({ floating = false, navbar = false, className }: { floating?: boolean; navbar?: boolean; className?: string }) {
     const tool = toolByPath(usePathname());
+    const { toolName } = useI18n();
     const { isFavorite, setFavorite } = useFavorites();
     const links = (
         <>
-            {tool ? <FavoriteToggle isFavorite={isFavorite(tool.id)} onToggle={() => setFavorite(tool.id, !isFavorite(tool.id))} /> : null}
+            {tool ? <FavoriteToggle name={toolName(tool)} isFavorite={isFavorite(tool.id)} onToggle={() => setFavorite(tool.id, !isFavorite(tool.id))} /> : null}
             <GithubLinks className={cn("hidden", floating || navbar ? "sm:flex" : "xl:flex")} />
             <LanguageSwitcher />
         </>
